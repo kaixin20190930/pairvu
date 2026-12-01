@@ -2,6 +2,12 @@
 
 This is the single current route into Pairvu model-content planning. Work advances one independently accepted and production-verified stage at a time; completing code for a later stage early is not allowed.
 
+## December 1 review and price correction
+
+The December 1 production read found the November introductory quote still leading the shared Argon and Carbon tables. The [Gemini Developer API Standard price sheet](https://aistudio.google.com/docs/pricing) lists USD 4 input, 20 output including thinking and 0.20 implicit cached input per million tokens from December 1 for each model. Through November 30 the rates were 2, 10 and 0.10. Google gives dates without a boundary timezone. The [price correction](../operations/contracts/PIVOT-18.md) applies these terms to the existing records. Candidate `a85c060` passed [independent local acceptance](../operations/evidence/PIVOT-18/review-original.md) for ten affected routes; production release is pending.
+
+Keep the observed 58 URLs. The November 2–29 GSC report showed 668 impressions and 5 clicks; the first-party report returned zero finalized summaries from its November 27 activation through December 1 at 19:28 Asia/Shanghai. These windows cannot establish a click-delivery failure. The existing December 2 GSC check owns the sitemap cohort evidence. The weekly reviews on December 14 and 28 own the decision pilot's complete observation windows. Kimi K2 retains its published planned year-end retirement status.
+
 ## Decision support work · current as of November 27, 2026
 
 The [58 canonical URLs](../operations/evidence/PIVOT-17/inventory.md) cover 24 model profiles, 22 comparisons and 12 other pages. The Qwen preview is an archive. Keep Carbon’s historical CursorBench 4.0 evidence and current 4.1 results distinct. Older dated entries below describe their original releases.
