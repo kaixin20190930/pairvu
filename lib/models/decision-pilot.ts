@@ -13,13 +13,13 @@ export const decisionProfiles: Record<string, { fit: string; avoid: string; alte
   },
   "gemini-4-argon": {
     fit: "Evaluate Argon for paid Gemini API workflows that need its documented shared 1,048,576-token window. Confirm model access and output settings before migration.",
-    avoid: "An equal token price to Carbon does not prove equal capability or lower run cost. Budget using the announced post-introductory schedule for ongoing work.",
+    avoid: "An equal token price to Carbon does not prove equal capability or lower run cost. Budget using the current December 1 Standard schedule for ongoing work.",
     alternatives: ["gemini-4-carbon", "gpt-6-2-sol"],
     unknown: "No shared-setup Argon/Carbon quality or latency comparison is established here. The pricing boundary timezone is not established in the cited snapshot.",
   },
   "gemini-4-carbon": {
     fit: "Evaluate Carbon for developer API tasks where its documented tool and model capabilities match the workload. The historical CursorBench record is evidence for its named setup only.",
-    avoid: "A historical coding score does not establish superiority over Astra or Argon. Introductory prices ending November 30 are unsuitable as a permanent budget assumption.",
+    avoid: "A historical coding score does not establish superiority over Astra or Argon. The introductory prices ended November 30; use the current December 1 Standard schedule for ongoing work.",
     alternatives: ["gemini-4-argon", "gpt-6-2-astra"],
     unknown: "A directly comparable Astra/Carbon or Argon/Carbon score is not established here. Current latency, actual access in your account and pricing-boundary timezone need confirmation.",
   },
@@ -34,11 +34,11 @@ export const decisionPairs: Record<string, { task: string; tradeoff: string; exa
   "gpt-6-2-astra-vs-gemini-4-carbon": {
     task: "For native audio, video or PDF inputs, evaluate Carbon. For an existing text/image OpenAI integration requiring up to 128,000 output tokens, evaluate Astra before changing interfaces. Carbon defaults to 65,536 synchronous output tokens, with a separate long-decode workflow.",
     tradeoff: "Carbon's input, thinking and output share one budget. Astra's 272K input billing threshold matters even below its maximum context. Measure total run cost with identical tasks; Carbon's historical coding score has no matched Astra result here.",
-    example: "At 100,000 uncached input tokens and 10,000 output tokens, Standard base rates imply Astra $1.20; Carbon $0.30 through November 30 and $0.60 under the announced December 1 schedule. Tool calls, retries, cache, discounts and taxes are excluded; the provider boundary timezone remains unconfirmed.",
+    example: "At 100,000 uncached input tokens and 10,000 output tokens, Standard base rates imply Astra $1.20; Carbon $0.60 under the current December 1 schedule (historically $0.30 through November 30). Tool calls, retries, cache, discounts and taxes are excluded; the provider boundary timezone remains unconfirmed.",
   },
   "gemini-4-argon-vs-gemini-4-carbon": {
     task: "Google positions Argon for the majority of software engineering and knowledge work, and Carbon for difficult multi-step coding, debugging and open-ended scientific reasoning. For routine work, start evaluating Argon; for problems needing deeper exploration, evaluate Carbon against the same acceptance criteria.",
     tradeoff: "Google says Carbon uses more tokens for deeper exploration and verification, so an equal per-token rate can still produce a larger bill. Neither the shared window nor the historical Carbon score establishes equal performance or a matched Argon ranking.",
-    example: "At 100,000 uncached input tokens plus 10,000 output tokens, either model's published Standard schedule gives $0.30 through November 30 and $0.60 from December 1. This excludes retries, tools, caching, discounts and taxes. The pricing-boundary timezone remains unconfirmed.",
+    example: "At 100,000 uncached input tokens plus 10,000 output tokens, either model's current Standard schedule gives $0.60 from December 1 (historically $0.30 through November 30). This excludes retries, tools, caching, discounts and taxes. The pricing-boundary timezone remains unconfirmed.",
   },
 };
