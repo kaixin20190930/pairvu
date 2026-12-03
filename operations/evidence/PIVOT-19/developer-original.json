@@ -1,0 +1,47 @@
+{
+  "unit": "PIVOT-19",
+  "role": "developer",
+  "status": "PASS",
+  "baseline": "963fc7e",
+  "runtimeScope": [
+    "lib/models/ergo.ts",
+    "components/ErgoDetails.tsx",
+    "lib/models/catalog.ts",
+    "app/models/[slug]/page.tsx",
+    "app/compare/[slug]/page.tsx",
+    "app/sitemap.ts",
+    "app/llm-pricing/page.tsx"
+  ],
+  "validation": [
+    {
+      "command": "./node_modules/.bin/tsc --noEmit",
+      "result": "PASS",
+      "runs": 1
+    },
+    {
+      "command": "pnpm exec tsx /tmp/pivot19-dev.ts",
+      "result": "PASS",
+      "scope": "2 complete new pages, model/comparison directories, shared model table, metadata, source/identity/conditions, four owner rows, fixed cost examples, reciprocal links, 60 URLs/25 profiles/23 comparisons, unaffected Gemini prices/Astra and source dates"
+    },
+    {
+      "command": "pnpm exec tsx /tmp/pivot19-refine.ts",
+      "result": "PASS",
+      "reason": "Controller requested profile differentiation after first check. Re-render only two edited page bodies; reuse unchanged directory/data/metadata/inventory evidence."
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS"
+    }
+  ],
+  "originals": "/tmp/pivot19-dev",
+  "reproductionScripts": [
+    "/tmp/pivot19-dev.ts",
+    "/tmp/pivot19-refine.ts"
+  ],
+  "sourceDecisions": "operations/evidence/PIVOT-19/source-decisions.json",
+  "sourceConflict": "AWS knowledge cutoff May 2026 versus HF June 2026 explicitly attributed, no unified value.",
+  "arithmetic": "0.1*1+0.01*3=0.13; 0.1*4+0.01*20=0.60; difference0.47=78.333% for fixed token counts only.",
+  "reactReview": "Static server components, stable row keys, existing types/routes, no client hooks/dependency.",
+  "cleanup": "Read-only local HTML/JSON retained. No listeners, accounts, API calls or external assets created.",
+  "release": "Not pushed/deployed. Independent exact-candidate review required."
+}

@@ -2,6 +2,14 @@
 
 This is the single current route into Pairvu model-content planning. Work advances one independently accepted and production-verified stage at a time; completing code for a later stage early is not allowed.
 
+## Ergo comparison · December 3, 2026
+
+The user requested the rising query ergo vs opus. Limit this addition to [/compare/ergo-vs-opus](https://pairvu.com/compare/ergo-vs-opus) and its necessary [/models/amazon-ergo](https://pairvu.com/models/amazon-ergo) profile. Reuse the current catalogue and directories. The intended inventory becomes 60 canonical URLs, 25 model profiles and 23 comparisons including the existing fixed three-way page. This is one sourced editorial addition. Broader comparison expansion remains subject to the existing observation and quality gates.
+
+[Verified source decisions](../operations/evidence/PIVOT-19/source-decisions.json) distinguish Amazon Ergo-1.0, released December 1, from Claude Opus 5.5. Prices are tied to the exact API channel and service tier. Amazon's launch table provides owner-reported exact-model scores. Its full matched agent/harness revisions and reasoning budgets were not established from the checked sources, so the comparison presents the figures with their provenance and limits. It does not derive a composite quality score or a controlled speed winner. Equal-token cost calculations state their assumptions. Open weights and the custom license terms are described separately from hosted API costs.
+
+[The bounded implementation contract](../operations/contracts/PIVOT-19.md) freezes the source, render, linking, sitemap and calculation checks. New runtime awaits exact-commit independent acceptance. Production publication of this new batch awaits explicit release authorization. No additional feature enablement is required for these static editorial pages.
+
 ## December 1 review and price correction
 
 The December 1 production read found the November introductory quote still leading the shared Argon and Carbon tables. The [Gemini Developer API Standard price sheet](https://aistudio.google.com/docs/pricing) lists USD 4 input, 20 output including thinking and 0.20 implicit cached input per million tokens from December 1 for each model. Through November 30 the rates were 2, 10 and 0.10. Google gives dates without a boundary timezone. The [price correction](../operations/contracts/PIVOT-18.md) applies these terms to the existing records. Candidate `a85c060` passed [independent local acceptance](../operations/evidence/PIVOT-18/review-original.md) for ten affected routes. Release `30f4c16` passed independent production verification on December 2 at 10:32 Asia/Shanghai. Both models showed the December Standard rate first on the home page, model directory, pricing page and leaderboard. [Production evidence](../operations/evidence/PIVOT-18/production-review.json)

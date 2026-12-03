@@ -1,0 +1,136 @@
+{
+  "checked": "2026-12-03",
+  "rawDirectory": "/tmp/pairvu-ergo-sources",
+  "fetches": [
+    {
+      "key": "aws",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+      "status": 200,
+      "sha256": "3733746fc439345ae20aaf0f9d2de641c8286a32295b68d6880c6c08e9015d46",
+      "checkedUTC": "2026-12-03T02:02:21.821115+00:00"
+    },
+    {
+      "key": "launch",
+      "url": "https://www.aboutamazon.com/amazon-ergo",
+      "status": 200,
+      "sha256": "995f8318a46a747ae282daaeb015ed59d51076bdcbd5317bba0e5a5134a852ac",
+      "checkedUTC": "2026-12-03T02:02:22.659432+00:00"
+    },
+    {
+      "key": "license",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-license.html",
+      "status": 200,
+      "sha256": "c4c68d47b00651e0f4a992b6fb13fc06da9e21f6999c6a77b750858d08ca010a",
+      "checkedUTC": "2026-12-03T02:02:21.904290+00:00"
+    },
+    {
+      "key": "weights",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo",
+      "status": 200,
+      "sha256": "c93ee8ff51bb5525fa00f192317d5466bb7ac7275fb982df65a058c061de52b4",
+      "checkedUTC": "2026-12-03T02:02:22.371257+00:00"
+    },
+    {
+      "key": "opus",
+      "url": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
+      "status": 200,
+      "sha256": "78ca685a02ccdbe666a570667b4c55ff449502a4e108abe0bf548c001effae20",
+      "checkedUTC": "2026-12-03T02:02:22.370239+00:00"
+    },
+    {
+      "key": "opus-pricing",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "status": 200,
+      "sha256": "fa3d960564580231fc126f7a6f4021513ac5644500cae9eb31e094fa9560faf3",
+      "checkedUTC": "2026-12-03T02:02:22.277006+00:00"
+    }
+  ],
+  "scope": [
+    "/models/amazon-ergo",
+    "/compare/ergo-vs-opus"
+  ],
+  "ergo": {
+    "exactVersion": "Amazon Ergo-1.0",
+    "modelId": "amazon.ergo-1.0",
+    "globalProfile": "global.amazon.ergo-1.0",
+    "usProfile": "us.amazon.ergo-1.0",
+    "release": "2026-12-01",
+    "contextTokens": 1048576,
+    "outputTokens": 131072,
+    "knowledgeCutoff": "Source conflict: AWS Bedrock card May2026; owner HuggingFace model card June2026. Preserve both attributions; no unified cutoff.",
+    "parameters": "1.1T total / 55B active",
+    "modality": "Text input and output",
+    "availability": "Active; Global and US cross-Region inference; no In-Region inference",
+    "globalUSDperMillion": {
+      "input": 1,
+      "output": 3,
+      "cacheRead": 0.03,
+      "cacheWrite30min": 1.25
+    },
+    "usUSDperMillion": {
+      "input": 1.1,
+      "output": 3.3,
+      "cacheRead": 0.033,
+      "cacheWrite30min": 1.375
+    },
+    "tiers": "Standard on-demand, Flex and Batch have the same listed rate",
+    "license": "Amazon Ergo Open-Weights License",
+    "licenseCondition": "Model-as-a-Service operators exceeding USD20M aggregate gross revenue over any consecutive12months require separate agreement; section3 exempts internal/research/non-MaaS commercial uses",
+    "downloads": "MXFP4 626GB; MXFP8 1.17TB; BF16 2.22TB",
+    "runtime": "SGLang/vLLM documented; no hardware-memory sufficiency claim",
+    "reasoning": "Fixed effort, always reasons",
+    "speed": "AWS-reported over400 outputtokens/s; Turbo2200 limitedpreview, priceunannounced; no matched Opus speedmeasurement"
+  },
+  "opus": {
+    "id": "claude-opus-5-5",
+    "release": "2026-09-22",
+    "contextLabel": "1M",
+    "outputLabel": "128K",
+    "modality": "Text and image inputs; text output",
+    "standardUSDperMillion": {
+      "input": 4,
+      "output": 20,
+      "cacheRead": 0.2,
+      "cacheWrite5min": 5,
+      "cacheWrite1h": 8
+    },
+    "batchUSDperMillion": {
+      "input": 2,
+      "output": 10
+    },
+    "fastUSDperMillion": {
+      "input": 8,
+      "output": 40
+    },
+    "source": "https://platform.claude.com/docs/en/models/opus-5-5/overview"
+  },
+  "benchmarkRows": [
+    {
+      "test": "DeepSWE",
+      "metric": "pass@1",
+      "ergo": 74.2,
+      "opus": 71.3
+    },
+    {
+      "test": "FMR-Bench AI SWE (internal)",
+      "metric": "pass@1",
+      "ergo": 65.4,
+      "opus": 85.3
+    },
+    {
+      "test": "FMR-Bench Ultra Long Horizon (internal)",
+      "metric": "pass@1",
+      "ergo": 20.5,
+      "opus": 60.1
+    },
+    {
+      "test": "Terminal-Bench Science 0.1",
+      "metric": "pass@1",
+      "ergo": 21.3,
+      "opus": 61.2
+    }
+  ],
+  "benchmarkProvenance": "Amazon December1 launch table, unmarked cells=Amazon runs. Both exact models shown. Full matched harness/agent revision, effort/budgets and task traces not established from checked page. Owner-reported side-by-side evidence only, not Pairvu independent or equal-compute ranking. Exclude Terminal-Bench4.0/FrontierSWEv2 mixed-sourced cells, do not mix CursorBench4.0/4.1.",
+  "costExample": "100000 uncached input +10000 billed output: Ergo GlobalUSD0.13 vs Opus StandardUSD0.60, differenceUSD0.47=78.33% lower. Fixed equal-token arithmetic excludes reasoning differences/retries/tools/cache/tax; no quality-adjusted cost claim.",
+  "officialEvidenceOnly": true
+}
