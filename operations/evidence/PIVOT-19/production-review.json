@@ -1,0 +1,245 @@
+{
+  "unit": "PIVOT-19",
+  "role": "independent_qa",
+  "result": "PASS",
+  "candidate": "289106727f38510005819c906884d7c0cef23ced",
+  "platformVersion": "955df2c8-8c8e-4a19-8f1b-84b3716031f9",
+  "observationUTC": {
+    "start": "2026-12-03T02:15:36.903Z",
+    "end": "2026-12-03T02:15:39.985Z"
+  },
+  "releaseRebind": {
+    "result": "PASS",
+    "acceptedRuntime": "330bd4d1ab00b59ca92511806ad5abc8d6ec610a",
+    "onlyDocsEvidenceRegistryChanged": true,
+    "preReleaseWorkingTreeClean": true
+  },
+  "requests": [
+    {
+      "path": "/api/health",
+      "status": 200,
+      "started": "2026-12-03T02:15:36.903Z",
+      "ended": "2026-12-03T02:15:38.155Z",
+      "bodyFile": "/tmp/pivot19-qa-production/0.txt"
+    },
+    {
+      "path": "/compare/ergo-vs-opus",
+      "status": 200,
+      "started": "2026-12-03T02:15:38.155Z",
+      "ended": "2026-12-03T02:15:38.539Z",
+      "bodyFile": "/tmp/pivot19-qa-production/1.txt"
+    },
+    {
+      "path": "/models/amazon-ergo",
+      "status": 200,
+      "started": "2026-12-03T02:15:38.539Z",
+      "ended": "2026-12-03T02:15:38.791Z",
+      "bodyFile": "/tmp/pivot19-qa-production/2.txt"
+    },
+    {
+      "path": "/models/claude-opus-5-5",
+      "status": 200,
+      "started": "2026-12-03T02:15:38.791Z",
+      "ended": "2026-12-03T02:15:39.034Z",
+      "bodyFile": "/tmp/pivot19-qa-production/3.txt"
+    },
+    {
+      "path": "/compare",
+      "status": 200,
+      "started": "2026-12-03T02:15:39.034Z",
+      "ended": "2026-12-03T02:15:39.277Z",
+      "bodyFile": "/tmp/pivot19-qa-production/4.txt"
+    },
+    {
+      "path": "/models",
+      "status": 200,
+      "started": "2026-12-03T02:15:39.277Z",
+      "ended": "2026-12-03T02:15:39.512Z",
+      "bodyFile": "/tmp/pivot19-qa-production/5.txt"
+    },
+    {
+      "path": "/llm-pricing",
+      "status": 200,
+      "started": "2026-12-03T02:15:39.512Z",
+      "ended": "2026-12-03T02:15:39.773Z",
+      "bodyFile": "/tmp/pivot19-qa-production/6.txt"
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "started": "2026-12-03T02:15:39.773Z",
+      "ended": "2026-12-03T02:15:39.985Z",
+      "bodyFile": "/tmp/pivot19-qa-production/7.txt"
+    }
+  ],
+  "checks": [
+    {
+      "name": "releaseSHA",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "platformVersion",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "all8GET200",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "pair-visibleBodyMatchesAccepted",
+      "pass": true,
+      "evidence": "Full visible main text matches accepted SSR after normalizing React HTML text-node whitespace at punctuation."
+    },
+    {
+      "name": "pair-titleH1",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "pair-selfCanonical",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "pair-indexable",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "model-visibleBodyMatchesAccepted",
+      "pass": true,
+      "evidence": "Full visible main text matches accepted SSR after normalizing React HTML text-node whitespace at punctuation."
+    },
+    {
+      "name": "model-titleH1",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "model-selfCanonical",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "model-indexable",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "costExample",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "sourcesAndMethod",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "reported-DeepSWE",
+      "pass": true,
+      "evidence": "DeepSWE pass@1 74.2% 71.3%"
+    },
+    {
+      "name": "reported-FMR-Bench AI SWE (internal)",
+      "pass": true,
+      "evidence": "FMR-Bench AI SWE (internal) pass@1 65.4% 85.3%"
+    },
+    {
+      "name": "reported-FMR-Bench Ultra Long Horizon (internal)",
+      "pass": true,
+      "evidence": "FMR-Bench Ultra Long Horizon (internal) pass@1 20.5% 60.1%"
+    },
+    {
+      "name": "reported-Terminal-Bench Science 0.1",
+      "pass": true,
+      "evidence": "Terminal-Bench Science 0.1 pass@1 21.3% 61.2%"
+    },
+    {
+      "name": "profileConflictLicense",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "channelsAndCache",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "link-1-/models/amazon-ergo",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "link-1-/models/claude-opus-5-5",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "link-2-/compare/ergo-vs-opus",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "link-3-/compare/ergo-vs-opus",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "link-4-/compare/ergo-vs-opus",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "link-5-/models/amazon-ergo",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "firstPrice-amazon-ergo",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "firstPrice-gemini-4-argon",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "firstPrice-gemini-4-carbon",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "GeminiHistoryPreserved",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "60unique",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "25profiles",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "23comparisons",
+      "pass": true,
+      "evidence": ""
+    }
+  ],
+  "priceRows": {
+    "amazon-ergo": "Amazon Ergo 1.0 Amazon 1.048576M USD 1 in / 3 out · Global cross-Region inference (global.amazon.ergo-1.0) · Standard on-demand; Flex and Batch have the same listed rates · AWS Amazon Ergo-1.0 model card and API pricing · checked 2026-12-03 Open",
+    "gemini-4-argon": "Gemini 4 Argon Google 1.048576M USD 4 in / 20 out · Gemini Developer API; not a universal Cloud quote · Current Standard API from December 1, 2026 · Google Gemini Developer API pricing · checked 2026-12-01 Closed",
+    "gemini-4-carbon": "Gemini 4 Carbon Google 1.048576M USD 4 in / 20 out · Gemini Developer API; not a universal Cloud quote · Current Standard API from December 1, 2026 · Google Gemini Developer API pricing · checked 2026-12-01 Closed"
+  },
+  "limits": "Exactly8read-onlyGETwithDNT1, noJavascript/analyticswrite/liveModelAPI/GSC or automation operations. Full visible newpage bodies compared to exact acceptedSSR originals; sourceharness/license limitations included.",
+  "rawDirectory": "/tmp/pivot19-qa-production",
+  "probeCorrection": "First string comparison treated React-delimited punctuation whitespace as content mismatch; numbers and strings match after whitespace normalization. Same saved responses only, no extra GET or code change. Original diagnostics /tmp/pivot19-qa-production/probe-original.json."
+}
