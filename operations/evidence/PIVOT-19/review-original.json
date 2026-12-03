@@ -1,0 +1,56 @@
+{
+  "unit": "PIVOT-19",
+  "role": "independent_qa",
+  "model": "gpt-6.1-sol",
+  "thinking": "medium",
+  "candidate": "330bd4d1ab00b59ca92511806ad5abc8d6ec610a",
+  "baseline": "963fc7e",
+  "checkedAtUTC": "2026-12-03T02:10:18.664997+00:00",
+  "status": "PASS",
+  "checks": [
+    {
+      "id": "identity_provenance",
+      "status": "PASS",
+      "evidence": "Ergo1.0/baseID and Global/US profiles, text-only, 1.1T/55B, 1048576/131072 confirmed in hashed owner AWS/HF captures. Explicit May2026 AWS versus June2026 HF cutoff conflict. Custom license USD20M aggregate licensee+affiliate revenue in any consecutive12months, MaaS separate agreement and internal/research/non-MaaS exceptions preserved. Download sizes differentiated from memory needs."
+    },
+    {
+      "id": "owner_results",
+      "status": "PASS",
+      "evidence": "Four exact rows and pass@1 values agree with Amazon raw launch table. Published metadata Dec1 17:45:05.191Z and checkedDec3 distinct. Cells unmarked owner runs, not equal-compute/matched-harness assertion. Internal task labels and separate science0.1 retained. No composite, mixed-source result or CursorBench version substitution."
+    },
+    {
+      "id": "prices_and_decisions",
+      "status": "PASS",
+      "evidence": "Global1/3/.03/1.25 vsUS1.1/3.3/.033/1.375,30min cache, Batch/Flex same rate and no InRegion verified in owner AWS text. Opus mode prices/cache reflect preserved exact-model source. Fixed0.1Minput+.01Moutput costs0.13Global/0.143US/0.60Opus;0.47=78.33% reduction explicitly fixed-token-only. Speed ownerclaim and previewprice unknown have no matchedOpuswin. Choices distinguish image/longhorizon/text weights."
+    },
+    {
+      "id": "ordinary_render_metadata",
+      "status": "PASS",
+      "evidence": "One bounded independent invocation of /tmp/pivot19-qa.ts based on existing read-only setup; two complete new route bodies, model/comparison directories and sharedtable. Scope/profile vs comparison differentiation and distinctFAQs checked, original source dates and selfcanonical metadata checked. HTML/metadata originals /tmp/pivot19-qa."
+    },
+    {
+      "id": "links",
+      "status": "PASS",
+      "evidence": "Profile links comparison result anchor, comparison links both profiles, model and comparison directories include new canonical routes, source links from owner capture inventory. No prodHTTP requests."
+    },
+    {
+      "id": "inventory_dates",
+      "status": "PASS",
+      "evidence": "60uniqueURLs/25profiles/23comparisonpages including fixedthreeway. Only real affected paths restamped, untouchedSol remainsDec1. Existing newmodel tablequote1/3first."
+    },
+    {
+      "id": "unaffected_boundaries",
+      "status": "PASS",
+      "evidence": "Candidate actualdiff preserves existing Gemini4/20 andhistorical2/10, Astra8 andCursorBenchsnapshotNov16. Telemetry and old price engine unchanged. Opus price-source freshness updated after supplied owner fetch, no unrelated modeldata rewrites. Reuse earlier PIVOT17/PIVOT18 evidence for untouched behavior and developer exactcandidate typecheck."
+    },
+    {
+      "id": "diff_static_review",
+      "status": "PASS",
+      "evidence": "Independent gitdiffcheckPASS. Static servercomponents, typedimports, stablebenchmarkkeys and sharedtablepatterns. No clientstate/network/eventchanges, dependencies, framework or migrations. No listeners/customer/assets created."
+    }
+  ],
+  "officialSourceEvidence": "All six raw HTML SHA256 match source-decisions.json; inspected readable AWS/HF/license/launch texts and launch publication metadata. No fresh owner fetch or source restamp by QA.",
+  "renderOriginals": "/tmp/pivot19-qa",
+  "testBudget": "One bounded five-render script; no build/fullsuite/newframework or extraSSR. Developer original/refinement outputs preserved.",
+  "release": "Local acceptance only; push/deploy/productionHTTP/GSC/automations unperformed."
+}

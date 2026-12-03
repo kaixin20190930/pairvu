@@ -8,7 +8,7 @@ The user requested the rising query ergo vs opus. Limit this addition to [/compa
 
 [Verified source decisions](../operations/evidence/PIVOT-19/source-decisions.json) distinguish Amazon Ergo-1.0, released December 1, from Claude Opus 5.5. Prices are tied to the exact API channel and service tier. Amazon's launch table provides owner-reported exact-model scores. Its full matched agent/harness revisions and reasoning budgets were not established from the checked sources, so the comparison presents the figures with their provenance and limits. It does not derive a composite quality score or a controlled speed winner. Equal-token cost calculations state their assumptions. Open weights and the custom license terms are described separately from hosted API costs.
 
-[The bounded implementation contract](../operations/contracts/PIVOT-19.md) freezes the source, render, linking, sitemap and calculation checks. New runtime awaits exact-commit independent acceptance. Production publication of this new batch awaits explicit release authorization. No additional feature enablement is required for these static editorial pages.
+[The bounded implementation contract](../operations/contracts/PIVOT-19.md) freezes the source, render, linking, sitemap and calculation checks. Runtime candidate `330bd4d` passed [eight independent local checks](../operations/evidence/PIVOT-19/review-original.json), including the two ordinary route renders, exact source provenance, calculations and inventory. Production publication of this new batch awaits explicit release authorization. No additional feature enablement is required for these static editorial pages.
 
 ## December 1 review and price correction
 
