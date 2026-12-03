@@ -50,5 +50,46 @@
     "profiles": 25,
     "comparisonsIncludingThreeWay": 23
   },
-  "indexing": "Not inspected for this new batch; existing read-only GSC review consumes current sitemap and roadmap. No submission performed."
+  "indexing": "Not inspected for this new batch; existing read-only GSC review consumes current sitemap and roadmap. No submission performed.",
+  "gscFollowup": {
+    "automationId": "pairvu-gsc",
+    "name": "Pairvu GSC 分批收录周报",
+    "action": "UPDATED_THROUGH_AUTOMATIONS_AND_READ_BACK",
+    "status": "ACTIVE",
+    "schedule": "Wednesday 10:00 Asia/Shanghai",
+    "nextRegularReview": "2026-12-09 10:00 Asia/Shanghai",
+    "firstPublicationBatch": "2026-12-03",
+    "denominator": 2,
+    "urls": [
+      "https://pairvu.com/compare/ergo-vs-opus",
+      "https://pairvu.com/models/amazon-ergo"
+    ],
+    "productionReleaseSha": "289106727f38510005819c906884d7c0cef23ced",
+    "platformVersion": "955df2c8-8c8e-4a19-8f1b-84b3716031f9",
+    "productionConfirmationUTC": {
+      "start": "2026-12-03T02:15:36.903Z",
+      "end": "2026-12-03T02:15:39.985Z"
+    },
+    "conservativePostReleaseCrawlThresholdUTC": "2026-12-03T02:15:39.985Z",
+    "thresholdMeaning": "Confirmed production time, not exact traffic switch. GSC display timezone must be verified before comparing.",
+    "originalChecksPreserved": true,
+    "identityNameKindThreadScheduleStatusPreserved": true,
+    "priority": "Preserve Stage B four-page crawl follow-up and ongoing Haiku indexing observation, then include this two-page first-publication batch alongside existing batches.",
+    "readOnlyChecks": [
+      "Google-known/discovery status and sitemap/referring page",
+      "last crawl original timestamp and displayed timezone",
+      "post-release crawl comparison using conservative confirmation threshold",
+      "fetch result, crawling and indexing permission",
+      "current indexed status and reason",
+      "user and Google-selected canonical",
+      "sitemap read status, last read and discovered page count"
+    ],
+    "initialGscStatus": "Not inspected; discovery/crawling/indexing unknown. December 2 58-indexed baseline is historical.",
+    "inventoryReference": {
+      "urls": 60,
+      "profiles": 25,
+      "comparisonsIncludingThreeWay": 23
+    },
+    "scope": "Existing automation prompt and repository documentation only. No new task, live GSC inspection, submission, development, tests or production release."
+  }
 }
