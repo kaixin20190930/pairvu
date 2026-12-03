@@ -1,0 +1,194 @@
+{
+  "unit": "PIVOT-20",
+  "role": "independent_qa",
+  "status": "PASS",
+  "candidate": "0f2bafc0e1e8045417fd9ef059047f46ad85269e",
+  "platformVersion": "6bebfc05-81d2-4c44-8532-57e68839b601",
+  "observationUTC": {
+    "start": "2026-12-03T16:08:36.924Z",
+    "httpConfirmedEnd": "2026-12-03T16:08:41.100Z",
+    "browserAndReviewConfirmedEnd": "2026-12-03T16:12:57.348116+00:00"
+  },
+  "releaseRebind": {
+    "status": "PASS",
+    "acceptedRuntime": "f02ceb42bdd473f551945394a3613cf71d6c3624",
+    "fourDocsEvidenceFilesOnly": true,
+    "preReleaseCleanHEAD": true
+  },
+  "requests": [
+    {
+      "path": "/api/health",
+      "status": 200,
+      "started": "2026-12-03T16:08:36.924Z",
+      "ended": "2026-12-03T16:08:38.724Z",
+      "bodyFile": "/tmp/pivot20-qa-production/0.txt"
+    },
+    {
+      "path": "/compare?a=amazon-ergo&b=claude-opus-5-5",
+      "status": 200,
+      "started": "2026-12-03T16:08:38.724Z",
+      "ended": "2026-12-03T16:08:39.125Z",
+      "bodyFile": "/tmp/pivot20-qa-production/1.txt"
+    },
+    {
+      "path": "/compare?a=claude-opus-5-5&b=amazon-ergo",
+      "status": 200,
+      "started": "2026-12-03T16:08:39.125Z",
+      "ended": "2026-12-03T16:08:39.456Z",
+      "bodyFile": "/tmp/pivot20-qa-production/2.txt"
+    },
+    {
+      "path": "/compare?a=gpt-6-2-astra&b=gpt-6-2-sol",
+      "status": 200,
+      "started": "2026-12-03T16:08:39.456Z",
+      "ended": "2026-12-03T16:08:39.793Z",
+      "bodyFile": "/tmp/pivot20-qa-production/3.txt"
+    },
+    {
+      "path": "/compare?a=unknown&b=amazon-ergo",
+      "status": 200,
+      "started": "2026-12-03T16:08:39.793Z",
+      "ended": "2026-12-03T16:08:40.083Z",
+      "bodyFile": "/tmp/pivot20-qa-production/4.txt"
+    },
+    {
+      "path": "/compare?a=amazon-ergo&a=claude-opus-5-5&b=amazon-ergo",
+      "status": 200,
+      "started": "2026-12-03T16:08:40.083Z",
+      "ended": "2026-12-03T16:08:40.332Z",
+      "bodyFile": "/tmp/pivot20-qa-production/5.txt"
+    },
+    {
+      "path": "/compare",
+      "status": 200,
+      "started": "2026-12-03T16:08:40.332Z",
+      "ended": "2026-12-03T16:08:40.564Z",
+      "bodyFile": "/tmp/pivot20-qa-production/6.txt"
+    },
+    {
+      "path": "/compare/ergo-vs-opus",
+      "status": 200,
+      "started": "2026-12-03T16:08:40.564Z",
+      "ended": "2026-12-03T16:08:40.847Z",
+      "bodyFile": "/tmp/pivot20-qa-production/7.txt"
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "started": "2026-12-03T16:08:40.847Z",
+      "ended": "2026-12-03T16:08:41.100Z",
+      "bodyFile": "/tmp/pivot20-qa-production/8.txt"
+    }
+  ],
+  "checks": [
+    {
+      "name": "releaseSHA",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "platformVersion",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "nineHTTP200",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "query1-robotsCanonical",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "query2-robotsCanonical",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "query3-robotsCanonical",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "query4-robotsCanonical",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "query5-robotsCanonical",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "6-indexableCanonical",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "6-TitleH1",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "7-indexableCanonical",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "7-TitleH1",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "1-sourcedPair",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "2-sourcedPair",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "4-boundedError",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "5-boundedError",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "60canonicalNoQuery",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "25profiles23comparisons",
+      "pass": true,
+      "evidence": ""
+    },
+    {
+      "name": "actualBrowserPairFlow",
+      "pass": true,
+      "evidence": "Chrome temporarytab269781035. ExistingprivacyPausebutton clicked and confirmed paused before /compare. NativeA/B Ergo/Opus selection+Compare created source-backedtwo-columns with conditionalGlobal/US/Opusquote and researchedlink. BrowserURL exactly https://pairvu.com/compare?a=amazon-ergo&b=claude-opus-5-5."
+    },
+    {
+      "name": "actualBrowserFilters",
+      "pass": true,
+      "evidence": "Googlefilter gives Gemini3.1ProPreview/4Argon/4Carbon/4Neon. Downloadableweightscombination produces0of25 with recovery instruction. RestoringweightsAllconfirms4;Reset25. URL unchangedhttps://pairvu.com/models throughout."
+    },
+    {
+      "name": "actualBrowserSortLifecycle",
+      "pass": true,
+      "evidence": "Priceascending observed .05,.07,.1,.18,.45,1,1.75,1.80,2...10 then unknownDeepSeek/Kimi/MiniMax andhistoricalQwenlast. Contextdescending1.05M,1.048576M,1M,400K,262K,256K,200K,128K,33K. RetiredQwen remainsvisible;MAICurrent/Preview CopilotGA/Foundrylimitedpreview;ErgoCurrent,SolUnverified. Originallocalreverse/all4sort/malformedchecks reused."
+    }
+  ],
+  "browserEvidence": "Actual documented CUA Chrome interaction transcript, temp269781035. No externalbrowserruntime. Onecalltimedout afterGoogle+weights applied; kernelrebound once and actualemptyDOMobservedbeforecontinuing, no blindwrite replay. Privacyoptoutretainedintab acrossnavigation. Tempclosedafterfinalsort.",
+  "rawDirectory": "/tmp/pivot20-qa-production",
+  "cleanup": "Own temporarybrowserclosed. No productioneventPOST/modelAPI/GSC/indexrequests/automation writes. No code change/build/testframework/push/deploy byQA.",
+  "scope": "Exactly9 DNT HTTPGET plus bounded normalbrowserpageflow pernewfeature. QueryURLs checkedHTMLonly and absent fromcanonical sitemap."
+}

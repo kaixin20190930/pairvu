@@ -1,0 +1,61 @@
+{
+  "commit": "0f2bafc0e1e8045417fd9ef059047f46ad85269e",
+  "platformVersion": "6bebfc05-81d2-4c44-8532-57e68839b601",
+  "acceptedRuntime": "f02ceb42bdd473f551945394a3613cf71d6c3624",
+  "authorization": "User explicitly authorized push and production publication of the pair selector and model directory controls on December 4, 2026.",
+  "releaseRebind": {
+    "status": "PASS",
+    "acceptedRuntime": "f02ceb42bdd473f551945394a3613cf71d6c3624",
+    "fourDocsEvidenceFilesOnly": true,
+    "preReleaseCleanHEAD": true
+  },
+  "releaseEvents": [
+    {
+      "event": "release-prepared",
+      "candidateSha": "0f2bafc0e1e8045417fd9ef059047f46ad85269e",
+      "remote": "origin",
+      "branch": "main",
+      "remoteSha": "0f2bafc0e1e8045417fd9ef059047f46ad85269e",
+      "checkedAt": "2026-12-03T16:06:15.907Z",
+      "action": "deploy",
+      "artifactSha256": "c69d45616ea041f3662f96264f14b5f086b9c383d659c8fe7b9e0c7fa8b6a87b",
+      "initialCheckedAt": "2026-12-03T16:05:31.941Z"
+    },
+    {
+      "event": "release-command-completed",
+      "candidateSha": "0f2bafc0e1e8045417fd9ef059047f46ad85269e",
+      "remote": "origin",
+      "branch": "main",
+      "remoteSha": "0f2bafc0e1e8045417fd9ef059047f46ad85269e",
+      "checkedAt": "2026-12-03T16:06:15.907Z",
+      "action": "deploy",
+      "artifactSha256": "c69d45616ea041f3662f96264f14b5f086b9c383d659c8fe7b9e0c7fa8b6a87b",
+      "initialCheckedAt": "2026-12-03T16:05:31.941Z",
+      "platformVersion": "unknown",
+      "smoke": "required"
+    }
+  ],
+  "migration": "none; existing routes and static catalogue UI controls",
+  "productionReview": "production-review.json",
+  "observationUTC": {
+    "start": "2026-12-03T16:08:36.924Z",
+    "httpConfirmedEnd": "2026-12-03T16:08:41.100Z",
+    "browserAndReviewConfirmedEnd": "2026-12-03T16:12:57.348116+00:00"
+  },
+  "conservativeConfirmationThresholdUTC": "2026-12-03T16:12:57.348116+00:00",
+  "confirmationMeaning": "Independent HTTP and browser acceptance completed; not an exact traffic switch timestamp.",
+  "existingRoutesUpdated": [
+    "/compare",
+    "/models"
+  ],
+  "queryPattern": "/compare?a={published-model-slug}&b={different-published-model-slug}",
+  "queryIndexing": "Every nonempty query variant uses noindex/follow with canonical /compare; no query URLs in sitemap.",
+  "inventory": {
+    "canonicalUrls": 60,
+    "profiles": 25,
+    "comparisonsIncludingThreeWay": 23
+  },
+  "featureEnablement": "Publicly available on the two existing routes, no separate feature switch.",
+  "measurementNotes": "Collection schema and original observation windows unchanged. Existing 14/28-day windows span this release; aggregate changes alone do not establish this feature caused the effect. No usage-effect or fresh GSC inspection performed in this release.",
+  "cleanup": "Own temporarybrowserclosed. No productioneventPOST/modelAPI/GSC/indexrequests/automation writes. No code change/build/testframework/push/deploy byQA."
+}
