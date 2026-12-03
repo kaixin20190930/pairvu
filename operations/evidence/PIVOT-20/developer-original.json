@@ -1,0 +1,41 @@
+{
+  "unit": "PIVOT-20",
+  "role": "developer",
+  "baseline": "7690a23",
+  "status": "READY_FOR_INDEPENDENT_ACCEPTANCE",
+  "server": {
+    "url": "http://127.0.0.1:3026",
+    "pid": 13440,
+    "execSession": 7187,
+    "cleanup": "Keep available until controller confirms QA finished, then stop PID13440 and close QA temporary browser tab."
+  },
+  "checks": [
+    {
+      "command": "./node_modules/.bin/tsc --noEmit",
+      "result": "Initial FAIL TS2537 nullable callback type; fixed with explicitly typed ModelRecord rows. Subsequent required typechecks PASS; latest mixed lifecycle literal is a type-only widening plus known record value."
+    },
+    {
+      "command": "pnpm exec tsx /tmp/pivot20-data.ts",
+      "result": "PASS normal/reverse, repeated/missing/unknown/same inputs, numeric both-direction sorting/null last, context sort, empty/filter data and lifecycle source; repeated affected lifecycle assertion after mixed-channel correction"
+    },
+    {
+      "command": "local GETs via Node fetch",
+      "result": "PASS 5 query noindex/follow and canonical cases + indexable plain index/curated route +60URL sitemap; extra two affected responses after controller requested lifecycle/selector refinement PASS"
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS"
+    }
+  ],
+  "httpOriginals": "/tmp/pivot20-dev/http-0.html through http-7.html",
+  "runtimeChanges": "Two existing routes, two minimal components, necessary explicit lifecycle fields, scoped controls CSS. Existing sitemap dates already Dec3, no sitemap diff.",
+  "notes": [
+    "No raw catalogue imported into directory client; display strings and numeric listed-price projection supplied by server.",
+    "Opus source duplicates deduplicated and unknown note not repeated.",
+    "Mixed MAI lifecycle Current / Preview names Copilot GA versus Foundry preview. Ergo Current grounded in existing Dec3 Active source.",
+    "No production HTTP/API/event writes."
+  ],
+  "pending": "Independent exact-candidate browser interaction for selector/filter/reset/sorts/URL stability, with existing privacy opt-out first. Server rendering is not browser acceptance.",
+  "cleanup": "Only temporary local render artifacts and one server; no customer or persistent external test assets.",
+  "skill": "React best-practices applied: native labels, stable keys, minimal useState only directory, server selectors, no dependencies."
+}
