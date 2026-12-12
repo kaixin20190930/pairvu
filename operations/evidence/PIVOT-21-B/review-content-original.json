@@ -1,0 +1,276 @@
+{
+  "unit": "PIVOT-21-B",
+  "role": "independent reviewer",
+  "candidate": "bc069712f0ca0db9484aec8047b1272af099d172",
+  "baseline": "e95766b",
+  "status": "FAIL",
+  "attachment": "/Users/liukai/.codex/attachments/0c8a73cb-744f-45ca-8dfa-be95cd473c77/Pasted text.txt",
+  "groups": [
+    {
+      "id": "A",
+      "status": "FAIL",
+      "passing": "Exact requested Fable TDK/answer, per-row spec/platform and primarypricing source/date,1Mdefault/no beta/no premium,600images-or-PDFpages notfiles, boundedmaxinputunknown,noBatchnumber,5FAQs,numericgenerationfacts verified",
+      "failure": "Fable generation rows link only models/overview, which does not contain cache-read$1/$0.25/$0.20; numericvalues independently confirmed pricing page. Add pricing provenance in each generationrow without losing context/outputoverview source."
+    },
+    {
+      "id": "B",
+      "status": "PASS",
+      "finding": "Fableprofile no duplicated comparison-oriented benchmarks; exactlyone newpairlink, existingOpus/allcomparisons retained; historicalCursor4.0 Max60% disclaimer, noPairvurunclaim."
+    },
+    {
+      "id": "C",
+      "status": "FAIL",
+      "passing": "Astra3rowvalues sourceverified incl6.2GoogleCloudID; gatefalse/no oldprofile63inbounds/no4notices; sourcebranch gives2siblings andnoself whenenabled; relativeLatest/Current/Previous notRetired tablecorrect",
+      "failure": "GPT6Astra versionblock labels GPT6.2Astra as Previousversion. Attachment explicitly requires newerAstra labels for6.0outlinks. Currentrender verified."
+    },
+    {
+      "id": "D",
+      "status": "PASS",
+      "finding": "Independent exportedfilter checks off26/on24/restored26; onlyhidden6.2Astra+6Astra; Sol/Fable/allnonfamily kept. Defaultsfalse, no URL/routerwrites inhandler; FableCurrent catalog/source anddirectoryrender."
+    },
+    {
+      "id": "E",
+      "status": "PASS",
+      "finding": "One independent12path read-only DNTSSR all200. Canonicals/indexfollow and62unique/26profiles/24comparisons/noquery sitemap.6.2/6.3/pricing16/60/.80 conditions consistent; onlyaffected2oldprofiles addedlastmods, disablednotices do notgainlastmod."
+    },
+    {
+      "id": "F",
+      "status": "PASS",
+      "finding": "11file exactdiff reviewed; HEADcandidate; app/components/lib clean; diffcheckPASS. Reuse developerfinaltypecheckPASS candidatebound. Reuse originalbenchmarkprovenance/parameterboundary onlyunaffected; oldFablecommonrows expectations superseded. No framework/fullsuite/build/inference."
+    }
+  ],
+  "failures": [
+    {
+      "file": "components/AstraVersions.tsx",
+      "line": 4,
+      "issue": "Wrong relative6.0\u21926.2 previousversion label",
+      "required": "Use newerAstra versionlabel on6.0page, retainpreviousversion on6.3page"
+    },
+    {
+      "file": "components/FableProfile.tsx",
+      "line": 11,
+      "issue": "Generationcacheprices notsupported by rowlinkedoverview source",
+      "required": "Linkofficialpricing source for each generationrow alongside overviewcontext/outputsource"
+    }
+  ],
+  "independentSources": [
+    "https://platform.claude.com/docs/en/models/overview",
+    "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+    "https://platform.claude.com/docs/en/about-claude/pricing",
+    "https://developers.openai.com/api/docs/models/gpt-6-astra.md",
+    "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md"
+  ],
+  "renderOriginal": "/tmp/pivot21b-qa-render.json",
+  "renderResults": [
+    {
+      "path": "/models/fable-5-2",
+      "status": 200,
+      "h1": [
+        "Claude Fable 5.2: pricing, 1M context and cache rates"
+      ],
+      "title": "Claude Fable 5.2: 1M Context, $8/$40 Pricing and Cache Costs | Pairvu",
+      "description": "Claude Fable 5.2 API pricing ($8 in / $40 out, $0.20 cache reads), 1M-token context, 128K output, model IDs per platform and sources checked December 12, 2026.",
+      "canonical": [
+        "https://pairvu.com/models/fable-5-2"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "comparisonLinkCount": 1,
+      "latestProfileInbounds": 0
+    },
+    {
+      "path": "/models/gpt-6-3-astra",
+      "status": 200,
+      "h1": [
+        "GPT-6.3 Astra: API pricing, specifications and benchmarks"
+      ],
+      "title": "GPT-6.3 Astra: API Pricing, Specs & Benchmarks | Pairvu",
+      "description": "GPT-6.3 Astra API pricing, context limits, supported inputs and published benchmarks. Check its specs, evidence and comparison with Claude Fable 5.2.",
+      "canonical": [
+        "https://pairvu.com/models/gpt-6-3-astra"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "comparisonLinkCount": 2,
+      "latestProfileInbounds": 0
+    },
+    {
+      "path": "/models/gpt-6-2-astra",
+      "status": 200,
+      "h1": [
+        "GPT-6.2 Astra: specs, pricing and the 272K billing threshold"
+      ],
+      "title": "GPT-6.2 Astra: 1.05M Context, Pricing and Limits | Pairvu",
+      "description": "GPT-6.2 Astra specs from OpenAI's official docs: a 1,050,000-token context, $8/$40 per million tokens, the 272K billing threshold and API limits.",
+      "canonical": [
+        "https://pairvu.com/models/gpt-6-2-astra"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "comparisonLinkCount": 0,
+      "latestProfileInbounds": 0
+    },
+    {
+      "path": "/models/gpt-6-astra",
+      "status": 200,
+      "h1": [
+        "GPT-6 Astra: what changed and what GPT-6.2 replaced"
+      ],
+      "title": "GPT-6 Astra: $10/$50 Pricing and 1.05M Context | Pairvu",
+      "description": "GPT-6 Astra API prices, 1,050,000-token context and differences from GPT-6.2 Astra, with official sources.",
+      "canonical": [
+        "https://pairvu.com/models/gpt-6-astra"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "comparisonLinkCount": 0,
+      "latestProfileInbounds": 0
+    },
+    {
+      "path": "/models",
+      "status": 200,
+      "h1": [
+        "AI model directory"
+      ],
+      "title": "AI Model Directory: Specs, Pricing and Sources | Pairvu",
+      "description": "Browse source-linked AI models with exact versions, context, pricing status and comparison links.",
+      "canonical": [
+        "https://pairvu.com/models"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "comparisonLinkCount": 0,
+      "latestProfileInbounds": 1
+    },
+    {
+      "path": "/compare/fable-5-2-vs-gpt-6-3-astra",
+      "status": 200,
+      "h1": [
+        "Claude Fable 5.2 vs GPT-6.3 Astra"
+      ],
+      "title": "Claude Fable 5.2 vs GPT-6.3 Astra: Price & Benchmarks | Pairvu",
+      "description": "Compare Claude Fable 5.2 and GPT-6.3 Astra on API pricing, context and published benchmark results. See what is directly comparable and what remains unverified.",
+      "canonical": [
+        "https://pairvu.com/compare/fable-5-2-vs-gpt-6-3-astra"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "comparisonLinkCount": 1,
+      "latestProfileInbounds": 1
+    },
+    {
+      "path": "/compare/gpt-6-2-astra-vs-gpt-6-astra",
+      "status": 200,
+      "h1": [
+        "GPT-6.2 Astra vs GPT-6 Astra"
+      ],
+      "title": "GPT-6.2 Astra vs GPT-6 Astra: What the Upgrade Changes | Pairvu",
+      "description": "Compare GPT-6.2 Astra and GPT-6 Astra prices, context, cutoff dates and reasoning restrictions with official sources.",
+      "canonical": [
+        "https://pairvu.com/compare/gpt-6-2-astra-vs-gpt-6-astra"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "comparisonLinkCount": 0,
+      "latestProfileInbounds": 0
+    },
+    {
+      "path": "/compare/gpt-6-2-astra-vs-gpt-6-2-sol",
+      "status": 200,
+      "h1": [
+        "GPT-6.2 Astra vs Sol: cost, context and when to switch"
+      ],
+      "title": "GPT-6.2 Astra vs Sol: Which One Should You Use? | Pairvu",
+      "description": "GPT-6.2 Astra vs Sol: compare API costs, shared context, reasoning restrictions and workload choices using official sources.",
+      "canonical": [
+        "https://pairvu.com/compare/gpt-6-2-astra-vs-gpt-6-2-sol"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "comparisonLinkCount": 0,
+      "latestProfileInbounds": 0
+    },
+    {
+      "path": "/compare/gpt-6-2-astra-vs-gpt-5-2",
+      "status": 200,
+      "h1": [
+        "GPT-6.2 Astra vs GPT-5.2"
+      ],
+      "title": "GPT-6.2 Astra vs GPT-5.2: Context, Price and Upgrade Path | Pairvu",
+      "description": "Compare GPT-6.2 Astra and GPT-5.2 context, prices and upgrade tradeoffs with official sources.",
+      "canonical": [
+        "https://pairvu.com/compare/gpt-6-2-astra-vs-gpt-5-2"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "comparisonLinkCount": 0,
+      "latestProfileInbounds": 0
+    },
+    {
+      "path": "/compare/gpt-6-2-astra-vs-gemini-4-carbon",
+      "status": 200,
+      "h1": [
+        "GPT-6.2 Astra vs Gemini 4 Carbon"
+      ],
+      "title": "GPT-6.2 Astra vs Gemini 4 Carbon: Pricing, Context and Reasoning | Pairvu",
+      "description": "Compare GPT-6.2 Astra and Gemini 4 Carbon API prices, context, knowledge cutoffs and reasoning restrictions with official sources.",
+      "canonical": [
+        "https://pairvu.com/compare/gpt-6-2-astra-vs-gemini-4-carbon"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "comparisonLinkCount": 0,
+      "latestProfileInbounds": 0
+    },
+    {
+      "path": "/llm-pricing",
+      "status": 200,
+      "h1": [
+        "LLM pricing comparison"
+      ],
+      "title": "LLM API pricing comparison | Pairvu",
+      "description": "Compare published input and output token prices with direct provider sources.",
+      "canonical": [
+        "https://pairvu.com/llm-pricing"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "comparisonLinkCount": 0,
+      "latestProfileInbounds": 1
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "urls": 62,
+      "unique": 62,
+      "modelProfiles": 26,
+      "comparisons": 24,
+      "queryUrls": []
+    }
+  ],
+  "filterCheck": {
+    "off": 26,
+    "on": 24,
+    "restored": 26,
+    "hidden": [
+      "gpt-6-2-astra",
+      "gpt-6-astra"
+    ],
+    "keepsSol": true,
+    "keepsFable": true
+  },
+  "browser": "Not started asrequired; originalmobilegroup7 stillpending",
+  "cleanup": "No newserver/browser/customerassets; only/tmp renderfiles. Existingdeveloperowned3031session5440 retained forauthorizedhandoff.",
+  "nextAction": "Originaldeveloper fixonly2failures, newexactSHA; reviewer rechecks affectedFable/Astra6 routes+diff only. BrowserLASTaftercontentPASS. No releaseauthorization."
+}

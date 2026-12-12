@@ -1,0 +1,126 @@
+{
+  "checked": "2026-12-12",
+  "sources": {
+    "overview": "https://platform.claude.com/docs/en/models/overview",
+    "fable": "https://platform.claude.com/docs/en/models/fable-5-2/overview",
+    "context": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+    "pricing": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "fable": {
+    "claudeId": "claude-fable-5-2",
+    "bedrockId": "global.anthropic.claude-fable-5-2",
+    "otherPlatformIds": {
+      "Google managed Cloud": "claude-fable-5-2",
+      "Anthropic managed Cloud": "claude-fable-5-2",
+      "Foundry": "claude-fable-5-2",
+      "Claude Platform on AWS": "claude-fable-5-2"
+    },
+    "context": "1M, default; no beta header; Standard token prices across full context",
+    "maxOutput": "128K",
+    "maxInput": "No separate numeric value in checked overview; Models API max_input_tokens not queried. Use bounded Not published by Anthropic in the checked overview; no guessing.",
+    "cutoff": "Jun 2026 both reliable and training",
+    "retirement": "Not sooner than2027-11-09",
+    "thinking": "Adaptive always-on; high default",
+    "mediaLimit": "600 images or PDF pages total per request (NOT 600 PDF files); request-size limits may bind first",
+    "prices": {
+      "input": 8,
+      "output": 40,
+      "cacheRead": 0.2,
+      "write5m": 10,
+      "write1h": 16
+    },
+    "alternatives": {
+      "Opus5.5": "4/20",
+      "Sonnet5.5": "2/10",
+      "Haiku5.5": "from0.10/0.50; prompts<=100K; length-dependent"
+    },
+    "generations": [
+      {
+        "name": "Fable5",
+        "in": 10,
+        "out": 50,
+        "cacheRead": 1,
+        "context": "1M",
+        "output": "128K"
+      },
+      {
+        "name": "Fable5.1",
+        "in": 10,
+        "out": 50,
+        "cacheRead": 0.25,
+        "context": "1M",
+        "output": "128K"
+      },
+      {
+        "name": "Fable5.2",
+        "in": 8,
+        "out": 40,
+        "cacheRead": 0.2,
+        "context": "1M",
+        "output": "128K"
+      }
+    ],
+    "batchInstruction": "User requests no numeric Batch discount in Fable profile; link official #batch-processing rather than numeric claim. Existing other pages not broadly rewritten."
+  },
+  "astra": {
+    "sources": [
+      "https://developers.openai.com/api/docs/models/gpt-6-astra.md",
+      "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
+      "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md"
+    ],
+    "commonLimits": [
+      1050000,
+      922000,
+      128000
+    ],
+    "gpt6": {
+      "base": [
+        10,
+        50,
+        1
+      ],
+      "long": [
+        20,
+        75,
+        2
+      ],
+      "cutoff": "2026-04-30",
+      "inputs": "Text,image",
+      "bedrock": "openai.gpt-6-astra",
+      "google": "gpt-6-astra, private preview"
+    },
+    "gpt62": {
+      "base": [
+        8,
+        40,
+        0.4
+      ],
+      "long": [
+        16,
+        60,
+        0.8
+      ],
+      "cutoff": "2026-05-18",
+      "inputs": "Text,image",
+      "google": "gpt-6.2-astra (current docs explicitly list it; attachment dash is stale)"
+    },
+    "gpt63": {
+      "base": [
+        8,
+        40,
+        0.4
+      ],
+      "long": [
+        16,
+        60,
+        0.8
+      ],
+      "cutoff": "2026-05-18",
+      "inputs": "Text,image,audio",
+      "google": "gpt-6.3-astra",
+      "latest": true,
+      "newCapabilities": "audio input, video_read tool, persistent reasoning; no independent quality claim"
+    }
+  },
+  "linkGate": "No production publication authorized. Prepare reciprocal version history with explicit static astra63 inbound gate disabled until production model route200 confirmed. Existing new pair/profile first-release candidate remains; do not claim first release has happened."
+}

@@ -1,0 +1,103 @@
+{
+  "unit": "PIVOT-21-B",
+  "candidate": "bc069712f0ca0db9484aec8047b1272af099d172",
+  "baseline": "e95766b",
+  "runtime_files": [
+    "app/compare/[slug]/page.tsx",
+    "app/llm-pricing/page.tsx",
+    "app/models/[slug]/page.tsx",
+    "app/sitemap.ts",
+    "components/AstraVersions.tsx",
+    "components/DecemberAstraDetails.tsx",
+    "components/FableProfile.tsx",
+    "components/ModelDirectory.tsx",
+    "lib/models/astra-versions.ts",
+    "lib/models/catalog.ts",
+    "lib/models/december-astra.ts"
+  ],
+  "typecheck": {
+    "command": "pnpm typecheck",
+    "exit_code": 0,
+    "result": "PASS"
+  },
+  "render": [
+    {
+      "path": "/models/fable-5-2",
+      "status": 200
+    },
+    {
+      "path": "/models/gpt-6-3-astra",
+      "status": 200
+    },
+    {
+      "path": "/models/gpt-6-2-astra",
+      "status": 200
+    },
+    {
+      "path": "/models/gpt-6-astra",
+      "status": 200
+    },
+    {
+      "path": "/models",
+      "status": 200
+    },
+    {
+      "path": "/compare/fable-5-2-vs-gpt-6-3-astra",
+      "status": 200
+    },
+    {
+      "path": "/compare/gpt-6-2-astra-vs-gpt-6-astra",
+      "status": 200
+    },
+    {
+      "path": "/compare/gpt-6-2-astra-vs-gpt-6-2-sol",
+      "status": 200
+    },
+    {
+      "path": "/compare/gpt-6-2-astra-vs-gpt-5-2",
+      "status": 200
+    },
+    {
+      "path": "/compare/gpt-6-2-astra-vs-gemini-4-carbon",
+      "status": 200
+    },
+    {
+      "path": "/llm-pricing",
+      "status": 200
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200
+    }
+  ],
+  "render_original": "/tmp/pivot21b-render.json",
+  "content_inspection": {
+    "fable_comparison_links": 1,
+    "fable_common_benchmark_rows": 0,
+    "sitemap_urls": 62
+  },
+  "filter_check": {
+    "command": "pnpm exec tsx /tmp/pivot21b-check.ts",
+    "result": "PASS",
+    "default": 26,
+    "latest": 24,
+    "hidden": [
+      "gpt-6-2-astra",
+      "gpt-6-astra"
+    ]
+  },
+  "diff_check": "PASS",
+  "server": {
+    "port": 3031,
+    "pid": 53948,
+    "session": 5440,
+    "cleanup": "Owner/controller Ctrl-C session5440 after QA; verify no listener3031"
+  },
+  "environment": "First sandboxed server had Wrangler EPERM and filewatcher errors, yielded404. Stopped it; one escalated pnpm dev retry succeeded, all12paths200. Original failures not treated as product PASS.",
+  "limits": [
+    "Browser not attempted by developer; QA performs browser LAST after content review.",
+    "No push/deploy/GSC/automations/framework/fullsuite/modelcalls.",
+    "Static astra63InboundEnabled remains false; new old-page inbounds/notices prepared, not enabled."
+  ],
+  "next": "Independent exact-SHA review then bounded browser check; controller closes server and records actual outcome."
+}

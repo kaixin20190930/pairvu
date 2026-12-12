@@ -1,0 +1,26 @@
+Browser tab: 1, Title: "AI Model Directory: Specs, Pricing and Sources | Pairvu", URL: "http://localhost:3031/models".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 319-378
+~		58 checkbox (settable, integer) Description: Latest version only, Value: 1
+~			61 text 24  of  26  models
++			592 row
++				593 cell
++					594 link Description: GPT-6.3 Astra, Value: localhost:3031/models/gpt-6-3-astra
++					595 text  ·  Latest
++				596 cell
++					597 text OpenAI
++				598 cell
++					599 text 1.05M
++				600 cell
++					601 text Closed
++				602 cell
++					603 text Unverified  ·  Listed in OpenAI API documentation; verify account access
++					604 container
++						605 link Description: Status source, Value: developers.openai.com/api/docs/models/gpt-6.3-astra
++						606 text  · checked  2026-12-12
++				607 cell
++					608 text USD 8 in / 40 out · OpenAI API · Standard API, input ≤272,000 tokens
++					609 text Cached input $0.40/M; 30-minute writes $10/M; 12-hour writes $20/M. Above 272,000 input tokens, the entire request costs $16/M input, $0.80/M cached input, $60/M output; writes $20/$40 per million for 30 minutes/12 hours.
++					610 link Description: Price source, Value: developers.openai.com/api/docs/models/gpt-6.3-astra
++					611 text  · checked  2026-12-12
+The focused UI element is 58 checkbox (settable, integer) Description: Latest version only, Value: 1

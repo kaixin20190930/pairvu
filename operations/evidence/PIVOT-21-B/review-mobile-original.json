@@ -1,0 +1,24 @@
+{
+  "unit": "PIVOT-21-B",
+  "role": "independent reviewer",
+  "candidate": "8b23ddfa421e373a64949f4ccc2ab989043b8937",
+  "contentAcceptance": "operations/evidence/PIVOT-21-B/review-content-rework.json A-FPASS",
+  "mobileStatus": "PARTIAL/BLOCKED",
+  "attempt": {
+    "client": "/Users/liukai/.codex/plugins/cache/openai-bundled/browser/26.1209.22210/scripts/browser-client.mjs",
+    "action": "freshQAhandle import/setup, intended selection localhost3031/privacy/fullnewdocumentation",
+    "outcome": "Immediatefailure before browserconnection",
+    "error": "Cannot find module '/Users/liukai/.codex/plugins/cache/openai-bundled/browser/26.1204.51411/scripts/browser-service.mjs' imported from /private/var/folders/kq/603dhp110dl8931c2gp1j1dc0000gn/T/.tmpadQE4o/trusted-worker.js",
+    "scopeDifference": "Controller reported rootkernel succeeds; reviewer kernel retainsstale oldworker reference. No browserbinding shared."
+  },
+  "requiredUI": {
+    "390pxFableAstraComparisonTables": "NOT PERFORMED",
+    "directoryCheckbox26to24to26AndURL": "NOT PERFORMED",
+    "screenshots": "NONE",
+    "measurements": "NONE"
+  },
+  "privacy": "No tab/browserrequest/events/APIwrite actions occurred;optoutnotreached",
+  "cleanup": "No newtaborviewport created by reviewer; developerowned3031server remainsrootcleanupboundary",
+  "priorEvidence": "OriginalPIVOT21 browserfailures preserved; originalunaffectedsevenPASS evidence and newcontentPASS retainedonlyapplicablescope",
+  "nextAction": "Workingrootkernel may captureoriginalUIevidence forindependentreviewerassessment, explicitlyrecordoperator; otherwise reviewerbrowserkernel repair required. No identicalretry or fullQA_PASSclaim."
+}

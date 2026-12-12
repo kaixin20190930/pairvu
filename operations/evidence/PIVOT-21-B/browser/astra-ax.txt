@@ -1,0 +1,342 @@
+Browser tab: 1, Title: "GPT-6.3 Astra: API Pricing, Specs & Benchmarks | Pairvu", URL: "http://localhost:3031/models/gpt-6-3-astra".
+1 AXWebArea GPT-6.3 Astra: API Pricing, Specs & Benchmarks | Pairvu, URL: localhost:3031/models/gpt-6-3-astra
+	2 link Description: Skip to content, Value: localhost:3031/models/gpt-6-3-astra#main-content
+	3 container
+		4 link Description: Pairvu home, Value: localhost:3031/
+		5 link Description: Compare models, Value: localhost:3031/compare
+	6 container
+		7 link Description: ← All models, Value: localhost:3031/models
+		8 text MODEL PROFILE · CHECKED  2026-12-12
+		9 heading GPT-6.3 Astra: API pricing, specifications and benchmarks, Value: 1
+			10 text GPT-6.3 Astra: API pricing, specifications and benchmarks
+		11 text GPT-6.3 Astra supports text, image and audio input and text output. Standard API rates are $8 input / $40 output per million at up to 272K input tokens; longer requests have a different full-request tariff.
+		12 definition list
+			13 container PROVIDER
+				14 text PROVIDER
+			15 text OpenAI
+			16 container RELEASE
+				17 text RELEASE
+			18 text Not verified from the checked official source
+			19 container CONTEXT
+				20 text CONTEXT
+			21 container
+				22 text 1.05M  tokens
+			23 container PARAMETERS
+				24 text PARAMETERS
+			25 text Not disclosed by provider
+			26 container MODEL ID
+				27 text MODEL ID
+			28 text gpt-6.3-astra
+			29 container STATUS
+				30 text STATUS
+			31 text Listed in OpenAI API documentation; verify account access
+		32 heading Official pricing snapshots / 1M tokens, Value: 2
+			33 text Official pricing snapshots / 1M tokens
+		34 container
+			35 text OpenAI  ·  OpenAI API  ·  Standard API, input ≤272,000 tokens
+		36 text :  USD 8 in / 40 out · OpenAI API · Standard API, input ≤272,000 tokens  · Cached input $0.40/M; 30-minute writes $10/M; 12-hour writes $20/M. Above 272,000 input tokens, the entire request costs $16/M input, $0.80/M cached input, $60/M output; writes $20/$40 per million for 30 minutes/12 hours.  · checked  2026-12-12  · 
+		37 link Description: source, Value: developers.openai.com/api/docs/models/gpt-6.3-astra
+		38 link Description: CNY display prices use the dated static FX snapshot, Value: localhost:3031/llm-pricing
+		39 text ; original CNY prices and billing conditions remain authoritative.
+		40 heading Version history, Value: 2
+			41 text Version history
+		42 text Relative Astra versions: GPT-6.3 Astra — Latest; GPT-6.2 Astra — Current; GPT-6 Astra — Previous, not Retired.
+		43 table
+			44 row
+				45 cell
+					46 text VERSION
+				47 cell
+					48 text STANDARD INPUT / OUTPUT / CACHED INPUT
+				49 cell
+					50 text INPUT >272K: ENTIRE REQUEST INPUT / OUTPUT / CACHED
+				51 cell
+					52 text KNOWLEDGE CUTOFF
+				53 cell
+					54 text INPUT
+				55 cell
+					56 text CLOUD IDS
+				57 cell
+					58 text SOURCE
+			59 row
+				60 cell
+					61 text GPT-6 Astra
+				62 cell
+					63 text $10 / $50 / $1
+				64 cell
+					65 text $20 / $75 / $2
+				66 cell
+					67 text 2026-04-30
+				68 cell
+					69 text Text, image
+				70 cell
+					71 text Bedrock openai.gpt-6-astra; Google gpt-6-astra private preview
+				72 cell
+					73 link Description: Official model, Value: developers.openai.com/api/docs/models/gpt-6-astra
+					74 text  · accessed 2026-12-12
+			75 row
+				76 cell
+					77 text GPT-6.2 Astra
+				78 cell
+					79 text $8 / $40 / $0.40
+				80 cell
+					81 text $16 / $60 / $0.80
+				82 cell
+					83 text 2026-05-18
+				84 cell
+					85 text Text, image
+				86 cell
+					87 text Google gpt-6.2-astra
+				88 cell
+					89 link Description: Official model, Value: developers.openai.com/api/docs/models/gpt-6.2-astra
+					90 text  · accessed 2026-12-12
+			91 row
+				92 cell
+					93 text GPT-6.3 Astra
+				94 cell
+					95 text $8 / $40 / $0.40
+				96 cell
+					97 text $16 / $60 / $0.80
+				98 cell
+					99 text 2026-05-18
+				100 cell
+					101 text Text, image, audio
+				102 cell
+					103 text Google gpt-6.3-astra
+				104 cell
+					105 link Description: Official model, Value: developers.openai.com/api/docs/models/gpt-6.3-astra
+					106 text  · accessed 2026-12-12
+		107 text All three document 1,050,000 context / 922,000 maximum input / 128,000 maximum output tokens. Rates are USD per million; exactly 272K retains base pricing. GPT-6 Astra → GPT-6.2 Astra reduces input/output rates 20% and cached reads 60%. GPT-6.2 Astra → GPT-6.3 Astra retains prices and cutoff, adding audio input, video_read and persistent reasoning; this does not establish a quality improvement.
+		108 link Description: GPT-6 Astra · Earlier Astra, Value: localhost:3031/models/gpt-6-astra
+		109 link Description: GPT-6.2 Astra · Previous version, Value: localhost:3031/models/gpt-6-2-astra
+		110 heading Specifications: context is not maximum input, Value: 2
+			111 text Specifications: context is not maximum input
+		112 table
+			113 row
+				114 cell
+					115 text FACT
+				116 cell
+					117 text GPT-6.3 ASTRA
+				118 cell
+					119 text CLAUDE FABLE 5.2
+			120 row
+				121 cell
+					122 text Exact API ID
+				123 cell
+					124 text gpt-6.3-astra
+				125 cell
+					126 text claude-fable-5-2
+			127 row
+				128 cell
+					129 text Context
+				130 cell
+					131 text 1,050,000 tokens
+				132 cell
+					133 text 1M (provider label)
+			134 row
+				135 cell
+					136 text Maximum input
+				137 cell
+					138 text 922,000 tokens
+				139 cell
+					140 text Not verified from the checked official source
+			141 row
+				142 cell
+					143 text Maximum output
+				144 cell
+					145 text 128,000 tokens
+				146 cell
+					147 text 128K (provider label)
+			148 row
+				149 cell
+					150 text Inputs / output
+				151 cell
+					152 text Text, image and audio / text
+				153 cell
+					154 text Text and images / text
+			155 row
+				156 cell
+					157 text Reasoning
+				158 cell
+					159 text low, medium, high, xhigh, max; omit fixed effort for persistent reasoning
+				160 cell
+					161 text Adaptive thinking always on; high effort default
+		162 container
+			163 link Description: OpenAI specifications, Value: developers.openai.com/api/docs/models/gpt-6.3-astra
+			164 text  · 
+			165 link Description: Anthropic overview, Value: platform.claude.com/docs/en/models/fable-5-2/overview
+			166 text  · checked  2026-12-12 . Fable’s maximum input cannot be obtained by subtracting output from context. Its documented release date is November 9, 2026.
+		167 container
+			168 text Fable requires 30-day data retention; legacy zero-data-retention access needs express authorization. Forced tool_choice any/tool returns 400. Check the 
+			169 link Description: exact temperature, top_p and top_k restrictions, Value: platform.claude.com/docs/en/models/fable-5-2/overview
+			170 text  before migrating an integration.
+		171 container
+			172 text Astra’s knowledge cutoff is May 18, 2026. Chat Completions, Responses and Batch are documented. Realtime, Assistants, fine-tuning, image generation/edits, video, audio speech/transcription/translation endpoints are unsupported; accepting audio input does not imply support for those endpoints. A separate Astra release date is not verified from the checked official source. 
+			173 link Description: OpenAI endpoint and model limits, Value: developers.openai.com/api/docs/models/gpt-6.3-astra
+			174 text , checked  2026-12-12 .
+		175 heading API pricing and cache conditions, Value: 2
+			176 text API pricing and cache conditions
+		177 text USD per million tokens; native API modes have separate billing conditions.
+		178 table
+			179 row
+				180 cell
+					181 text STANDARD API CONDITION
+				182 cell
+					183 text UNCACHED INPUT
+				184 cell
+					185 text CACHED INPUT
+				186 cell
+					187 text OUTPUT
+				188 cell
+					189 text CACHE WRITES / RETENTION
+			190 row
+				191 cell
+					192 text Astra · input ≤272,000
+				193 cell
+					194 text $8
+				195 cell
+					196 text $0.40
+				197 cell
+					198 text $40
+				199 cell
+					200 text $10 / 30 minutes; $20 / 12 hours
+			201 row
+				202 cell
+					203 text Astra · input >272,000, entire request
+				204 cell
+					205 text $16
+				206 cell
+					207 text $0.80
+				208 cell
+					209 text $60
+				210 cell
+					211 text $20 / 30 minutes; $40 / 12 hours
+			212 row
+				213 cell
+					214 text Fable · Standard Claude API
+				215 cell
+					216 text $8
+				217 cell
+					218 text $0.20
+				219 cell
+					220 text $40
+				221 cell
+					222 text $10 / 5 minutes; $16 / 1 hour
+		223 container
+			224 text Exactly 272,000 Astra input tokens retain base pricing; exceeding that threshold changes rates for the entire request, not just excess tokens. Batch is half Standard and Fast twice Standard at the same context length; no Ultrafast tier. 
+			225 link Description: Astra billing documentation, Value: developers.openai.com/api/docs/models/gpt-6.3-astra
+			226 text  ·  Fable Batch input/output is 50% lower; Fast input/output is $16/$80 per million. US-only processing applies a 1.1× multiplier. Cache retention windows differ; a cache-read quote alone does not determine the full bill. 
+			227 link Description: Fable API pricing, Value: platform.claude.com/docs/en/models/fable-5-2/overview
+			228 text  · 
+			229 link Description: Product/channel conditions, Value: anthropic.com/claude/fable
+			230 text  · checked  2026-12-12 . Subscriptions are separate from API token rates; tools and mode conditions must be checked for your integration.
+		231 container published-evidence
+			232 heading OpenAI-published benchmark results, Value: 2
+				233 text OpenAI-published benchmark results
+			234 container
+				235 text These exact-model values appear in OpenAI’s announcement, checked  2026-12-12 . They are vendor-published reports, not independently reproduced Pairvu runs or a controlled equal-compute ranking. The publication date of the results is not verified from the checked official source.
+			236 table
+				237 row
+					238 cell
+						239 text TEST / VERSION
+					240 cell
+						241 text GPT-6.3 ASTRA
+					242 cell
+						243 text CLAUDE FABLE 5.2
+				244 row
+					245 cell
+						246 text Terminal-Bench 4.1
+					247 cell
+						248 text 67.3%
+					249 cell
+						250 text 65.8%
+				251 row
+					252 cell
+						253 text AA Intelligence Index v5.0.2
+					254 cell
+						255 text 64.0 index points
+					256 cell
+						257 text 64.8 index points
+			258 container
+				259 link Description: OpenAI announcement and exact-model result table, Value: openai.com/index/introducing-gpt-6-3-astra/
+				260 text  · checked  2026-12-12 . Fully matched per-model agent and harness revisions, reasoning effort and budgets are not verified from the checked official source. Index points are not percentages. Do not combine these tests into a composite, general winner, latency claim or cost-per-task result. Terminal-Bench is distinct from the retained 
+				261 link Description: historical CursorBench 4.0 snapshot, Value: localhost:3031/benchmarks/cursorbench
+				262 text .
+		263 heading Choose for your workload, Value: 2
+			264 text Choose for your workload
+		265 text For coding and agents, evaluate the exact models on representative repository tasks with the same tools, budgets and judging. Existing Claude integrations should assess Fable’s adaptive thinking, retention and parameter restrictions; OpenAI integrations should assess Astra’s supported endpoints and persistent reasoning configuration.
+		266 text For long documents, compare actual input/output needs with each limit and Astra’s 272K price boundary. For audio input, Astra documents native support while Fable’s checked overview lists text and images. For repeated cached prompts, Fable’s $0.20/M reads are lower than Astra’s $0.40/M base reads, but write costs, retention windows and reuse determine savings. These are editorial choices grounded in the API facts above, not measured task-quality claims.
+		267 heading Evidence still missing, Value: 3
+			268 text Evidence still missing
+		269 text Matched-harness quality, equal-compute results, latency, throughput, task-level cost, long-context retrieval accuracy and failure rates are not verified from the checked official source. Pairvu has not run these models. Validate your own task success and full bill before selecting either model.
+		270 heading Frequently asked questions, Value: 2
+			271 text Frequently asked questions
+		272 heading How much does GPT-6.3 Astra cost?, Value: 3
+			273 text How much does GPT-6.3 Astra cost?
+		274 text Standard API rates per million tokens are $8 uncached input, $0.40 cached input and $40 output at up to 272,000 input tokens. Above that boundary the entire request uses $16/$0.80/$60 respectively. Cache writes and processing modes have separate rates shown above.
+		275 heading What are its context, maximum input and maximum output?, Value: 3
+			276 text What are its context, maximum input and maximum output?
+		277 text The context window is 1,050,000 tokens; maximum input is 922,000 and maximum output is 128,000. These are separately documented limits.
+		278 heading Which inputs and outputs are supported?, Value: 3
+			279 text Which inputs and outputs are supported?
+		280 text Text, image and audio input; text output. Audio input does not imply support for speech, transcription or translation endpoints.
+		281 heading Who publishes GPT-6.3 Astra?, Value: 3
+			282 text Who publishes GPT-6.3 Astra?
+		283 text OpenAI publishes the model and its API documentation. The benchmark rows above are published in OpenAI’s announcement; the fully matched cross-model harness and budgets are not verified from the checked official source.
+		284 heading Has Pairvu independently tested GPT-6.3 Astra?, Value: 3
+			285 text Has Pairvu independently tested GPT-6.3 Astra?
+		286 text No. Pairvu has not run these models or reproduced the published evaluations. The rows do not establish an overall winner, latency or cost per task.
+		287 heading When was GPT-6.3 Astra released?, Value: 3
+			288 text When was GPT-6.3 Astra released?
+		289 text A separate release date is not verified from the checked official source. December 12, 2026 records source checking.
+		290 container
+			291 link Description: OpenAI API facts, Value: developers.openai.com/api/docs/models/gpt-6.3-astra
+			292 text  · 
+			293 link Description: OpenAI-published evaluations, Value: openai.com/index/introducing-gpt-6-3-astra/
+			294 text  · checked  2026-12-12 .
+		295 link Description: Claude Fable 5.2 vs GPT-6.3 Astra, Value: localhost:3031/compare/fable-5-2-vs-gpt-6-3-astra
+		296 text  · 
+		297 link Description: Fable 5.2 profile, Value: localhost:3031/models/fable-5-2
+		298 heading Related comparisons, Value: 2
+			299 text Related comparisons
+		300 link Description: Claude Fable 5.2 vs GPT-6.3 Astra: Price & Benchmarks, Value: localhost:3031/compare/fable-5-2-vs-gpt-6-3-astra
+		301 link Description: All comparisons, Value: localhost:3031/compare
+		302 heading Related benchmarks, Value: 2
+			303 text Related benchmarks
+		304 link Description: OpenAI-published Terminal-Bench and AA Intelligence Index results and evidence limits, Value: localhost:3031/models/gpt-6-3-astra#published-evidence
+		305 container Sources
+			306 heading Sources, Value: 2, ID: sources
+				307 text Sources
+			308 container
+				309 text Facts checked  2026-12-12 . Currency and billing mode are shown where relevant.
+			310 content list
+				311 container
+					312 AXListMarker • 
+					313 link Description: OpenAI GPT-6.3 Astra API specifications and pricing, Value: developers.openai.com/api/docs/models/gpt-6.3-astra
+					314 text — accessed  2026-12-12
+				315 container
+					316 AXListMarker • 
+					317 link Description: OpenAI GPT-6.3 Astra announcement and reported evaluations, Value: openai.com/index/introducing-gpt-6-3-astra/
+					318 text — accessed  2026-12-12
+	319 container
+		320 link Description: Pairvu, Value: localhost:3031/
+		321 text AI model facts, with the source attached.
+		322 heading COMPARE, Value: 2
+			323 text COMPARE
+		324 link Description: All comparisons, Value: localhost:3031/compare
+		325 link Description: Model directory, Value: localhost:3031/models
+		326 link Description: Leaderboard, Value: localhost:3031/leaderboard
+		327 link Description: Pricing, Value: localhost:3031/llm-pricing
+		328 heading EXPLORE, Value: 2
+			329 text EXPLORE
+		330 link Description: Benchmarks, Value: localhost:3031/benchmarks
+		331 link Description: CursorBench, Value: localhost:3031/benchmarks/cursorbench
+		332 link Description: BrowseComp, Value: localhost:3031/benchmarks/browsecomp
+		333 link Description: Open models, Value: localhost:3031/best/open-source-models
+		334 heading LEGAL, Value: 2
+			335 text LEGAL
+		336 link Description: Privacy, Value: localhost:3031/privacy
+		337 text ©  2026  Pairvu Verify provider terms before purchase or deployment.
+	338 pop up button (collapsed) Description: Open Next.js Dev Tools, ID: next-logo, Secondary Actions: Expand
+		339 image
+
+The focused UI element is 1 AXWebArea GPT-6.3 Astra: API Pricing, Specs & Benchmarks | Pairvu, URL: localhost:3031/models/gpt-6-3-astra

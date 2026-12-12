@@ -1,0 +1,40 @@
+{
+  "unit": "PIVOT-21-B",
+  "candidate": "8b23ddfa421e373a64949f4ccc2ab989043b8937",
+  "operator": "Controller performed livebrowser UIflow in workingrootkernel",
+  "assessor": "Originalindependentreviewer separately readrawJSON/AX and visuallyinspected5originalscreenshots; didnotoperatebrowser",
+  "status": "PASS",
+  "missingOriginalGroup7": "PASS basedonrealbrowsermeasurements andscreenshots, notsourceonlyprediction",
+  "originalEvidence": "operations/evidence/PIVOT-21-B/browser/controller-browser-original.json",
+  "independentlyViewedScreenshots": [
+    "browser/fable-mobile.jpg",
+    "browser/fable-table-right.jpg",
+    "browser/astra-mobile.jpg",
+    "browser/compare-mobile.jpg",
+    "browser/directory-mobile.jpg"
+  ],
+  "independentlyReadAX": [
+    "browser/directory-after-ax.txt",
+    "browser/directory-restored-ax.txt"
+  ],
+  "findings": {
+    "viewport": "390x844 actualbrowserviewport",
+    "pageContainment": "Fable,Astra63,comparison,directory inner/client/document/body widths all390; no horizontalpageoverflow",
+    "tables": "All13tablewrappers measured348px overflowauto; contenttables720px,directory790.609375px contained",
+    "horizontalUI": "Fablefirsttable scrollLeft372 withdocument390; pairedscreenshots show leftfacts thenrightsourcecolumn whileoutsideparagraphlayout staysfixed",
+    "visual": "Contentfitsviewport; comparetable andFablespec boundedwithinroundedcontainer; headings/bodywrap; directorycontrols/checkbox visible",
+    "directoryToggle": "Realcheckbox AX0\u21921\u21920,26\u219224\u219226 rows; only6.2Astra/6Astra hidden; alloriginalrowsrestored;URLsame/models",
+    "privacy": "Controlleroriginal records pausemeasurementbutton clickedandconfirmedbeforecontent;nointentional event/API/model/production actions",
+    "cleanup": "Controllerreported viewportresetandOWNtab1closed; no ownedUIresources createdbyassessor. Developer3031session5440 cleanup remainscontroller/developer finalstep."
+  },
+  "combinedAcceptance": {
+    "contentAtoF": "PASS exactcandidate inreview-content-rework.json",
+    "unaffectedOriginalGroups": "Prior7PASS reusedonlywhereunchanged; changedFable/directory/versiondelta independentlyreviewed inA-F",
+    "overall": "Allrequiredlocalcontentandremainingmobile/toggleacceptance PASS for exactcandidate; no productFAILremains",
+    "formalState": "NoformalCLItransition performed byreviewer",
+    "production": "NOTDEPLOYED/NOTPRODVERIFIED; localQA isnotproductionverification",
+    "enablement": "astra63InboundEnabledfalse; oldinbounds/notices prepared notenabled"
+  },
+  "preservation": "AllpriorFAIL/BLOCKEDoriginalfiles remainuntouched; thissupplement doesnotclaimreviewerbrowserkernelrepaired",
+  "nextAction": "Controller/developer stopowned3031server,finalrecordsandrelease-readinessgates; productionrequiresseparateexplicitreleaseauthorization plusGitHub-firstrules."
+}

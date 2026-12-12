@@ -1,0 +1,594 @@
+Browser tab: 1, Title: "AI Model Directory: Specs, Pricing and Sources | Pairvu", URL: "http://localhost:3031/models".
+1 AXWebArea AI Model Directory: Specs, Pricing and Sources | Pairvu, URL: localhost:3031/models
+	2 link Description: Skip to content, Value: localhost:3031/models#main-content
+	3 container
+		4 link Description: Pairvu home, Value: localhost:3031/
+		5 link Description: Compare models, Value: localhost:3031/compare
+	6 container
+		7 text SOURCE-LINKED DIRECTORY
+		8 heading AI model directory, Value: 1
+			9 text AI model directory
+		10 text Browse exact model versions with provider sources, context limits, pricing status, and links to available comparisons. Unknown hosted prices are labelled unknown rather than free.
+		11 container
+			12 text Provider
+			13 pop up button (collapsed, settable) Provider, Value: All, Secondary Actions: Expand
+				14 menu
+					15 (selected) All
+					16 Amazon
+					17 Anthropic
+					18 DeepSeek
+					19 Google
+					20 Meta
+					21 Microsoft
+					22 MiniMax
+					23 Moonshot AI
+					24 OpenAI
+					25 Qwen / Alibaba
+					26 Z.ai
+		27 container
+			28 text Weights
+			29 pop up button (collapsed, settable) Weights, Value: All, Secondary Actions: Expand
+				30 menu
+					31 (selected) All
+					32 Downloadable weights
+					33 Closed weights
+		34 container
+			35 text Context
+			36 pop up button (collapsed, settable) Context, Value: All, Secondary Actions: Expand
+				37 menu
+					38 (selected) All
+					39 At least 1M tokens
+					40 Below 1M tokens
+		41 container
+			42 text Listed input USD / 1M
+			43 pop up button (collapsed, settable) Listed input USD / 1M, Value: All, Secondary Actions: Expand
+				44 menu
+					45 (selected) All
+					46 Below $1
+					47 $1 to $4
+					48 Above $4
+		49 container
+			50 text Order
+			51 pop up button (collapsed, settable) Order, Value: Name, Secondary Actions: Expand
+				52 menu
+					53 (selected) Name
+					54 Input price: low to high
+					55 Input price: high to low
+					56 Context: low to high
+					57 Context: high to low
+		58 checkbox (settable, integer) Description: Latest version only, Value: 0
+		59 button Reset filters
+		60 container
+			61 text 26  of  26  models
+		62 table
+			63 row
+				64 cell
+					65 text MODEL
+				66 cell
+					67 text PROVIDER
+				68 cell
+					69 text CONTEXT
+				70 cell
+					71 text WEIGHTS
+				72 cell
+					73 text LIFECYCLE AND ACCESS
+				74 cell
+					75 text LISTED PRICE / 1M
+			76 row
+				77 cell
+					78 link Description: Amazon Ergo 1.0, Value: localhost:3031/models/amazon-ergo
+				79 cell
+					80 text Amazon
+				81 cell
+					82 text 1.048576M
+				83 cell
+					84 text Downloadable
+				85 cell
+					86 text Current  ·  Active on Amazon Bedrock Global and US cross-Region inference; no In-Region inference
+					87 container
+						88 link Description: Status source, Value: docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html
+						89 text  · checked  2026-12-03
+				90 cell
+					91 text USD 1 in / 3 out · Global cross-Region inference (global.amazon.ergo-1.0) · Standard on-demand; Flex and Batch have the same listed rates
+					92 text Cache read $0.03/M; cache write $1.25/M with 30-minute TTL. Turbo is limited preview with price unannounced.
+					93 link Description: Price source, Value: docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html
+					94 text  · checked  2026-12-03
+			95 row
+				96 cell
+					97 link Description: Claude Fable 5.2, Value: localhost:3031/models/fable-5-2
+				98 cell
+					99 text Anthropic
+				100 cell
+					101 text 1M
+				102 cell
+					103 text Closed
+				104 cell
+					105 text Current  ·  Active (latest) in the checked Claude API overview
+					106 container
+						107 link Description: Status source, Value: platform.claude.com/docs/en/models/fable-5-2/overview
+						108 text  · checked  2026-12-12
+				109 cell
+					110 text USD 8 in / 40 out · Claude API · Standard API
+					111 text Cache reads $0.20/M; 5-minute writes $10/M; 1-hour writes $16/M. Fast input/output $16/$80 per million; US-only processing multiplier 1.1×. Channel and mode conditions apply.
+					112 link Description: Price source, Value: platform.claude.com/docs/en/models/fable-5-2/overview
+					113 text  · checked  2026-12-12
+			114 row
+				115 cell
+					116 link Description: Claude Haiku 5.5, Value: localhost:3031/models/claude-haiku-5-5
+				117 cell
+					118 text Anthropic
+				119 cell
+					120 text 1M
+				121 cell
+					122 text Closed
+				123 cell
+					124 text Unverified  ·  Active (latest) on the Claude API; not marked preview
+					125 container
+						126 link Description: Status source, Value: platform.claude.com/docs/en/models/haiku-5-5/overview
+						127 text  · checked  2026-11-16
+				128 cell
+					129 text USD 0.1 in / 0.5 out · Global API · Standard Claude API, input prompts ≤100,000 tokens
+					130 text This prompt-length tier applies to both input and output token prices. Cache writes, cache reads, and Batch API discounts have separate rates; these are standard non-cached token prices, not one universal From price.
+					131 link Description: Price source, Value: platform.claude.com/docs/en/models/haiku-5-5/overview
+					132 text  · checked  2026-11-16
+			133 row
+				134 cell
+					135 link Description: Claude Opus 4.5, Value: localhost:3031/models/claude-opus-4-5
+				136 cell
+					137 text Anthropic
+				138 cell
+					139 text 200K
+				140 cell
+					141 text Closed
+				142 cell
+					143 text Unverified  ·  Current access not verified
+					144 container
+						145 link Description: Status source, Value: anthropic.com/news/claude-opus-4-5
+						146 text  · checked  2026-11-12
+				147 cell
+					148 text USD 5 in / 25 out · Global API · Standard API
+					149 link Description: Price source, Value: docs.anthropic.com/en/docs/about-claude/models/overview
+					150 text  · checked  2026-11-12
+			151 row
+				152 cell
+					153 link Description: Claude Opus 5.5, Value: localhost:3031/models/claude-opus-5-5
+				154 cell
+					155 text Anthropic
+				156 cell
+					157 text 1M
+				158 cell
+					159 text Closed
+				160 cell
+					161 text Current  ·  Generally available on the Claude API; not marked preview
+					162 container
+						163 link Description: Status source, Value: platform.claude.com/docs/en/models/opus-5-5/overview
+						164 text  · checked  2026-12-03
+				165 cell
+					166 text USD 4 in / 20 out · Global API · Standard Claude API
+					167 text Cache reads $0.20/M; 5-minute writes $5/M; 1-hour writes $8/M. Batch $2/$10; Fast $8/$40 input/output per million.
+					168 link Description: Price source, Value: platform.claude.com/docs/en/about-claude/pricing
+					169 text  · checked  2026-12-03
+			170 row
+				171 cell
+					172 link Description: Claude Sonnet 5.5, Value: localhost:3031/models/claude-sonnet-5-5
+				173 cell
+					174 text Anthropic
+				175 cell
+					176 text 1M
+				177 cell
+					178 text Closed
+				179 cell
+					180 text Unverified  ·  Generally available on the Claude API; not marked preview
+					181 container
+						182 link Description: Status source, Value: platform.claude.com/docs/en/models/sonnet-5-5/overview
+						183 text  · checked  2026-11-15
+				184 cell
+					185 text USD 2 in / 10 out · Global API · Standard Claude API
+					186 link Description: Price source, Value: platform.claude.com/docs/en/models/sonnet-5-5/overview
+					187 text  · checked  2026-11-15
+			188 row
+				189 cell
+					190 link Description: DeepSeek-V3.2, Value: localhost:3031/models/deepseek-v3-2
+				191 cell
+					192 text DeepSeek
+				193 cell
+					194 text 128K
+				195 cell
+					196 text Downloadable
+				197 cell
+					198 text Unverified  ·  Historically offered on the provider API; current exact-model API availability unconfirmed
+					199 container
+						200 link Description: Status source, Value: deepseek.com/en/news/deepseek-v3-2/
+						201 text  · checked  2026-11-12
+				202 cell
+					203 text Current DeepSeek-V3.2-specific hosted pricing is unknown, not free. The December 2025 release documented API access; the current API model list names newer models. Their prices and aliases do not establish a purchasable V3.2 rate or prove a weights-only offering.
+					204 text Current DeepSeek-V3.2-specific hosted pricing is unknown, not free. The December 2025 release documented API access; the current API model list names newer models. Their prices and aliases do not establish a purchasable V3.2 rate or prove a weights-only offering.
+					205 link Description: Price source, Value: api-docs.deepseek.com/quick_start/pricing
+					206 text  · checked  2026-11-16
+			207 row
+				208 cell
+					209 link Description: Gemini 3.1 Pro Preview, Value: localhost:3031/models/gemini-3-1-pro-preview
+				210 cell
+					211 text Google
+				212 cell
+					213 text 1.048576M
+				214 cell
+					215 text Closed
+				216 cell
+					217 text Preview  ·  Preview via the Gemini API; not a generally available model
+					218 container
+						219 link Description: Status source, Value: aistudio.google.com/docs/models/gemini-3.1-pro-preview
+						220 text  · checked  2026-11-16
+				221 cell
+					222 text USD 2 in / 12 out · Global API · Standard API, prompts ≤200K
+					223 text Output includes thinking tokens; tool and cache charges are separate.
+					224 link Description: Price source, Value: aistudio.google.com/docs/pricing#gemini-3.1-pro-preview
+					225 text  · checked  2026-11-16
+			226 row
+				227 cell
+					228 link Description: Gemini 4 Argon, Value: localhost:3031/models/gemini-4-argon
+				229 cell
+					230 text Google
+				231 cell
+					232 text 1.048576M
+				233 cell
+					234 text Closed
+				235 cell
+					236 text Unverified  ·  Available on the paid Gemini API; Cloud version GA October 13, 2026
+					237 container
+						238 link Description: Status source, Value: aistudio.google.com/docs/models/gemini-4-argon
+						239 text  · checked  2026-11-24
+				240 cell
+					241 text USD 4 in / 20 out · Gemini Developer API; not a universal Cloud quote · Current Standard API from December 1, 2026
+					242 text Implicit cached input $0.20/M; no boundary timezone stated by Google. Output includes thinking; tools may add charges. No Free tier; implicit caching only.
+					243 link Description: Price source, Value: aistudio.google.com/docs/pricing
+					244 text  · checked  2026-12-01
+			245 row
+				246 cell
+					247 link Description: Gemini 4 Carbon, Value: localhost:3031/models/gemini-4-carbon
+				248 cell
+					249 text Google
+				250 cell
+					251 text 1.048576M
+				252 cell
+					253 text Closed
+				254 cell
+					255 text Unverified  ·  Available to paying Gemini API developers since November 10, 2026; consumer Ultra rollout is a separate channel
+					256 container
+						257 link Description: Status source, Value: aistudio.google.com/docs/models/gemini-4-carbon
+						258 text  · checked  2026-11-24
+				259 cell
+					260 text USD 4 in / 20 out · Gemini Developer API; not a universal Cloud quote · Current Standard API from December 1, 2026
+					261 text Implicit cached input $0.20/M; no boundary timezone stated by Google. Output includes thinking; tools may add charges. No Free tier; implicit caching only.
+					262 link Description: Price source, Value: aistudio.google.com/docs/pricing
+					263 text  · checked  2026-12-01
+			264 row
+				265 cell
+					266 link Description: Gemini 4 Neon, Value: localhost:3031/models/gemini-4-neon
+				267 cell
+					268 text Google
+				269 cell
+					270 text 1.048576M
+				271 cell
+					272 text Closed
+				273 cell
+					274 text Unverified  ·  Available on the paid Gemini API tier
+					275 container
+						276 link Description: Status source, Value: aistudio.google.com/docs/models/gemini-4-neon
+						277 text  · checked  2026-11-19
+				278 cell
+					279 text USD 3 in / 15 out · Gemini API paid tier · Standard Gemini API
+					280 text Implicit cached input $0.15/M; explicit caching unsupported. Output includes thinking. Tools and other processing modes are billed separately.
+					281 link Description: Price source, Value: aistudio.google.com/docs/pricing
+					282 text  · checked  2026-11-19
+			283 row
+				284 cell
+					285 link Description: GLM-5, Value: localhost:3031/models/glm-5
+				286 cell
+					287 text Z.ai
+				288 cell
+					289 text 200K
+				290 cell
+					291 text Downloadable
+				292 cell
+					293 text Unverified  ·  Current access not verified
+					294 container
+						295 link Description: Status source, Value: z.ai/blog/glm-5
+						296 text  · checked  2026-11-12
+				297 cell
+					298 text USD 1 in / 3.2 out · International · Model API pay-as-you-go
+					299 link Description: Price source, Value: docs.z.ai/guides/overview/pricing
+					300 text  · checked  2026-11-12
+			301 row
+				302 cell
+					303 link Description: GPT-5.2, Value: localhost:3031/models/gpt-5-2
+				304 cell
+					305 text OpenAI
+				306 cell
+					307 text 400K
+				308 cell
+					309 text Closed
+				310 cell
+					311 text Unverified  ·  Available through the OpenAI API
+					312 container
+						313 link Description: Status source, Value: developers.openai.com/api/docs/models/gpt-5.2
+						314 text  · checked  2026-11-12
+				315 cell
+					316 text USD 1.75 in / 14 out · Global API · Standard API
+					317 link Description: Price source, Value: developers.openai.com/api/docs/models/gpt-5.2
+					318 text  · checked  2026-11-12
+			319 row
+				320 cell
+					321 link Description: GPT-6.3 Astra, Value: localhost:3031/models/gpt-6-3-astra
+					322 text  ·  Latest
+				323 cell
+					324 text OpenAI
+				325 cell
+					326 text 1.05M
+				327 cell
+					328 text Closed
+				329 cell
+					330 text Unverified  ·  Listed in OpenAI API documentation; verify account access
+					331 container
+						332 link Description: Status source, Value: developers.openai.com/api/docs/models/gpt-6.3-astra
+						333 text  · checked  2026-12-12
+				334 cell
+					335 text USD 8 in / 40 out · OpenAI API · Standard API, input ≤272,000 tokens
+					336 text Cached input $0.40/M; 30-minute writes $10/M; 12-hour writes $20/M. Above 272,000 input tokens, the entire request costs $16/M input, $0.80/M cached input, $60/M output; writes $20/$40 per million for 30 minutes/12 hours.
+					337 link Description: Price source, Value: developers.openai.com/api/docs/models/gpt-6.3-astra
+					338 text  · checked  2026-12-12
+			339 row
+				340 cell
+					341 link Description: GPT-6.2 Astra, Value: localhost:3031/models/gpt-6-2-astra
+					342 text  ·  Current
+				343 cell
+					344 text OpenAI
+				345 cell
+					346 text 1.05M
+				347 cell
+					348 text Closed
+				349 cell
+					350 text Unverified  ·  Listed in OpenAI API documentation; verify account access and model selector
+					351 container
+						352 link Description: Status source, Value: developers.openai.com/api/docs/models/gpt-6.2-astra
+						353 text  · checked  2026-11-18
+				354 cell
+					355 text USD 8 in / 40 out · Global API · Standard API, input ≤272,000 tokens
+					356 text More than 272,000 input tokens: input and cache rates ×2, output ×1.5 for the full request. Cached read $0.4/M at short context.
+					357 link Description: Price source, Value: developers.openai.com/api/docs/pricing
+					358 text  · checked  2026-11-18
+			359 row
+				360 cell
+					361 link Description: GPT-6 Astra, Value: localhost:3031/models/gpt-6-astra
+					362 text  ·  Previous
+				363 cell
+					364 text OpenAI
+				365 cell
+					366 text 1.05M
+				367 cell
+					368 text Closed
+				369 cell
+					370 text Unverified  ·  Listed in OpenAI API documentation; verify account access and model selector
+					371 container
+						372 link Description: Status source, Value: developers.openai.com/api/docs/models/gpt-6-astra
+						373 text  · checked  2026-11-18
+				374 cell
+					375 text USD 10 in / 50 out · Global API · Standard API, input ≤272,000 tokens
+					376 text More than 272,000 input tokens: input and cache rates ×2, output ×1.5 for the full request. Cached read $1/M at short context.
+					377 link Description: Price source, Value: developers.openai.com/api/docs/pricing
+					378 text  · checked  2026-11-18
+			379 row
+				380 cell
+					381 link Description: GPT-6.2 Sol, Value: localhost:3031/models/gpt-6-2-sol
+				382 cell
+					383 text OpenAI
+				384 cell
+					385 text 1.05M
+				386 cell
+					387 text Closed
+				388 cell
+					389 text Unverified  ·  Listed in OpenAI API documentation; verify account access and model selector
+					390 container
+						391 link Description: Status source, Value: developers.openai.com/api/docs/models/gpt-6.2-sol
+						392 text  · checked  2026-11-18
+				393 cell
+					394 text USD 2 in / 10 out · Global API · Standard API, input ≤272,000 tokens
+					395 text More than 272,000 input tokens: input and cache rates ×2, output ×1.5 for the full request. Cached read $0.1/M at short context.
+					396 link Description: Price source, Value: developers.openai.com/api/docs/pricing
+					397 text  · checked  2026-11-18
+			398 row
+				399 cell
+					400 link Description: Kimi K2.5, Value: localhost:3031/models/kimi-k2-5
+				401 cell
+					402 text Moonshot AI
+				403 cell
+					404 text 256K
+				405 cell
+					406 text Downloadable
+				407 cell
+					408 text Unverified  ·  K2 API unavailable to newly registered users from 2026-10-31; existing users unaffected; retirement planned by end of December 2026
+					409 container
+						410 link Description: Status source, Value: huggingface.co/moonshotai/Kimi-K2.5
+						411 text  · checked  2026-11-12
+				412 cell
+					413 text The current Kimi K2.5-specific token rate is unknown, not free. The official K2 lifecycle notice preserves existing-user access, blocks newly registered users from 2026-10-31, and plans retirement by the end of December 2026. This is not a weights-only model or a claim that it is already retired.
+					414 text The current Kimi K2.5-specific token rate is unknown, not free. The official K2 lifecycle notice preserves existing-user access, blocks newly registered users from 2026-10-31, and plans retirement by the end of December 2026. This is not a weights-only model or a claim that it is already retired.
+					415 link Description: Price source, Value: platform.kimi.ai/docs/pricing/chat
+					416 text  · checked  2026-11-16
+			417 row
+				418 cell
+					419 link Description: MAI Code 2 Flash, Value: localhost:3031/models/mai-code-2-flash
+				420 cell
+					421 text Microsoft
+				422 cell
+					423 text 1.05M
+				424 cell
+					425 text Closed
+				426 cell
+					427 text Current / Preview  ·  GA in GitHub Copilot; limited-access preview in Microsoft Foundry
+					428 container
+						429 link Description: Status source, Value: microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/
+						430 text  · checked  2026-11-19
+				431 cell
+					432 text USD 0.05 in / 0.25 out · Copilot AI-credit billing · Promotional token-equivalent rates until May 17, 2027
+					433 text Cached input $0.005/M. Starting May 17, 2027: $0.10 input / $0.01 cached / $0.50 output per million. Not a Foundry API quote.
+					434 link Description: Price source, Value: docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing
+					435 text  · checked  2026-11-19
+			436 row
+				437 cell
+					438 link Description: MiniMax M2.1, Value: localhost:3031/models/minimax-m2-1
+				439 cell
+					440 text MiniMax
+				441 cell
+					442 text 200K
+				443 cell
+					444 text Downloadable
+				445 cell
+					446 text Unverified  ·  Historical API offering documented; current exact-model API availability unconfirmed
+					447 container
+						448 link Description: Status source, Value: minimax.io/news/minimax-m21
+						449 text  · checked  2026-11-16
+				450 cell
+					451 text Current MiniMax M2.1-specific hosted pricing is unknown, not free. Its December 2025 launch linked API access; the current price table lists newer models and does not establish an M2.1 rate. Do not substitute M3 prices or infer a weights-only offering.
+					452 text Current MiniMax M2.1-specific hosted pricing is unknown, not free. Its December 2025 launch linked API access; the current price table lists newer models and does not establish an M2.1 rate. Do not substitute M3 prices or infer a weights-only offering.
+					453 link Description: Price source, Value: platform.minimax.io/docs/pricing/overview
+					454 text  · checked  2026-11-16
+			455 row
+				456 cell
+					457 link Description: Muse Wonder, Value: localhost:3031/models/muse-wonder
+				458 cell
+					459 text Meta
+				460 cell
+					461 text 1.048576M
+				462 cell
+					463 text Closed
+				464 cell
+					465 text Preview  ·  Preview; available on Meta Model API in Standard mode and in Muse Code
+					466 container
+						467 link Description: Status source, Value: dev.meta.ai/docs/muse-wonder
+						468 text  · checked  2026-11-15
+				469 cell
+					470 text USD 4 in / 20 out · Available except South Korea · Pay-as-you-go, Standard mode only
+					471 text Cached input is USD 0.20/M. Contributor mode is not available for Muse Wonder on Model API, and there is no long-context premium.
+					472 link Description: Price source, Value: dev.meta.ai/docs/pricing-rate-limits
+					473 text  · checked  2026-11-15
+			474 row
+				475 cell
+					476 link Description: Qwen 4 Max Preview, Value: localhost:3031/models/qwen-4-max-preview
+				477 cell
+					478 text Qwen / Alibaba
+				479 cell
+					480 text 1M
+				481 cell
+					482 text Closed
+				483 cell
+					484 text Retired  ·  Retired preview; Alibaba routes the old qwen4-max-preview ID to qwen4-max at standard pricing without preview discounts (policy checked November 26, 2026)
+					485 container
+						486 link Description: Status source, Value: help.aliyun.com/en/model-studio/qwen4-max
+						487 text  · checked  2026-11-26
+				488 cell
+					489 text Historical preview quote checked November 25, 2026: no pay-as-you-go price was quoted. This is not current call pricing: the old ID now routes to qwen4-max at standard pricing without preview discounts, per Alibaba policy checked November 26, 2026; routing has not been independently tested.
+					490 text Historical preview quote checked November 25, 2026: no pay-as-you-go price was quoted. This is not current call pricing: the old ID now routes to qwen4-max at standard pricing without preview discounts, per Alibaba policy checked November 26, 2026; routing has not been independently tested.
+					491 link Description: Price source, Value: help.aliyun.com/en/model-studio/qwen4-max-preview
+					492 text  · checked  2026-11-25
+			493 row
+				494 cell
+					495 link Description: Qwen3-8B, Value: localhost:3031/models/qwen3-8b
+				496 cell
+					497 text Qwen / Alibaba
+				498 cell
+					499 text 33K
+				500 cell
+					501 text Downloadable
+				502 cell
+					503 text Unverified  ·  Current access not verified
+					504 container
+						505 link Description: Status source, Value: qwenlm.github.io/blog/qwen3/
+						506 text  · checked  2026-11-12
+				507 cell
+					508 text USD 0.07 in / 0.30 out (CNY 0.5 / 2) · China (Beijing) · LoRA fine-tuned custom deployment, non-thinking
+					509 text Only after efficient SFT / LoRA training creates a custom model (API plan=lora); this is not a general base-model API quote. Thinking mode is CNY 0.5/M input and CNY 5/M output. Throughput, concurrency, and speed are preset by the platform.
+					510 link Description: Price source, Value: help.aliyun.com/en/model-studio/model-deployment-token
+					511 text  · checked  2026-11-16
+			512 row
+				513 cell
+					514 link Description: Qwen3.5-397B-A17B, Value: localhost:3031/models/qwen3-5-397b-a17b
+				515 cell
+					516 text Qwen / Alibaba
+				517 cell
+					518 text 262K
+				519 cell
+					520 text Downloadable
+				521 cell
+					522 text Unverified  ·  Listed on Alibaba Model Studio API pricing; open weights also available
+					523 container
+						524 link Description: Status source, Value: huggingface.co/Qwen/Qwen3.5-397B-A17B
+						525 text  · checked  2026-11-12
+				526 cell
+					527 text USD 0.18 in / 1.08 out (CNY 1.2 / 7.2) · China (Beijing) · Hosted API, thinking or non-thinking, 0 < input tokens ≤128K
+					528 text Standard, non-cached token rates. The input tier applies to all tokens in that request; thinking output includes chain of thought plus answer. Billing K=1,000: this hosted table stops at 256,000 input tokens, distinct from the weights native 262,144-token context. No free quota is listed.
+					529 link Description: Price source, Value: help.aliyun.com/en/model-studio/model-pricing
+					530 text  · checked  2026-11-16
+			531 row
+				532 cell
+					533 link Description: Qwen3.8-2.4T-A95B, Value: localhost:3031/models/qwen3-8-2-4t-a95b
+				534 cell
+					535 text Qwen / Alibaba
+				536 cell
+					537 text 262K
+				538 cell
+					539 text Downloadable
+				540 cell
+					541 text Unverified  ·  Current access not verified
+					542 container
+						543 link Description: Status source, Value: huggingface.co/Qwen/Qwen3.8-2.4T-A95B
+						544 text  · checked  2026-11-12
+				545 cell
+					546 text USD 1.80 in / 5.39 out (CNY 12 / 36) · China (Beijing) · Hosted API, 0–1M input
+					547 link Description: Price source, Value: help.aliyun.com/en/model-studio/model-pricing
+					548 text  · checked  2026-11-12
+			549 row
+				550 cell
+					551 link Description: Qwen3.8-27B, Value: localhost:3031/models/qwen3-8-27b
+				552 cell
+					553 text Qwen / Alibaba
+				554 cell
+					555 text 262K
+				556 cell
+					557 text Downloadable
+				558 cell
+					559 text Unverified  ·  Current access not verified
+					560 container
+						561 link Description: Status source, Value: huggingface.co/Qwen/Qwen3.8-27B
+						562 text  · checked  2026-11-12
+				563 cell
+					564 text USD 0.45 in / 1.80 out (CNY 3 / 12) · China (Beijing) · Hosted API, 0–1M input
+					565 link Description: Price source, Value: help.aliyun.com/en/model-studio/model-pricing
+					566 text  · checked  2026-11-12
+		567 text Numeric bands and ordering use the first listed input quote in USD, retaining its billing conditions. Historical and unpriced quotes are excluded from numeric bands. Downloadable weights have model-specific license terms.
+		568 link Description: Compare models, Value: localhost:3031/compare
+		569 link Description: Browse benchmarks, Value: localhost:3031/benchmarks
+		570 link Description: Review pricing, Value: localhost:3031/llm-pricing
+	571 container
+		572 link Description: Pairvu, Value: localhost:3031/
+		573 text AI model facts, with the source attached.
+		574 heading COMPARE, Value: 2
+			575 text COMPARE
+		576 link Description: All comparisons, Value: localhost:3031/compare
+		577 link Description: Model directory, Value: localhost:3031/models
+		578 link Description: Leaderboard, Value: localhost:3031/leaderboard
+		579 link Description: Pricing, Value: localhost:3031/llm-pricing
+		580 heading EXPLORE, Value: 2
+			581 text EXPLORE
+		582 link Description: Benchmarks, Value: localhost:3031/benchmarks
+		583 link Description: CursorBench, Value: localhost:3031/benchmarks/cursorbench
+		584 link Description: BrowseComp, Value: localhost:3031/benchmarks/browsecomp
+		585 link Description: Open models, Value: localhost:3031/best/open-source-models
+		586 heading LEGAL, Value: 2
+			587 text LEGAL
+		588 link Description: Privacy, Value: localhost:3031/privacy
+		589 text ©  2026  Pairvu Verify provider terms before purchase or deployment.
+	590 pop up button (collapsed) Description: Open Next.js Dev Tools, ID: next-logo, Secondary Actions: Expand
+		591 image
+
+The focused UI element is 1 AXWebArea AI Model Directory: Specs, Pricing and Sources | Pairvu, URL: localhost:3031/models

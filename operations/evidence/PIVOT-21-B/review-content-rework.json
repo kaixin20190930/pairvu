@@ -1,0 +1,28 @@
+{
+  "unit": "PIVOT-21-B",
+  "role": "independent reviewer",
+  "candidate": "8b23ddfa421e373a64949f4ccc2ab989043b8937",
+  "previousCandidate": "bc069712f0ca0db9484aec8047b1272af099d172",
+  "originalFailurePreserved": "operations/evidence/PIVOT-21-B/review-content-original.json",
+  "contentStatus": "PASS",
+  "groups": {
+    "A": "PASS after rowpricing/cacheprovenance fix; originalotherfacts/sourcechecks reused",
+    "B": "PASS reused unaffected",
+    "C": "PASS after correct newer6.0\u21926.2 anchor; gateOFF retained,prepared siblings no selflink by source",
+    "D": "PASS reused exportedfilter26\u219224\u219226/onlytwoAstrahidden; realUIcheck pending",
+    "E": "PASS reused bounded12pathSSR/sitemap/pricing/canonical evidence unaffected",
+    "F": "PASS exact2file2line diff/sourcecleanHEAD verified; developernewcandidate typecheckPASS reused"
+  },
+  "targetedReworkChecks": {
+    "diff": "Only two requestedfindings changed, no scopeexpansion",
+    "fable": "200, each3generationrow now has datedofficialoverview andofficialpricing/cache link",
+    "astra6": "200,6.2 sibling labelledNewerAstraVersions,no selflink,nopremature6.3profilelink",
+    "renderOriginal": "/tmp/pivot21b-qa-rework.json",
+    "runtimeWorkingTree": "HEADcandidate,app/components/lib sourceidentical"
+  },
+  "reuse": "Original12pathsource/SSR/filter/metadata/inventoryevidence retained onlyunaffected; originalFabletwo-benchmarkrowexpectation superseded. NewAstra/comparisonbenchmarkprovenance unchanged. No rerunfullsuite/build/framework.",
+  "browser": "NOT STARTED; prior originalmobilegroup7 stillPARTIAL/BLOCKED. ContentPASS does not substitute mobile/table/checkboxUI acceptance.",
+  "enablement": "astra63InboundEnabledfalse; old-pageinbounds/notices prepared notenabled; no productionpublication",
+  "cleanup": "No newserver/browser/customerassets; existingdeveloper3031session5440 retained forparentbrowserhandoff/cleanup",
+  "nextAction": "Root recoverbrowser,then reviewer onlymissing390px tablecheck plusbriefcheckboxUIflow. No additionalcontenttests. No releaseauthorization."
+}
