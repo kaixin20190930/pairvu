@@ -1,4 +1,5 @@
 "use client";
+import {astraVersions} from "@/lib/models/astra-versions";
 import Link from "next/link";
 import { useState } from "react";
 export type DirectoryRow = {
@@ -6,13 +7,13 @@ export type DirectoryRow = {
   price: number | null; priceLabel: string; priceNote: string; priceDate: string; priceSource: string;
   lifecycle: string; status: string; statusSource: string; statusDate: string;
 };
-export function filterDirectory(rows: DirectoryRow[], filters: {provider: string; weights: string; context: string; price: string}, sort: string) {
-  const filtered = rows.filter(row => (!filters.provider || row.provider === filters.provider)
+export function filterDirectory(rows: DirectoryRow[], filters: {provider: string; weights: string; context: string; price: string; latest?:boolean}, sort: string) {
+  const filtered = rows.filter(row => (!filters.latest || !astraVersions[row.slug] || astraVersions[row.slug].label === "Latest") && (!filters.provider || row.provider === filters.provider)
     && (!filters.weights || row.open === (filters.weights === "open"))
     && (!filters.context || (filters.context === "large" ? row.context >= 1000000 : row.context < 1000000))
     && (!filters.price || (row.price !== null && (filters.price === "low" ? row.price < 1 : filters.price === "mid" ? row.price >= 1 && row.price <= 4 : row.price > 4))));
   return filtered.sort((a, b) => {
-    if (sort === "name") return a.name.localeCompare(b.name);
+    if (sort === "name") {const av=astraVersions[a.slug],bv=astraVersions[b.slug];return av&&bv ? bv.version-av.version : a.name.localeCompare(b.name);}
     if (sort.startsWith("price")) {
       if (a.price === null || b.price === null) return a.price === b.price ? a.name.localeCompare(b.name) : a.price === null ? 1 : -1;
       return (a.price - b.price) * (sort === "price-desc" ? -1 : 1) || a.name.localeCompare(b.name);
@@ -21,7 +22,7 @@ export function filterDirectory(rows: DirectoryRow[], filters: {provider: string
   });
 }
 export function ModelDirectory({rows}: {rows: DirectoryRow[]}) {
-  const [filters, setFilters] = useState({provider: "", weights: "", context: "", price: ""});
+  const [filters, setFilters] = useState({provider: "", weights: "", context: "", price: "", latest: false});
   const [sort, setSort] = useState("name");
   const controls = [
     {key: "provider", label: "Provider", options: [...new Set(rows.map(row => row.provider))].sort().map(value => [value, value])},
@@ -31,14 +32,15 @@ export function ModelDirectory({rows}: {rows: DirectoryRow[]}) {
   ];
   const visible = filterDirectory(rows, filters, sort);
   return <section>
-    <div className="directory-controls">{controls.map(control => <label key={control.key}>{control.label}<select value={filters[control.key as keyof typeof filters]} onChange={event => setFilters({...filters, [control.key]: event.target.value})}><option value="">All</option>{control.options.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>)}
+    <div className="directory-controls">{controls.map(control => <label key={control.key}>{control.label}<select value={String(filters[control.key as keyof typeof filters])} onChange={event => setFilters({...filters, [control.key]: event.target.value})}><option value="">All</option>{control.options.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>)}
       <label>Order<select value={sort} onChange={event => setSort(event.target.value)}>{[["name", "Name"], ["price-asc", "Input price: low to high"], ["price-desc", "Input price: high to low"], ["context-asc", "Context: low to high"], ["context-desc", "Context: high to low"]].map(([value,label]) => <option key={value} value={value}>{label}</option>)}</select></label>
-      <button type="button" onClick={() => {setFilters({provider:"",weights:"",context:"",price:""});setSort("name");}}>Reset filters</button>
+      <label><input type="checkbox" checked={filters.latest} onChange={event=>setFilters({...filters,latest:event.target.checked})}/>Latest version only</label>
+      <button type="button" onClick={() => {setFilters({provider:"",weights:"",context:"",price:"",latest:false});setSort("name");}}>Reset filters</button>
     </div>
     <p aria-live="polite">{visible.length} of {rows.length} models</p>
     {!visible.length && <p>No models match. Reset filters or widen the selected bands.</p>}
     <div className="table-wrap"><table className="model-table"><thead><tr><th>Model</th><th>Provider</th><th>Context</th><th>Weights</th><th>Lifecycle and access</th><th>Listed price / 1M</th></tr></thead><tbody>{visible.map(row => <tr key={row.slug}>
-      <th><Link href={`/models/${row.slug}`}>{row.name}</Link></th><td>{row.provider}</td><td>{row.contextLabel}</td><td>{row.open ? "Downloadable" : "Closed"}</td>
+      <th><Link href={`/models/${row.slug}`}>{row.name}</Link>{astraVersions[row.slug]&&<> · {astraVersions[row.slug].label}</>}</th><td>{row.provider}</td><td>{row.contextLabel}</td><td>{row.open ? "Downloadable" : "Closed"}</td>
       <td>{row.lifecycle} · {row.status}<p><a href={row.statusSource}>Status source</a> · checked {row.statusDate}</p></td>
       <td>{row.priceLabel}<p>{row.priceNote}</p><a href={row.priceSource}>Price source</a> · checked {row.priceDate}</td>
     </tr>)}</tbody></table></div>

@@ -19,12 +19,12 @@ export const astra63Model: ModelRecord = {
   accessAndDeployment: 'OpenAI API: Chat Completions, Responses and Batch',
 };
 export const refreshedFable: ModelRecord = {
-  slug: 'fable-5-2', name: 'Claude Fable 5.2', provider: 'Anthropic', modelId: 'claude-fable-5-2',
+  slug: 'fable-5-2', lifecycle: 'Current', name: 'Claude Fable 5.2', provider: 'Anthropic', modelId: 'claude-fable-5-2',
   releaseDate: '2026-11-09', openWeights: false, contextTokens: 1000000,
   availabilityStatus: 'Active (latest) in the checked Claude API overview',
-  summary: 'Claude Fable 5.2 uses adaptive thinking, always on, with high effort by default. It supports a documented 1M context and 128K maximum output; Standard API input/output rates are $8/$40 per million tokens.',
+  summary: 'Claude Fable 5.2 uses adaptive thinking, always on, with high effort by default. Standard API input/output is $8/$40 per million, with default 1M context, 128K output and $0.20/M cache reads.',
   sources: [decemberSources.fable, decemberSources.fableProduct, decemberSources.launch],
-  pricing: [{ provider: 'Anthropic', region: 'Claude API', currency: 'USD', mode: 'Standard API', accessedAt: decemberChecked, inputPerMillion: 8, outputPerMillion: 40, note: 'Cache reads $0.20/M; 5-minute writes $10/M; 1-hour writes $16/M. Batch input/output 50% lower. Fast input/output $16/$80 per million; US-only processing multiplier 1.1×. Channel and mode conditions apply.', source: decemberSources.fable }],
+  pricing: [{ provider: 'Anthropic', region: 'Claude API', currency: 'USD', mode: 'Standard API', accessedAt: decemberChecked, inputPerMillion: 8, outputPerMillion: 40, note: 'Cache reads $0.20/M; 5-minute writes $10/M; 1-hour writes $16/M. Fast input/output $16/$80 per million; US-only processing multiplier 1.1×. Channel and mode conditions apply.', source: decemberSources.fable }],
   modality: 'Text and image input; text output', licenseAndWeights: 'Closed weights',
   accessAndDeployment: 'Claude API and documented cloud channels; subscription access is separate from API rates',
 };
