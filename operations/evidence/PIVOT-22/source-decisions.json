@@ -1,0 +1,209 @@
+{
+  "checked": "2026-12-12",
+  "method": "Official sources and AA original checked withwebtools; no inference calls; parsedfacts not unverifiedkeywordvolume",
+  "sources": {
+    "astra": {
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "accessed": "2026-12-12",
+      "id": "gpt-6.3-astra",
+      "limits": [
+        1050000,
+        922000,
+        128000
+      ],
+      "cutoff": "2026-05-18",
+      "inputs": [
+        "text",
+        "image",
+        "audio"
+      ],
+      "output": "text",
+      "effort": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "base": [
+        8,
+        40,
+        0.4,
+        10,
+        20
+      ],
+      "long": [
+        16,
+        60,
+        0.8,
+        20,
+        40
+      ],
+      "billingOrder": "uncachedInput/output/cacheRead/cacheWrite30m/cacheWrite12h",
+      "longCondition": "total disjoint text input >272000; entire request",
+      "modes": [
+        "Standard",
+        "Fast(2x)",
+        "Batch(0.5x)"
+      ],
+      "unsupported": [
+        "Pro mode",
+        "Ultrafast",
+        "Flex"
+      ],
+      "persistent": "Responses beta; omit fixedeffort; clock tool; deadline24h documented; no live use in this task"
+    },
+    "changelog": {
+      "url": "https://developers.openai.com/api/docs/changelog",
+      "accessed": "2026-12-12",
+      "astraAPIReleaseDate": "2026-12-11",
+      "note": "APIavailability date; not cutoff, site publication, or benchmark resultpublication",
+      "additionalVerifiedDates": {
+        "terraAPI": "2026-10-26",
+        "lunaAPI": "2026-09-22",
+        "gpt62API": "2026-11-17"
+      }
+    },
+    "migration": {
+      "url": "https://developers.openai.com/api/docs/guides/latest-model?site_locale=en",
+      "accessed": "2026-12-12",
+      "facts": [
+        "Most settings/tooling can remain, but remove reasoning.mode pro",
+        "6.3 unsupportedUltrafast; usefast or default inResponses",
+        "Agents API savedagent/existingsession tier must be changed alongside model; omittingtiercanpreserveultrafast and fail",
+        "Audio is nativeinput; video_read is Responses tool, not nativev1/videosendpoint",
+        "Persistent reasoningbeta separate from fixedeffort; no independent quality claim"
+      ]
+    },
+    "sol": {
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+      "accessed": "2026-12-12",
+      "id": "gpt-6.2-sol",
+      "limits": [
+        1050000,
+        922000,
+        128000
+      ],
+      "cutoff": "2026-06-01",
+      "inputs": [
+        "text",
+        "image"
+      ],
+      "output": "text",
+      "base": [
+        2,
+        10,
+        0.1,
+        2.5,
+        5
+      ],
+      "long": [
+        4,
+        15,
+        0.2,
+        5,
+        10
+      ],
+      "none": "APIrejects reasoning effortnone",
+      "tools": "Responses documented; do not infer unspecifiedChatCompletionstool restrictions",
+      "modes": "Standard/Fast/Batch; Flexnot supported; Ultrafast existsforSolbut excludedpaircalculator",
+      "additionalToolSource": "Official Nov17 changelog explicitly states tool calling requiresResponses. Do not mix with ChatCompletions support forplainmodelrequests."
+    },
+    "pricing": {
+      "url": "https://developers.openai.com/api/docs/pricing",
+      "accessed": "2026-12-12",
+      "calculatorScope": "Text-token subtotal only; GlobalAPI; nonoverlapping uncached/cacheRead/cacheWrite30m/cacheWrite12h counts. All4sumdefinesinput threshold; billedoutput includesreasoning. Exclude audio,image,toolcharges,taxes,retries,regionalpremium andeligiblebackgrounddiscounts. No request/APIupload/store.",
+      "media": "Nativeaudio600contexttokens/minute vs1200billedinputtokens/minute already2xaudiofactor; excludedfirstcalculator"
+    },
+    "aa": {
+      "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+      "accessed": "2026-12-12",
+      "model": "GPT-6.3 Astra (Max)",
+      "index": "Artificial Analysis Intelligence Index v5.0.2",
+      "score": 64,
+      "unit": "index points, not percent",
+      "weightedTaskCostUSD": 6.13,
+      "method": "9evaluations; weighted per-Intelligence-Index-task token cost, not genericAPIrequestprice. Original third-partyAAreport, notPairvu reproduction; do not mixwithOpenAI launch-table publisher or oldCursorBench snapshots. Resultpublicationdate not established bysourcecheckdate."
+    },
+    "luna": {
+      "url": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "accessed": "2026-12-12",
+      "id": "gpt-6-luna",
+      "limits": [
+        1050000,
+        922000,
+        128000
+      ],
+      "cutoff": "2026-05-18",
+      "inputs": [
+        "text",
+        "image"
+      ],
+      "output": "text",
+      "base": [
+        0.1,
+        0.5,
+        0.01,
+        0.125,
+        0.25
+      ],
+      "long": [
+        0.2,
+        0.75,
+        0.02,
+        0.25,
+        0.5
+      ],
+      "effort": "none,low,medium(default),high,xhigh,max",
+      "tools": "Responses for builtins andfunctioncalling; ChatCompletionsfunctioncalling onlyreasoning_effortnone",
+      "channels": {
+        "bedrock": "openai.gpt-6-luna",
+        "google": "gpt-6-luna"
+      },
+      "modes": "Batch/Flex50%Standard; Fast2x; regional+10%whereavailable",
+      "releaseDate": "2026-09-22 (API release)",
+      "positioning": "Official focused/high-volume task positioning, not independently verifiedquality",
+      "releaseDateSource": "https://developers.openai.com/api/docs/changelog"
+    },
+    "terra": {
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+      "accessed": "2026-12-12",
+      "id": "gpt-6.1-terra",
+      "limits": [
+        1050000,
+        922000,
+        128000
+      ],
+      "cutoff": "2026-06-01",
+      "inputs": [
+        "text",
+        "image"
+      ],
+      "output": "text",
+      "base": [
+        1,
+        5,
+        0.05,
+        1.25,
+        2.5
+      ],
+      "long": [
+        2,
+        7.5,
+        0.1,
+        2.5,
+        5
+      ],
+      "effort": "none,low,medium(default),high,xhigh,max",
+      "tools": "Tool calling requiresResponses API",
+      "channels": {
+        "bedrock": "openai.gpt-6.1-terra",
+        "google": "gpt-6.1-terra"
+      },
+      "modes": "Batch/Flex50%Standard; Fast2x; regional+10%whereavailable",
+      "releaseDate": "2026-10-26 (API release)",
+      "positioning": "Official visualreasoning/precisecomputeruse/naturalwriting, notnativeimageoutput or revivaloflegacyvisualQAproduct",
+      "releaseDateSource": "https://developers.openai.com/api/docs/changelog"
+    }
+  }
+}

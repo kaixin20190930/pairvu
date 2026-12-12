@@ -1,0 +1,154 @@
+{
+  "unit": "PIVOT-22",
+  "stage": "A",
+  "role": "independent reviewer",
+  "candidate": "fc8787df2c8885215499498f002f6527ad695608",
+  "baseline": "4bfc83168808c20ffd0883901f7776acf88bf76d",
+  "status": "PASS",
+  "checks": [
+    {
+      "group": "source/capability/billing/migration",
+      "status": "PASS",
+      "finding": "Independently checked officialmodeldocs/changelog/migration/Persistent/pricing: APIavailabilityDec11 distinctbenchmarkpublication/fullChatGPTrollout; ProreasoningAPIvsChatGPTsubscriptionseparate; Ultrafasttierupdatewithmodel; PersistentResponsesbeta/unseteffort/clock24h; sameusageand>272Kfullrequestpricescorrect. Twoownpairverdicts/constraints, nofabricatedsharedbenchmarkorFabletable."
+    },
+    {
+      "group": "metadata/links",
+      "status": "PASS",
+      "finding": "ExactrequesteduniqueTDK/H1/selfcanonicals/indexfollowon2newroutes; profileslinkedfrompair; catalogautomaticreciprocalsfrombothmodels; Astra63actualSSRlinksbackbothpairs. Oldpairdefinitionsunchangedindiff."
+    },
+    {
+      "group": "scopedSSR/inventory/dates",
+      "status": "PASS",
+      "finding": "Exactly7DNTlocalGETall200; two newpages,Astra63,home,models,compare,sitemap.64unique/26profiles/26comparisons/noquery. Homepageperrow-sourceguidance; checked/release/benchmarkdates keptdistinct; onlygenuinelyaffectedlastmod additions."
+    },
+    {
+      "group": "regressionboundary/reuse",
+      "status": "PASS",
+      "finding": "Parameterindexboundary app/compare/page.tsx anddirectory/table/versionfilter sourceidenticaltoacceptedbaseline; priornoindex/mobile/price/snapshot proofs reusedonlyunaffected. Finalnewtitlesoverridediagnosticretaineddeveloperoriginal; independentfinalrendercorrect."
+    },
+    {
+      "group": "typecheck/scope",
+      "status": "PASS",
+      "finding": "Exact9runtimefilediff; HEADcandidate; app/components/libnodirtydiff. DeveloperfinalpnpmtypecheckPASS reusedsourceidentical; gitdiffcheckPASS. NoB/Cruntime,no build/fullsuite/framework/browser/liveAPI/GSC/push/deploy."
+    }
+  ],
+  "sourcesIndependentlyOpened": [
+    "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+    "https://developers.openai.com/api/docs/models/gpt-6.2-sol.md",
+    "https://developers.openai.com/api/docs/changelog",
+    "https://developers.openai.com/api/docs/guides/latest-model?site_locale=en",
+    "https://developers.openai.com/api/docs/guides/persistent-reasoning",
+    "https://developers.openai.com/api/docs/pricing"
+  ],
+  "rawOriginal": "/tmp/pivot22a-qa/batch-original.json",
+  "renderResults": [
+    {
+      "path": "/compare/gpt-6-3-astra-vs-gpt-6-2-astra",
+      "status": 200,
+      "bodyFile": "/tmp/pivot22a-qa/0.html",
+      "title": "GPT-6.3 Astra vs GPT-6.2 Astra: Should You Upgrade? | Pairvu",
+      "description": "Compare GPT-6.3 Astra and GPT-6.2 Astra API prices, audio input, persistent reasoning and migration settings. See what changes before upgrading.",
+      "h1": [
+        "GPT-6.3 Astra vs GPT-6.2 Astra"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare/gpt-6-3-astra-vs-gpt-6-2-astra"
+      ],
+      "robots": [
+        "index, follow"
+      ]
+    },
+    {
+      "path": "/compare/gpt-6-3-astra-vs-gpt-6-2-sol",
+      "status": 200,
+      "bodyFile": "/tmp/pivot22a-qa/1.html",
+      "title": "GPT-6.3 Astra vs GPT-6.2 Sol: Cost and Task Fit | Pairvu",
+      "description": "Compare GPT-6.3 Astra with GPT-6.2 Sol on conditional API pricing, supported inputs and task fit. Weigh capability needs against identical-usage token costs.",
+      "h1": [
+        "GPT-6.3 Astra vs GPT-6.2 Sol"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare/gpt-6-3-astra-vs-gpt-6-2-sol"
+      ],
+      "robots": [
+        "index, follow"
+      ]
+    },
+    {
+      "path": "/models/gpt-6-3-astra",
+      "status": 200,
+      "bodyFile": "/tmp/pivot22a-qa/2.html",
+      "title": "GPT-6.3 Astra: API Pricing, Specs & Benchmarks | Pairvu",
+      "description": "GPT-6.3 Astra API pricing, context limits, supported inputs and published benchmarks. Check its specs, evidence and comparison with Claude Fable 5.2.",
+      "h1": [
+        "GPT-6.3 Astra: API pricing, specifications and benchmarks"
+      ],
+      "canonical": [
+        "https://pairvu.com/models/gpt-6-3-astra"
+      ],
+      "robots": [
+        "index, follow"
+      ]
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "bodyFile": "/tmp/pivot22a-qa/3.html",
+      "title": "AI model comparison with sources",
+      "description": "Compare AI models by pricing, context, benchmarks and original sources.",
+      "h1": [
+        "Compare AI models without losing the source"
+      ],
+      "canonical": [
+        "https://pairvu.com"
+      ],
+      "robots": [
+        "index, follow"
+      ]
+    },
+    {
+      "path": "/models",
+      "status": 200,
+      "bodyFile": "/tmp/pivot22a-qa/4.html",
+      "title": "AI Model Directory: Specs, Pricing and Sources | Pairvu",
+      "description": "Browse source-linked AI models with exact versions, context, pricing status and comparison links.",
+      "h1": [
+        "AI model directory"
+      ],
+      "canonical": [
+        "https://pairvu.com/models"
+      ],
+      "robots": [
+        "index, follow"
+      ]
+    },
+    {
+      "path": "/compare",
+      "status": 200,
+      "bodyFile": "/tmp/pivot22a-qa/5.html",
+      "title": "Compare AI models | Pairvu",
+      "description": "Evidence-linked AI model comparisons for pricing, context and benchmarks.",
+      "h1": [
+        "Compare AI models"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare"
+      ],
+      "robots": [
+        "index, follow"
+      ]
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "bodyFile": "/tmp/pivot22a-qa/6.html",
+      "urls": 64,
+      "unique": 64,
+      "profiles": 26,
+      "comparisons": 26,
+      "queryUrls": []
+    }
+  ],
+  "cleanup": "Reviewercreatedonly/tmpcaptures/no browser/customerassets. Developer3033session43261muststopandrestoregeneratedfilebeforeB.",
+  "nextAction": "OwnercleanupthencontrollerauthorizedStageBhandoff; stagesB/Cnotyetaccepted; no currentunitreleaseauthorization."
+}

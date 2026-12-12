@@ -1,0 +1,97 @@
+{
+  "unit": "PIVOT-22",
+  "stage": "A",
+  "candidate": "fc8787df2c8885215499498f002f6527ad695608",
+  "baseline": "4bfc83168808c20ffd0883901f7776acf88bf76d",
+  "files": [
+    "app/compare/[slug]/page.tsx",
+    "app/models/[slug]/page.tsx",
+    "app/page.tsx",
+    "app/sitemap.ts",
+    "components/AstraUpgradeDetails.tsx",
+    "components/DecemberAstraDetails.tsx",
+    "lib/models/astra-upgrades.ts",
+    "lib/models/catalog.ts",
+    "lib/models/december-astra.ts"
+  ],
+  "source": "operations/evidence/PIVOT-22/source-decisions.json",
+  "commands": [
+    {
+      "command": "pnpm typecheck",
+      "result": "PASS final exit0"
+    },
+    {
+      "command": "Seven-path DNT1 read-only SSR batch",
+      "result": "all200; two new comparison metadata initially overridden by inherited catalog mapping, fixed by excluding exact newpairs and rerendered onlytwo; final requested titles/descriptions verified",
+      "original": "/tmp/pivot22a-render.json"
+    },
+    {
+      "command": "Bounded rendered inventory/body assertions",
+      "result": "64 unique canonical URLs/noquery; two newpairmain sections noFabletable; migrationpresent"
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS"
+    }
+  ],
+  "render": [
+    {
+      "path": "/compare/gpt-6-3-astra-vs-gpt-6-2-astra",
+      "status": 200,
+      "h1": "GPT-6.3 Astra vs GPT-6.2 Astra",
+      "title": "GPT-6.3 Astra vs GPT-6.2 Astra: Should You Upgrade? | Pairvu",
+      "canonical": "https://pairvu.com/compare/gpt-6-3-astra-vs-gpt-6-2-astra",
+      "description": "Compare GPT-6.3 Astra and GPT-6.2 Astra API prices, audio input, persistent reasoning and migration settings. See what changes before upgrading."
+    },
+    {
+      "path": "/compare/gpt-6-3-astra-vs-gpt-6-2-sol",
+      "status": 200,
+      "h1": "GPT-6.3 Astra vs GPT-6.2 Sol",
+      "title": "GPT-6.3 Astra vs GPT-6.2 Sol: Cost and Task Fit | Pairvu",
+      "canonical": "https://pairvu.com/compare/gpt-6-3-astra-vs-gpt-6-2-sol",
+      "description": "Compare GPT-6.3 Astra with GPT-6.2 Sol on conditional API pricing, supported inputs and task fit. Weigh capability needs against identical-usage token costs."
+    },
+    {
+      "path": "/models/gpt-6-3-astra",
+      "status": 200,
+      "h1": "GPT-6.3 Astra: API pricing, specifications and benchmarks",
+      "title": "GPT-6.3 Astra: API Pricing, Specs &amp; Benchmarks | Pairvu",
+      "canonical": "https://pairvu.com/models/gpt-6-3-astra"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "h1": "Compare AI models without losing the source",
+      "title": "AI model comparison with sources",
+      "canonical": "https://pairvu.com"
+    },
+    {
+      "path": "/models",
+      "status": 200,
+      "h1": "AI model directory",
+      "title": "AI Model Directory: Specs, Pricing and Sources | Pairvu",
+      "canonical": "https://pairvu.com/models"
+    },
+    {
+      "path": "/compare",
+      "status": 200,
+      "h1": "Compare AI models",
+      "title": "Compare AI models | Pairvu",
+      "canonical": "https://pairvu.com/compare"
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "count": 64
+    }
+  ],
+  "server": {
+    "port": 3033,
+    "pid": 74732,
+    "session": 43261,
+    "cleanup": "Owner stops session43261 after QA; restores next-env reference if devchanges it"
+  },
+  "reuse": "Unchanged price/mobile/snapshot/PIVOT20parameterboundary proof; no new browser/build/fullsuite/framework/liveAPI calls.",
+  "next": "Independent StageA acceptance exactSHA then controller handsStageB; no futurestage runtime implemented.",
+  "release": "No push/deploy/GSC/automations/customerwrites"
+}

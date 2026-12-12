@@ -1,0 +1,120 @@
+{
+  "unit": "PIVOT-22",
+  "stage": "C",
+  "candidate": "4ff507b5f559beb04a1b215eb44f477860a89c82",
+  "baseline": "cc85a4f006b41496dfe6e9c05092f0efcfc17da1",
+  "source": "operations/evidence/PIVOT-22/source-decisions.json",
+  "files": [
+    "app/compare/[slug]/page.tsx",
+    "app/models/[slug]/page.tsx",
+    "app/sitemap.ts",
+    "components/EfficientModelDetails.tsx",
+    "lib/models/catalog.ts",
+    "lib/models/efficient-models.ts"
+  ],
+  "commands": [
+    {
+      "command": "pnpm typecheck",
+      "result": "PASS final exit0 including deltaRelatedbenchmarksbranch"
+    },
+    {
+      "command": "Eight-path DNT1 SSR",
+      "result": "PASS all200",
+      "original": "/tmp/pivot22c-render.json"
+    },
+    {
+      "command": "Two affected upgrade-pair DNT1 SSR, authorized real coverage-copy repair",
+      "result": "PASS individual AA evidence links, no generic nocoverage claim, sharedharnesslimit retained",
+      "original": "/tmp/pivot22c-delta-render.json"
+    },
+    {
+      "command": "Bounded sitemap assertion",
+      "result": "PASS68unique/28profiles/28comparisons/noquery"
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS"
+    }
+  ],
+  "render": [
+    {
+      "path": "/models/gpt-6-luna",
+      "status": 200,
+      "h1": "GPT-6 Luna: API pricing, specifications and task fit",
+      "title": "GPT-6 Luna: API Pricing, Context and Tool Limits | Pairvu",
+      "canonical": "https://pairvu.com/models/gpt-6-luna"
+    },
+    {
+      "path": "/compare/gpt-6-luna-vs-gpt-6-2-sol",
+      "status": 200,
+      "h1": "GPT-6 Luna vs GPT-6.2 Sol",
+      "title": "GPT-6 Luna vs GPT-6.2 Sol: Price and High-Volume Tasks | Pairvu",
+      "canonical": "https://pairvu.com/compare/gpt-6-luna-vs-gpt-6-2-sol"
+    },
+    {
+      "path": "/models/gpt-6-1-terra",
+      "status": 200,
+      "h1": "GPT-6.1 Terra: API pricing, specifications and task fit",
+      "title": "GPT-6.1 Terra: API Pricing, Context and Tool Limits | Pairvu",
+      "canonical": "https://pairvu.com/models/gpt-6-1-terra"
+    },
+    {
+      "path": "/compare/gpt-6-1-terra-vs-gpt-6-2-sol",
+      "status": 200,
+      "h1": "GPT-6.1 Terra vs GPT-6.2 Sol",
+      "title": "GPT-6.1 Terra vs GPT-6.2 Sol: Visual Tasks and API Cost | Pairvu",
+      "canonical": "https://pairvu.com/compare/gpt-6-1-terra-vs-gpt-6-2-sol"
+    },
+    {
+      "path": "/models",
+      "status": 200,
+      "h1": "AI model directory",
+      "title": "AI Model Directory: Specs, Pricing and Sources | Pairvu",
+      "canonical": "https://pairvu.com/models"
+    },
+    {
+      "path": "/compare",
+      "status": 200,
+      "h1": "Compare AI models",
+      "title": "Compare AI models | Pairvu",
+      "canonical": "https://pairvu.com/compare"
+    },
+    {
+      "path": "/llm-pricing",
+      "status": 200,
+      "h1": "LLM pricing comparison",
+      "title": "LLM API pricing comparison | Pairvu",
+      "canonical": "https://pairvu.com/llm-pricing"
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "count": 68
+    }
+  ],
+  "delta": [
+    {
+      "path": "/compare/gpt-6-3-astra-vs-gpt-6-2-astra",
+      "status": 200,
+      "individualEvidenceLink": true,
+      "noSharedHarness": true
+    },
+    {
+      "path": "/compare/gpt-6-3-astra-vs-gpt-6-2-sol",
+      "status": 200,
+      "individualEvidenceLink": true,
+      "noSharedHarness": true
+    }
+  ],
+  "scope_addendum": "Controller identified inherited StageBnocoveragefallthrough for twoStageAupgradepairs. Added only isUpgradePair Relatedbenchmarks branch to individual63AAsection and explained no commonpairharness. No calculator/AAdata rewrite. OriginalB acceptance remains historical.",
+  "server": {
+    "port": 3033,
+    "pid": 79051,
+    "session": 56279,
+    "cleanup": "Owner stops afterQA; restore next-env if devchanges it"
+  },
+  "reuse": "UnchangedStageA/Bcontent/browser/arithmetic proof; no broader regression, fullsuite, browser, build, inference or production actions.",
+  "next": "Original independent QA exact candidate C plus two narrowly repaired outputs, then cleanup. No current-unit release authorization.",
+  "pre_copy_cleanup_candidate": "b1e6bada357053e8a737b317eb64fe7378e5055f",
+  "final_copy_cleanup": "Removed only internal legacy-product-history clause from Terra fit; controller explicitly requested no further check. Prior typecheck/render evidence source-identical except removed prose."
+}

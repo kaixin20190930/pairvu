@@ -1,0 +1,79 @@
+{
+  "candidate": "cc85a4f006b41496dfe6e9c05092f0efcfc17da1",
+  "operator": "controller /root",
+  "independentAssessment": "pending original QA",
+  "target": "http://localhost:3033/llm-pricing#text-token-calculator",
+  "privacy": "UI optout confirmed on privacy page, applied by subsequent navigation; no model/API calls",
+  "normal": {
+    "input": 10000,
+    "output": 2000,
+    "subtotals": [
+      0.16,
+      0.04
+    ]
+  },
+  "boundary": [
+    {
+      "input": 272000,
+      "output": 0,
+      "subtotals": [
+        2.176,
+        0.544
+      ]
+    },
+    {
+      "input": 272001,
+      "output": 0,
+      "subtotals": [
+        4.352016,
+        1.088004
+      ]
+    }
+  ],
+  "error": "-1 input showed validation and removed prior totals",
+  "mobile": {
+    "calculatorWidth": 350,
+    "client": 390,
+    "inputs": [
+      {
+        "label": "Uncached input (excluding cache writes)",
+        "width": 287.2578125
+      },
+      {
+        "label": "Cache reads",
+        "width": 174.5
+      },
+      {
+        "label": "Cache writes · 30 minutes",
+        "width": 184.9609375
+      },
+      {
+        "label": "Cache writes · 12 hours",
+        "width": 174.5
+      },
+      {
+        "label": "Billed output (including reasoning)",
+        "width": 241.0390625
+      }
+    ],
+    "scroll": 390,
+    "tables": [
+      {
+        "containerWidth": 348,
+        "overflow": "auto",
+        "width": 720
+      },
+      {
+        "containerWidth": 348,
+        "overflow": "auto",
+        "width": 720
+      }
+    ],
+    "totals": [
+      "Text-only subtotal: $0.16",
+      "Text-only subtotal: $0.04"
+    ],
+    "viewport": 390
+  },
+  "cleanup": "temporary viewport reset and owned tab closed below; original developer owns server cleanup"
+}

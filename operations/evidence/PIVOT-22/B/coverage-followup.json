@@ -1,0 +1,13 @@
+{
+  "candidate": "cc85a4f006b41496dfe6e9c05092f0efcfc17da1",
+  "status": "FOLLOWUP_REQUIRED",
+  "origin": "Controller source inspection after original B PASS; original review remains immutable",
+  "observed": "<h2>Related benchmarks</h2>{core?<p><Link href=\"/benchmarks#swe-bench-verified\">{slug===\"claude-vs-gpt\"?\"Historical SWE-bench Verified coverage and configuration\":\"SWE-bench Verified coverage and configuration\"}</Link>{slug===\"claude-vs-gpt\"?\" covers historical Claude Opus 4.5 and GPT-5.2 in the shared agent setting, not the current pair.\":` covers ${slug===\"gpt-vs-gemini\"?\"GPT-5.2\":\"Claude Opus 4.5\"}; no matching Gemini 3.1 Pro Preview entry was found in the checked Verified snapshot. This does not mean Google has published no results.`}</p>:slug===\"fable-5-2-vs-gpt-6-3-astra\"?<p><a href=\"#published-evidence\">OpenAI-published exact-model results and configuration limits</a> \u00b7 <Link href=\"/benchmarks/cursorbench\">Separate historical CursorBench snapshot</Link></p>:bench.length?<div className=\"pill-links\">{bench.map(x=><Link key={x} href={`/benchmarks/${x}`}>{x}</Link>)}</div>:<p className=\"note\">No current Pairvu benchmark table covers either exact model version.</p>}",
+  "affected": [
+    "/compare/gpt-6-3-astra-vs-gpt-6-2-astra",
+    "/compare/gpt-6-3-astra-vs-gpt-6-2-sol"
+  ],
+  "issue": "Generic no-table coverage copy contradicts new Astra63 AA original result table. No matched-pair score should be invented.",
+  "repair": "One isUpgradePair branch linking existing63 independent-benchmarks, explaining single-model result is not shared-harness comparison. Fold final C candidate; preserve unaffected Fable/historical branches.",
+  "boundedAcceptance": "Two additional upgrade SSR delta only, exact candidate branch review; no calculator/math/browser/fullsuite rerun."
+}

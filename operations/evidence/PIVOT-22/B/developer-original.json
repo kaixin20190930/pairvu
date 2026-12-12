@@ -1,0 +1,75 @@
+{
+  "unit": "PIVOT-22",
+  "stage": "B",
+  "candidate": "cc85a4f006b41496dfe6e9c05092f0efcfc17da1",
+  "baseline": "fc8787df2c8885215499498f002f6527ad695608",
+  "files": [
+    "app/benchmarks/page.tsx",
+    "app/leaderboard/page.tsx",
+    "app/llm-pricing/page.tsx",
+    "app/models/[slug]/page.tsx",
+    "app/sitemap.ts",
+    "components/AstraIndependentEvidence.tsx",
+    "components/TextTokenCalculator.tsx",
+    "lib/models/december-astra.ts",
+    "lib/models/text-billing.ts"
+  ],
+  "source": "operations/evidence/PIVOT-22/source-decisions.json",
+  "commands": [
+    {
+      "command": "pnpm typecheck",
+      "result": "PASS exit0"
+    },
+    {
+      "command": "pnpm exec tsx /tmp/pivot22b-billing.ts",
+      "result": "PASS normal/boundary/summedcachetier/mixedlinemath/long/Fast/Batch/zero/tiny/invalid/input-outputcaps",
+      "diagnostic": "First mixedfloat assertion strictEqual failed5.116039999999999vs5.11604; assertion corrected1e-12 tolerance, no productformula change."
+    },
+    {
+      "command": "Five-route read-only DNT1 SSR",
+      "result": "PASS all200",
+      "original": "/tmp/pivot22b-render.json"
+    },
+    {
+      "command": "Rendered content/inventory assertions",
+      "result": "PASS AAsection/calculator initial0.16&0.04/64 unique canonicalURLs/noquery",
+      "diagnostic": "Initial literal price search encountered React HTMLcomments between$andnumber; normalized comments before checking, no runtimechange."
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS"
+    }
+  ],
+  "render": [
+    {
+      "path": "/models/gpt-6-3-astra",
+      "status": 200
+    },
+    {
+      "path": "/benchmarks",
+      "status": 200
+    },
+    {
+      "path": "/leaderboard",
+      "status": 200
+    },
+    {
+      "path": "/llm-pricing",
+      "status": 200
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "count": 64
+    }
+  ],
+  "server": {
+    "port": 3033,
+    "pid": 76253,
+    "session": 72882,
+    "cleanup": "Owner stops session after QA/browser LAST and restores next-env if generated"
+  },
+  "browser": "NOT PERFORMED by developer; independent QA/controller narrow normal/boundary/error/mobile flow required",
+  "limits": "No StageC runtime/browser/fullsuite/build/dependency/inference/push/deploy/GSC/customerwrites. StageAserver43261 stopped beforeStageB.",
+  "next": "Independent exactSHA content/arithmetic review then controller/browser flow; QA independently assesses original evidence."
+}
