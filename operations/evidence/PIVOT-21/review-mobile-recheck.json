@@ -1,0 +1,34 @@
+{
+  "unit": "PIVOT-21",
+  "role": "independent reviewer",
+  "candidate": "4c08c06902908717bd3d4a5fa065505db85d9cef",
+  "headReportedByController": "69f8551 docs-only; runtime sourceidentical",
+  "preserved": [
+    "operations/evidence/PIVOT-21/review-original.json",
+    "operations/evidence/PIVOT-21/review-supplement-mobile.json"
+  ],
+  "scope": "Only missinggroup7 mobile390px check; no rerun of sevenpassinggroups",
+  "status": "PARTIAL/BLOCKED",
+  "actualAttempt": {
+    "clientPath": "/Users/liukai/.codex/plugins/cache/openai-bundled/browser/26.1209.22210/scripts/browser-client.mjs",
+    "action": "One legitimate setup attempt via mcp__node_repl__js using current installed absolute path and unique bindings",
+    "result": "Immediate isError before browser connection/documentation/navigation",
+    "originalError": "Cannot find module '/Users/liukai/.codex/plugins/cache/openai-bundled/browser/26.1204.51411/scripts/browser-service.mjs' imported from /private/var/folders/kq/603dhp110dl8931c2gp1j1dc0000gn/T/.tmpadQE4o/trusted-worker.js",
+    "diagnosis": "Even newclient setup returns error referencing oldservice from persistenttrustedworker; browser agent unavailable, troubleshooting accessor cannot initialize. No undocumented reset, modulepatch or identicalretry performed."
+  },
+  "requiredMobileEvidence": {
+    "viewport": "NOT OBSERVED",
+    "bodyWidth": "NOT OBSERVED",
+    "tableWidthAndScrollContainment": "NOT OBSERVED",
+    "screenshot": "NOT CAPTURED",
+    "verdict": "Unperformed; do not markPASS"
+  },
+  "privacy": "No browser requests, JS/contentinteraction or API/events actions performed; privacy optout not reached",
+  "cleanup": {
+    "newTabs": "None created by this attempt",
+    "server": "Root owns localhost3031session75552; root tostop; reviewer did not touch",
+    "previousBrowserAssets": "Prior unverified cleanup retained"
+  },
+  "unchangedEvidence": "Original groups1-6,8 PASS retained; overall remainsPARTIAL/BLOCKED",
+  "nextAction": "Resolve stale browser runtime worker through a documented recovery mechanism, then only missing mobilecheck. No implementation/publishing/production acceptance claimed."
+}

@@ -1,0 +1,38 @@
+{
+  "unit": "PIVOT-21",
+  "role": "independent reviewer",
+  "candidate": "4c08c06902908717bd3d4a5fa065505db85d9cef",
+  "status": "PARTIAL/BLOCKED",
+  "scope": "Only missinggroup7 mobilecheck via preexisting nativeChrome fallback",
+  "skill": "/Users/liukai/.codex/.tmp/bundled-marketplaces/openai-bundled/plugins/computer-use/skills/computer-use/SKILL.md",
+  "attempt": {
+    "code": "var sky = (await import('@oai/sky')).sky; var state = await sky.get_app_state({app:'com.google.Chrome'}); nodeRepl.write(state.text);",
+    "requestedTimeoutMs": 15000,
+    "outerYieldMs": 1000,
+    "observedOutcome": "No firststate returned; toolpending, then abortedbyuser after327.0s",
+    "partialExecution": "Import or read-only get_app_state may have executed; no state/screenshot/tab handle returned",
+    "stoppingRule": "Five-minute diagnostic checkpoint reached; stop allUIcalls/tests/fallbacks"
+  },
+  "group7": {
+    "mobileViewport": "NOT OBSERVED",
+    "bodyTableWidths": "NOT OBSERVED",
+    "tableHorizontalContainment": "NOT OBSERVED",
+    "screenshot": "NOT CAPTURED",
+    "verdict": "Unperformed; remainsPARTIAL/BLOCKED"
+  },
+  "cleanup": {
+    "newTabs": "No newtab creation/navigation/action requested in attempt",
+    "nativeApp": "get_app_state may have activated/launched Chrome; stateunverified",
+    "server": "Root owns localhost3031session75552, root tostop",
+    "priorBrowserCleanup": "Earlier unresolved statuspreserved; no furtherUIcalls"
+  },
+  "privacy": "No contentnavigation, event/APIwrite, optoutinteraction or liveinference requested",
+  "preserved": [
+    "review-original.json",
+    "review-supplement-mobile.json",
+    "review-mobile-recheck.json",
+    "review-mobile-reset-result.json"
+  ],
+  "overall": "Original groups1-6,8PASS retained; no overall8/8 QA_PASS, RELEASE_READY, production or enablementclaim",
+  "nextAction": "Root stopserver and archive truthfulPARTIAL evidence. Futuremobileacceptance depends on functionaldesktopcontrol; no automaticfurtherattempt."
+}

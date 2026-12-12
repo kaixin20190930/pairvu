@@ -1,0 +1,33 @@
+{
+  "unit": "PIVOT-21",
+  "role": "independent reviewer",
+  "candidate": "4c08c06902908717bd3d4a5fa065505db85d9cef",
+  "status": "PARTIAL/BLOCKED",
+  "scope": "Only missinggroup7; no sevenPASSgroups rerun",
+  "preserves": "operations/evidence/PIVOT-21/review-mobile-recheck.json",
+  "documentedRecovery": {
+    "action": "mcp__node_repl__js_reset({})",
+    "result": "js kernel reset; isErrorfalse"
+  },
+  "singlePostResetAttempt": {
+    "client": "/Users/liukai/.codex/plugins/cache/openai-bundled/browser/26.1209.22210/scripts/browser-client.mjs",
+    "action": "import,setupBrowserRuntime,intended getForUrl localhost3031/privacy and full documentation",
+    "result": "Immediate isError before browser connection",
+    "error": "Cannot find module '/Users/liukai/.codex/plugins/cache/openai-bundled/browser/26.1204.51411/scripts/browser-service.mjs' imported from /private/var/folders/kq/603dhp110dl8931c2gp1j1dc0000gn/T/.tmpadQE4o/trusted-worker.js"
+  },
+  "mobileCheck": {
+    "viewport": "Unobserved",
+    "tableBodyWidths": "Unobserved",
+    "screenshot": "None",
+    "status": "NOT PERFORMED; group7remainsBLOCKED"
+  },
+  "cleanup": {
+    "newTabsOrBrowserRequests": "None",
+    "server": "Root owns3031session75552; canstop",
+    "historicalTabs": "Prior cleanupuncertainty retained"
+  },
+  "privacy": "No browser/events/APIactions; optout navigation not reached",
+  "stop": "No further retries, hostpatches, installs or alternativeautomation",
+  "overall": "Original groups1-6,8PASS retained; no overall8/8 acceptance or publishingclaim",
+  "nextAction": "External Browser runtime/plugin repair required; no automaticfurtherdiagnosis."
+}
