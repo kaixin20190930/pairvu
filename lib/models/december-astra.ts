@@ -1,3 +1,4 @@
+import {upgradeSources} from "./astra-upgrades";
 import type { ModelRecord, Source } from './catalog';
 
 export const decemberChecked = '2026-12-12';
@@ -10,10 +11,10 @@ export const decemberSources = {
 };
 export const astra63Model: ModelRecord = {
   slug: 'gpt-6-3-astra', name: 'GPT-6.3 Astra', provider: 'OpenAI', modelId: 'gpt-6.3-astra',
-  releaseDate: 'Not verified from the checked official source', openWeights: false, contextTokens: 1050000,
+  releaseDate: '2026-12-11 (API availability)', openWeights: false, contextTokens: 1050000,
   availabilityStatus: 'Listed in OpenAI API documentation; verify account access',
   summary: 'GPT-6.3 Astra supports text, image and audio input and text output. Standard API rates are $8 input / $40 output per million at up to 272K input tokens; longer requests have a different full-request tariff.',
-  sources: [decemberSources.astra, decemberSources.launch],
+  sources: [decemberSources.astra, decemberSources.launch, upgradeSources.changelog, upgradeSources.migration],
   pricing: [{ provider: 'OpenAI', region: 'OpenAI API', currency: 'USD', mode: 'Standard API, input ≤272,000 tokens', accessedAt: decemberChecked, inputPerMillion: 8, outputPerMillion: 40, note: 'Cached input $0.40/M; 30-minute writes $10/M; 12-hour writes $20/M. Above 272,000 input tokens, the entire request costs $16/M input, $0.80/M cached input, $60/M output; writes $20/$40 per million for 30 minutes/12 hours.', source: decemberSources.astra }],
   modality: 'Text, image and audio input; text output', licenseAndWeights: 'Closed weights',
   accessAndDeployment: 'OpenAI API: Chat Completions, Responses and Batch',

@@ -1,0 +1,12 @@
+import type {Source} from './catalog';
+const source=(label:string,url:string):Source=>({label,url,accessed:'2026-12-12'});
+export const upgradeSources={changelog:source('OpenAI API changelog','https://developers.openai.com/api/docs/changelog'),migration:source('OpenAI latest-model migration guide','https://developers.openai.com/api/docs/guides/latest-model?site_locale=en'),astra:source('GPT-6.3 Astra official API model','https://developers.openai.com/api/docs/models/gpt-6.3-astra'),prior:source('GPT-6.2 Astra official API model','https://developers.openai.com/api/docs/models/gpt-6.2-astra'),sol:source('GPT-6.2 Sol official API model','https://developers.openai.com/api/docs/models/gpt-6.2-sol')};
+export const upgradeComparisons=[
+ {slug:'gpt-6-3-astra-vs-gpt-6-2-astra',a:'gpt-6-3-astra',b:'gpt-6-2-astra',verdict:'Evaluate GPT-6.3 Astra when audio input, video_read or persistent reasoning addresses a specific workflow need. GPT-6.2 Astra has the same documented token rates, context limits and knowledge cutoff; those facts alone do not justify a migration or establish a quality improvement.'},
+ {slug:'gpt-6-3-astra-vs-gpt-6-2-sol',a:'gpt-6-3-astra',b:'gpt-6-2-sol',verdict:'Start with GPT-6.2 Sol when its lower token rates and text/image support meet your requirements. Evaluate GPT-6.3 Astra for audio input, video_read or persistent reasoning. At identical Standard token quantities Astra costs four times Sol in each listed text category; success rate, reasoning use and correction effort determine actual task cost.'},
+] as const;
+export const upgradeSeo={
+ 'gpt-6-3-astra-vs-gpt-6-2-astra':{title:'GPT-6.3 Astra vs GPT-6.2 Astra: Should You Upgrade?',h1:'GPT-6.3 Astra vs GPT-6.2 Astra',description:'Compare GPT-6.3 Astra and GPT-6.2 Astra API prices, audio input, persistent reasoning and migration settings. See what changes before upgrading.',subtitle:'Same documented text-token rates and limits, different capabilities and migration requirements.'},
+ 'gpt-6-3-astra-vs-gpt-6-2-sol':{title:'GPT-6.3 Astra vs GPT-6.2 Sol: Cost and Task Fit',h1:'GPT-6.3 Astra vs GPT-6.2 Sol',description:'Compare GPT-6.3 Astra with GPT-6.2 Sol on conditional API pricing, supported inputs and task fit. Weigh capability needs against identical-usage token costs.',subtitle:'A capability and same-usage price comparison, not a controlled quality ranking.'},
+};
+export const isUpgradePair=(slug:string)=>upgradeComparisons.some(c=>c.slug===slug);
