@@ -1,0 +1,84 @@
+{
+  "unit": "PIVOT-21",
+  "stage": "release1 independentproduction",
+  "status": "PASS",
+  "releaseSHA": "2ad547bfdc30c96fe4ec72088a3eea27b356a385",
+  "platformVersion": "584da211-9ef1-4945-9f5c-ecff887a79b1",
+  "windowUTC": [
+    "2026-12-12T12:08:39.807899+00:00",
+    "2026-12-12T12:08:52.939666+00:00"
+  ],
+  "rawOriginal": "/tmp/pivot21-release/stage1/batch-original.json",
+  "rawPaths": [
+    {
+      "path": "/api/health",
+      "body": "/tmp/pivot21-release/stage1/0-body.txt",
+      "headers": "/tmp/pivot21-release/stage1/0-headers.txt"
+    },
+    {
+      "path": "/models/gpt-6-3-astra",
+      "body": "/tmp/pivot21-release/stage1/1-body.txt",
+      "headers": "/tmp/pivot21-release/stage1/1-headers.txt"
+    },
+    {
+      "path": "/models/fable-5-2",
+      "body": "/tmp/pivot21-release/stage1/2-body.txt",
+      "headers": "/tmp/pivot21-release/stage1/2-headers.txt"
+    },
+    {
+      "path": "/compare/fable-5-2-vs-gpt-6-3-astra",
+      "body": "/tmp/pivot21-release/stage1/3-body.txt",
+      "headers": "/tmp/pivot21-release/stage1/3-headers.txt"
+    },
+    {
+      "path": "/models",
+      "body": "/tmp/pivot21-release/stage1/4-body.txt",
+      "headers": "/tmp/pivot21-release/stage1/4-headers.txt"
+    },
+    {
+      "path": "/compare",
+      "body": "/tmp/pivot21-release/stage1/5-body.txt",
+      "headers": "/tmp/pivot21-release/stage1/5-headers.txt"
+    },
+    {
+      "path": "/llm-pricing",
+      "body": "/tmp/pivot21-release/stage1/6-body.txt",
+      "headers": "/tmp/pivot21-release/stage1/6-headers.txt"
+    },
+    {
+      "path": "/leaderboard",
+      "body": "/tmp/pivot21-release/stage1/7-body.txt",
+      "headers": "/tmp/pivot21-release/stage1/7-headers.txt"
+    },
+    {
+      "path": "/sitemap.xml",
+      "body": "/tmp/pivot21-release/stage1/8-body.txt",
+      "headers": "/tmp/pivot21-release/stage1/8-headers.txt"
+    }
+  ],
+  "checks": [
+    "9GETall200, DNT1/MozillaUA, exactSHAandplatformUUID",
+    "7HTMLroutesuniqueH1/selfcanonicals/indexfollow",
+    "FableexactTDK,boundedmaxinputunknown/defaultcontext/mediaunits/cutoffs/retirement/generationpricesource/perrowlinks/singlecomparisonlink/historical60%",
+    "Astra/newcomparisonlimits,longcontextprice,2publishedbenchmarkunits/provenance,dateandreciprocals",
+    "Directory26andFableCurrent,newmodelinpricingmatrixandcomparisonindex",
+    "Sitemap62unique26profiles24comparisonsnoqueries"
+  ],
+  "astra63Gate": {
+    "url": "https://pairvu.com/models/gpt-6-3-astra",
+    "status": 200,
+    "windowUTC": [
+      "2026-12-12T12:08:41.290205+00:00",
+      "2026-12-12T12:08:42.745555+00:00"
+    ],
+    "canonical": [
+      "https://pairvu.com/models/gpt-6-3-astra"
+    ],
+    "releaseSHA": "2ad547bfdc30c96fe4ec72088a3eea27b356a385",
+    "platformVersion": "584da211-9ef1-4945-9f5c-ecff887a79b1",
+    "allowsPreparedInboundEnablement": true
+  },
+  "deploymentCommandLimitation": "Controlleroriginaldeployretryexit1afterupload/deployedtriggerswithfetchfailedtriggerwarning. ActualpublicdomainservesacceptedSHA/version. ThisPASScoversboundedpublicHTTPbehavior only; commandnotreclassifiedPASS/alltriggerhealthnotasserted.",
+  "noActions": "No productionbrowser/events/model/GSC/customerwrites. NineGETlimitrespected.",
+  "nextAction": "Originaldeveloper mayflagfalse\u2192true only; reviewerexactnewSHAandbounded7localroutes beforesecondGitHub-firstrelease."
+}

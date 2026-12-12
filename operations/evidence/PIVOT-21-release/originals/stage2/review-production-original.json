@@ -1,0 +1,74 @@
+{
+  "unit": "PIVOT-21",
+  "role": "independent reviewer",
+  "stage": "release2 independentproduction",
+  "status": "PASS",
+  "releaseSHA": "ed5ca42705d2571ce7eb4212da869329d68f4d69",
+  "platformVersion": "8f00174b-c920-4f71-84a2-53ebf5a6e705",
+  "windowUTC": [
+    "2026-12-12T12:20:21.982680+00:00",
+    "2026-12-12T12:20:36.817389+00:00"
+  ],
+  "rawOriginal": "/tmp/pivot21-release/stage2/batch-original.json",
+  "rawPaths": [
+    {
+      "path": "/api/health",
+      "body": "/tmp/pivot21-release/stage2/0-body.txt",
+      "headers": "/tmp/pivot21-release/stage2/0-headers.txt"
+    },
+    {
+      "path": "/models/gpt-6-astra",
+      "body": "/tmp/pivot21-release/stage2/1-body.txt",
+      "headers": "/tmp/pivot21-release/stage2/1-headers.txt"
+    },
+    {
+      "path": "/models/gpt-6-2-astra",
+      "body": "/tmp/pivot21-release/stage2/2-body.txt",
+      "headers": "/tmp/pivot21-release/stage2/2-headers.txt"
+    },
+    {
+      "path": "/models/gpt-6-3-astra",
+      "body": "/tmp/pivot21-release/stage2/3-body.txt",
+      "headers": "/tmp/pivot21-release/stage2/3-headers.txt"
+    },
+    {
+      "path": "/compare/gpt-6-2-astra-vs-gpt-6-astra",
+      "body": "/tmp/pivot21-release/stage2/4-body.txt",
+      "headers": "/tmp/pivot21-release/stage2/4-headers.txt"
+    },
+    {
+      "path": "/compare/gpt-6-2-astra-vs-gpt-6-2-sol",
+      "body": "/tmp/pivot21-release/stage2/5-body.txt",
+      "headers": "/tmp/pivot21-release/stage2/5-headers.txt"
+    },
+    {
+      "path": "/compare/gpt-6-2-astra-vs-gpt-5-2",
+      "body": "/tmp/pivot21-release/stage2/6-body.txt",
+      "headers": "/tmp/pivot21-release/stage2/6-headers.txt"
+    },
+    {
+      "path": "/compare/gpt-6-2-astra-vs-gemini-4-carbon",
+      "body": "/tmp/pivot21-release/stage2/7-body.txt",
+      "headers": "/tmp/pivot21-release/stage2/7-headers.txt"
+    },
+    {
+      "path": "/sitemap.xml",
+      "body": "/tmp/pivot21-release/stage2/8-body.txt",
+      "headers": "/tmp/pivot21-release/stage2/8-headers.txt"
+    }
+  ],
+  "checks": [
+    "9GETall200,DNT1/MozillaUA,exactSHA/platformUUID",
+    "ThreeAstraprofiles eachtwoVersionHistorysiblings,noself,fullversionnamesandcorrectrelativeanchors",
+    "Fourcomparisonnotices eachoneactual6.3profilelink;H1andfirsttablenamedmodelsunchangedfromacceptedlocalcandidate",
+    "HTMLselfcanonicals/indexfollow",
+    "Sitemap62unique26profiles24comparisons/noquery"
+  ],
+  "featureEnablement": "Actualproductionoldprofile6.3inboundsandfournoticesENABLED afterstage1model200gate; no otherfeatureclaim",
+  "evidenceReuse": "ContentA-F/mobileandunchangedfacts previouslyaccepted; no broadercontent/businessflowretaking",
+  "deploymentCommand": "Controllerreportedlatestdeployexit0/currentUUIDandtriggerreports; reviewerpublicHTTPproofdoesnotclaimqueues/consumers/schedulebusinessflowexecution",
+  "cleanup": "Ownerdeveloperreported3032serverstoppedandgeneratednextenvrestored beforepublish; reviewercreatednoserver/browser/customerassets.Only/tmprawfilescreated.",
+  "diagnosticNote": "FirstlocalcomparisonparserreadunaugmentedbatchmissingnamedModels; correctedtoexistingstage2-review-local-original results, no newGET orproductfailure.",
+  "limits": "No GSC/indexing/automations/events/modelcalls/browser/customerwrites. No thirddeploymentneededforarchivaldocs.",
+  "nextAction": "Controllerarchiveoriginalreleaseproofandpushdocumentationonly,closeunitwithbothdeployedcommits/versions; no furtherQAchecksrequired."
+}

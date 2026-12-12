@@ -1,0 +1,140 @@
+{
+  "unit": "PIVOT-21",
+  "stage": "release2 independentlocalacceptance",
+  "candidate": "ed5ca42705d2571ce7eb4212da869329d68f4d69",
+  "baselineRelease": "2ad547bfdc30c96fe4ec72088a3eea27b356a385",
+  "status": "PASS",
+  "exactDiff": "Only lib/models/astra-versions.ts astra63InboundEnabledfalse\u2192true; no other committedfilechange",
+  "gate": "Stage1independentproduction200 original /tmp/pivot21-release/stage1/review-production-original.json; occursbeforeflagchange",
+  "checks": {
+    "SSR": "Exactly7read-onlyDNTlocalGETall200",
+    "versionHistory": "3models each2siblings,no selflink,fullversionnames;6.0Newer,6.2Latest63/Earlier6,6.3Previous62/Earlier6",
+    "notices": "4comparisons eachone6.3profilelinknotice; H1andfirsttable exactnamedmodelsunchanged",
+    "sitemap": "No catalog/sitemap/data change;62inventoryPASS reused",
+    "contentMobileTypecheck": "Unaffected earlierPASSreused; no fullsuite/build/browser/newtypecheck"
+  },
+  "rawOriginal": "/tmp/pivot21-release/stage2-local/batch-original.json",
+  "results": [
+    {
+      "path": "/models/gpt-6-astra",
+      "status": 200,
+      "h1": [
+        "GPT-6 Astra: what changed and what GPT-6.2 replaced"
+      ],
+      "bodyFile": "/tmp/pivot21-release/stage2-local/0-body.html",
+      "siblings": [
+        {
+          "href": "/models/gpt-6-2-astra",
+          "text": "GPT-6.2 Astra  \u00b7  Newer Astra versions"
+        },
+        {
+          "href": "/models/gpt-6-3-astra",
+          "text": "GPT-6.3 Astra  \u00b7  Newer Astra versions"
+        }
+      ]
+    },
+    {
+      "path": "/models/gpt-6-2-astra",
+      "status": 200,
+      "h1": [
+        "GPT-6.2 Astra: specs, pricing and the 272K billing threshold"
+      ],
+      "bodyFile": "/tmp/pivot21-release/stage2-local/1-body.html",
+      "siblings": [
+        {
+          "href": "/models/gpt-6-astra",
+          "text": "GPT-6 Astra  \u00b7  Earlier Astra"
+        },
+        {
+          "href": "/models/gpt-6-3-astra",
+          "text": "GPT-6.3 Astra  \u00b7  Latest Astra"
+        }
+      ]
+    },
+    {
+      "path": "/models/gpt-6-3-astra",
+      "status": 200,
+      "h1": [
+        "GPT-6.3 Astra: API pricing, specifications and benchmarks"
+      ],
+      "bodyFile": "/tmp/pivot21-release/stage2-local/2-body.html",
+      "siblings": [
+        {
+          "href": "/models/gpt-6-astra",
+          "text": "GPT-6 Astra  \u00b7  Earlier Astra"
+        },
+        {
+          "href": "/models/gpt-6-2-astra",
+          "text": "GPT-6.2 Astra  \u00b7  Previous version"
+        }
+      ]
+    },
+    {
+      "path": "/compare/gpt-6-2-astra-vs-gpt-6-astra",
+      "status": 200,
+      "h1": [
+        "GPT-6.2 Astra vs GPT-6 Astra"
+      ],
+      "bodyFile": "/tmp/pivot21-release/stage2-local/3-body.html",
+      "noticeCount": 1,
+      "noticeLinks": [
+        "/models/gpt-6-3-astra"
+      ],
+      "namedModels": [
+        "/models/gpt-6-2-astra",
+        "/models/gpt-6-astra"
+      ]
+    },
+    {
+      "path": "/compare/gpt-6-2-astra-vs-gpt-6-2-sol",
+      "status": 200,
+      "h1": [
+        "GPT-6.2 Astra vs Sol: cost, context and when to switch"
+      ],
+      "bodyFile": "/tmp/pivot21-release/stage2-local/4-body.html",
+      "noticeCount": 1,
+      "noticeLinks": [
+        "/models/gpt-6-3-astra"
+      ],
+      "namedModels": [
+        "/models/gpt-6-2-astra",
+        "/models/gpt-6-2-sol"
+      ]
+    },
+    {
+      "path": "/compare/gpt-6-2-astra-vs-gpt-5-2",
+      "status": 200,
+      "h1": [
+        "GPT-6.2 Astra vs GPT-5.2"
+      ],
+      "bodyFile": "/tmp/pivot21-release/stage2-local/5-body.html",
+      "noticeCount": 1,
+      "noticeLinks": [
+        "/models/gpt-6-3-astra"
+      ],
+      "namedModels": [
+        "/models/gpt-6-2-astra",
+        "/models/gpt-5-2"
+      ]
+    },
+    {
+      "path": "/compare/gpt-6-2-astra-vs-gemini-4-carbon",
+      "status": 200,
+      "h1": [
+        "GPT-6.2 Astra vs Gemini 4 Carbon"
+      ],
+      "bodyFile": "/tmp/pivot21-release/stage2-local/6-body.html",
+      "noticeCount": 1,
+      "noticeLinks": [
+        "/models/gpt-6-3-astra"
+      ],
+      "namedModels": [
+        "/models/gpt-6-2-astra",
+        "/models/gemini-4-carbon"
+      ]
+    }
+  ],
+  "releaseWorktree": "NOTYETCLEAN: generatednext-env.d.tsdirtyfromdeveloperdevserver, notpartofcandidate; ownermuststopserverandrestorebeforeGitHub-firstreleasegates",
+  "cleanup": "Ownerdeveloper3032session32704 muststop; reviewercreatednoserver/browser/customerassets",
+  "nextAction": "Ownercleanup+rootclean/freshremoteexactSHAverification thenpublishsamecandidate. Reviewerwaitsactualstage2deploymentSHA/platformUUID before9productionGETs."
+}

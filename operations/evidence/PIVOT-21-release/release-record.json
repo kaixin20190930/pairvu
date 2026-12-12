@@ -1,0 +1,108 @@
+{
+  "unit": "PIVOT-21",
+  "authorization": "Current user explicitly requested 推送 发布, following concrete two-step proposal; both steps authorized",
+  "implementation": "COMPLETE",
+  "independentLocalAcceptance": "PASS; existing reviewed8b23ddf and exactflag-onlyed5ca42",
+  "production": "INDEPENDENTLY_VERIFIED",
+  "featureEnablement": {
+    "astra63InboundEnabled": true,
+    "latestVersionOnly": "Published; explicit Astra family grouping; directory26/24/26 locally tested",
+    "canonicalUrls": 62,
+    "modelProfiles": 26,
+    "comparisonPagesIncludingThreeWay": 24
+  },
+  "stages": [
+    {
+      "name": "Content first",
+      "releaseSHA": "2ad547bfdc30c96fe4ec72088a3eea27b356a385",
+      "platformVersion": "584da211-9ef1-4945-9f5c-ecff887a79b1",
+      "review": "originals/stage1/review-production-original.json",
+      "windowUTC": [
+        "2026-12-12T12:08:39.807899+00:00",
+        "2026-12-12T12:08:52.939666+00:00"
+      ],
+      "astra200Gate": {
+        "url": "https://pairvu.com/models/gpt-6-3-astra",
+        "status": 200,
+        "windowUTC": [
+          "2026-12-12T12:08:41.290205+00:00",
+          "2026-12-12T12:08:42.745555+00:00"
+        ],
+        "canonical": [
+          "https://pairvu.com/models/gpt-6-3-astra"
+        ],
+        "releaseSHA": "2ad547bfdc30c96fe4ec72088a3eea27b356a385",
+        "platformVersion": "584da211-9ef1-4945-9f5c-ecff887a79b1",
+        "allowsPreparedInboundEnablement": true
+      },
+      "events": [
+        {
+          "event": "release-prepared",
+          "candidateSha": "2ad547bfdc30c96fe4ec72088a3eea27b356a385",
+          "remote": "origin",
+          "branch": "main",
+          "remoteSha": "2ad547bfdc30c96fe4ec72088a3eea27b356a385",
+          "checkedAt": "2026-12-12T12:06:12.736Z",
+          "action": "deploy",
+          "artifactSha256": "d7f188d571f8c97799c6edb9dc16c932b70778b1c2b1003d45b2de083cef5811",
+          "initialCheckedAt": "2026-12-12T12:05:18.009Z"
+        }
+      ],
+      "commandExit": 1,
+      "commandLimitation": "Default OAuth pages-only attempt failed before upload. Correct existing project token uploaded worker and public customdomain served targetSHA; first correctedcommand reported partial trigger fetchfailed. Independent9GETPASS did not relabel CLI exit. Latest second release CLI succeeded."
+    },
+    {
+      "name": "Prepared inbound gate enabled after first production200",
+      "releaseSHA": "ed5ca42705d2571ce7eb4212da869329d68f4d69",
+      "platformVersion": "8f00174b-c920-4f71-84a2-53ebf5a6e705",
+      "review": "originals/stage2/review-production-original.json",
+      "windowUTC": [
+        "2026-12-12T12:20:21.982680+00:00",
+        "2026-12-12T12:20:36.817389+00:00"
+      ],
+      "events": [
+        {
+          "event": "release-prepared",
+          "candidateSha": "ed5ca42705d2571ce7eb4212da869329d68f4d69",
+          "remote": "origin",
+          "branch": "main",
+          "remoteSha": "ed5ca42705d2571ce7eb4212da869329d68f4d69",
+          "checkedAt": "2026-12-12T12:19:14.671Z",
+          "action": "deploy",
+          "artifactSha256": "0f817634f9bbf31747acca23ca6d72c5db013e3a563f02f3929cfd6527f0f2ac",
+          "initialCheckedAt": "2026-12-12T12:18:18.754Z"
+        },
+        {
+          "event": "release-command-completed",
+          "candidateSha": "ed5ca42705d2571ce7eb4212da869329d68f4d69",
+          "remote": "origin",
+          "branch": "main",
+          "remoteSha": "ed5ca42705d2571ce7eb4212da869329d68f4d69",
+          "checkedAt": "2026-12-12T12:19:14.671Z",
+          "action": "deploy",
+          "artifactSha256": "0f817634f9bbf31747acca23ca6d72c5db013e3a563f02f3929cfd6527f0f2ac",
+          "initialCheckedAt": "2026-12-12T12:18:18.754Z",
+          "platformVersion": "unknown",
+          "smoke": "required"
+        }
+      ],
+      "commandExit": 0,
+      "result": "PASS exactSHA/platform9GET; threeprofiles each2siblings/noself and4notices while originalpairs retained"
+    }
+  ],
+  "firstPublicationBatch": {
+    "date": "2026-12-12",
+    "urls": [
+      "/models/gpt-6-3-astra",
+      "/compare/fable-5-2-vs-gpt-6-3-astra"
+    ],
+    "note": "Production confirmation windows are observations, not exact traffic switch or Google discovery/crawl/index dates"
+  },
+  "remote": "origin/main; each deployment script freshly fetched unique remote refs before and after build and required exactpushedSHA/fullcleantree",
+  "migration": "Not required: no migrations diff since prior production0f2bafc; no database changes in this content/flag release",
+  "credentialHandling": "Used existing project exact CLOUDFLARE_API_TOKEN in process memory only; never output or changed permissions/keys. Archive scan confirms token absent. No host browser module patches.",
+  "cleanup": "Owned3031/3032servers stopped; no listeners; browser temporarytabclosed/viewportreset; generated next-env matchesHEAD",
+  "scope": "No new functionality beyond authorized supplement and preparedflag. No GSC/automation/indexrequests or live inference/businessflow/queue tests. FinalCLI reported domain/schedule/queue triggers; not claimed queue businessflowverified.",
+  "formalControl": "Legacy JRN-04-FIX state preserved, no invented formal transitions",
+  "nextAction": "Push documentation/evidence only without thirdproductiondeployment. Existing read-only observation tasks continue automatically on unchanged schedules, dependent on Google updates/session; this publication does not prove indexing or authorize broader development."
+}

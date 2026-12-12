@@ -1,0 +1,17 @@
+{
+  "gate_url": "https://pairvu.com/models/gpt-6-3-astra",
+  "http_status": 200,
+  "observed_from": "2026-12-12T12:08:41.290205Z",
+  "observed_to": "2026-12-12T12:08:42.745555Z",
+  "deployed_sha": "2ad547bfdc30c96fe4ec72088a3eea27b356a385",
+  "platform_version": "584da211-9ef1-4945-9f5c-ecff887a79b1",
+  "independent_original": "/tmp/pivot21-release/stage1/review-production-original.json",
+  "change": "Only astra63InboundEnabled false to true",
+  "tests": "No repeated tests/typecheck; original QA checks seven affected routes, final pushed release build validates",
+  "candidate": "ed5ca42705d2571ce7eb4212da869329d68f4d69",
+  "server": {
+    "port": 3032,
+    "session": 32704,
+    "cleanup": "Owner stops session after QA, restores generated next-env reference if changed"
+  }
+}

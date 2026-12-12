@@ -1,0 +1,220 @@
+[
+  {
+    "path": "/api/health",
+    "status": "200",
+    "curlExit": 0,
+    "startedUTC": "2026-12-12T12:20:21.982680+00:00",
+    "finishedUTC": "2026-12-12T12:20:23.179290+00:00",
+    "bodyFile": "/tmp/pivot21-release/stage2/0-body.txt",
+    "headersFile": "/tmp/pivot21-release/stage2/0-headers.txt",
+    "health": {
+      "ok": true,
+      "service": "pairvu",
+      "release": "public-beta",
+      "buildSha": "ed5ca42705d2571ce7eb4212da869329d68f4d69",
+      "platformVersion": "8f00174b-c920-4f71-84a2-53ebf5a6e705"
+    }
+  },
+  {
+    "path": "/models/gpt-6-astra",
+    "status": "200",
+    "curlExit": 0,
+    "startedUTC": "2026-12-12T12:20:23.179803+00:00",
+    "finishedUTC": "2026-12-12T12:20:25.587260+00:00",
+    "bodyFile": "/tmp/pivot21-release/stage2/1-body.txt",
+    "headersFile": "/tmp/pivot21-release/stage2/1-headers.txt",
+    "h1": [
+      "GPT-6 Astra: what changed and what GPT-6.2 replaced"
+    ],
+    "canonical": [
+      "https://pairvu.com/models/gpt-6-astra"
+    ],
+    "robots": [
+      "index, follow"
+    ],
+    "siblings": [
+      {
+        "href": "/models/gpt-6-2-astra",
+        "text": "GPT-6.2 Astra  \u00b7  Newer Astra versions"
+      },
+      {
+        "href": "/models/gpt-6-3-astra",
+        "text": "GPT-6.3 Astra  \u00b7  Newer Astra versions"
+      }
+    ]
+  },
+  {
+    "path": "/models/gpt-6-2-astra",
+    "status": "200",
+    "curlExit": 0,
+    "startedUTC": "2026-12-12T12:20:25.588353+00:00",
+    "finishedUTC": "2026-12-12T12:20:28.324810+00:00",
+    "bodyFile": "/tmp/pivot21-release/stage2/2-body.txt",
+    "headersFile": "/tmp/pivot21-release/stage2/2-headers.txt",
+    "h1": [
+      "GPT-6.2 Astra: specs, pricing and the 272K billing threshold"
+    ],
+    "canonical": [
+      "https://pairvu.com/models/gpt-6-2-astra"
+    ],
+    "robots": [
+      "index, follow"
+    ],
+    "siblings": [
+      {
+        "href": "/models/gpt-6-astra",
+        "text": "GPT-6 Astra  \u00b7  Earlier Astra"
+      },
+      {
+        "href": "/models/gpt-6-3-astra",
+        "text": "GPT-6.3 Astra  \u00b7  Latest Astra"
+      }
+    ]
+  },
+  {
+    "path": "/models/gpt-6-3-astra",
+    "status": "200",
+    "curlExit": 0,
+    "startedUTC": "2026-12-12T12:20:28.325939+00:00",
+    "finishedUTC": "2026-12-12T12:20:29.961288+00:00",
+    "bodyFile": "/tmp/pivot21-release/stage2/3-body.txt",
+    "headersFile": "/tmp/pivot21-release/stage2/3-headers.txt",
+    "h1": [
+      "GPT-6.3 Astra: API pricing, specifications and benchmarks"
+    ],
+    "canonical": [
+      "https://pairvu.com/models/gpt-6-3-astra"
+    ],
+    "robots": [
+      "index, follow"
+    ],
+    "siblings": [
+      {
+        "href": "/models/gpt-6-astra",
+        "text": "GPT-6 Astra  \u00b7  Earlier Astra"
+      },
+      {
+        "href": "/models/gpt-6-2-astra",
+        "text": "GPT-6.2 Astra  \u00b7  Previous version"
+      }
+    ]
+  },
+  {
+    "path": "/compare/gpt-6-2-astra-vs-gpt-6-astra",
+    "status": "200",
+    "curlExit": 0,
+    "startedUTC": "2026-12-12T12:20:29.962318+00:00",
+    "finishedUTC": "2026-12-12T12:20:30.946480+00:00",
+    "bodyFile": "/tmp/pivot21-release/stage2/4-body.txt",
+    "headersFile": "/tmp/pivot21-release/stage2/4-headers.txt",
+    "h1": [
+      "GPT-6.2 Astra vs GPT-6 Astra"
+    ],
+    "canonical": [
+      "https://pairvu.com/compare/gpt-6-2-astra-vs-gpt-6-astra"
+    ],
+    "robots": [
+      "index, follow"
+    ],
+    "noticeCount": 1,
+    "noticeLinks": [
+      "/models/gpt-6-3-astra"
+    ],
+    "namedModels": [
+      "/models/gpt-6-2-astra",
+      "/models/gpt-6-astra"
+    ]
+  },
+  {
+    "path": "/compare/gpt-6-2-astra-vs-gpt-6-2-sol",
+    "status": "200",
+    "curlExit": 0,
+    "startedUTC": "2026-12-12T12:20:30.947442+00:00",
+    "finishedUTC": "2026-12-12T12:20:33.047075+00:00",
+    "bodyFile": "/tmp/pivot21-release/stage2/5-body.txt",
+    "headersFile": "/tmp/pivot21-release/stage2/5-headers.txt",
+    "h1": [
+      "GPT-6.2 Astra vs Sol: cost, context and when to switch"
+    ],
+    "canonical": [
+      "https://pairvu.com/compare/gpt-6-2-astra-vs-gpt-6-2-sol"
+    ],
+    "robots": [
+      "index, follow"
+    ],
+    "noticeCount": 1,
+    "noticeLinks": [
+      "/models/gpt-6-3-astra"
+    ],
+    "namedModels": [
+      "/models/gpt-6-2-astra",
+      "/models/gpt-6-2-sol"
+    ]
+  },
+  {
+    "path": "/compare/gpt-6-2-astra-vs-gpt-5-2",
+    "status": "200",
+    "curlExit": 0,
+    "startedUTC": "2026-12-12T12:20:33.048081+00:00",
+    "finishedUTC": "2026-12-12T12:20:34.643892+00:00",
+    "bodyFile": "/tmp/pivot21-release/stage2/6-body.txt",
+    "headersFile": "/tmp/pivot21-release/stage2/6-headers.txt",
+    "h1": [
+      "GPT-6.2 Astra vs GPT-5.2"
+    ],
+    "canonical": [
+      "https://pairvu.com/compare/gpt-6-2-astra-vs-gpt-5-2"
+    ],
+    "robots": [
+      "index, follow"
+    ],
+    "noticeCount": 1,
+    "noticeLinks": [
+      "/models/gpt-6-3-astra"
+    ],
+    "namedModels": [
+      "/models/gpt-6-2-astra",
+      "/models/gpt-5-2"
+    ]
+  },
+  {
+    "path": "/compare/gpt-6-2-astra-vs-gemini-4-carbon",
+    "status": "200",
+    "curlExit": 0,
+    "startedUTC": "2026-12-12T12:20:34.644816+00:00",
+    "finishedUTC": "2026-12-12T12:20:35.365258+00:00",
+    "bodyFile": "/tmp/pivot21-release/stage2/7-body.txt",
+    "headersFile": "/tmp/pivot21-release/stage2/7-headers.txt",
+    "h1": [
+      "GPT-6.2 Astra vs Gemini 4 Carbon"
+    ],
+    "canonical": [
+      "https://pairvu.com/compare/gpt-6-2-astra-vs-gemini-4-carbon"
+    ],
+    "robots": [
+      "index, follow"
+    ],
+    "noticeCount": 1,
+    "noticeLinks": [
+      "/models/gpt-6-3-astra"
+    ],
+    "namedModels": [
+      "/models/gpt-6-2-astra",
+      "/models/gemini-4-carbon"
+    ]
+  },
+  {
+    "path": "/sitemap.xml",
+    "status": "200",
+    "curlExit": 0,
+    "startedUTC": "2026-12-12T12:20:35.367649+00:00",
+    "finishedUTC": "2026-12-12T12:20:36.817389+00:00",
+    "bodyFile": "/tmp/pivot21-release/stage2/8-body.txt",
+    "headersFile": "/tmp/pivot21-release/stage2/8-headers.txt",
+    "urls": 62,
+    "unique": 62,
+    "profiles": 26,
+    "comparisons": 24,
+    "queryUrls": []
+  }
+]
