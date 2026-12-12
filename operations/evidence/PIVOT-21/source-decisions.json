@@ -1,0 +1,118 @@
+{
+  "checked": "2026-12-12",
+  "method": "Official sources read with web tools; facts transcribed, no independent inference calls",
+  "sources": {
+    "astraDocs": {
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "markdown": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+      "accessed": "2026-12-12",
+      "identity": "gpt-6.3-astra",
+      "context": 1050000,
+      "maxInput": 922000,
+      "maxOutput": 128000,
+      "knowledgeCutoff": "2026-05-18",
+      "modalities": "Text, image and audio input; text output",
+      "effort": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "persistent": "Omit fixed reasoning effort when using persistent reasoning",
+      "supportedEndpoints": [
+        "v1/chat/completions",
+        "v1/responses",
+        "v1/batch"
+      ],
+      "unsupportedEndpoints": [
+        "v1/realtime",
+        "v1/assistants",
+        "v1/fine-tuning",
+        "v1/images/generations",
+        "v1/videos",
+        "v1/images/edits",
+        "v1/audio/speech",
+        "v1/audio/transcriptions",
+        "v1/audio/translations"
+      ],
+      "standardShortContext": {
+        "input": 8,
+        "cachedInput": 0.4,
+        "output": 40,
+        "cacheWrite30min": 10,
+        "cacheWrite12h": 20
+      },
+      "longContext": {
+        "condition": "input >272000 tokens; applies to entire request",
+        "input": 16,
+        "cachedInput": 0.8,
+        "output": 60,
+        "cacheWrite30min": 20,
+        "cacheWrite12h": 40
+      },
+      "tiers": "Batch half Standard; Fast twice Standard for same context length; no Ultrafast",
+      "releaseDate": "Not separately established in checked API page"
+    },
+    "openaiLaunch": {
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "accessed": "2026-12-12",
+      "publicationDate": "Not established from displayed page; do not infer benchmark publication date",
+      "publisher": "OpenAI (model vendor); not Pairvu independent runs",
+      "benchmarks": [
+        {
+          "test": "Terminal-Bench 4.1",
+          "metric": "percent",
+          "astra": 67.3,
+          "fable": 65.8
+        },
+        {
+          "test": "AA Intelligence Index v5.0.2",
+          "metric": "index points, not percent",
+          "astra": 64.0,
+          "fable": 64.8
+        }
+      ],
+      "configurationLimit": "Same published table of exact models; checked table does not establish fully matched per-model agent/harness revisions, effort or budgets. Do not rank as a controlled equal-compute comparison. Keep per-test units separate; no composite. Do not mix Terminal-Bench with CursorBench 4.0/4.1."
+    },
+    "fableDocs": {
+      "url": "https://platform.claude.com/docs/en/models/fable-5-2/overview",
+      "accessed": "2026-12-12",
+      "identity": "claude-fable-5-2",
+      "releaseDate": "2026-11-09",
+      "contextLabel": "1M",
+      "contextTokens": 1000000,
+      "maxOutputLabel": "128K",
+      "maxInput": "Not stated numerically in checked overview; do not subtract output from context",
+      "modality": "Text and images input; text output",
+      "thinking": "Adaptive always on; default effort high",
+      "availability": "Active (latest), Claude API plus documented cloud channels",
+      "standard": {
+        "input": 8,
+        "output": 40,
+        "cacheRead": 0.2,
+        "cacheWrite5min": 10,
+        "cacheWrite1h": 16
+      },
+      "batch": "50% discount on input/output",
+      "dataRetention": "30-day retention required; legacy ZDR only if expressly authorized; do not make a blanket eligible-ZDR promise",
+      "limitations": [
+        "Forced tool_choice any/tool returns400",
+        "temperature/top_p/top_k restrictions: link exact docs rather than guessing permitted values"
+      ]
+    },
+    "fableProduct": {
+      "url": "https://www.anthropic.com/claude/fable",
+      "accessed": "2026-12-12",
+      "releaseDate": "2026-11-09",
+      "input": 8,
+      "output": 40,
+      "cacheRead": 0.2,
+      "fastInput": 16,
+      "fastOutput": 80,
+      "usOnlyMultiplier": 1.1,
+      "terms": "Channel/mode conditions matter; subscription access is separate from API rates"
+    }
+  },
+  "keywordLimits": "No verified US monthly volume. Trend/KD user-provided; do not treat as monthly volume or rank guarantee."
+}

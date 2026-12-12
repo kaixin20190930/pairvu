@@ -1,0 +1,303 @@
+{
+  "unit": "PIVOT-21",
+  "role": "independent reviewer",
+  "candidate": "4c08c06902908717bd3d4a5fa065505db85d9cef",
+  "baseline": "90406f3c6b3446b6a606ec65424b02c7ff9aed69",
+  "status": "PARTIAL/BLOCKED",
+  "product_failures": [],
+  "groups": [
+    {
+      "id": 1,
+      "status": "PASS",
+      "finding": "Independent official source review agrees with exact candidate identity, 1050000/922000/128000 Astra limits, <=272000 vs entire-request >272000 Standard tariff, cache-write retention prices, Batch/Fast conditions, Fable exact ID/release/1M and128K provider labels, truthful separate-max-input unknown, retention and integration limits. Four official URLs independently accessible."
+    },
+    {
+      "id": 2,
+      "status": "PASS",
+      "finding": "Exactly two benchmark table rows on each touched content page: Terminal-Bench4.1 Astra67.3%/Fable65.8%; AA Intelligence Indexv5.0.2 Astra64.0/Fable64.8 index points. Explicit OpenAI-owner publication, matched harness/effort/budget gaps, no independent runs/composite/universal winner/date inference. Historical CursorBench constants/components unchanged."
+    },
+    {
+      "id": 3,
+      "status": "PASS",
+      "finding": "Both new routes200, unique requested title/description/H1 source definitions, one Pairvu suffix, single rendered H1, self canonical, index follow. Unchanged app/compare/page.tsx parameter boundary inspected; independent query SSR returns noindex follow and base canonical."
+    },
+    {
+      "id": 4,
+      "status": "PASS",
+      "finding": "Exact candidate SSR for both new pages and expanded Fable200; FAQs, workload guidance, evidence gaps and2026-12-12 checked dates render. Final Astra model FAQ covers pricing/context-input-output/modalities/provider/independent testing/release date; Fable model FAQ covers exact ID/release/limits/pricing/modality/thinking/testing."
+    },
+    {
+      "id": 5,
+      "status": "PASS",
+      "finding": "Exact catalog and template integration supplies reciprocal comparison/model links. Independently fetched model/compare directories, pricing and leaderboard expose Astra63. Existing routes preserved, no second Fable page."
+    },
+    {
+      "id": 6,
+      "status": "PASS",
+      "finding": "Independent rendered sitemap:62 URLs,62unique,26profiles,24comparisons includingthreeway,noqueries. Dec12 lastmods limited to home, model/compare directories, pricing,matrix,two newroutes,Fable profile and existing Fable/Opus whose shared facts/links changed."
+    },
+    {
+      "id": 7,
+      "status": "PARTIAL/BLOCKED",
+      "finding": "Official source links independently opened and candidate table wrappers inspected. Required390px mobile browser visual/overflow check not performed: iab viewport/privacy navigation hung580.6s despite requested timeout, interrupted; subsequent state diagnosis found bindings lost and iab unavailable. One Chrome fallback creation/navigation hung268.1s despite timeout_ms10000 and was interrupted. No returned table UI or overflow measurements; no PASS claimed."
+    },
+    {
+      "id": 8,
+      "status": "PASS",
+      "finding": "Exact six-file candidate diff reviewed independently; HEAD matched candidate and app/components/lib had no dirty differences. Reused developer pnpm typecheck exit0 explicitly covering final FAQ candidate, preserved developer-original.json. No framework/dependency/schema/runtime business-flow changes, fullsuite/build/modelAPI/GSC/automations/deploy performed."
+    }
+  ],
+  "sources": [
+    "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+    "https://openai.com/index/introducing-gpt-6-3-astra/",
+    "https://platform.claude.com/docs/en/models/fable-5-2/overview",
+    "https://www.anthropic.com/claude/fable"
+  ],
+  "render_original": "/tmp/pivot21-qa-render.json",
+  "render_results": [
+    {
+      "path": "/models/gpt-6-3-astra",
+      "status": 200,
+      "h1": [
+        "GPT-6.3 Astra: API pricing, specifications and benchmarks"
+      ],
+      "title": "GPT-6.3 Astra: API Pricing, Specs & Benchmarks | Pairvu",
+      "canonical": [
+        "https://pairvu.com/models/gpt-6-3-astra"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "faq": true,
+      "benchmarkCounts": [
+        1,
+        1
+      ],
+      "hasFAQFinal": true
+    },
+    {
+      "path": "/compare/fable-5-2-vs-gpt-6-3-astra",
+      "status": 200,
+      "h1": [
+        "Claude Fable 5.2 vs GPT-6.3 Astra"
+      ],
+      "title": "Claude Fable 5.2 vs GPT-6.3 Astra: Price & Benchmarks | Pairvu",
+      "canonical": [
+        "https://pairvu.com/compare/fable-5-2-vs-gpt-6-3-astra"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "faq": true,
+      "benchmarkCounts": [
+        1,
+        1
+      ],
+      "hasFAQFinal": false
+    },
+    {
+      "path": "/models/fable-5-2",
+      "status": 200,
+      "h1": [
+        "Claude Fable 5.2"
+      ],
+      "title": "Claude Fable 5.2 specs, pricing and sources | Pairvu",
+      "canonical": [
+        "https://pairvu.com/models/fable-5-2"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "faq": true,
+      "benchmarkCounts": [
+        1,
+        1
+      ],
+      "hasFAQFinal": false
+    },
+    {
+      "path": "/models",
+      "status": 200,
+      "h1": [
+        "AI model directory"
+      ],
+      "title": "AI Model Directory: Specs, Pricing and Sources | Pairvu",
+      "canonical": [
+        "https://pairvu.com/models"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "faq": false,
+      "benchmarkCounts": [
+        0,
+        0
+      ],
+      "hasFAQFinal": false
+    },
+    {
+      "path": "/compare",
+      "status": 200,
+      "h1": [
+        "Compare AI models"
+      ],
+      "title": "Compare AI models | Pairvu",
+      "canonical": [
+        "https://pairvu.com/compare"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "faq": false,
+      "benchmarkCounts": [
+        0,
+        0
+      ],
+      "hasFAQFinal": false
+    },
+    {
+      "path": "/llm-pricing",
+      "status": 200,
+      "h1": [
+        "LLM pricing comparison"
+      ],
+      "title": "LLM API pricing comparison | Pairvu",
+      "canonical": [
+        "https://pairvu.com/llm-pricing"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "faq": false,
+      "benchmarkCounts": [
+        0,
+        0
+      ],
+      "hasFAQFinal": false
+    },
+    {
+      "path": "/leaderboard",
+      "status": 200,
+      "h1": [
+        "LLM benchmark leaderboards"
+      ],
+      "title": "LLM Benchmark Leaderboards: Scores and Model Specs | Pairvu",
+      "canonical": [
+        "https://pairvu.com/leaderboard"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "faq": false,
+      "benchmarkCounts": [
+        0,
+        0
+      ],
+      "hasFAQFinal": false
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "urls": 62,
+      "unique": 62,
+      "modelProfiles": 26,
+      "comparisons": 24,
+      "queryUrls": [],
+      "updated": [
+        {
+          "url": "https://pairvu.com/",
+          "date": "2026-12-12T00:00:00.000Z"
+        },
+        {
+          "url": "https://pairvu.com/models",
+          "date": "2026-12-12T00:00:00.000Z"
+        },
+        {
+          "url": "https://pairvu.com/compare",
+          "date": "2026-12-12T00:00:00.000Z"
+        },
+        {
+          "url": "https://pairvu.com/llm-pricing",
+          "date": "2026-12-12T00:00:00.000Z"
+        },
+        {
+          "url": "https://pairvu.com/leaderboard",
+          "date": "2026-12-12T00:00:00.000Z"
+        },
+        {
+          "url": "https://pairvu.com/models/gpt-6-3-astra",
+          "date": "2026-12-12T00:00:00.000Z"
+        },
+        {
+          "url": "https://pairvu.com/models/fable-5-2",
+          "date": "2026-12-12T00:00:00.000Z"
+        },
+        {
+          "url": "https://pairvu.com/compare/fable-5-2-vs-gpt-6-3-astra",
+          "date": "2026-12-12T00:00:00.000Z"
+        },
+        {
+          "url": "https://pairvu.com/compare/fable-5-2-vs-opus",
+          "date": "2026-12-12T00:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "path": "/compare?a=fable-5-2&b=gpt-6-3-astra",
+      "status": 200,
+      "h1": [
+        "Compare AI models"
+      ],
+      "title": "Compare AI models | Pairvu",
+      "canonical": [
+        "https://pairvu.com/compare"
+      ],
+      "robots": [
+        "noindex, follow"
+      ],
+      "faq": false,
+      "benchmarkCounts": [
+        0,
+        0
+      ],
+      "hasFAQFinal": false
+    }
+  ],
+  "privacy": {
+    "ssr": "Read-only GET with DNT:1; no browser JS execution in SSR",
+    "browser": "Only privacy navigation attempted; no accepted optout/table inspection returned. No event/API write action deliberately initiated; browser request activity unverified."
+  },
+  "original_tool_failures": [
+    {
+      "action": "iab viewport390x844 + goto localhost3031/privacy + DOM snapshot",
+      "outcome": "aborted by user after580.6s, no resulting state returned"
+    },
+    {
+      "action": "post-interruption tab.url state inspection",
+      "outcome": "tab undefined; bindings lost"
+    },
+    {
+      "action": "get existing iab tab1 for cleanup",
+      "outcome": "Browser unavailable:iab"
+    },
+    {
+      "action": "Chrome fallback createBrowserTab privacy,timeout_ms10000",
+      "outcome": "aborted by user after268.1s,no handle/result returned"
+    }
+  ],
+  "cleanup": {
+    "server": "Developer-owned existing3031server, parent instructed to stop session54877/listener39308; reviewer did not stop",
+    "tabs": "Original iab temporarytab1 created about:blank. Following interrupted operation bindings lost/iab unavailable. Possible Chrome fallback tab unknown. Closure unverified; no further calls per controller diagnostic stop.",
+    "viewport": "390x844 override application/reset unverified due interrupted call",
+    "assets": "Only local /tmp SSR files and this review evidence; no customer/test DB assets"
+  },
+  "exclusions": [
+    "No production acceptance",
+    "No push/deploy",
+    "No fullsuite or build",
+    "No newframework/dependency",
+    "No inference/modelAPI",
+    "No GSC/indexing/automations"
+  ],
+  "next_action": "Controller retain implementation and source/SSR evidence; resolve browser availability and complete only frozen mobile group before claiming independent QA_PASS/RELEASE_READY. Server cleanup automatic by parent; browser acceptance blocked on environment."
+}

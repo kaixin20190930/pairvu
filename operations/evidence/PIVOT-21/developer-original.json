@@ -1,0 +1,128 @@
+{
+  "unit": "PIVOT-21",
+  "role": "developer",
+  "candidate": "4c08c06902908717bd3d4a5fa065505db85d9cef",
+  "baseline": "90406f3c6b3446b6a606ec65424b02c7ff9aed69",
+  "source_decisions": "operations/evidence/PIVOT-21/source-decisions.json",
+  "changed_files": [
+    "app/compare/[slug]/page.tsx",
+    "app/models/[slug]/page.tsx",
+    "app/sitemap.ts",
+    "components/DecemberAstraDetails.tsx",
+    "lib/models/catalog.ts",
+    "lib/models/december-astra.ts"
+  ],
+  "checks": [
+    {
+      "command": "pnpm typecheck",
+      "result": "PASS",
+      "exit_code": 0,
+      "scope": "Final runtime candidate including final model-specific FAQ patch"
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS",
+      "exit_code": 0
+    },
+    {
+      "command": "Read-only local SSR GET batch, DNT:1",
+      "result": "PASS",
+      "scope": "Eight paths, including three content pages, directories, pricing, leaderboard and sitemap; before final FAQ-only patch; unaffected metadata/sitemap evidence reused",
+      "original_result_file": "/tmp/pivot21-developer-render.json",
+      "rendered_results": [
+        {
+          "path": "/models/gpt-6-3-astra",
+          "status": 200,
+          "h1": "GPT-6.3 Astra: API pricing, specifications and benchmarks",
+          "title": "GPT-6.3 Astra: API Pricing, Specs &amp; Benchmarks | Pairvu",
+          "canonical": "https://pairvu.com/models/gpt-6-3-astra"
+        },
+        {
+          "path": "/compare/fable-5-2-vs-gpt-6-3-astra",
+          "status": 200,
+          "h1": "Claude Fable 5.2 vs GPT-6.3 Astra",
+          "title": "Claude Fable 5.2 vs GPT-6.3 Astra: Price &amp; Benchmarks | Pairvu",
+          "canonical": "https://pairvu.com/compare/fable-5-2-vs-gpt-6-3-astra"
+        },
+        {
+          "path": "/models/fable-5-2",
+          "status": 200,
+          "h1": "Claude Fable 5.2",
+          "title": "Claude Fable 5.2 specs, pricing and sources | Pairvu",
+          "canonical": "https://pairvu.com/models/fable-5-2"
+        },
+        {
+          "path": "/models",
+          "status": 200,
+          "h1": "AI model directory",
+          "title": "AI Model Directory: Specs, Pricing and Sources | Pairvu",
+          "canonical": "https://pairvu.com/models"
+        },
+        {
+          "path": "/compare",
+          "status": 200,
+          "h1": "Compare AI models",
+          "title": "Compare AI models | Pairvu",
+          "canonical": "https://pairvu.com/compare"
+        },
+        {
+          "path": "/llm-pricing",
+          "status": 200,
+          "h1": "LLM pricing comparison",
+          "title": "LLM API pricing comparison | Pairvu",
+          "canonical": "https://pairvu.com/llm-pricing"
+        },
+        {
+          "path": "/leaderboard",
+          "status": 200,
+          "h1": "LLM benchmark leaderboards",
+          "title": "LLM Benchmark Leaderboards: Scores and Model Specs | Pairvu",
+          "canonical": "https://pairvu.com/leaderboard"
+        },
+        {
+          "path": "/sitemap.xml",
+          "status": 200,
+          "urls": 62
+        }
+      ]
+    },
+    {
+      "command": "Bounded Python inspection of rendered sitemap and three main content sections",
+      "result": "PASS",
+      "facts": [
+        "62 unique canonical URLs",
+        "26 model profiles",
+        "24 comparisons including three-way",
+        "No query URLs",
+        "Exactly two published benchmark rows per touched content page",
+        "No inherited generic no-coverage contradiction"
+      ]
+    },
+    {
+      "command": "Scoped vercel:react-best-practices review",
+      "result": "PASS",
+      "scope": "Read SKILL.md, server-only components, no new state/hooks/fetches, keyed mapped rows, existing scroll wrappers retained"
+    }
+  ],
+  "server": {
+    "port": 3031,
+    "listener_pid": 39308,
+    "tool_session": 54877,
+    "status": "retained for independent QA mobile check only",
+    "start_command": "pnpm dev --port 3031",
+    "cleanup": "Owner/controller send Ctrl-C to session54877 after QA; listener PID39308 should disappear."
+  },
+  "limitations": [
+    "Independent QA and mobile browser check pending; developer does not claim independent acceptance.",
+    "No production deployment, push, production verification, indexing action, live inference, full suite or extra build.",
+    "Final FAQ text was typechecked; browser rendering left to independent QA.",
+    "Single compound commit tool call awaited approval then was interrupted; no partial commit occurred; standalone approved git commit succeeded."
+  ],
+  "preserved_unrelated": [
+    "docs/PAIRVU_MODEL_CONTENT_ROADMAP.md",
+    "operations/task-registry.json",
+    "operations/contracts/PIVOT-21.md",
+    "operations/evidence/PIVOT-21/source-decisions.json"
+  ],
+  "next_action": "Independent QA accepts exact candidate using retained local server; controller then stops server and records release-ready status if accepted. No release authorization exists."
+}

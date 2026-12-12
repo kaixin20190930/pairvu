@@ -1,0 +1,28 @@
+{
+  "unit": "PIVOT-21",
+  "role": "independent reviewer",
+  "candidate": "4c08c06902908717bd3d4a5fa065505db85d9cef",
+  "original": "operations/evidence/PIVOT-21/review-original.json",
+  "scope": "Resume only missing frozen mobile group7 after desktop restart; groups1-6,8 not rerun",
+  "status": "PARTIAL/BLOCKED",
+  "group7": {
+    "officialSourceAccessibility": "PASS retained from original",
+    "mobile390pxTableCheck": "NOT PERFORMED",
+    "reason": "New Browser setup fails before browser discovery/navigation because required bundled browser-service module is missing"
+  },
+  "attempt": {
+    "skillRead": "/Users/liukai/.codex/.tmp/bundled-marketplaces/openai-bundled/plugins/browser/skills/control-in-app-browser/SKILL.md",
+    "clientImport": "/Users/liukai/.codex/.tmp/bundled-marketplaces/openai-bundled/plugins/browser/scripts/browser-client.mjs",
+    "action": "setupBrowserRuntime; then intended getForUrl localhost3031/privacy and full documentation (never reached)",
+    "error": "Cannot find module '/Users/liukai/.codex/plugins/cache/openai-bundled/browser/26.1204.51411/scripts/browser-service.mjs' imported from /private/var/folders/kq/603dhp110dl8931c2gp1j1dc0000gn/T/.tmpadQE4o/trusted-worker.js",
+    "outcome": "Immediate tool isError; agent/browser binding not initialized; no new tab or browser requests",
+    "diagnosticStop": "No identical retry, module patch, alternative automation or newframework"
+  },
+  "cleanup": {
+    "newBrowserAssets": "None created; setup failed before browser access",
+    "server": "Root owns newlystarted3031session91783 and must stop it; reviewer did not touch it",
+    "originalTabCleanup": "Original unverified status retained; no current browser connection available to verify"
+  },
+  "resultingAcceptance": "Original groups1-6,8 PASS retained; group7 PARTIAL/BLOCKED; no overall QA_PASS/RELEASE_READY claimed",
+  "nextAction": "Repair bundled Browser plugin installation/service path, then complete only frozen mobile group7. Requires environment repair; reviewer stopped and root may clean server."
+}
