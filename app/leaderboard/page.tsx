@@ -71,6 +71,6 @@ export default function Page() {
       <p>This matrix compares auditable specifications; benchmark results above describe only the named test configurations.</p>
       <ModelTable />
     </section>
-    <div className="pill-links"><Link href="/benchmarks/cursorbench">CursorBench</Link><Link href="/benchmarks/browsecomp">BrowseComp</Link><Link href="/llm-pricing">Pricing</Link></div>
+    <section><h2>GPT-6.3 Astra: Artificial Analysis original evidence</h2><p><Link href="/models/gpt-6-3-astra#independent-benchmarks">GPT-6.3 Astra (Max): Intelligence Index v5.0.2, 64 index points and USD 6.13 weighted task-token cost</Link>. Third-party Artificial Analysis report, checked December 12, 2026; not Pairvu reproduction, a generic request quote or a combined ranking with the historical results here.</p></section><div className="pill-links"><Link href="/benchmarks/cursorbench">CursorBench</Link><Link href="/benchmarks/browsecomp">BrowseComp</Link><Link href="/llm-pricing">Pricing</Link></div>
   </main>;
 }
