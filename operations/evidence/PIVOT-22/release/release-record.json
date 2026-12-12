@@ -1,0 +1,78 @@
+{
+  "unit": "PIVOT-22",
+  "authorization": "User explicitly authorized current-unit commit/push/production deployment and targeted independent acceptance; no new development or test expansion",
+  "acceptedRuntime": "4ff507b5f559beb04a1b215eb44f477860a89c82",
+  "releaseSHA": "b89a8829ab83b8621e2d779db312c3d2f715ae91",
+  "remote": "origin/main; standalonefresh preflight and pre/postbuild script preflights required exactbranch tip and completelyclean tree",
+  "platform": "Cloudflare Workers, pairvu customdomain",
+  "platformVersion": "aa6f8dfd-d6a7-4fb7-8399-c09a0bdf101e",
+  "deploymentCommand": {
+    "candidate": "b89a8829ab83b8621e2d779db312c3d2f715ae91",
+    "startedUTC": "2026-12-12T13:17:02.223340+00:00",
+    "completedUTC": "2026-12-12T13:18:24.561997+00:00",
+    "exitCode": 0,
+    "credentialAbsentFromLog": true,
+    "log": "deploy-original.log",
+    "credentialHandling": "Existing exact project token used in process memory; no key or permission changes"
+  },
+  "releaseEvents": [
+    {
+      "event": "release-prepared",
+      "candidateSha": "b89a8829ab83b8621e2d779db312c3d2f715ae91",
+      "remote": "origin",
+      "branch": "main",
+      "remoteSha": "b89a8829ab83b8621e2d779db312c3d2f715ae91",
+      "checkedAt": "2026-12-12T13:17:56.611Z",
+      "action": "deploy",
+      "artifactSha256": "e47fa9d7b157c990974a14a42a134e02d65f5234b7b837a8cebf039343657710",
+      "initialCheckedAt": "2026-12-12T13:17:10.041Z"
+    },
+    {
+      "event": "release-command-completed",
+      "candidateSha": "b89a8829ab83b8621e2d779db312c3d2f715ae91",
+      "remote": "origin",
+      "branch": "main",
+      "remoteSha": "b89a8829ab83b8621e2d779db312c3d2f715ae91",
+      "checkedAt": "2026-12-12T13:17:56.611Z",
+      "action": "deploy",
+      "artifactSha256": "e47fa9d7b157c990974a14a42a134e02d65f5234b7b837a8cebf039343657710",
+      "initialCheckedAt": "2026-12-12T13:17:10.041Z",
+      "platformVersion": "unknown",
+      "smoke": "required"
+    }
+  ],
+  "migration": {
+    "required": false,
+    "reason": "No database/schema/config/dependency changes; only app/components/lib/models and docs",
+    "evidence": "prerequisites-original.json"
+  },
+  "implementation": "COMPLETE",
+  "deployment": "COMPLETE",
+  "featureEnablement": {
+    "status": "PUBLICLY_ENABLED",
+    "newRoutes": 6,
+    "canonicalUrls": 68,
+    "modelProfiles": 28,
+    "comparisonPagesIncludingThreeWay": 28,
+    "calculator": "Existing /llm-pricing#text-token-calculator, textusage only"
+  },
+  "independentProductionAcceptance": {
+    "status": "PASS",
+    "review": "review-production-original.json",
+    "httpRequests": 15,
+    "httpWindowUTC": [
+      "2026-12-12T13:18:53.926685+00:00",
+      "2026-12-12T13:19:18.905574+00:00"
+    ],
+    "browserCompletedUTC": "2026-12-12T13:20:56.312Z",
+    "browserOperator": "controller /root",
+    "browserAssessor": "Original independent reviewer separately assessed raw AX and two JPEGs",
+    "browserCases": "Normal.16/.04 and272001input/output0\u21924.352016/1.088004",
+    "diagnostic": "Initial20s UI action timeout preserved; one reconnect inspected existingtab without replay, confirming bothactions completed; no productrepair/test expansion"
+  },
+  "cleanup": "Owned temporary browsertabclosed; no viewportoverride, server, testaccount or production data asset created. Release lock removed byscript. Existing CLIstate/legacylocks preserved.",
+  "evidenceArchive": "raw/index.json lossless gzip plus hashes; original review reports kept unchanged; no credentials archived",
+  "excluded": "No additional development, framework/fullsuite, extra application build, production DB migration, GSC/automations/outbound messages or inference calls. Triggerdeployment not business-queue verification.",
+  "timeReference": "Command completion and public acceptance observation windows are recorded; not exact traffic switch or Google discovery/crawl/index dates",
+  "nextAction": "Commit/push this evidence-only documentation, freshverifyremote and release ancestry, then close; no second deployment. Existing read-only observation tasks keep original schedules and depend on GSC session/Googleupdates."
+}

@@ -1,0 +1,30 @@
+{
+  "operator": "controller /root",
+  "assessor": "Original independent reviewer separately assesses raw AX/screenshots",
+  "candidate": "b89a8829ab83b8621e2d779db312c3d2f715ae91",
+  "platformVersion": "aa6f8dfd-d6a7-4fb7-8399-c09a0bdf101e",
+  "url": "https://pairvu.com/llm-pricing#text-token-calculator",
+  "normal": {
+    "input": 10000,
+    "output": 2000,
+    "subtotals": [
+      0.16,
+      0.04
+    ],
+    "raw": "normal-ax.txt"
+  },
+  "boundary": {
+    "input": 272001,
+    "output": 0,
+    "subtotals": [
+      4.352016,
+      1.088004
+    ],
+    "raw": "recovered-ax.txt"
+  },
+  "diagnostic": "First two-input action call timed out20s and reset kernel. Reconnected once, inspected existing owned tab3 without navigation or replay. Both inputs and exact expected totals were already present. Original normal capture and timeout preserved; no extra matrix.",
+  "privacy": "Clicked Pause decision measurement for this tab on production/privacy and confirmed paused; subsequent pricing navigation applied choice. No model calls/uploads or intended analytics writes.",
+  "mobileAndErrorProof": "Unchanged local StageB evidence reused; no production rerun",
+  "completedUTC": "2026-12-12T13:20:56.312Z",
+  "cleanup": "No viewport override used; owned tab closed below"
+}
