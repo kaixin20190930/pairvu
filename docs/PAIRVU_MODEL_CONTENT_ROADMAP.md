@@ -1,3 +1,24 @@
+## GSC 逐页结果与原任务更新 · 2026-12-13
+
+本轮6张新增页面已在 `sc-domain:pairvu.com` 逐一进行网址检查，均显示“网址已收录到 Google／网页已编入索引”：**实查6/6，已收录6/6**。已收录页面未重复请求编入索引。本条记录来自刚完成的浏览器检查；文档与任务更新不再次运行 GSC。本站首发仍为2026-12-12，检查日期不代表首次发现、抓取或收录日期，也不代表全站68个网址已逐页检查或全部收录。本轮没有读取各页最后抓取/canonical详情或效果数据，不补造这些字段。
+
+| 新页面 | 本次网址检查结果 |
+|---|---|
+| `/compare/gpt-6-3-astra-vs-gpt-6-2-astra` | 已收录 |
+| `/compare/gpt-6-3-astra-vs-gpt-6-2-sol` | 已收录 |
+| `/models/gpt-6-luna` | 已收录 |
+| `/compare/gpt-6-luna-vs-gpt-6-2-sol` | 已收录 |
+| `/models/gpt-6-1-terra` | 已收录 |
+| `/compare/gpt-6-1-terra-vs-gpt-6-2-sol` | 已收录 |
+
+原任务 **Pairvu GSC 分批收录周报**（`pairvu-gsc`）已通过 automation_update 更新并回读确认。保持 ACTIVE、heartbeat、原目标对话和每周三10:00 Asia/Shanghai；下一次按原计划为 **2026-12-16 10:00**。旧提示词12785字完整保留为新提示词的原样后缀，新提示词14372字；保存摘要 `077ff73ae75a33073ec0dd1053d79b6f7c095a77d6d62b37b27f61ea59290049`。没有创建新任务、变更时间或删除历史检查。
+
+后续重点为上述6页的逐页曝光、点击、CTR、平均排名，以及真实“查询词×落地页”对应关系：型号词是否进入档案、vs词是否进入对应对比页，是否出现同词分散到其他既有页面。固定GSC日期截止、搜索类型及筛选口径；使用最新完整7天与前一等长7天对照，并给可得28天背景。上线不足完整窗口时按12-12起实际可用天数报告；首发后的效果数据尚不可得时标无数据/未知，不拿上线前空白算下滑。美国数据如可得则单列，查询匿名/明细合计与页面总数的差异明确说明。当前尚无本批实际曝光、点击或查询词数值基线，第一次真正取得效果数据时才建立。
+
+原第二阶段四页抓取对照、Haiku持续收录、Ergo及全部历史批次、sitemap与异常复查保留；已经收录的本批页面持续留意退回，但不再作为尚未发现的初始批次。短期无曝光或词页分散只报告，不自动改标题、URL、canonical或扩页。后续只读给报告，缺会话交用户登录或请求同窗口/筛选口径的页面、查询及查询×页面导出；不重复提交sitemap/索引、不点验证修复、不做实时测试、开发、测试或发布。
+
+[本次观察及任务保存核对记录](../operations/evidence/PIVOT-22/release/release-record.json) · [本轮完成清单](../operations/evidence/PIVOT-22/completion.md)。本次授权仅文档与原任务更新、提交推送；历史发布和原独立验收证据不改写。
+
 ## Authorized deduplicated content implementation · PIVOT-22
 
 **Production published and independently verified (2026-12-12).** Release `b89a8829ab83b8621e2d779db312c3d2f715ae91`, Cloudflare version `aa6f8dfd-d6a7-4fb7-8399-c09a0bdf101e`. Fresh remote checks and single release build/deploy completed; no migrations required. Six new routes and embedded calculator publicly enabled.15 target HTTP200,68 canonical URLs/28profiles/28comparisons; calculator normal and272K boundary hydration independently accepted. HTTP confirmation21:18:53–21:19:18 Asia/Shanghai; browser acceptance completed21:20:56. Times are observations, not exact traffic switch or Google dates. [Production release record](../operations/evidence/PIVOT-22/release/release-record.json). Only evidence/documentation archival follows; no additional deployment, development, tests, GSC or task changes. Earlier authorization/local-only paragraphs below are historical.

@@ -67,12 +67,102 @@
     "browserCompletedUTC": "2026-12-12T13:20:56.312Z",
     "browserOperator": "controller /root",
     "browserAssessor": "Original independent reviewer separately assessed raw AX and two JPEGs",
-    "browserCases": "Normal.16/.04 and272001input/output0\u21924.352016/1.088004",
+    "browserCases": "Normal.16/.04 and272001input/output0→4.352016/1.088004",
     "diagnostic": "Initial20s UI action timeout preserved; one reconnect inspected existingtab without replay, confirming bothactions completed; no productrepair/test expansion"
   },
   "cleanup": "Owned temporary browsertabclosed; no viewportoverride, server, testaccount or production data asset created. Release lock removed byscript. Existing CLIstate/legacylocks preserved.",
   "evidenceArchive": "raw/index.json lossless gzip plus hashes; original review reports kept unchanged; no credentials archived",
   "excluded": "No additional development, framework/fullsuite, extra application build, production DB migration, GSC/automations/outbound messages or inference calls. Triggerdeployment not business-queue verification.",
   "timeReference": "Command completion and public acceptance observation windows are recorded; not exact traffic switch or Google discovery/crawl/index dates",
-  "nextAction": "Commit/push this evidence-only documentation, freshverifyremote and release ancestry, then close; no second deployment. Existing read-only observation tasks keep original schedules and depend on GSC session/Googleupdates."
+  "nextAction": "Documentation-only GSC follow-up commit/push; unchanged existing pairvu-gsc automatically observes six-page performance and all prior checks on2026-12-16 10:00 Asia/Shanghai, dependent on GSC access and Google data availability. No new development/tests/deployment.",
+  "gscFollowup20261213": {
+    "observation": {
+      "date": "2026-12-13",
+      "property": "sc-domain:pairvu.com",
+      "method": "Prior completed browser session: each of the six exact URLs entered into GSC URL Inspection, each displayed URL is on Google / Page is indexed. This documentation update performs no additional GSC inspection.",
+      "batchFirstPublished": "2026-12-12",
+      "checked": 6,
+      "indexed": 6,
+      "indexRequestsSent": 0,
+      "whole68UrlInspection": false,
+      "wholeSiteCurrentIndexedRate": null,
+      "firstDiscoveryCrawlIndexDates": "Not established by this check date",
+      "lastCrawlAndCanonicalDetails": "Not checked in this six-status inspection",
+      "performanceBaseline": "Not read in this inspection; impressions/clicks/query-page mapping unknown until actual future performance report",
+      "urls": [
+        {
+          "url": "https://pairvu.com/compare/gpt-6-3-astra-vs-gpt-6-2-astra",
+          "indexing": "INDEXED",
+          "uiEvidence": "网址已收录到 Google；网页已编入索引",
+          "indexRequest": "Not repeated; already indexed"
+        },
+        {
+          "url": "https://pairvu.com/compare/gpt-6-3-astra-vs-gpt-6-2-sol",
+          "indexing": "INDEXED",
+          "uiEvidence": "网址已收录到 Google；网页已编入索引",
+          "indexRequest": "Not repeated; already indexed"
+        },
+        {
+          "url": "https://pairvu.com/models/gpt-6-luna",
+          "indexing": "INDEXED",
+          "uiEvidence": "网址已收录到 Google；网页已编入索引",
+          "indexRequest": "Not repeated; already indexed"
+        },
+        {
+          "url": "https://pairvu.com/compare/gpt-6-luna-vs-gpt-6-2-sol",
+          "indexing": "INDEXED",
+          "uiEvidence": "网址已收录到 Google；网页已编入索引",
+          "indexRequest": "Not repeated; already indexed"
+        },
+        {
+          "url": "https://pairvu.com/models/gpt-6-1-terra",
+          "indexing": "INDEXED",
+          "uiEvidence": "网址已收录到 Google；网页已编入索引",
+          "indexRequest": "Not repeated; already indexed"
+        },
+        {
+          "url": "https://pairvu.com/compare/gpt-6-1-terra-vs-gpt-6-2-sol",
+          "indexing": "INDEXED",
+          "uiEvidence": "网址已收录到 Google；网页已编入索引",
+          "indexRequest": "Not repeated; already indexed"
+        }
+      ]
+    },
+    "automation": {
+      "automationId": "pairvu-gsc",
+      "toolAction": "automation_update(mode=update), then local configuration read-back",
+      "saved": true,
+      "identityAndSchedulePreserved": true,
+      "preservedFields": [
+        "id",
+        "kind",
+        "name",
+        "status",
+        "rrule",
+        "target_thread_id",
+        "created_at"
+      ],
+      "status": "ACTIVE",
+      "name": "Pairvu GSC 分批收录周报",
+      "kind": "heartbeat",
+      "rrule": "RRULE:FREQ=WEEKLY;BYDAY=WE;BYHOUR=10;BYMINUTE=0",
+      "targetThreadId": "01a1c9e1-4ea5-7951-8e82-bc8384339b1c",
+      "nextRegularReview": "2026-12-16 10:00 Asia/Shanghai",
+      "allOriginalPromptRetainedVerbatimSuffix": true,
+      "originalPromptCharacters": 12785,
+      "newPromptCharacters": 14372,
+      "originalPromptSha256": "827baa7f6b15da4fb0c607584df3eb8421c6dcd2da1abf3fbe1f98b2dc5b4359",
+      "savedPromptSha256": "077ff73ae75a33073ec0dd1053d79b6f7c095a77d6d62b37b27f61ea59290049",
+      "updatedAtEpochMs": 1797161756473,
+      "noTaskCreated": true,
+      "hostedLookup": "No matching hosted task; updated the existing local pairvu-gsc task, not a duplicate"
+    },
+    "focus": [
+      "Per-page impressions/clicks/CTR/average position with explicit complete data cutoff and consistent filters",
+      "Latest complete7days vs previous equal7days plus available28day context; new batch since-publication window when shorter, missing data not zero",
+      "Actual query-by-page metrics: model-name intent to model profile, versus intent to exact comparison; report dispersion without claiming automatic cannibalization",
+      "Preserve StageB four pages, Haiku, Ergo and all prior discovery/crawl/index/canonical/sitemap checks"
+    ],
+    "boundary": "Documentation and existing task prompt only. No new task, current GSC rerun/submission, development, application tests/build, deployment or customer data action."
+  }
 }
