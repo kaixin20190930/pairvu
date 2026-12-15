@@ -1,0 +1,70 @@
+{
+  "unit": "PIVOT-23",
+  "role": "independent reviewer",
+  "stage": "fixed-candidate local SSR",
+  "candidate": "1ec8441fd7175e24727efbf10cdca584ae572ad6",
+  "baseline": "231f222a47dfe7e8bfcab7ea4dfe42f60f10adf4",
+  "status": "FAIL",
+  "observationWindow": [
+    "2026-12-15T03:20:00.461478+00:00",
+    "2026-12-15T03:20:01.225630+00:00"
+  ],
+  "failures": [
+    {
+      "path": "/models/deepseek-v4-1-flash",
+      "observed": "File and audio features use separate app APIs.",
+      "finding": "The official application API update documents server-side file parsing within the existing Messages, Responses and Chat Completions interfaces, alongside standalone OCR and speech endpoints. Distinguish application processing from native image and text modalities without implying integration needs a separate file endpoint.",
+      "source": "https://api-docs.deepseek.com/updates/#releasing-the-full-suite-of-application-apis"
+    },
+    {
+      "path": "/compare/deepseek-v4-1-flash-vs-deepseek-v3-2",
+      "observed": "Parameters | Not disclosed | 671B total / 37B active",
+      "finding": "The exact weights page shows a 763B artifact count. An unqualified nondisclosure label is unsupported. Omit the row for this pair or qualify that comparable architecture total and active counts are unverified.",
+      "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+    }
+  ],
+  "rawIndex": "operations/evidence/PIVOT-23/review-original-1ec8441-raw/index.json",
+  "batchStatus": [
+    {
+      "path": "/models/deepseek-v4-1-flash",
+      "status": 200
+    },
+    {
+      "path": "/compare/deepseek-v4-1-flash-vs-deepseek-v3-2",
+      "status": 200
+    },
+    {
+      "path": "/models/deepseek-v3-2",
+      "status": 200
+    },
+    {
+      "path": "/compare/deepseek-vs-chatgpt",
+      "status": 200
+    },
+    {
+      "path": "/compare/kimi-k2-5-vs-deepseek-v3-2",
+      "status": 200
+    },
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/models",
+      "status": 200
+    },
+    {
+      "path": "/compare",
+      "status": 200
+    },
+    {
+      "path": "/llm-pricing",
+      "status": 200
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200
+    }
+  ],
+  "nextAction": "Original developer corrects the two source-fidelity gaps. Independent reviewer checks the fixed candidate and reuses unaffected SSR observations."
+}

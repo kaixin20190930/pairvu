@@ -1,0 +1,66 @@
+{
+  "checked": "2026-12-15",
+  "sources": {
+    "pricing": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "updates": "https://api-docs.deepseek.com/updates/",
+    "originalRelease": "https://api-docs.deepseek.com/zh-cn/updates/",
+    "weights": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+  },
+  "facts": {
+    "modelFamily": "DeepSeek V4.1 Flash",
+    "currentVersion": "DeepSeek-V4.1-Flash-1214",
+    "firstRelease": "2026-09-10",
+    "currentUpdate": "2026-12-14",
+    "apiId": "deepseek-flash",
+    "contextPublished": "1M",
+    "maxOutputPublished": "384K",
+    "maxInput": "Not separately published in checked official API table; never derive by subtraction",
+    "inputOutput": "Native text/image input andtextoutput. Files also accepted insideexistingMessages/Responses/ChatCompletions via server-sideparsing. OCR/ASR/TTS additionallyoffered asstandaloneAPIs; notproofnativeaudiomodelinput/output.",
+    "apiFormats": [
+      "Chat Completions",
+      "Responses",
+      "Anthropic Messages"
+    ],
+    "features": [
+      "Vision",
+      "Tool Calls",
+      "JSON output",
+      "Thinking/non-thinking"
+    ],
+    "offPeakUSDPerMillion": {
+      "cacheMiss": 0.15,
+      "cacheHit": 0.003,
+      "output": 0.6
+    },
+    "peakUSDPerMillion": {
+      "cacheMiss": 0.3,
+      "cacheHit": 0.006,
+      "output": 1.2
+    },
+    "peakHoursUTC": "Monday-Friday01:00-04:00 and06:00-10:00 excludingChinese publicholidays; allotherhours offpeak inclweekends/fullholidays",
+    "legacyAliases": [
+      "deepseek-v4-flash",
+      "deepseek-v4-flash-vision-exp"
+    ],
+    "aliasPolicy": "Oldmodelversionsretired; aliasesstillaccepted andservedby1214 atFlashrates. Notnewmodelprofiles andnotV3.2aliasclaim",
+    "license": "Official DeepSeek HFcard labels MIT andprovidesweights; licenseblobpage inaccessible webtool, citecard license section notclaim fullLICENSE independentlyread",
+    "benchmarks": "No matched V3.2 scores or composite. No newbenchmarkpage. Official1214longhorizon/paralleltool/ComputerUse positioning isvendorclaim, notPairvuindependent test. Do not mix Terminal-Bench withCursorBench.",
+    "V32": "Existing128K/text modelhistoricfacts retained. ExactcurrentV3.2APIprice/accessstillunconfirmed. NeverapplyFlashrates/IDtoV3.2.",
+    "parameters": "Architecture total/active counts not independentlyverified for this page. HFartifactparametercount must notbe substituted for verifiedscientificarchitecturetotal/active. Do notclaim provideruniversallydisclosesnone."
+  },
+  "inventoryCorrection": {
+    "before": [
+      68,
+      28,
+      28
+    ],
+    "after": [
+      70,
+      29,
+      29
+    ],
+    "note": "User29/29and30/30counts included model/compare index pages; count actual detailroutes excludingindex."
+  },
+  "unverifiedSearchMetrics": "ProvidedKD/volumes are planning inputs only, notindependentlyverified; no volume/KD claims publicpage.",
+  "reviewClarification": "InitialQA sourcefidelityfindings recorded inreview-original-1ec8441.json; smallcopy/oldpage-direct-model-link corrections, noadditionalfeature orAPIcalls."
+}

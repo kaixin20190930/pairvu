@@ -1,0 +1,254 @@
+{
+  "unit": "PIVOT-23",
+  "role": "Developer",
+  "result": "PASS",
+  "recordedAtUtc": "2026-12-15T03:20:09+00:00",
+  "baselineSha": "231f222a47dfe7e8bfcab7ea4dfe42f60f10adf4",
+  "candidateSha": "035f98a25902360d4d9e3077afb853d128bcca4c",
+  "runtimeFiles": [
+    "app/compare/[slug]/page.tsx",
+    "app/llm-pricing/page.tsx",
+    "app/models/[slug]/page.tsx",
+    "app/models/page.tsx",
+    "app/sitemap.ts",
+    "components/DeepSeekFlashDetails.tsx",
+    "components/ModelDirectory.tsx",
+    "components/ModelTable.tsx",
+    "lib/models/catalog.ts",
+    "lib/models/deepseek-flash.ts"
+  ],
+  "sourceEvidence": {
+    "file": "operations/evidence/PIVOT-23/source-decisions.json",
+    "sha256": "808714e6c67141990c511fd74de282d2f28c45da7cd833d14f2b6c4e6fa18ce5",
+    "sources": {
+      "pricing": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "updates": "https://api-docs.deepseek.com/updates/",
+      "originalRelease": "https://api-docs.deepseek.com/zh-cn/updates/",
+      "weights": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+    },
+    "limitation": "Implementation used the frozen controller source decisions. The MIT attribution refers to the official model card. No matched model benchmark or live API request was used."
+  },
+  "checks": {
+    "typecheck": {
+      "command": "./node_modules/.bin/tsc --noEmit",
+      "exitCode": 0
+    },
+    "whitespace": {
+      "command": "git diff --cached --check before commit and git show --format= --check HEAD after commit",
+      "exitCode": 0
+    },
+    "candidateRuntimeUnchangedSinceCapture": true,
+    "scopedSsr": {
+      "command": "curl -fsS --max-time 60 -A Mozilla/5.0 -H \"DNT: 1\" -D <headers> -o <body> -w \"%{http_code}\" http://127.0.0.1:3035<path>",
+      "assertionsCommand": "python3 /tmp/pairvu-pivot23-dev.wnWR2A/check-render.py",
+      "requests": [
+        {
+          "path": "/",
+          "status": 200,
+          "bodySha256": "e958359473bf9c458ccfda2a28a919926c30fd7ce602ba5e74ef260b38e99fb3",
+          "headersSha256": "062f92e847a1d4f0872f54f2768626866db3a67bef62b80a08f6fc1958947726"
+        },
+        {
+          "path": "/models",
+          "status": 200,
+          "bodySha256": "6721c00752be7ac507f198ae9759be422292a88df4fa4f876a5deec07a94dd2e",
+          "headersSha256": "062f92e847a1d4f0872f54f2768626866db3a67bef62b80a08f6fc1958947726"
+        },
+        {
+          "path": "/compare",
+          "status": 200,
+          "bodySha256": "a1a20dbe057554498335f7552d37b816c4b055fac02943f58e249a6bef7fe6b5",
+          "headersSha256": "8d382a74a16483c02b24a5274fff5e7605a671a5726a7c6fc2673f89df63dd22"
+        },
+        {
+          "path": "/llm-pricing",
+          "status": 200,
+          "bodySha256": "1596dc5f88abbcf661af014d7912c63c106394fb14bc44dea7d6ba2be02851b7",
+          "headersSha256": "062f92e847a1d4f0872f54f2768626866db3a67bef62b80a08f6fc1958947726"
+        },
+        {
+          "path": "/models/deepseek-v4-1-flash",
+          "status": 200,
+          "bodySha256": "ff1589efb31233a5293e64d7447a29aaa3505441493da33ddd6e80aab85148ae",
+          "headersSha256": "248a3fde200dc0cc5fe3c373bc1d5972897a179c01b075a909fe935d2a96f6a3"
+        },
+        {
+          "path": "/compare/deepseek-v4-1-flash-vs-deepseek-v3-2",
+          "status": 200,
+          "bodySha256": "ca3ea9c1c0563873a452bbe1449123de0080d706427fddc980f1053e8ae02f53",
+          "headersSha256": "0880c932c113f3353dc2916fb6e02c057f1b152a603e709b2bf5250e9a8af91c"
+        },
+        {
+          "path": "/models/deepseek-v3-2",
+          "status": 200,
+          "bodySha256": "b7f199e84d54b0e483bb9826b7c642dae106464d4cc5dcc7400975bf44501b28",
+          "headersSha256": "248a3fde200dc0cc5fe3c373bc1d5972897a179c01b075a909fe935d2a96f6a3"
+        },
+        {
+          "path": "/compare/deepseek-vs-chatgpt",
+          "status": 200,
+          "bodySha256": "19e683cf6dc88a55f8acdb3bd04f82bf8f3dc9c772b16d9de9f8d4b8937dae15",
+          "headersSha256": "0880c932c113f3353dc2916fb6e02c057f1b152a603e709b2bf5250e9a8af91c"
+        },
+        {
+          "path": "/compare/kimi-k2-5-vs-deepseek-v3-2",
+          "status": 200,
+          "bodySha256": "b439c7bc65263341f9604a6c51b10a24e278b3d834605281f661c7e8088e779a",
+          "headersSha256": "248a3fde200dc0cc5fe3c373bc1d5972897a179c01b075a909fe935d2a96f6a3"
+        },
+        {
+          "path": "/sitemap.xml",
+          "status": 200,
+          "bodySha256": "4fd4a3a0b5431bebe486fe679b64f06201feb55ecc8a4f982c5269c4cd5a1504",
+          "headersSha256": "b517da8b7ca60ff995b2b27f782e26a2077b19f9bdcc78053695be91aa436b5d"
+        }
+      ],
+      "rawDirectory": "/tmp/pairvu-pivot23-dev.wnWR2A",
+      "resultFile": "/tmp/pairvu-pivot23-dev.wnWR2A/checks.json",
+      "summary": {
+        "metadata": {
+          "/models/deepseek-v4-1-flash": {
+            "title": [
+              "DeepSeek V4.1 Flash-1214: Pricing, Specs & API | Pairvu"
+            ],
+            "h1": [
+              "DeepSeek V4.1 Flash-1214: pricing, specs and API access"
+            ],
+            "description": "DeepSeek V4.1 Flash-1214 API pricing, 1M context, 384K max output, vision support and API model name. Compare peak and off-peak rates with official sources.",
+            "canonical": "https://pairvu.com/models/deepseek-v4-1-flash",
+            "robots": "index, follow"
+          },
+          "/compare/deepseek-v4-1-flash-vs-deepseek-v3-2": {
+            "title": [
+              "DeepSeek V4.1 Flash-1214 vs DeepSeek-V3.2: Specs & Availability | Pairvu"
+            ],
+            "h1": [
+              "DeepSeek V4.1 Flash-1214 vs DeepSeek-V3.2"
+            ],
+            "description": "Compare DeepSeek V4.1 Flash-1214 and DeepSeek-V3.2 on context, pricing, vision, API access and deployment. V3.2 availability is unconfirmed; no unsupported quality ranking.",
+            "canonical": "https://pairvu.com/compare/deepseek-v4-1-flash-vs-deepseek-v3-2",
+            "robots": "index, follow"
+          },
+          "/models/deepseek-v3-2": {
+            "title": [
+              "DeepSeek-V3.2 specs, pricing and sources | Pairvu"
+            ],
+            "h1": [
+              "DeepSeek-V3.2"
+            ],
+            "description": "DeepSeek-V3.2 context, pricing, release and official sources.",
+            "canonical": "https://pairvu.com/models/deepseek-v3-2",
+            "robots": "index, follow"
+          },
+          "/compare/deepseek-vs-chatgpt": {
+            "title": [
+              "DeepSeek vs ChatGPT: V3.2 vs GPT-5.2 | Pairvu"
+            ],
+            "h1": [
+              "DeepSeek vs ChatGPT"
+            ],
+            "description": "Compare DeepSeek-V3.2 and GPT-5.2: exact versions, pricing, context, deployment and source-linked facts.",
+            "canonical": "https://pairvu.com/compare/deepseek-vs-chatgpt",
+            "robots": "index, follow"
+          },
+          "/compare/kimi-k2-5-vs-deepseek-v3-2": {
+            "title": [
+              "Kimi K2.5 vs DeepSeek-V3.2 | Pairvu"
+            ],
+            "h1": [
+              "Kimi K2.5 vs DeepSeek-V3.2"
+            ],
+            "description": "Compare Kimi K2.5 and DeepSeek-V3.2: exact versions, pricing, context, deployment and source-linked facts.",
+            "canonical": "https://pairvu.com/compare/kimi-k2-5-vs-deepseek-v3-2",
+            "robots": "index, follow"
+          }
+        },
+        "inboundAndReciprocalLinks": {
+          "/models/deepseek-v4-1-flash": [
+            "/compare/deepseek-v4-1-flash-vs-deepseek-v3-2",
+            "/models/deepseek-v3-2",
+            "/compare/deepseek-vs-chatgpt",
+            "/compare/kimi-k2-5-vs-deepseek-v3-2",
+            "/llm-pricing#api-pricing"
+          ],
+          "/compare/deepseek-v4-1-flash-vs-deepseek-v3-2": [
+            "/models/deepseek-v4-1-flash",
+            "/models/deepseek-v3-2"
+          ],
+          "/models/deepseek-v3-2": [
+            "/models/deepseek-v4-1-flash",
+            "/compare/deepseek-v4-1-flash-vs-deepseek-v3-2"
+          ],
+          "/compare/deepseek-vs-chatgpt": [
+            "/compare/deepseek-v4-1-flash-vs-deepseek-v3-2"
+          ],
+          "/compare/kimi-k2-5-vs-deepseek-v3-2": [
+            "/compare/deepseek-v4-1-flash-vs-deepseek-v3-2"
+          ],
+          "/": [
+            "/models/deepseek-v4-1-flash#api-pricing"
+          ],
+          "/models": [
+            "/models/deepseek-v4-1-flash#api-pricing"
+          ],
+          "/compare": [
+            "/compare/deepseek-v4-1-flash-vs-deepseek-v3-2"
+          ],
+          "/llm-pricing": [
+            "/models/deepseek-v4-1-flash#api-pricing"
+          ]
+        },
+        "factsAndTariffs": "PASS",
+        "officialLinks": "PASS",
+        "sitemap": {
+          "canonicalUrls": 70,
+          "profiles": 29,
+          "comparisons": 29,
+          "december15Paths": [
+            "/",
+            "/models",
+            "/compare",
+            "/llm-pricing",
+            "/leaderboard",
+            "/models/deepseek-v4-1-flash",
+            "/compare/deepseek-v4-1-flash-vs-deepseek-v3-2",
+            "/models/deepseek-v3-2",
+            "/compare/deepseek-vs-chatgpt",
+            "/compare/kimi-k2-5-vs-deepseek-v3-2"
+          ]
+        }
+      }
+    },
+    "leaderboard": "Unchanged leaderboard page renders the same shared ModelTable whose Flash row was confirmed on the home and pricing pages. Direct leaderboard GET is reserved for the production scope.",
+    "noAdditionalRuns": [
+      "production build",
+      "full test suite",
+      "browser matrix",
+      "live model API"
+    ]
+  },
+  "ownedServer": {
+    "command": "pnpm dev --hostname 127.0.0.1 --port 3035",
+    "port": 3035,
+    "pid": 8916,
+    "session": 6269,
+    "state": "Running for independent QA.",
+    "cleanup": "After independent QA, stop session 6269 with Ctrl-C and verify PID 8916 no longer listens on port 3035. Restore only the generated next-env.d.ts change with git show HEAD:next-env.d.ts > next-env.d.ts, then inspect git status. Keep the original raw captures for handoff."
+  },
+  "handoff": "Review the exact candidate SHA independently before the GitHub-first release. Controller owns QA coordination, release and cleanup.",
+  "priorCandidateSha": "1ec8441fd7175e24727efbf10cdca584ae572ad6",
+  "candidateRevision": {
+    "recordedAtUtc": "2026-12-15T03:20:57+00:00",
+    "file": "components/DeepSeekFlashDetails.tsx",
+    "delta": "The shared legacy comparison notice now links directly to the newer Flash-1214 model profile and retains its comparison link.",
+    "affectedRoutes": [
+      "/compare/deepseek-vs-chatgpt",
+      "/compare/kimi-k2-5-vs-deepseek-v3-2"
+    ],
+    "checks": {
+      "candidateDiff": "PASS",
+      "originalProofCandidateSha": "1ec8441fd7175e24727efbf10cdca584ae572ad6",
+      "reuse": "Original developer checks and captures apply to the unaffected scope. The one-paragraph delta is pending direct verification on the two affected outputs in independent QA."
+    }
+  }
+}

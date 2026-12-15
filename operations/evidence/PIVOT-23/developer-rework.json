@@ -1,0 +1,35 @@
+{
+  "unit": "PIVOT-23",
+  "role": "Developer",
+  "recordedAtUtc": "2026-12-15T03:21:36+00:00",
+  "originalSsrCandidateSha": "1ec8441fd7175e24727efbf10cdca584ae572ad6",
+  "linkRevisionSha": "035f98a25902360d4d9e3077afb853d128bcca4c",
+  "candidateSha": "f1b58a3712d3eb977eeee8e8168244a93dd84cc6",
+  "originalDeveloperReport": "operations/evidence/PIVOT-23/developer-original.json",
+  "files": [
+    "components/DeepSeekFlashDetails.tsx",
+    "lib/models/deepseek-flash.ts"
+  ],
+  "changes": [
+    "The two legacy comparison notices now link directly to the newer profile and retain the new comparison link.",
+    "The model profile cites the November 13 update for server-side file parsing inside Chat Completions, Responses and Anthropic Messages. Standalone OCR and speech APIs are identified separately from native text/image input and text output.",
+    "The new comparison identifies architecture total and active parameter counts as unverified. It does not conflate an artifact parameter count with verified architecture total or active parameters. V3.2 historical values are preserved."
+  ],
+  "verification": {
+    "candidateDiff": "PASS",
+    "command": "git diff --check 1ec8441fd7175e24727efbf10cdca584ae572ad6 f1b58a3712d3eb977eeee8e8168244a93dd84cc6",
+    "reuse": "The original ten-route SSR and typecheck are preserved against their captured SHA. The revised candidate adds two links, source-backed copy, and a string in an existing optional string field. No additional developer SSR batch or typecheck was run.",
+    "requiredQaDelta": [
+      "/models/deepseek-v4-1-flash",
+      "/compare/deepseek-v4-1-flash-vs-deepseek-v3-2",
+      "/compare/deepseek-vs-chatgpt",
+      "/compare/kimi-k2-5-vs-deepseek-v3-2"
+    ]
+  },
+  "server": {
+    "port": 3035,
+    "pid": 8916,
+    "session": 6269,
+    "state": "Running; independent QA pending."
+  }
+}

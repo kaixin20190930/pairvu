@@ -1,3 +1,9 @@
+## DeepSeek V4.1 Flash-1214 · 2026-12-15 authorized scope
+
+Localimplementation andindependentacceptance PASS exact`f1b58a3712d3eb977eeee8e8168244a93dd84cc6`. Originalsource-fidelityFAIL preserved; files-through-existing-APIs, unverifiedarchitectureparameters andold-page directprofilelinks corrected byoriginaldeveloper, fouraffectedroutesrechecked, unchangedproof reused. Useralreadyauthorizedpublication; GitHub-first release followsownedservercleanup andfullcleantree. No additionalfeature/GSC/taskactions.
+
+UserauthorizesexactlyoneV4.1Flashprofile andoneV3.2versioncomparison plusnecessaryoldDeepSeekversionlinks/sharedcatalogrows. Actualbaseline68/28/28; intended70URLs/29modelprofiles/29comparisonpages,excludingindexes. PreserveSept10firstrelease,Dec14checkpointandDec15checkeddate; conditionalUSDpeak/offpeak/cacheandUTC/holidayrules,unknownV3.2currentquotesandmaximuminput;nativeComputerUsepositioningisvendorreport. ExistingthreeDeepSeekTDKandpairidentitiesstay. Nonew1214aliaspage/genericcomparison/guide/benchmark/functionality,Argonrepair,GSCortaskwrites. [Frozencontract](../operations/contracts/PIVOT-23.md) · [verifiedfacts](../operations/evidence/PIVOT-23/source-decisions.json). IndependentacceptanceandGitHub-firstsamecommitdeploymentrequired; no broadtests or extra build.
+
 ## GSC 逐页结果与原任务更新 · 2026-12-13
 
 本轮6张新增页面已在 `sc-domain:pairvu.com` 逐一进行网址检查，均显示“网址已收录到 Google／网页已编入索引”：**实查6/6，已收录6/6**。已收录页面未重复请求编入索引。本条记录来自刚完成的浏览器检查；文档与任务更新不再次运行 GSC。本站首发仍为2026-12-12，检查日期不代表首次发现、抓取或收录日期，也不代表全站68个网址已逐页检查或全部收录。本轮没有读取各页最后抓取/canonical详情或效果数据，不补造这些字段。
