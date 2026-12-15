@@ -1,0 +1,307 @@
+{
+  "unit": "PIVOT-23",
+  "role": "independent reviewer",
+  "stage": "production HTTP",
+  "status": "PASS",
+  "releaseSha": "78a3cdd2df52de2bf0112d782d5cc6a4c4619ce9",
+  "platformVersion": "788efdb6-45e4-41fa-af14-59cddd9f82ac",
+  "localAcceptanceCandidate": "f1b58a3712d3eb977eeee8e8168244a93dd84cc6",
+  "windowUtc": [
+    "2026-12-15T03:37:00.767927+00:00",
+    "2026-12-15T03:37:04.821726+00:00"
+  ],
+  "method": "Exactly twelve read-only public GETs with Mozilla/5.0 and DNT enabled. No redirects, retries or application writes.",
+  "releaseIdentity": {
+    "ok": true,
+    "service": "pairvu",
+    "release": "public-beta",
+    "buildSha": "78a3cdd2df52de2bf0112d782d5cc6a4c4619ce9",
+    "platformVersion": "788efdb6-45e4-41fa-af14-59cddd9f82ac"
+  },
+  "prereleaseOriginal": "/tmp/pivot23-release/review-prerelease-original.json",
+  "rawOriginal": "/tmp/pivot23-release/http/batch-original.json",
+  "requests": [
+    {
+      "path": "/api/health",
+      "status": 200,
+      "bodyFile": "/tmp/pivot23-release/http/0-body.txt",
+      "bodySha256": "df5d89317159c86cfbd7291de28c2d5fdda2d5001421b4a4b4bba050e59d22f4",
+      "responseHeaders": {
+        "Date": "Tue, 15 Dec 2026 03:37:03 GMT",
+        "Content-Type": "application/json",
+        "CF-RAY": "a6a268506e78d24b-FRA"
+      }
+    },
+    {
+      "path": "/models/deepseek-v4-1-flash",
+      "status": 200,
+      "bodyFile": "/tmp/pivot23-release/http/1-body.txt",
+      "bodySha256": "2f5657477a06dceb919a0a65ed1a53a1469003dd3901a71198e3c7968c5d2155",
+      "title": "DeepSeek V4.1 Flash-1214: Pricing, Specs & API | Pairvu",
+      "description": [
+        "DeepSeek V4.1 Flash-1214 API pricing, 1M context, 384K max output, vision support and API model name. Compare peak and off-peak rates with official sources."
+      ],
+      "h1": [
+        "DeepSeek V4.1 Flash-1214: pricing, specs and API access"
+      ],
+      "canonical": [
+        "https://pairvu.com/models/deepseek-v4-1-flash"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "responseHeaders": {
+        "Date": "Tue, 15 Dec 2026 03:37:03 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "s-maxage=31536000",
+        "CF-RAY": "a6a268503daced65-FRA"
+      }
+    },
+    {
+      "path": "/compare/deepseek-v4-1-flash-vs-deepseek-v3-2",
+      "status": 200,
+      "bodyFile": "/tmp/pivot23-release/http/2-body.txt",
+      "bodySha256": "17c6e133d9fe0fc139f794dfd3ff24a508e45c35a3bf5629696ba85dec693ec7",
+      "title": "DeepSeek V4.1 Flash-1214 vs DeepSeek-V3.2: Specs & Availability | Pairvu",
+      "description": [
+        "Compare DeepSeek V4.1 Flash-1214 and DeepSeek-V3.2 on context, pricing, vision, API access and deployment. V3.2 availability is unconfirmed; no unsupported quality ranking."
+      ],
+      "h1": [
+        "DeepSeek V4.1 Flash-1214 vs DeepSeek-V3.2"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare/deepseek-v4-1-flash-vs-deepseek-v3-2"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "responseHeaders": {
+        "Date": "Tue, 15 Dec 2026 03:37:03 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "s-maxage=31536000",
+        "CF-RAY": "a6a268503b4fd23e-FRA"
+      }
+    },
+    {
+      "path": "/models/deepseek-v3-2",
+      "status": 200,
+      "bodyFile": "/tmp/pivot23-release/http/3-body.txt",
+      "bodySha256": "8c649f76f6a8f3df117decc517969669cdb9db3c90c2ba542b4fe3cd6deddd6e",
+      "title": "DeepSeek-V3.2 specs, pricing and sources | Pairvu",
+      "description": [
+        "DeepSeek-V3.2 context, pricing, release and official sources."
+      ],
+      "h1": [
+        "DeepSeek-V3.2"
+      ],
+      "canonical": [
+        "https://pairvu.com/models/deepseek-v3-2"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "responseHeaders": {
+        "Date": "Tue, 15 Dec 2026 03:37:03 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "s-maxage=31536000",
+        "CF-RAY": "a6a268504c3efac1-FRA"
+      }
+    },
+    {
+      "path": "/compare/deepseek-vs-chatgpt",
+      "status": 200,
+      "bodyFile": "/tmp/pivot23-release/http/4-body.txt",
+      "bodySha256": "8d3c5e68169e551d4ddeb8e9887271acaf66ec0bfeb212c7f46f86e38f212a2b",
+      "title": "DeepSeek vs ChatGPT: V3.2 vs GPT-5.2 | Pairvu",
+      "description": [
+        "Compare DeepSeek-V3.2 and GPT-5.2: exact versions, pricing, context, deployment and source-linked facts."
+      ],
+      "h1": [
+        "DeepSeek vs ChatGPT"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare/deepseek-vs-chatgpt"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "responseHeaders": {
+        "Date": "Tue, 15 Dec 2026 03:37:04 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "s-maxage=31536000",
+        "CF-RAY": "a6a268585c5608c6-FRA"
+      }
+    },
+    {
+      "path": "/compare/kimi-k2-5-vs-deepseek-v3-2",
+      "status": 200,
+      "bodyFile": "/tmp/pivot23-release/http/5-body.txt",
+      "bodySha256": "01dcb4d895ed2c5d5a2fef2623591e6e19957d0f136fc007e9880a0b0cc95062",
+      "title": "Kimi K2.5 vs DeepSeek-V3.2 | Pairvu",
+      "description": [
+        "Compare Kimi K2.5 and DeepSeek-V3.2: exact versions, pricing, context, deployment and source-linked facts."
+      ],
+      "h1": [
+        "Kimi K2.5 vs DeepSeek-V3.2"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare/kimi-k2-5-vs-deepseek-v3-2"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "responseHeaders": {
+        "Date": "Tue, 15 Dec 2026 03:37:04 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "s-maxage=31536000",
+        "CF-RAY": "a6a26858da4e8bb6-FRA"
+      }
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "bodyFile": "/tmp/pivot23-release/http/6-body.txt",
+      "bodySha256": "183022aef7d0d360cfa771ac0aa76f5e7fb149746a17da24927b99bd1ff7513c",
+      "title": "AI model comparison with sources",
+      "description": [
+        "Compare AI models by pricing, context, benchmarks and original sources."
+      ],
+      "h1": [
+        "Compare AI models without losing the source"
+      ],
+      "canonical": [
+        "https://pairvu.com"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "responseHeaders": {
+        "Date": "Tue, 15 Dec 2026 03:37:05 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "s-maxage=31536000",
+        "CF-RAY": "a6a2685859a1470b-FRA"
+      }
+    },
+    {
+      "path": "/models",
+      "status": 200,
+      "bodyFile": "/tmp/pivot23-release/http/7-body.txt",
+      "bodySha256": "6ae92b5336fc428f0abc4c166d9d2d27d9feebc817e0c3dc814f2f5e34fdf08b",
+      "title": "AI Model Directory: Specs, Pricing and Sources | Pairvu",
+      "description": [
+        "Browse source-linked AI models with exact versions, context, pricing status and comparison links."
+      ],
+      "h1": [
+        "AI model directory"
+      ],
+      "canonical": [
+        "https://pairvu.com/models"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "responseHeaders": {
+        "Date": "Tue, 15 Dec 2026 03:37:04 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "s-maxage=31536000",
+        "CF-RAY": "a6a268586a1bd364-FRA"
+      }
+    },
+    {
+      "path": "/compare",
+      "status": 200,
+      "bodyFile": "/tmp/pivot23-release/http/8-body.txt",
+      "bodySha256": "19b30723cc382e5b4de536abead5b0105a4367306c8cbebd5e92ac67c4058947",
+      "title": "Compare AI models | Pairvu",
+      "description": [
+        "Evidence-linked AI model comparisons for pricing, context and benchmarks."
+      ],
+      "h1": [
+        "Compare AI models"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "responseHeaders": {
+        "Date": "Tue, 15 Dec 2026 03:37:05 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "CF-RAY": "a6a2685d8e50dbc9-FRA"
+      }
+    },
+    {
+      "path": "/llm-pricing",
+      "status": 200,
+      "bodyFile": "/tmp/pivot23-release/http/9-body.txt",
+      "bodySha256": "5802595b7b16f57ee5a8c19df9b8b97849e9f13d10790e38ca650e7ccb7d649a",
+      "title": "LLM API pricing comparison | Pairvu",
+      "description": [
+        "Compare published input and output token prices with direct provider sources."
+      ],
+      "h1": [
+        "LLM pricing comparison"
+      ],
+      "canonical": [
+        "https://pairvu.com/llm-pricing"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "responseHeaders": {
+        "Date": "Tue, 15 Dec 2026 03:37:05 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "s-maxage=31536000",
+        "CF-RAY": "a6a26860cdaddbcb-FRA"
+      }
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "bodyFile": "/tmp/pivot23-release/http/10-body.txt",
+      "bodySha256": "4fd4a3a0b5431bebe486fe679b64f06201feb55ecc8a4f982c5269c4cd5a1504",
+      "responseHeaders": {
+        "Date": "Tue, 15 Dec 2026 03:37:05 GMT",
+        "Content-Type": "application/xml",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "CF-RAY": "a6a268611acdfc0d-FRA"
+      }
+    },
+    {
+      "path": "/leaderboard",
+      "status": 200,
+      "bodyFile": "/tmp/pivot23-release/http/11-body.txt",
+      "bodySha256": "2f0102583e62916a1ba1e2fa0bf0d3729d17957a6468780715d9ba73cfd8cd17",
+      "title": "LLM Benchmark Leaderboards: Scores and Model Specs | Pairvu",
+      "description": [
+        "Explore source-linked CursorBench 4.0 and BrowseComp scores grouped by benchmark and configuration, with official sources, check dates, and model specifications."
+      ],
+      "h1": [
+        "LLM benchmark leaderboards"
+      ],
+      "canonical": [
+        "https://pairvu.com/leaderboard"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "responseHeaders": {
+        "Date": "Tue, 15 Dec 2026 03:37:05 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "s-maxage=31536000",
+        "CF-RAY": "a6a268640de3333c-FRA"
+      }
+    }
+  ],
+  "checks": [
+    "Twelve responses HTTP 200 on pairvu.com. Health build SHA and Cloudflare version exactly match controller deployment.",
+    "New profile and comparison have exact prescribed title, description, H1, self canonical and index/follow. Reciprocal links and four source references present. Published context and output labels, native input/output, file parsing and separate OCR/speech boundaries, model types, license, unknown V3.2 access/rate and bounded quality wording match accepted content.",
+    "Peak and off-peak uncached/cache-hit/output USD per million rates and Monday–Friday UTC schedule with Chinese public holiday exclusions present on profile, comparison and pricing. Shared home, pricing, directory and leaderboard rows label Off-peak and link to full tariff.",
+    "Legacy profile and both old comparisons retain exact identity and metadata, show the version relationship and link directly to the new profile and model pair. Compare index includes the new pair.",
+    "70 unique canonical URLs, 29 profiles and 29 comparisons including the fixed three-way. Only the two authorized routes added and ten scoped modification dates updated. No query or checkpoint alias in sitemap."
+  ],
+  "scope": "Public publication and read-only HTTP acceptance. GSC indexing and live model execution are separate observations.",
+  "nextAction": "Controller archives the production and pre-release originals and updates completion evidence. Public deployment acceptance is complete."
+}
