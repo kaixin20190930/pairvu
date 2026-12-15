@@ -30,7 +30,7 @@ export function DeepSeekFlashDetails() {
     <section>
       <h2>Version, limits and API access</h2>
       <p>The <a href={deepseekFlashSources.release.url}>V4.1 Flash family first launched September 10, 2026</a>. DeepSeek’s <a href={deepseekFlashSources.updates.url}>December 14, 2026 update</a> introduced the DeepSeek-V4.1-Flash-1214 checkpoint. Pairvu checked these sources on <time dateTime={deepseekFlashChecked}>{deepseekFlashChecked}</time>.</p>
-      <p>DeepSeek publishes a 1M context window and {deepseekFlashMaxOutput} maximum output. The API table gives no separate maximum input limit. The model accepts text and images and returns text. File and audio features use separate app APIs.</p>
+      <p>DeepSeek publishes a 1M context window and {deepseekFlashMaxOutput} maximum output. The API table gives no separate maximum input limit. The model accepts text and images and returns text. DeepSeek’s <a href={deepseekFlashSources.updates.url}>November 13 update</a> documents server-side file parsing within Chat Completions, Responses and Anthropic Messages. Standalone OCR, speech recognition and speech synthesis use separate APIs.</p>
       <p>Use <code>deepseek-flash</code> with Chat Completions, Responses or Anthropic Messages. The API supports vision, tool calls, JSON output, and thinking and non-thinking modes. DeepSeek retired the old versions behind <code>deepseek-v4-flash</code> and <code>deepseek-v4-flash-vision-exp</code>. Those two aliases still serve Flash-1214 at Flash rates.</p>
     </section>
     <section>

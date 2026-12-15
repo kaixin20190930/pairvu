@@ -36,6 +36,7 @@ export const deepseekFlashModel: ModelRecord = {
   lifecycleSource: deepseekFlashSources.updates,
   releaseDate: "2026-09-10 (V4.1 Flash family)",
   openWeights: true,
+  parameters: "Architecture total and active parameter counts unverified",
   contextTokens: 1000000,
   modelId: "deepseek-flash",
   availabilityStatus: "Current DeepSeek API version since the 2026-12-14 update",
