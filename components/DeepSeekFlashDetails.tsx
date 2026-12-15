@@ -55,5 +55,5 @@ export function DeepSeekV32VersionNotice() {
 }
 
 export function DeepSeekLegacyPairNotice() {
-  return <p className="note">This page covers DeepSeek-V3.2. For the newer model, see <Link href={pairHref}>DeepSeek V4.1 Flash-1214 vs DeepSeek-V3.2</Link>.</p>;
+  return <p className="note">This page covers DeepSeek-V3.2. See the newer <Link href={modelHref}>DeepSeek V4.1 Flash-1214 profile</Link> or <Link href={pairHref}>compare Flash-1214 with DeepSeek-V3.2</Link>.</p>;
 }
