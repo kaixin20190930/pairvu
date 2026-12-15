@@ -1,3 +1,22 @@
+## DeepSeek 两页 GSC 主动提交及原复查任务更新 · 2026-12-15
+
+本次为发布完成后另行授权的 GSC 随访，覆盖下列两页。在 `sc-domain:pairvu.com` 逐页检查并各请求编入索引一次，两个成功弹窗均显示“已请求编入索引”“已将网址添加到优先抓取队列中”。**提交成功 2/2，当前实查收录 0/2；加入队列不等于已抓取或已收录。**
+
+| 页面 | 本次网址检查基线 | 请求结果及成功确认后的记录时间（北京时间） |
+|---|---|---|
+| `/models/deepseek-v4-1-flash` | Google 无法识别此网址；尚未收录 | 已加入优先抓取队列；2026-12-15 11:50:08 |
+| `/compare/deepseek-v4-1-flash-vs-deepseek-v3-2` | Google 无法识别此网址；尚未收录 | 已加入优先抓取队列；2026-12-15 11:52:02 |
+
+两页均未检测到引荐站点地图或引荐来源网页，最后抓取、用户代理、抓取允许、抓取结果、索引允许、用户声明及 Google 选择的 canonical 均显示不适用。这是 GSC 当前记录，不能据此认定线上 sitemap 缺少两页。未取得首次发现、首次抓取或首次收录时间，也未读取本批效果数据。记录时刻不是精确点击、Google 抓取或收录时间。没有重复提交 sitemap，没有另行点击实际网址测试；索引请求自动进行的可索引验证已完成。
+
+原 **Pairvu GSC 分批收录周报**（`pairvu-gsc`）已通过 automation_update 更新并回读确认：保持 ACTIVE、heartbeat、原名称、目标对话和每周三10:00 Asia/Shanghai；下一次仍为 **2026-12-16 10:00**。原提示词14372字完整保留为新提示词原样后缀，新提示词16357字，保存摘要 `5c284e95e1f97af2b173250a4863e614c0e8bfb00b85dfe1b5fbd08ebf93ce06`。未新增任务或改变频率。
+
+后续逐页观察发现来源、最后抓取原值与时区、抓取结果、索引状态/原因及双方 canonical。本站首发12月15日，生产独立确认窗口11:37:00.767–11:37:04.821（北京时间）；只在确认 GSC 时区后与窗口结束比较上线后抓取，窗口内则结论不确定。型号首发9月10日、1214更新12月14日及资料核对日期不得充当本站首发或 Google 日期。
+
+效果观察区分型号/API/价格词进入新档案、V4.1 Flash vs V3.2词进入新对比页，并只读检查是否分散到既有 DeepSeek 页面。固定数据截止、搜索类型和筛选口径，提供可得完整7天对照与28天背景；首发不足窗口按实际可用天数，截止早于首发标“上线后数据尚不可得”，不填假零、不用上线前空白算下滑。六页已收录批次的效果观察、Haiku、第二阶段四页抓取日期、Ergo及所有历史检查项完整保留。不自动重提索引或 sitemap，不自动更改TDK、URL或canonical。
+
+本次仅两次主动索引请求、原任务和现有文档更新及提交推送；没有开发、应用测试、构建或生产发布。当前库存70个规范网址不代表70页已逐页收录核实。剩余依赖 Google 更新及有效 GSC 会话，由原任务自动复查；无须用户再授权或新增任务。[本次记录](../operations/evidence/PIVOT-23/release-record.json) · [完成记录](../operations/evidence/PIVOT-23/completion.md)。下方发布时的 GSC 排除为历史阶段边界，本次授权单独记录，不改写原始发布与验收证据。
+
 ## DeepSeek V4.1 Flash-1214 · 2026-12-15 authorized scope
 
 **Published and independently verified.** Release `78a3cdd2df52de2bf0112d782d5cc6a4c4619ce9`, Cloudflare `788efdb6-45e4-41fa-af14-59cddd9f82ac`.12/12targetproductionGET200, exacthealthSHA/version,70canonicalURLs/29profiles/29comparisons, dates/source/tariffs/oldidentitiesandlinkspassed. Publicconfirmation2026-12-15 11:37:00–11:37:04 Asia/Shanghai (observation, notexacttrafficswitch). [Productionrecord](../operations/evidence/PIVOT-23/release-record.json) · [completion](../operations/evidence/PIVOT-23/completion.md). Bothnewroutes arepublic. NoGSC/taskchange/Argonrepair; index/query-pageperformance observationsremainfollow-up, notassumedindexed. Evidence-onlydocumentationpushendsunitwithoutseconddeploy. Earlierlocal-only/releasereadyparagraphsarehistorical.
