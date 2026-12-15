@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 export type DirectoryRow = {
   slug: string; name: string; provider: string; open: boolean; context: number; contextLabel: string;
-  price: number | null; priceLabel: string; priceNote: string; priceDate: string; priceSource: string;
+  price: number | null; priceLabel: string; priceNote: string; priceDate: string; priceSource: string; priceDetailsHref?: string;
   lifecycle: string; status: string; statusSource: string; statusDate: string;
 };
 export function filterDirectory(rows: DirectoryRow[], filters: {provider: string; weights: string; context: string; price: string; latest?:boolean}, sort: string) {
@@ -42,7 +42,7 @@ export function ModelDirectory({rows}: {rows: DirectoryRow[]}) {
     <div className="table-wrap"><table className="model-table"><thead><tr><th>Model</th><th>Provider</th><th>Context</th><th>Weights</th><th>Lifecycle and access</th><th>Listed price / 1M</th></tr></thead><tbody>{visible.map(row => <tr key={row.slug}>
       <th><Link href={`/models/${row.slug}`}>{row.name}</Link>{astraVersions[row.slug]&&<> · {astraVersions[row.slug].label}</>}</th><td>{row.provider}</td><td>{row.contextLabel}</td><td>{row.open ? "Downloadable" : "Closed"}</td>
       <td>{row.lifecycle} · {row.status}<p><a href={row.statusSource}>Status source</a> · checked {row.statusDate}</p></td>
-      <td>{row.priceLabel}<p>{row.priceNote}</p><a href={row.priceSource}>Price source</a> · checked {row.priceDate}</td>
+      <td>{row.priceLabel}{row.priceDetailsHref&&<> · <Link href={row.priceDetailsHref}>Full tariff</Link></>}<p>{row.priceNote}</p><a href={row.priceSource}>Price source</a> · checked {row.priceDate}</td>
     </tr>)}</tbody></table></div>
     <p>Numeric bands and ordering use the first listed input quote in USD, retaining its billing conditions. Historical and unpriced quotes are excluded from numeric bands. Downloadable weights have model-specific license terms.</p>
   </section>;
