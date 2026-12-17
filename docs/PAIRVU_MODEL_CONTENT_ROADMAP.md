@@ -1,3 +1,57 @@
+## 决策模型与应用使用条件 · 2026-12-17
+
+本轮 [PIVOT-24](../operations/contracts/PIVOT-24.md) 在原 70 个规范网址上只增加 3 个，目标为 73 个规范网址，其中 31 张模型档案，30 张独立对比页（含原三方对比）。首页和目录只承接现有数据。应用、运行模式和同一模型的不同精度不单独建档。参数对比继续 noindex。发布日期、本站首发、来源核对日、Google 抓取日分别记录。
+
+| 新增 URL | 搜索意图与决策依据 |
+|---|---|
+| [Gemini Decision 2](https://pairvu.com/models/gemini-decision-2) | 型号、Decisions API、输入限制、多模态和标准报价。共享输入按单次请求计一次，每个问题的 token 另计。 |
+| [NVIDIA Nemotron 3.5 Decision](https://pairvu.com/models/nemotron-3-5-decision) | 8B 权重、许可证、硬件及托管报价。BF16、NVFP4 共用档案，权重体积与运行显存分开解释。 |
+| [Gemini Decision 2 vs Nemotron 3.5 Decision](https://pairvu.com/compare/gemini-decision-2-vs-nemotron-3-5-decision) | 工单路由、票据审核与 Agent 路由选型。比较官方托管、第三方托管和自托管，分别交代成本假设、隐私和误判风险。 |
+
+### 资料边界与来源核对
+
+以下资料于 2026-12-17 逐项核对。上线后，报价、地区、套餐和托管配置按实际复核结果维护。
+
+- [Google 公告](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/)、[模型文档](https://docs.cloud.google.com/gemini/platform/models/gemini/decision)、[AI Studio 定价](https://aistudio.google.com/docs/pricing#gemini-decision-2) 支持 12 月 15 日发布、Preview、输入上限 262,144、单次 1 至 1,000 问、付费标准档每百万输入 token 0.10 美元。生成文本输出价不适用。不得把零生成 token 展示成免费生成能力。
+- [NVIDIA 发布说明](https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/)、[BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16)、[NVFP4](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4) 确认 12 月 15 日发布、量化前 8.49B、单次读取上限 131,072、OpenMDW 1.1。约 17 GB 和 7.09 GB 仅为权重。每百万 token 0.042 美元仅适用于 [DeepInfra NVFP4 报价](https://deepinfra.com/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4)。本地成本由实际吞吐、GPU 和运维决定。
+- [Artificial Analysis Decision Index v2.1](https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index) 的 [Gemini 79](https://artificialanalysis.ai/decision-models/gemini-decision-2) 与 [Nemotron 66](https://artificialanalysis.ai/decision-models/nemotron-3-5-decision) 属于同一第三方指标。Nemotron 为 DeepInfra 的 NVFP4 吞吐配置。另一套 Decision Index 0.4.1 的 56.53 单列。保留配置差异，禁止据此计算本站综合分或推算业务准确率。
+- [Duet 使用条件](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) 由 Opus 5.5 解释默认模型、账单地区、资格与额度，Fable 5.2 只补切换条件。[Codex 长任务](https://learn.chatgpt.com/docs/long-running-work?surface=app) 由 GPT-6.3 Astra 解释设置和额度消耗，区分 [模型开放范围](https://openai.com/index/introducing-gpt-6-3-astra/) 与实际可见功能。三张档案均保留原 URL、Title、H1 和 canonical。
+- 不新增独立基准页、榜单、应用页、推理工具、价格计算器或定时任务。后续依托原 GSC 周报依据查询词与页面追踪，未取得的效果数据不得填零。
+
+## GSC 周报 · 2026-12-16（本次部分完成）
+
+本次使用既有 `sc-domain:pairvu.com` 浏览器会话，只读网址检查。**DeepSeek 两张新页已从12月15日“Google无法识别网址、无抓取记录、未收录”推进为2/2已识别、有抓取记录、已收录。** 后续观察转为持续收录、抓取变化及真实查询词落地页，不再把它们作为尚未发现批次。当前检查不提供首次发现、首次抓取或首次收录日期。
+
+| 第二阶段重点页 | 12月9日最后抓取原值 | 本次最后抓取原值 | 变化与收录 |
+|---|---|---|---|
+| `/benchmarks` | 2026-12-05 04:29:49 | 2026-12-11 21:08:44 | 推进；已收录 |
+| `/compare/claude-vs-gpt` | 2026-12-04 04:36:14 | 2026-12-04 04:36:14 | 未变；已收录 |
+| `/compare/gpt-vs-gemini` | 2026-12-06 10:54:32 | 2026-12-06 10:54:32 | 未变；已收录 |
+| `/compare/claude-vs-gemini` | 2026-11-13 21:29:00 | 2026-11-13 21:29:00 | 未变；已收录 |
+
+四页均为 Googlebot 智能手机版抓取成功、允许抓取与索引、用户canonical自指、Google选择所检查网址。时间按GSC界面原样保留，显示时区仍未确认；严格的上线后抓取换算判定维持未核实。未读取已抓取HTML，不声称具体新增文案已经进入索引。
+
+| 本次持续观察页面 | 本次最后抓取原值 | 本次收录 |
+|---|---|---|
+| `/models/claude-haiku-5-5` | 2026-12-05 07:37:49 | 已收录，与12月9日抓取日期相同 |
+| `/compare/claude-haiku-5-5-vs-claude-opus-5-5` | 2026-12-07 18:49:56 | 已收录，与12月9日抓取日期相同 |
+| `/models/deepseek-v4-1-flash` | 2026-12-15 13:02:38 | 已收录，较12月15日未知网址基线推进 |
+| `/compare/deepseek-v4-1-flash-vs-deepseek-v3-2` | 2026-12-15 13:25:28 | 已收录，较12月15日未知网址基线推进 |
+
+这四页同样抓取成功、允许抓取与索引，双方canonical一致。Haiku引荐来源仍分别为leaderboard、Haiku档案。DeepSeek档案未检测到引荐sitemap或来源；其对比页的sitemap字段显示临时处理错误、来源未检测到。这不等于无法识别网址，也不证明全站sitemap失败。没有重复提交索引或sitemap、点击验证修复或实时测试。
+
+12月12日六页批次本次有成功结果**4/6**，四页均已收录、抓取成功、允许抓取与索引、双方canonical一致：`/compare/gpt-6-3-astra-vs-gpt-6-2-astra`抓取2026-12-12 21:31:03；`/compare/gpt-6-3-astra-vs-gpt-6-2-sol`、`/models/gpt-6-luna`、`/models/gpt-6-1-terra`均为2026-12-12 21:31:02。`/compare/gpt-6-luna-vs-gpt-6-2-sol`本次无返回证据，`/compare/gpt-6-1-terra-vs-gpt-6-2-sol`请求出现GSC“出了点问题，如果此问题仍然存在，请过几个小时再试”，均记本次未核实。12月13日6/6已收录保留为历史，不能当作本次6/6实查。
+
+本次共有**12个唯一网址取得可见成功检查结果，12/12已收录**；不是全站逐页检查，不推算当日全部网址收录率。70个规范网址仅沿用12月15日发布清单，本次未重新读取线上sitemap，不冒充当日实际分母。
+
+**未完成项目为PARTIAL/BLOCKED。** GSC中途报错、持续加载，浏览器恢复连接后，新开效果报表导航也超时。故本次最新完整7天与前7天、28天背景、新六页和DeepSeek两页的曝光/点击/CTR/平均排名、查询词×页面及美国拆分未取得，不填0、不把原标签既有缓存数字当本周数据。Ergo两页、两best、Astra修复页、GPT六页、Neon/Argon四页及其它历史批次、本次sitemap状态/最后读取/发现数、索引排除原因样例和当前清单匹配也未完成；旧记录仍为历史，没有据此宣称故障、恢复、内容刷新或扩页条件通过。
+
+如需在下次周报前补齐，请在GSC恢复后导出：效果的页面、查询及查询×页面明细（最新完整7天与前一等长7天、可得28天，注明实际截止日、网页搜索类型、国家/设备筛选和四项指标）；sitemap状态/最后读取/发现数；排除原因URL明细；未完成重点页的网址检查记录（最后抓取原值及其时区、索引原因、抓取及索引许可和双方canonical）。本次没有得到新的效果截止日或数值基线，不预设具体窗口、不请求重复提交。
+
+原 `pairvu-gsc` 已通过 automation_update 追加本次已收录基线及未完成项，并回读确认；原16357字提示词完整保留为新提示词后缀，新提示词17898字，摘要 `c914991691be455b28b714f1d0ddf42c3bd1048d89db6f72d3dfd87810184379`。任务ID、名称、ACTIVE、heartbeat、创建时间、目标对话及每周三10:00 Asia/Shanghai均不变；下一次按原周期为**2026-12-23 10:00**。全部历史检查项保留，没有新增任务或改变频率。
+
+下一步由原任务自动补查缺项并持续观察已收录页面，依赖Google报表恢复和有效会话；需要补齐本次报告时可提供上述人工导出。运行仅观察、报告、原任务基线与现有文档记录，没有开发、测试、构建、提交推送或生产发布；原用户浏览器标签保留，临时新开导航失败后清点未发现遗留临时标签。
+
 ## DeepSeek 两页 GSC 主动提交及原复查任务更新 · 2026-12-15
 
 本次为发布完成后另行授权的 GSC 随访，覆盖下列两页。在 `sc-domain:pairvu.com` 逐页检查并各请求编入索引一次，两个成功弹窗均显示“已请求编入索引”“已将网址添加到优先抓取队列中”。**提交成功 2/2，当前实查收录 0/2；加入队列不等于已抓取或已收录。**

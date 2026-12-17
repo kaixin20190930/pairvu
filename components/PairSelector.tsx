@@ -23,9 +23,10 @@ export function PairSelector({ query }: { query: PairQuery }) {
     </form>
     {Object.keys(query).length > 0 && !pair && <p role="alert">Choose two different listed models. Each selector must have one value.</p>}
     {pair && <>
+      {pair[0].pricing[0].decisionOnly !== pair[1].pricing[0].decisionOnly && <p className="note">These models serve different tasks. A decision model returns structured judgments. Generated text pricing does not apply, so output rates cannot establish which task costs less.</p>}
       <div className="table-wrap"><table className="model-table"><thead><tr><th>Fact</th>{pair.map(model => <th key={model.slug}><Link href={`/models/${model.slug}`}>{model.name}</Link></th>)}</tr></thead><tbody>
         {facts.map(({ label, render }) => <tr key={label}><th>{label}</th>{pair.map(model => <td key={model.slug}>{render(model)}</td>)}</tr>)}
-        <tr><th>Dated price quotes / 1M tokens</th>{pair.map(model => <td key={model.slug}>{model.pricing.map((quote, index) => <p key={index}>{priceText(quote)} · {quote.inputPerMillion !== undefined ? quote.note : ""} · <a href={quote.source.url}>official source</a> · checked {quote.accessedAt}</p>)}</td>)}</tr>
+        <tr><th>Dated price quotes / 1M tokens</th>{pair.map(model => <td key={model.slug}>{model.pricing.map((quote, index) => <p key={index}>{priceText(quote)}{quote.inputPerMillion !== undefined && quote.note ? ` · ${quote.note}` : ""} · <a href={quote.source.url}>{quote.source.label}</a> · checked {quote.accessedAt}</p>)}</td>)}</tr>
         <tr><th>Specification sources</th>{pair.map(model => <td key={model.slug}>{[...new Map(model.sources.map(source => [source.url, source])).values()].map(source => <p key={source.url}><a href={source.url}>{source.label}</a> · checked {source.accessed}</p>)}</td>)}</tr>
       </tbody></table></div>
       <p>These are dated specifications and channel-specific quotes. They do not establish matched workload quality, latency or cost per successful task.</p>

@@ -12,10 +12,10 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return <main className="model-shell">
-    <p className="eyebrow">Benchmark index · updated 2026-11-16</p>
+    <p className="eyebrow">Benchmark index · updated 2026-12-17</p>
     <h1>LLM benchmarks</h1>
     <p className="lede">A benchmark score is meaningful only with its version, harness, model configuration, and source. Pairvu does not combine unrelated harnesses into a composite score.</p>
-    <p>Pairvu currently explains three benchmarks. The owner publication date, model-owner report date, and Pairvu collection date describe different events; a recent source check does not make an older result new.</p>
+    <p>The owner publication date, model-owner report date, and Pairvu collection date describe different events; a recent source check does not make an older result new.</p>
     <h2>What each test measures</h2>
     <h3><Link href="/benchmarks/cursorbench">CursorBench 4.0: coding agents in a real editor</Link></h3>
     <CursorBenchHistoryNotice />
@@ -40,6 +40,9 @@ export default function Page() {
       <tr><th><Link href="/benchmarks/browsecomp">BrowseComp</Link></th><td>{browseComp.version}<br/>Owner release <time dateTime={browseComp.releaseDate}>{browseComp.releaseDate}</time><br/>Z.ai report {browseComp.latestReportDate}</td><td>{browseComp.coverage}</td><td>Baseline and vendor configurations are separate; cited sources do not report run cost.</td><td>Short-answer browsing tasks are not a universal measure of open-ended research.</td></tr>
       <tr><th><Link href="#swe-bench-verified">SWE-bench Verified</Link></th><td>Leaderboard entries 2026-02-17<br/>Source checked {sweBenchVerified.source.accessed}</td><td>Claude Opus 4.5 and GPT-5.2; no matching Gemini 3.1 Pro Preview configuration in this snapshot.</td><td>{sweBenchVerified.agent} {sweBenchVerified.version} · high · Attempts 1. Historical methodology budgets are not verified per-entry settings.</td><td>Repository issue resolution; effort names do not establish equal compute or general quality.</td></tr>
     </tbody></table>
+    <section><h2>Artificial Analysis Decision Index</h2>
+      <p>How reliably can a model judge documents, choose tools and score fixed options? This index measures structured decisions. Its points are separate from coding and browsing results. See the <Link href="/compare/gemini-decision-2-vs-nemotron-3-5-decision#decision-index">Gemini Decision 2 and Nemotron 3.5 Decision scores and configurations</Link> and the <a href="https://artificialanalysis.ai/articles/nvidia-nemotron-3-5-decision/">Artificial Analysis report</a>, checked 2026-12-17.</p>
+    </section>
     <section><h2>GPT-6.3 Astra: Artificial Analysis original evidence</h2><p><Link href="/models/gpt-6-3-astra#independent-benchmarks">GPT-6.3 Astra (Max): Intelligence Index v5.0.2, 64 index points and USD 6.13 weighted task-token cost</Link>. Third-party Artificial Analysis report, checked December 12, 2026; not Pairvu reproduction, a generic request quote or a combined ranking with the historical results here.</p></section><SourceList sources={[cursorBench.source, browseComp.source, browseComp.latestSource, sweBenchVerified.source, sweBenchVerified.methodSource]} />
   </main>;
 }
