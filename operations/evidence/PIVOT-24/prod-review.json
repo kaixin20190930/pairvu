@@ -1,0 +1,235 @@
+{
+  "unit": "PIVOT-24",
+  "role": "decision24_qa independent production reviewer",
+  "stage": "production",
+  "status": "PASS",
+  "windowUTC": [
+    "2026-12-17T05:49:00Z",
+    "2026-12-17T05:49:22Z"
+  ],
+  "origin": "https://pairvu.com",
+  "releaseSha": "65039706e0b0069d97679be37e0c3521fe00e4ae",
+  "platformVersion": "4be24a90-6b7d-476a-8184-ed5f97f9279e",
+  "health": {
+    "path": "/api/health",
+    "ok": true,
+    "service": "pairvu",
+    "release": "public-beta",
+    "buildSha": "65039706e0b0069d97679be37e0c3521fe00e4ae",
+    "platformVersion": "4be24a90-6b7d-476a-8184-ed5f97f9279e"
+  },
+  "method": "13 read-only GETs via curl, Mozilla/5.0 with DNT. Health build/version matched. For 11 HTML responses all extracted main text, anchors, title, description, H1, robots, canonical, option counts and containment checks equal locally accepted snapshot. Exact ordered sitemap URL + lastmod entries identical. Source and mobile CSS review reused from independent local candidate.",
+  "localReviewSHA256": "1c87063e9365ba7bd09dc5565c8ef376af26fd46d598a0f624b30e7da7ada534",
+  "requests": [
+    {
+      "path": "/models/gemini-decision-2",
+      "code": "200",
+      "title": "Gemini Decision 2 Model: Pricing, API & Benchmarks | Pairvu",
+      "h1": [
+        "Gemini Decision 2 model"
+      ],
+      "canonical": [
+        "https://pairvu.com/models/gemini-decision-2"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "description": [
+        "Explore Gemini Decision 2 pricing, 262K input limits, multimodal support and Decision Index scores. Compare Google's Decisions API with Nemotron 3.5."
+      ],
+      "internal": [
+        "/models",
+        "/models/gemini-4-argon",
+        "/models/gemini-4-carbon",
+        "/compare/gemini-decision-2-vs-nemotron-3-5-decision",
+        "/models/nemotron-3-5-decision",
+        "/llm-pricing",
+        "/benchmarks"
+      ],
+      "containedTables": true
+    },
+    {
+      "path": "/models/nemotron-3-5-decision",
+      "code": "200",
+      "title": "NVIDIA Nemotron 3.5 Decision: 8B Specs & Pricing | Pairvu",
+      "h1": [
+        "NVIDIA Nemotron 3.5 Decision"
+      ],
+      "canonical": [
+        "https://pairvu.com/models/nemotron-3-5-decision"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "description": [
+        "Compare Nemotron 3.5 Decision 8B weights, BF16 and NVFP4 hardware requirements, hosted API pricing, license terms and published benchmark results."
+      ],
+      "internal": [
+        "/models",
+        "/compare/gemini-decision-2-vs-nemotron-3-5-decision",
+        "/models/gemini-decision-2",
+        "/llm-pricing",
+        "/benchmarks"
+      ],
+      "containedTables": true
+    },
+    {
+      "path": "/compare/gemini-decision-2-vs-nemotron-3-5-decision",
+      "code": "200",
+      "title": "Gemini Decision 2 vs Nemotron 3.5 Decision | Pairvu",
+      "h1": [
+        "Gemini Decision 2 vs Nemotron 3.5 Decision"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare/gemini-decision-2-vs-nemotron-3-5-decision"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "description": [
+        "Compare Gemini Decision 2 and NVIDIA Nemotron 3.5 Decision on pricing, benchmarks, multimodal inputs, hosted APIs and self-hosting requirements."
+      ],
+      "internal": [
+        "/compare",
+        "/models/gemini-decision-2",
+        "/models/nemotron-3-5-decision",
+        "/models/nemotron-3-5-decision",
+        "/llm-pricing"
+      ],
+      "containedTables": true
+    },
+    {
+      "path": "/models/claude-opus-5-5",
+      "code": "200",
+      "title": "Claude Opus 5.5 specs, pricing and sources | Pairvu",
+      "h1": [
+        "Claude Opus 5.5"
+      ],
+      "canonical": [
+        "https://pairvu.com/models/claude-opus-5-5"
+      ],
+      "robots": [
+        "index, follow"
+      ]
+    },
+    {
+      "path": "/models/fable-5-2",
+      "code": "200",
+      "title": "Claude Fable 5.2: 1M Context, $8/$40 Pricing and Cache Costs | Pairvu",
+      "h1": [
+        "Claude Fable 5.2: pricing, 1M context and cache rates"
+      ],
+      "canonical": [
+        "https://pairvu.com/models/fable-5-2"
+      ],
+      "robots": [
+        "index, follow"
+      ]
+    },
+    {
+      "path": "/models/gpt-6-3-astra",
+      "code": "200",
+      "title": "GPT-6.3 Astra: API Pricing, Specs & Benchmarks | Pairvu",
+      "h1": [
+        "GPT-6.3 Astra: API pricing, specifications and benchmarks"
+      ],
+      "canonical": [
+        "https://pairvu.com/models/gpt-6-3-astra"
+      ],
+      "robots": [
+        "index, follow"
+      ]
+    },
+    {
+      "path": "/models",
+      "code": "200",
+      "title": "AI Model Directory: Specs, Pricing and Sources | Pairvu",
+      "h1": [
+        "AI model directory"
+      ],
+      "canonical": [
+        "https://pairvu.com/models"
+      ],
+      "robots": [
+        "index, follow"
+      ]
+    },
+    {
+      "path": "/compare",
+      "code": "200",
+      "title": "Compare AI models | Pairvu",
+      "h1": [
+        "Compare AI models"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare"
+      ],
+      "robots": [
+        "index, follow"
+      ]
+    },
+    {
+      "path": "/compare?a=gemini-decision-2&b=gpt-6-3-astra",
+      "code": "200",
+      "title": "Compare AI models | Pairvu",
+      "h1": [
+        "Compare AI models"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare"
+      ],
+      "robots": [
+        "noindex, follow"
+      ]
+    },
+    {
+      "path": "/llm-pricing",
+      "code": "200",
+      "title": "LLM API pricing comparison | Pairvu",
+      "h1": [
+        "LLM pricing comparison"
+      ],
+      "canonical": [
+        "https://pairvu.com/llm-pricing"
+      ],
+      "robots": [
+        "index, follow"
+      ]
+    },
+    {
+      "path": "/benchmarks",
+      "code": "200",
+      "title": "LLM Benchmarks Explained: What Each Test Measures | Pairvu",
+      "h1": [
+        "LLM benchmarks"
+      ],
+      "canonical": [
+        "https://pairvu.com/benchmarks"
+      ],
+      "robots": [
+        "index, follow"
+      ]
+    },
+    {
+      "path": "/sitemap.xml",
+      "code": "200",
+      "unique": 73,
+      "models": 31,
+      "comparisons": 30,
+      "newPages": [
+        [
+          "https://pairvu.com/models/gemini-decision-2",
+          "2026-12-17T00:00:00.000Z"
+        ],
+        [
+          "https://pairvu.com/models/nemotron-3-5-decision",
+          "2026-12-17T00:00:00.000Z"
+        ],
+        [
+          "https://pairvu.com/compare/gemini-decision-2-vs-nemotron-3-5-decision",
+          "2026-12-17T00:00:00.000Z"
+        ]
+      ]
+    }
+  ]
+}

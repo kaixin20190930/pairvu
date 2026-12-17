@@ -1,0 +1,64 @@
+{
+  "unit": "PIVOT-24",
+  "authorization": "Explicit user instruction for three new pages, three app updates, release, indexing requests and extension of existing review",
+  "release": {
+    "event": "release-prepared",
+    "candidateSha": "65039706e0b0069d97679be37e0c3521fe00e4ae",
+    "remote": "origin",
+    "branch": "main",
+    "remoteSha": "65039706e0b0069d97679be37e0c3521fe00e4ae",
+    "checkedAt": "2026-12-17T05:48:09.334Z",
+    "action": "deploy",
+    "artifactSha256": "dc4cd4c7dd69f79b065fb4f7c9a737536356f98a5b0e0e52958f9951623ddba8",
+    "initialCheckedAt": "2026-12-17T05:46:57.774Z",
+    "platformVersion": "4be24a90-6b7d-476a-8184-ed5f97f9279e"
+  },
+  "versionSource": "Wrangler Current Version ID matched /api/health",
+  "migration": "none",
+  "productionWindowUTC": [
+    "2026-12-17T05:49:00Z",
+    "2026-12-17T05:49:22Z"
+  ],
+  "independentReviews": {
+    "local": {
+      "file": "local-review.json",
+      "sha256": "1c87063e9365ba7bd09dc5565c8ef376af26fd46d598a0f624b30e7da7ada534",
+      "result": "PASS"
+    },
+    "prod": {
+      "file": "prod-review.json",
+      "sha256": "40e8d30fcc30c0a9ab9d8ed4d6c8df6883d990061552927e54536b97f76c4467",
+      "result": "PASS"
+    }
+  },
+  "inventory": {
+    "canonical": 73,
+    "profiles": 31,
+    "comparisonsIncludingThreeWay": 30
+  },
+  "gsc": {
+    "property": "sc-domain:pairvu.com",
+    "observedDateShanghai": "2026-12-17",
+    "paths": [
+      "/models/gemini-decision-2",
+      "/models/nemotron-3-5-decision",
+      "/compare/gemini-decision-2-vs-nemotron-3-5-decision"
+    ],
+    "beforeEachRequest": "Google 无法识别此网址，未收录，未检测到引荐站点地图和来源网页，抓取时间及双方 canonical 不适用",
+    "requestsPerUrl": 1,
+    "confirmationEach": "已请求编入索引。已将网址添加到优先抓取队列中。",
+    "submissionsConfirmed": 3,
+    "subsequentCrawlAndIndex": "pending",
+    "weeklyReview": {
+      "id": "pairvu-gsc",
+      "name": "Pairvu GSC 分批收录周报",
+      "active": "ACTIVE",
+      "unchanged": true,
+      "oldChars": 17898,
+      "updatedChars": 18816,
+      "originalPreserved": true,
+      "exact": true,
+      "hash": "ace9183c152fafc986ca81d07ff244e6e1d64f5140c54469a3c795642a363682"
+    }
+  }
+}
