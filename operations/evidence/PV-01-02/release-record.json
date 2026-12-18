@@ -1,0 +1,30 @@
+{
+  "unit": "PV-01/02",
+  "release": {
+    "event": "release-prepared",
+    "candidateSha": "ba5df423f031e98cb9b9455ece39d27481326bad",
+    "remote": "origin",
+    "branch": "main",
+    "remoteSha": "ba5df423f031e98cb9b9455ece39d27481326bad",
+    "checkedAt": "2026-12-18T06:06:12.528Z",
+    "action": "deploy",
+    "artifactSha256": "23ea9c4d9770c6ee769b76cd892a028b0f2d1943cd538ccfa6c52e29c3908ed5",
+    "initialCheckedAt": "2026-12-18T06:05:21.049Z",
+    "platformVersion": "9b179aaf-2268-4456-827f-d21c08e1683c"
+  },
+  "migration": "none",
+  "checks": "pnpm typecheck, git diff --check, independent local and production acceptance",
+  "cleanup": "Stopped QA Next server, confirmed port 3489 clear and generated next-env.d.ts restored to exact candidate. Clean tree verified before release.",
+  "initialAttempt": "Wrangler stopped before upload due to missing process credential. Health still on 6503970. Loaded only deployment credential from existing configuration and repeated guarded build for unchanged SHA.",
+  "gsc": "unchanged",
+  "reviews": {
+    "local": {
+      "file": "local-review.json",
+      "sha256": "fcacf3aba08a5f2cc6182e2f23ddb028ffb942c51a5efbaf6876de7fe6797692"
+    },
+    "prod": {
+      "file": "prod-review.json",
+      "sha256": "9018a14f49c27260482bbaa291c3c68e4c30257896bda286dc8d708035cf247b"
+    }
+  }
+}

@@ -4,6 +4,8 @@
 
 ### 第一阶段 PV-01/02 · 2026-12-18 官方资料复核
 
+**已上线并通过独立复验。** 生产提交 `ba5df423f031e98cb9b9455ece39d27481326bad`，Cloudflare 版本 `9b179aaf-2268-4456-827f-d21c08e1683c`。北京时间 2026-12-18 14:08:16 至 14:08:44 完成线上复验。本地 11 个、上线后 9 个只读请求均通过，站点地图保留 73 个唯一网址。[发布与验收原件索引](../operations/evidence/PV-01-02/release-record.json)。
+
 按[第一阶段契约](../operations/contracts/PV-01-02.md)执行。核对的是厂商公布的政策与报价，未请求模型、验证个人权限或读取账单。继续原 GSC 复查及测量窗口，不新增 URL，保留历史搜索入口。PV-03 以后的试点未启动。
 
 **PV-01**　[Google 下线公告](https://aistudio.google.com/docs/deprecations#gemini-4-models)与[迁移指南](https://aistudio.google.com/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon)确认，2026-12-15 起 Gemini Developer API 旧项目请求 `gemini-4-argon` 转到 `gemini-4-carbon`，账单使用 Carbon SKU。新项目不能调用 Argon，AI Studio 不再可选。项目资格未知时不保证可用。此前的 Argon 结果可作非同期参照，当前两 ID 不能构成独立 A/B。[Cloud 独立版本表](https://docs.cloud.google.com/gemini/platform/models/gemini/4-argon)列 GA 2026-10-13，退役不早于 2027-10-13，不能套用 Developer API 政策。

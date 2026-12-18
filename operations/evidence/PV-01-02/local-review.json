@@ -1,0 +1,227 @@
+{
+  "unit": "PV-01/02",
+  "role": "pv12_qa",
+  "stage": "local candidate only",
+  "candidateSha": "ba5df423f031e98cb9b9455ece39d27481326bad",
+  "baseline": "321d2e10cb62821637c6b65bb5cd13ed8826c5c3",
+  "date": "2026-12-18",
+  "result": "PASS",
+  "cleanup": "Controller to confirm shutdown of port 3489 PID 96400 and restore generated next-env.d.ts before release. Ctrl-C operation did not complete.",
+  "checks": [
+    "Both git diff and git diff --cached against exact candidate empty before starting Next. Candidate vs baseline diff --check clean. Index remains exact and only Next-generated next-env.d.ts changed locally at handoff.",
+    "Roadmap 17 older records and provider source notes matched baseline and correction scope. Google deprecations, Carbon migration, Cloud retirement, Claude deprecations and OpenAI EU tier notices directly crosschecked. Other unchanged rates reviewed against supplied official evidence.",
+    "argonRoute: existing project December 14 Argon and December 15 Carbon. December 18 new null, unknown undefined and Google Cloud undefined. No entitlement claims. Historical prices retained. Calculator remains limited to two OpenAI models.",
+    "Directory rows from actual page: 31 models. Argon price null, unpriced tail position 28 on ascending and descending sorts, excluded from low/mid/high and latest. Search resolved gemini-4-argon, claude-opus-4-5-20251101, gpt-5.2-2025-12-11, deepseek-v4-flash-vision-exp.",
+    "resolvePair returned null both Argon/Carbon orders. Carbon and GPT-5.2 returned two. SSR alerts and noindex verified for both blocked orders. No Argon task recommendation.",
+    "11 local Next GETs, no production calls, no account writes, paid models or GSC."
+  ],
+  "requests": [
+    {
+      "path": "/models",
+      "status": 200,
+      "h1": [
+        "AI model directory"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/models"
+      ],
+      "routing": [
+        "2026-12-15",
+        "gemini-4-carbon",
+        "New projects cannot call Argon",
+        "Carbon rates",
+        "December 1–14"
+      ],
+      "obsolete": [],
+      "models": 31,
+      "scope": "The unchanged Neon row says available on the paid Gemini API tier. No such statement applies to Argon."
+    },
+    {
+      "path": "/llm-pricing",
+      "status": 200,
+      "h1": [
+        "LLM pricing comparison"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/llm-pricing"
+      ],
+      "routing": [
+        "2026-12-15",
+        "gemini-4-carbon",
+        "New projects cannot call Argon",
+        "Carbon rates",
+        "December 1–14",
+        "November 30",
+        "Carbon SKUs"
+      ],
+      "obsolete": []
+    },
+    {
+      "path": "/models/gemini-4-argon",
+      "status": 200,
+      "h1": [
+        "Gemini 4 Argon: historical API profile"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/models/gemini-4-argon"
+      ],
+      "routing": [
+        "2026-12-15",
+        "gemini-4-carbon",
+        "New projects cannot call Argon",
+        "Carbon rates",
+        "December 1–14",
+        "November 30",
+        "October 13, 2027",
+        "Carbon SKUs"
+      ],
+      "obsolete": []
+    },
+    {
+      "path": "/models/gemini-4-carbon",
+      "status": 200,
+      "h1": [
+        "Gemini 4 Carbon"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/models/gemini-4-carbon"
+      ],
+      "routing": [
+        "2026-12-15",
+        "gemini-4-carbon",
+        "New projects cannot call Argon",
+        "Carbon rates",
+        "December 1–14",
+        "November 30",
+        "Carbon SKUs"
+      ],
+      "obsolete": []
+    },
+    {
+      "path": "/compare/gemini-4-argon-vs-gemini-4-carbon",
+      "status": 200,
+      "h1": [
+        "Gemini 4 Argon vs Gemini 4 Carbon"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare/gemini-4-argon-vs-gemini-4-carbon"
+      ],
+      "routing": [
+        "2026-12-15",
+        "gemini-4-carbon",
+        "New projects cannot call Argon",
+        "Carbon rates",
+        "December 1–14",
+        "November 30",
+        "Carbon SKUs"
+      ],
+      "obsolete": []
+    },
+    {
+      "path": "/compare?a=gemini-4-argon&b=gemini-4-carbon",
+      "status": 200,
+      "h1": [
+        "Compare AI models"
+      ],
+      "robots": [
+        "noindex, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare"
+      ],
+      "alert": [
+        "A/B comparison blocked. Gemini Developer API since 2026-12-15: requests from existing projects using gemini-4-argon route to gemini-4-carbon at Carbon rates. New projects cannot call Argon. Both IDs would run Carbon on an existing project. Review historical prices and migration guidance"
+      ],
+      "tables": 0,
+      "taskArgon": 0
+    },
+    {
+      "path": "/compare?a=gemini-4-carbon&b=gemini-4-argon",
+      "status": 200,
+      "h1": [
+        "Compare AI models"
+      ],
+      "robots": [
+        "noindex, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare"
+      ],
+      "alert": [
+        "A/B comparison blocked. Gemini Developer API since 2026-12-15: requests from existing projects using gemini-4-argon route to gemini-4-carbon at Carbon rates. New projects cannot call Argon. Both IDs would run Carbon on an existing project. Review historical prices and migration guidance"
+      ],
+      "tables": 0,
+      "taskArgon": 0
+    },
+    {
+      "path": "/compare?a=gemini-4-carbon&b=gpt-5-2",
+      "status": 200,
+      "h1": [
+        "Compare AI models"
+      ],
+      "robots": [
+        "noindex, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare"
+      ],
+      "alert": [],
+      "tables": 1,
+      "taskArgon": 0
+    },
+    {
+      "path": "/models/claude-opus-4-5",
+      "status": 200,
+      "h1": [
+        "Claude Opus 4.5"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/models/claude-opus-4-5"
+      ],
+      "statusNote": "Claude API: deprecated 2026-11-23, retirement scheduled for 2027-01-22. This also applies to the claude-opus-4-5 alias. Anthropic recommends Claude Opus 5.5 for migration."
+    },
+    {
+      "path": "/models/gpt-5-2",
+      "status": 200,
+      "h1": [
+        "GPT-5.2"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/models/gpt-5-2"
+      ],
+      "statusNote": "OpenAI API: Fast and Priority processing with EU data residency are scheduled to end on 2027-01-11 for GPT-5.2. This notice does not affect Standard processing."
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "unique": 73,
+      "total": 73,
+      "params": [],
+      "argon": [
+        "https://pairvu.com/models/gemini-4-argon",
+        "https://pairvu.com/compare/gemini-4-argon-vs-gemini-4-carbon"
+      ]
+    }
+  ]
+}

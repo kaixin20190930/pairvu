@@ -1,0 +1,200 @@
+{
+  "unit": "PV-01/02",
+  "role": "pv12_qa",
+  "stage": "production",
+  "releaseSha": "ba5df423f031e98cb9b9455ece39d27481326bad",
+  "platformVersion": "9b179aaf-2268-4456-827f-d21c08e1683c",
+  "origin": "https://pairvu.com",
+  "windowUTC": [
+    "2026-12-18T06:08:16.874814+00:00",
+    "2026-12-18T06:08:44.400526+00:00"
+  ],
+  "method": "Public GET only, redirects and retries disabled. Remaining local checks reused on exact SHA.",
+  "requests": [
+    {
+      "path": "/api/health",
+      "time": "2026-12-18T06:08:16.874953+00:00",
+      "status": 200,
+      "sha256": "b932aa861c8676279cf93120a950e22c2716eafbde2c9e547993b28ecbcf10f3",
+      "ok": true,
+      "buildSha": "ba5df423f031e98cb9b9455ece39d27481326bad",
+      "platformVersion": "9b179aaf-2268-4456-827f-d21c08e1683c",
+      "result": "PASS"
+    },
+    {
+      "path": "/models",
+      "time": "2026-12-18T06:08:18.304721+00:00",
+      "status": 200,
+      "sha256": "406660b5bbadbffdaef489fe0198ce9d40b28e42ef5099c8ea4299fcf1931244",
+      "h1": [
+        "AI model directory"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/models"
+      ],
+      "gemini-4-argon": "Gemini 4 Argon gemini-4-argon Google 1.048576M Closed Deprecated · Gemini Developer API since 2026-12-15: requests from existing projects using gemini-4-argon route to gemini-4-carbon at Carbon rates. New projects cannot call Argon. Status source · checked 2026-12-18 USD 4 in / 20 out · Gemini Developer API; not a universal Cloud quote · Historical Standard API December 1–14, 2026 only Implicit cached input $0.20/M; no boundary timezone stated by Google. Output includes thinking; tools may add charges. No Free tier; implicit caching only. Price source · checked 2026-12-01",
+      "claude-opus-4-5": "Claude Opus 4.5 claude-opus-4-5-20251101 Related IDs: claude-opus-4-5 Anthropic 200K Closed Deprecated · Claude API: deprecated 2026-11-23, retirement scheduled for 2027-01-22. This also applies to the claude-opus-4-5 alias. Anthropic recommends Claude Opus 5.5 for migration. Status source · checked 2026-12-18 USD 5 in / 25 out · Global API · Standard Claude API · deprecated, scheduled retirement 2027-01-22 Price source · checked 2026-12-18",
+      "gpt-5-2": "GPT-5.2 gpt-5.2 Related IDs: gpt-5.2-2025-12-11 OpenAI 400K Closed Current · OpenAI API: Fast and Priority processing with EU data residency are scheduled to end on 2027-01-11 for GPT-5.2. This notice does not affect Standard processing. Status source · checked 2026-12-18 USD 1.75 in / 14 out · Global API · Standard API Price source · checked 2026-11-12",
+      "result": "PASS"
+    },
+    {
+      "path": "/llm-pricing",
+      "time": "2026-12-18T06:08:21.194661+00:00",
+      "status": 200,
+      "sha256": "7432f070e0732d9776b74eaf7f5f83ef35f88644be59a9d5ab00ab06955c5a85",
+      "h1": [
+        "LLM pricing comparison"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/llm-pricing"
+      ],
+      "verified": [
+        "2026-12-15",
+        "New projects cannot call Argon",
+        "Carbon rates",
+        "December 1–14",
+        "Carbon SKUs",
+        "$0.20",
+        "$20",
+        "November 30"
+      ],
+      "result": "PASS"
+    },
+    {
+      "path": "/models/gemini-4-argon",
+      "time": "2026-12-18T06:08:24.909312+00:00",
+      "status": 200,
+      "sha256": "a8b59807a09904a753bb64328bd4d62091f63f12454ff19ebe32646094d00e93",
+      "h1": [
+        "Gemini 4 Argon: historical API profile"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/models/gemini-4-argon"
+      ],
+      "verified": [
+        "2026-12-15",
+        "New projects cannot call Argon",
+        "Carbon rates",
+        "December 1–14",
+        "Carbon SKUs",
+        "$0.20",
+        "$20",
+        "November 30"
+      ],
+      "result": "PASS"
+    },
+    {
+      "path": "/models/gemini-4-carbon",
+      "time": "2026-12-18T06:08:29.747600+00:00",
+      "status": 200,
+      "sha256": "985500a28533602b9ef3570fdabe34212de91953c5226f94347519394c9b858c",
+      "h1": [
+        "Gemini 4 Carbon"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/models/gemini-4-carbon"
+      ],
+      "verified": [
+        "2026-12-15",
+        "New projects cannot call Argon",
+        "Carbon rates",
+        "December 1–14",
+        "Carbon SKUs",
+        "$0.20",
+        "$20",
+        "November 30"
+      ],
+      "result": "PASS"
+    },
+    {
+      "path": "/compare/gemini-4-argon-vs-gemini-4-carbon",
+      "time": "2026-12-18T06:08:31.910155+00:00",
+      "status": 200,
+      "sha256": "b020703deab2b4554270b51c37df271ad525101d0f3f2e5169ead17f1c017a74",
+      "h1": [
+        "Gemini 4 Argon vs Gemini 4 Carbon"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare/gemini-4-argon-vs-gemini-4-carbon"
+      ],
+      "verified": [
+        "2026-12-15",
+        "New projects cannot call Argon",
+        "Carbon rates",
+        "December 1–14",
+        "Carbon SKUs",
+        "$0.20",
+        "$20",
+        "November 30"
+      ],
+      "result": "PASS"
+    },
+    {
+      "path": "/compare?a=gemini-4-argon&b=gemini-4-carbon",
+      "time": "2026-12-18T06:08:33.407511+00:00",
+      "status": 200,
+      "sha256": "56cc0bb21e3954777dd85ad1695436b5b31cd6622d2473496f128a4ed809f868",
+      "h1": [
+        "Compare AI models"
+      ],
+      "robots": [
+        "noindex, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare"
+      ],
+      "alert": [
+        "A/B comparison blocked. Gemini Developer API since 2026-12-15: requests from existing projects using gemini-4-argon route to gemini-4-carbon at Carbon rates. New projects cannot call Argon. Both IDs would run Carbon on an existing project. Review historical prices and migration guidance"
+      ],
+      "tables": 0,
+      "result": "PASS"
+    },
+    {
+      "path": "/models/claude-opus-4-5",
+      "time": "2026-12-18T06:08:40.166048+00:00",
+      "status": 200,
+      "sha256": "65bae27bf5a7d42fc28b244c682f22210e4fa993c53ce4b63b74dae910cca67b",
+      "h1": [
+        "Claude Opus 4.5"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/models/claude-opus-4-5"
+      ],
+      "verified": [
+        "2026-11-23",
+        "2027-01-22",
+        "claude-opus-4-5"
+      ],
+      "result": "PASS"
+    },
+    {
+      "path": "/sitemap.xml",
+      "time": "2026-12-18T06:08:42.490400+00:00",
+      "status": 200,
+      "sha256": "f324a9374060a55e2bf265c541713c393224a4370efd90db7c0a169d16ba72fc",
+      "count": 73,
+      "unique": 73,
+      "parameterURLs": 0,
+      "result": "PASS"
+    }
+  ],
+  "result": "PASS"
+}
