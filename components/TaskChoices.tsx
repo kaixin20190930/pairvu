@@ -17,7 +17,7 @@ const groups = [
     models: [
       ["gpt-6-2-sol", "1.05M context with lower base token prices than Astra; test extraction quality."],
       ["gpt-6-2-astra", "1.05M context; input above 272K changes rates for the whole request."],
-      ["gemini-4-argon", "1,048,576 tokens shared across input, thinking and output; accepts native audio, video and PDF."],
+      ["gemini-4-carbon", "1,048,576 tokens shared across input, thinking and output; accepts native audio, video and PDF."],
     ],
   },
   {

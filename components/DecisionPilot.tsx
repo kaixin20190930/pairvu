@@ -9,7 +9,8 @@ function Evidence({ slugs }: { slugs: string[] }) {
       const model = modelMap.get(slug)!;
       const spec = model.sources[0];
       return <div key={slug}>
-        <p>{model.name} context, interfaces and availability — <a href={spec.url} data-source-role="specification">{spec.label}</a> · checked {spec.accessed}.</p>
+        <p>{model.name} context and interfaces — <a href={spec.url} data-source-role="specification">{spec.label}</a> · checked {spec.accessed}.</p>
+        {model.lifecycleSource && <p>{model.name} channel and access — <a href={model.lifecycleSource.url}>{model.lifecycleSource.label}</a> · checked {model.lifecycleSource.accessed}.</p>}
         {model.pricing.map((price, index) => <p key={index}>{model.name} prices and billing conditions — <a href={price.source.url} data-source-role="pricing">{price.source.label}</a> · checked {price.accessedAt} · {price.region}, {price.mode}.</p>)}
       </div>;
     })}

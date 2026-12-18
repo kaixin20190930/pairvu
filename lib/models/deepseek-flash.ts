@@ -39,6 +39,7 @@ export const deepseekFlashModel: ModelRecord = {
   parameters: "Architecture total and active parameter counts unverified",
   contextTokens: 1000000,
   modelId: "deepseek-flash",
+  aliases: ["deepseek-v4-flash", "deepseek-v4-flash-vision-exp"],
   availabilityStatus: "Current DeepSeek API version since the 2026-12-14 update",
   summary: "DeepSeek-V4.1-Flash-1214 is the current V4.1 Flash version served as deepseek-flash, with a 1M context window, 384K maximum output and native visual input.",
   sources: Object.values(deepseekFlashSources),

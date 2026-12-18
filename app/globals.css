@@ -3732,4 +3732,4 @@ button:not(:disabled):active {
 .human-review { overflow-wrap: anywhere; }
 @media(max-width:650px) { .review-form-grid { grid-template-columns: minmax(0,1fr); } }
 
-.directory-controls{display:flex;flex-wrap:wrap;gap:1rem;align-items:end;margin:1.5rem 0}.directory-controls label{display:flex;flex-direction:column;gap:.4rem}.directory-controls select,.directory-controls button{font:inherit;padding:.6rem;max-width:100%;border:1px solid #999;border-radius:.3rem}
+.directory-controls{display:flex;flex-wrap:wrap;gap:1rem;align-items:end;margin:1.5rem 0}.directory-controls label{display:flex;flex-direction:column;gap:.4rem}.directory-controls select,.directory-controls input[type=search],.directory-controls button{font:inherit;padding:.6rem;max-width:100%;border:1px solid #999;border-radius:.3rem}

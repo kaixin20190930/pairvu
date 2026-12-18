@@ -49,7 +49,7 @@ function GeminiDetails() {
     <p>For example, 2,000 shared tokens plus ten questions of 50 tokens each, including formatting, total 2,500 billed tokens per request. One million such requests would cost $250 at the standard rate.</p>
     <Benchmark models={[google]}/>
     <h2>When should you use it?</h2>
-    <p>Start here to flag missing fields in scanned invoices, classify large queues against fixed criteria or avoid operating your own inference servers. For a written explanation or original draft, consider a generative model such as <Link href="/models/gemini-4-argon">Gemini 4 Argon</Link> or <Link href="/models/gemini-4-carbon">Gemini 4 Carbon</Link>.</p>
+    <p>Start here to flag missing fields in scanned invoices, classify large queues against fixed criteria or avoid operating your own inference servers. For a written explanation or original draft, consider a generative model such as <Link href="/models/gemini-4-carbon">Gemini 4 Carbon</Link>.</p>
     <Faq items={[
       ["What is Gemini Decision 2 used for?", "Use it to classify content, judge relevance or score a document against a rubric."],
       ["How much does Gemini Decision 2 cost?", "The standard paid tier charges $0.10 per million input tokens, including the questions."],

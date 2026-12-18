@@ -2,6 +2,38 @@
 
 **Pairvu 的规划目标为 AI 模型选型与迁移决策平台。** 维持英文、免费、可追溯的公开模型证据库，新增独立迁移验证试点，以具体业务的失败证据、合格成本、延迟和回退条件支持上线决策。[完整 PRD v1.2](product/PAIRVU_PRD_2026-12-18.md)记录客户、竞品、数据要求、交互、商业假设及 PV-01 至 PV-10 的验收约定。本段为当前计划入口，下文历次计划及边界按原日期保留。
 
+### 第一阶段 PV-01/02 · 2026-12-18 官方资料复核
+
+按[第一阶段契约](../operations/contracts/PV-01-02.md)执行。核对的是厂商公布的政策与报价，未请求模型、验证个人权限或读取账单。继续原 GSC 复查及测量窗口，不新增 URL，保留历史搜索入口。PV-03 以后的试点未启动。
+
+**PV-01**　[Google 下线公告](https://aistudio.google.com/docs/deprecations#gemini-4-models)与[迁移指南](https://aistudio.google.com/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon)确认，2026-12-15 起 Gemini Developer API 旧项目请求 `gemini-4-argon` 转到 `gemini-4-carbon`，账单使用 Carbon SKU。新项目不能调用 Argon，AI Studio 不再可选。项目资格未知时不保证可用。此前的 Argon 结果可作非同期参照，当前两 ID 不能构成独立 A/B。[Cloud 独立版本表](https://docs.cloud.google.com/gemini/platform/models/gemini/4-argon)列 GA 2026-10-13，退役不早于 2027-10-13，不能套用 Developer API 政策。
+
+[Carbon Standard](https://aistudio.google.com/docs/pricing#gemini-4-carbon) 每百万普通输入、隐式缓存命中、含思考输出分别为 USD 4、0.20、20。Argon 原价只作历史，11 月底前含 11/30 为 2、0.10、10，12/01 至 12/14 为 4、0.20、20。复杂任务可能多用思考 token。变更覆盖两张档案、历史对比、价格与目录、首页和榜单共用表、选择器、相关建议与索引。费用计算器仅覆盖 GPT-6.3 Astra 与 GPT-6.2 Sol，未接入 Argon。
+
+**PV-02**　基线 `321d2e1` 有 31 张模型卡，按页头采用的最晚来源日不晚于 2026-11-18 筛出 17 张，Argon 另计。以下复核日均为 2026-12-18。金额为每百万输入/输出 token，默认美元。只更新有变更依据的字段，保留历史采集日，核对日期不替代政策生效日。
+
+| 旧卡及官方依据 | 原页日期 | 复核结果与处理 |
+|---|---|---|
+| [Claude Opus 4.5](https://platform.claude.com/docs/en/about-claude/model-deprecations) | 11-12 | 原卡缺生命周期。Claude API 的日期版和无日期别名自 11-23 弃用，计划 2027-01-22 退役，建议迁至 Opus 5.5。[标准价](https://platform.claude.com/docs/en/about-claude/pricing) 5/25 仍列出。修正档案、目录与涉及它的对比提示。 |
+| [GPT-5.2](https://developers.openai.com/api/docs/models/gpt-5.2) | 11-12 | 原卡只标可用。[11-18 公告](https://developers.openai.com/api/docs/deprecations)限定欧盟数据驻留的 Fast 和 Priority 于 2027-01-11 结束。补档案与目录状态，Standard 1.75/14 不受该公告影响。 |
+| [Kimi K2.5](https://platform.kimi.ai/docs/pricing/chat) | 11-16 | Kimi 国际 API 自 10-31 限新注册用户，计划 12 月底退役，保留既有用户条件。确切停用时刻与该版本现价未确认。 |
+| [DeepSeek-V3.2](https://api-docs.deepseek.com/quick_start/pricing/) | 11-16 | 当期表列 V4.1 Flash 和 V4 Pro。[旧调用名已变更映射](https://api-docs.deepseek.com/updates/)，V3.2 精确托管渠道与现价仍未知。 |
+| [MiniMax M2.1](https://platform.minimax.io/docs/pricing/overview) | 11-16 | [型号目录](https://platform.minimax.io/docs/guides/models-intro)和报价未确认该精确托管版本，保留未知，不能从缺项断言已停用。 |
+| [GPT-6.2 Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra) | 11-18 | OpenAI Standard 短上下文 8/40，保留。 |
+| [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol) | 11-18 | 同渠道 2/10，保留。 |
+| [GPT-6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra) | 11-18 | 同渠道 10/50，以上三款均在输入超过 272K 时整次输入及缓存费率翻倍、输出乘 1.5。 |
+| [Gemini 3.1 Pro Preview](https://aistudio.google.com/docs/pricing#gemini-3.1-pro-preview) | 11-16 | Gemini API Standard 按提示 ≤200K 或更长为 2/12、4/18。[下线表](https://aistudio.google.com/docs/deprecations)未列关停日期，保留 Preview。 |
+| [Claude Sonnet 5.5](https://platform.claude.com/docs/en/about-claude/pricing) | 11-15 | Claude API 标准 2/10，[状态](https://platform.claude.com/docs/en/about-claude/model-deprecations)为 Active。 |
+| [Claude Haiku 5.5](https://platform.claude.com/docs/en/about-claude/pricing) | 11-16 | Claude API Active，提示 ≤100K 为 0.10/0.50，更长为 0.50/2.50。 |
+| [Muse Wonder](https://dev.meta.ai/docs/muse-wonder) | 11-15 | Meta [预览](https://dev.meta.ai/docs/overview)，API 仅 Standard，韩国除外，[价格](https://dev.meta.ai/docs/pricing-rate-limits) 4/20。 |
+| [GLM-5](https://docs.z.ai/guides/overview/pricing) | 11-12 | Z.ai 国际 Model API 1/3.2，缓存输入 0.2，保留。 |
+| [Qwen3-8B](https://help.aliyun.com/en/model-studio/model-deployment-token) | 11-16 | 北京 LoRA 定制部署非思考 CNY 0.5/2，仅限该条件，不作基础模型通价。 |
+| [Qwen3.8-27B](https://help.aliyun.com/en/model-studio/model-pricing) | 11-12 | 北京托管输入至 1M，CNY 3/12，保留。 |
+| [Qwen3.8-2.4T-A95B](https://help.aliyun.com/en/model-studio/model-pricing) | 11-12 | 北京托管输入至 1M，CNY 12/36，保留。 |
+| [Qwen3.5-397B-A17B](https://help.aliyun.com/en/model-studio/model-pricing) | 11-16 | 北京托管输入至 128K 为 CNY 1.2/7.2，超过 128K 至 256K 为 3/18，保留。 |
+
+目录只在浏览器内按现有型号、厂商、已知 ID 与别名查找。未匹配时可自行保存缺口，站点不接收查询内容。后续复核优先看 K2 正式停用通知、GPT-5.2 区域档位与 Opus 4.5 退役是否落实。
+
 ### v1.2 参数优化与业务回归增补
 
 已纳入[完整参数优化PRD v1.2](product/PAIRVU_CONFIG_PRD_2026-12-18.md)，与[主PRD](product/PAIRVU_PRD_2026-12-18.md)双向引用。PV-01/02纠错优先不变。PV-03至06复用既有对比、计算器和本地导入，增加同一模型不同有效参数对照、规则/人工基线、语义反例、可归因试验、成本与分层决策。没有现用模型时记录首次选型或规则增强，不虚构迁移收益。相同路由同配置继续拦截，不生成参数组合SEO页。
@@ -50,7 +82,7 @@ Terra low可列为辅助提取候选，其纠正后唯一失败是Lindy按人条
 
 ### 首轮10个开发日预算与阶段门槛
 
-以下按获准启动后的相对时间排期，开发日为投入上限，与日历等待时间分别记录。当前仅同步计划，不自动启动实施单元。PV编号不占用正式CLI槽，不修改原单元或重新派发已上线页面。
+以下按获准启动后的相对时间排期，开发日为投入上限，与日历等待时间分别记录。当前仅启动第一阶段 PV-01/02。PV编号不占用正式CLI槽，不修改原单元或重新派发已上线页面。
 
 | 阶段 | 需求及交付 | 开发投入上限 | 验收与投入决策 |
 |---|---|---:|---|
