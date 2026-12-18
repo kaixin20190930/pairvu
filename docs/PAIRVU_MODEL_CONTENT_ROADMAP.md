@@ -4,6 +4,18 @@
 
 ### 供应商变更发现与人工审核
 
+**原周检重点复查清单 · 2026-12-18 更新。** 已在「Pairvu 每周内容与来源健康检查」中原地补入下列 15 个恢复来源。北京时间每周一 09:30 执行，下次为 2026-12-21。已读回确认原检查项、时间和 GSC 独立复查均保留。首轮 44/60 为历史，补查后的 59/60 为对照基线。
+
+| 原始来源 | 数量 | 每周按原 URL 匹配 |
+|---|---:|---|
+| Hugging Face 权重及文件目录 | 12 | [Ergo](https://huggingface.co/Amazon-FMR/Ergo)、[MiniMax-M2.1](https://huggingface.co/MiniMaxAI/MiniMax-M2.1)、[Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)、[Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B)、[Qwen3.8-2.4T-A95B](https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B)、[Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B)、[DeepSeek-V3.2](https://huggingface.co/deepseek-ai/DeepSeek-V3.2)、[DeepSeek-V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214)、[Kimi-K2.5](https://huggingface.co/moonshotai/Kimi-K2.5)、[NVIDIA-Nemotron-3.5-Decision-8B-BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16)、[NVIDIA-Nemotron-3.5-Decision-8B-NVFP4](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4)、[GLM-5](https://huggingface.co/zai-org/GLM-5/tree/main) |
+| Meta 开发者文档 | 2 | [Muse Wonder 档案](https://dev.meta.ai/docs/muse-wonder)、[价格与额度](https://dev.meta.ai/docs/pricing-rate-limits) |
+| OpenAI 开发者文档 | 1 | [GPT-6 Luna 档案](https://developers.openai.com/api/docs/models/gpt-6-luna) |
+
+在原有一次完整 `check` 中分别报告各组本次有效读取数及合计成功数 / 15，列明内容变化、再次失败和缺失项。异常附原链接、最近成功时间、错误和补查建议。历史成功记录不能代替本次读取。保留原检查及固定观察窗口，不额外扫描或自动确认资料。
+
+**浏览器人工复核单列。** 每周只读打开 [GLM-5 官方博文](https://z.ai/blog/glm-5)，核对发布日期、正文和评测表，记录复核时间、变化和限制。未能打开则标待人工复核。该项不计入上述 15 项，浏览器可读不能抵消自动读取失败。
+
 **补查结果 · 2026-12-18。** 已发布 `678a8fd5a1916655a9d7b047a017373040f041d2`，Cloudflare 版本 `5a581481-850d-4f39-872f-a03a1f587f32`。本地及生产独立验收通过，原 73 个网址不变。[发布与验收原件](../operations/evidence/PV-WATCH-FIX/release-record.json)。
 
 本次只重读首轮失败的 16 项，恢复 Hugging Face 12 项、Meta 2 项及 GPT-6 Luna 1 项。原 44 条成功记录完整一致。累计 59/60 个来源已建立自动对照，31/31 个型号均有至少一项可用。唯一例外为 GLM-5 博文的自动读取，已用浏览器确认可访问。未自动确认资料或更新公开事实。2026-12-21 原周检按原时间运行，继续单列动态页面人工复核。GSC 复查未变。
