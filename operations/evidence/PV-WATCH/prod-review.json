@@ -1,0 +1,58 @@
+{
+  "unit": "PV-WATCH",
+  "stage": "production",
+  "role": "pv12_qa",
+  "windowUTC": [
+    "2026-12-18T09:05:08.884384+00:00",
+    "2026-12-18T09:05:17.519298+00:00"
+  ],
+  "releaseSha": "466bc5dfb789b60969bbb0f7c2ebe8b7cdf9ed0e",
+  "platformVersion": "570c9479-b992-4741-85d5-fc00932fd3c7",
+  "method": "Public GETs only, no redirects or retries.",
+  "limitations": "Release health, comparison task entry and original sitemap set only. No live vendor scan, local persistence, schedule or GSC access by production reviewer.",
+  "requests": [
+    {
+      "url": "https://pairvu.com/api/health",
+      "timeUTC": "2026-12-18T09:05:08.884517+00:00",
+      "result": "PASS",
+      "status": 200,
+      "sha256": "9654fb2592618b2f13e2ef71a4c33f312ba439dcfe9ede5429a075aae8c1ec48",
+      "exitCode": 0,
+      "ok": true,
+      "buildSha": "466bc5dfb789b60969bbb0f7c2ebe8b7cdf9ed0e",
+      "platformVersion": "570c9479-b992-4741-85d5-fc00932fd3c7"
+    },
+    {
+      "url": "https://pairvu.com/compare",
+      "timeUTC": "2026-12-18T09:05:12.242084+00:00",
+      "result": "PASS",
+      "status": 200,
+      "sha256": "c44a310be5dbcfeffb33e754e8725b386a6f86a119e4e56b34f61612087cddef",
+      "exitCode": 0,
+      "taskLinks": [
+        "#tasks"
+      ],
+      "heading": "Start with your task",
+      "taskOptions": [
+        "Coding",
+        "Long documents",
+        "Data extraction",
+        "Agent workflows",
+        "Structured decisions",
+        "Private deployment"
+      ]
+    },
+    {
+      "url": "https://pairvu.com/sitemap.xml",
+      "timeUTC": "2026-12-18T09:05:15.262918+00:00",
+      "result": "PASS",
+      "status": 200,
+      "sha256": "b0f17eceb779a21bcab4f269759200765fc083e1bb8c8ef5cd98b44bc0390123",
+      "exitCode": 0,
+      "count": 73,
+      "unique": 73,
+      "matchesOriginal73": true
+    }
+  ],
+  "result": "PASS"
+}

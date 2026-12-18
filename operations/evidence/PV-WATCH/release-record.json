@@ -1,0 +1,71 @@
+{
+  "unit": "PV-WATCH",
+  "baseline": "8e9234e321396aad3ff3b11a926fdc68d942b38a",
+  "release": {
+    "event": "release-prepared",
+    "candidateSha": "466bc5dfb789b60969bbb0f7c2ebe8b7cdf9ed0e",
+    "remote": "origin",
+    "branch": "main",
+    "remoteSha": "466bc5dfb789b60969bbb0f7c2ebe8b7cdf9ed0e",
+    "checkedAt": "2026-12-18T09:03:31.032Z",
+    "action": "deploy",
+    "artifactSha256": "b640e6e0f4773743ca2a41ae99713f0ca96bb17d19fc76ee666a61a779397a05",
+    "initialCheckedAt": "2026-12-18T09:02:29.227Z"
+  },
+  "guardedCommandExit": 0,
+  "versionFromWrangler": "570c9479-b992-4741-85d5-fc00932fd3c7",
+  "migrations": "None",
+  "implementation": "Local supplier monitoring only. No user-facing route, catalog or recommendation change.",
+  "developer": "pnpm typecheck and diff checks passed",
+  "initialScan": {
+    "total": 60,
+    "counts": {
+      "initial": 44,
+      "error": 16
+    },
+    "pending": 0,
+    "first": "2026-12-18T08:57:16.343Z",
+    "last": "2026-12-18T08:58:01.331Z",
+    "covered": 30,
+    "uncovered": [
+      "muse-wonder"
+    ],
+    "all": 31,
+    "decisions": 0,
+    "offlineQueueReadbackMatches": true,
+    "ignoredLocalState": true,
+    "manualFollowup": {
+      "huggingface.co": 12,
+      "dev.meta.ai": 2,
+      "developers.openai.com": 1,
+      "z.ai": 1
+    },
+    "limitations": "One of the Hugging Face model-card requests returned ECONNRESET on targeted diagnosis. No successful source for Muse Wonder. Initial reads do not verify facts or approve future edits."
+  },
+  "weeklyReview": {
+    "id": "pairvu-2",
+    "active": true,
+    "sameFields": true,
+    "sameGsc": true,
+    "promptRetained": true,
+    "matches": true,
+    "before": "1deb4b4c04ac1fd7d5b75a8f4f2d3e37d75332d65f59867e6006b2d7cf0017d4",
+    "after": "0443fb7fca272e5032d33b325dafecdebb86b1aa9c1b288bf7c50b565d283427",
+    "cadence": "Monday 09:30 Asia/Shanghai",
+    "next": "2026-12-21T09:30:00+08:00",
+    "activation": "Updated in place and read back. Existing checks and observation windows retained. GSC task file unchanged. No new schedule.",
+    "nextAction": "Automatic check depends on local workspace, stored baseline, network and public document readability. Prioritize failed sources. Human approval required for changes. No scheduled execution claimed yet."
+  },
+  "independentAcceptance": {
+    "local": {
+      "file": "local-review.json",
+      "sha256": "89e2ff59b6f9ce086506004492aa584b7630f1e1ad7352aae4486c8426a716c3",
+      "result": "PASS"
+    },
+    "prod": {
+      "file": "prod-review.json",
+      "sha256": "28348ff525543aa63f3885213e4f00d4e807f586e7646e3292936b41ff1cfa82",
+      "result": "PASS"
+    }
+  }
+}

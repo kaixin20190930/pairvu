@@ -1,0 +1,71 @@
+{
+  "unit": "PV-WATCH",
+  "stage": "local",
+  "role": "pv12_qa",
+  "candidateSha": "466bc5dfb789b60969bbb0f7c2ebe8b7cdf9ed0e",
+  "baseline": "8e9234e321396aad3ff3b11a926fdc68d942b38a",
+  "result": "PASS",
+  "checks": [
+    "Parent matches expected HEAD. Candidate git diff --check passed and index plus working tree matched exact candidate. Scoped seven-file diff: two local scripts, ignored state directory rule, two docs, contract and registry. Public app, catalog, components and dependencies unchanged from PV-SOURCES c6cddc9. Reuse its selector, task and URL evidence.",
+    "Static review: curated HTTPS allowlist only, no response-driven discovery, credentials omitted, three workers, 12-second per-source timeout, manual redirects limited to 3 same-origin hops, supported text content only, 3 MiB header and stream threshold, fatal UTF-8 decoding. No execution of markup. Queue labels initial observations unverified and excerpts untrusted. Source status, most recent success, previous and current pending review versions distinguished.",
+    "State writes limited to the ignored local directory. Exclusive directory lock, 0600 exclusive temporary file and atomic rename, review action requires current version, supported disposition and non-blank bounded reason. Offline queue is read-only and missing observations explicit. No automated factual update.",
+    "Single offline stdin run. Checked canonical HTTPS URL uniqueness and affected scopes against every model, status, service, weight, price, artifact and applicable notice. Synthetic snapshots reject a browser challenge, ignore navigation and script text, record the changed rate, repeat same alert, preserve initial and last-success data across failure and recovery, reversion rotates token. Rejected acknowledgements during failure, stale and duplicate versions, blank reasons and unsupported outcomes. Only matching noise and applied actions advanced the local baseline. Catalog unmodified."
+  ],
+  "inventory": {
+    "profiles": 31,
+    "reviews": 42,
+    "sources": 60,
+    "scopeLinks": 97,
+    "hostCounts": {
+      "docs.cloud.google.com": 2,
+      "blog.google": 1,
+      "aistudio.google.com": 7,
+      "deepinfra.com": 1,
+      "huggingface.co": 12,
+      "developer.nvidia.com": 1,
+      "developers.openai.com": 10,
+      "docs.aws.amazon.com": 1,
+      "api-docs.deepseek.com": 2,
+      "docs.github.com": 1,
+      "microsoft.ai": 1,
+      "platform.claude.com": 6,
+      "www.anthropic.com": 1,
+      "help.aliyun.com": 4,
+      "qwenlm.github.io": 1,
+      "docs.z.ai": 2,
+      "z.ai": 1,
+      "www.deepseek.com": 1,
+      "platform.kimi.ai": 1,
+      "platform.minimax.io": 1,
+      "www.minimax.io": 1,
+      "dev.meta.ai": 2
+    }
+  },
+  "flow": {
+    "observed": [
+      "error",
+      "initial",
+      "unchanged",
+      "pending",
+      "pending",
+      "error",
+      "pending",
+      "pending",
+      "reviewed",
+      "pending",
+      "reviewed",
+      "unchanged"
+    ],
+    "baselineProtected": true,
+    "rejectedFailedStaleDuplicateAndInvalid": true,
+    "decisions": [
+      "noise",
+      "applied"
+    ],
+    "catalogUnchanged": true,
+    "result": "PASS"
+  },
+  "cleanup": "Synthetic values in process memory only. Process exited. No fixture files or live state accessed. Review evidence is the sole output file.",
+  "limitations": "No external reads, live scan, persistence run, automation edits, production or GSC access by reviewer. Live initial scan and schedule verification belong to the controller. No claim of full factual coverage from text hashes.",
+  "verifiedUtc": "2026-12-18T08:58:00.986979+00:00"
+}
