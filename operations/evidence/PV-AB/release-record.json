@@ -1,0 +1,30 @@
+{
+  "unit": "PV-AB",
+  "release": {
+    "event": "release-prepared",
+    "candidateSha": "6635235cf7c0496825c292c1e3d4956699d56474",
+    "remote": "origin",
+    "branch": "main",
+    "remoteSha": "6635235cf7c0496825c292c1e3d4956699d56474",
+    "checkedAt": "2026-12-18T06:50:11.700Z",
+    "action": "deploy",
+    "artifactSha256": "7313186b42a699a6a687659ec795d341ca9ce70c6b7c8353a83abd01fd683afc",
+    "initialCheckedAt": "2026-12-18T06:49:21.102Z",
+    "platformVersion": "4c1a2db5-5b62-43e0-bad4-062db281b619"
+  },
+  "platformEvidence": "Wrangler Current Version ID and independent production health. Wrapper summary did not parse platformVersion.",
+  "migration": "none",
+  "checks": "pnpm typecheck, git diff --check, independent local and production acceptance",
+  "cleanup": "Stopped temporary dev services, confirmed ports 3493 and 3494 clear, restored generated next-env.d.ts and verified exact candidate before release.",
+  "gsc": "unchanged",
+  "reviews": {
+    "local": {
+      "file": "local-review.json",
+      "sha256": "faaaabb8e0f6c3b43f1114dc92dfcb37a5abeb03bc565f8e6f4f9b343b223fa5"
+    },
+    "prod": {
+      "file": "prod-review.json",
+      "sha256": "af9e9e141fb9551199dcd648e11cd055e977951bdb5c60ab5bec90d8c59050c3"
+    }
+  }
+}

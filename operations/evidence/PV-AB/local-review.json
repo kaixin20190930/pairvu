@@ -1,0 +1,144 @@
+{
+  "unit": "PV-AB",
+  "stage": "local",
+  "role": "pv12_qa",
+  "date": "2026-12-18",
+  "candidateSha": "6635235cf7c0496825c292c1e3d4956699d56474",
+  "baseline": "5b76283edbe412f7056080b8c57c4ba2eef67ba9",
+  "result": "PASS",
+  "checks": [
+    "Both git diff and git diff --cached empty vs exact candidate before Next dev. Baseline to candidate diff check passed. Inspected shared identity, directory, comparison, pricing and sitemap delta.",
+    "All 31 unique entries map to developer and family IDs with nonempty channels, status and dated HTTPS evidence. No response snapshot inferred. Prices, currency, mode, provider, source URL and date unchanged versus supplied baseline. Gemini region label shortened to Developer API for two models and Qwen retired ID added. NVIDIA checkpoints separate from DeepInfra hosting. Argon and Qwen historical input rates excluded. Sol calculator still uses 2/0.1/2.5/5/10 and 4/0.2/5/10/15. Prior policy facts reused.",
+    "selectionFor preserved order at 2,3,4,5. Rejected 11 malformed, missing, mixed-format, duplicate, repeated, unknown or over-limit parameter cases. Argon and Carbon blocked in 5-element selections at zero-based indices (0,4),(1,3),(3,2),(4,0).",
+    "Chrome local interaction on controller-managed port 3494. GPT-5.2 retained when developer filter set to Google, added Carbon, removed GPT-5.2 then cleared (2 to 1 to 0). Picked Carbon then switched to OpenAI and added GPT-5.2 and GPT-6.2 Sol. Compare selected opened /compare?models=gemini-4-carbon,gpt-5-2,gpt-6-2-sol in exact order. Only show differences hid Task and retained dated quotes and evidence. Removed A and submitted to /compare?models=gpt-5-2,gpt-6-2-sol with matching columns. Checked small-screen containment by CSS and keyboard-focusable scrolling region, not device emulation.",
+    "Initial port 3493 went offline before HTTP request, failed 404. Sandbox headless browser unavailable. Recovered via controller 3494 and Chrome extension, no installs. Controller manages final server shutdown and generated next-env.d.ts."
+  ],
+  "requests": [
+    {
+      "path": "/compare",
+      "status": 200,
+      "h1": [
+        "Compare AI models"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare"
+      ],
+      "alert": [],
+      "cols": [],
+      "sources": 0
+    },
+    {
+      "path": "/compare?a=gpt-5-2&b=gemini-3-1-pro-preview",
+      "status": 200,
+      "h1": [
+        "Compare AI models"
+      ],
+      "robots": [
+        "noindex, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare"
+      ],
+      "alert": [],
+      "cols": [
+        "gpt-5-2",
+        "gemini-3-1-pro-preview"
+      ],
+      "sources": 9
+    },
+    {
+      "path": "/compare?models=gemini-decision-2,nemotron-3-5-decision,kimi-k2-5,qwen-4-max-preview,qwen3-8b",
+      "status": 200,
+      "h1": [
+        "Compare AI models"
+      ],
+      "robots": [
+        "noindex, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare"
+      ],
+      "alert": [],
+      "cols": [
+        "gemini-decision-2",
+        "nemotron-3-5-decision",
+        "kimi-k2-5",
+        "qwen-4-max-preview",
+        "qwen3-8b"
+      ],
+      "sources": 23,
+      "expected": {
+        "Structured decisions": true,
+        "generated text output N/A": true,
+        "Hosted price unknown": true,
+        "Historical reference only": true,
+        "DeepInfra": true,
+        "NVIDIA": true,
+        "CNY": true,
+        "Infrastructure-dependent": true
+      }
+    },
+    {
+      "path": "/compare?models=gpt-5-2,gemini-4-carbon,kimi-k2-5,gemini-4-argon",
+      "status": 200,
+      "h1": [
+        "Compare AI models"
+      ],
+      "robots": [
+        "noindex, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare"
+      ],
+      "alert": [
+        "A/B comparison blocked. Gemini Developer API since 2026-12-15: requests from existing projects using gemini-4-argon route to gemini-4-carbon at Carbon rates. New projects cannot call Argon. Both IDs would run Carbon on an existing project. Review historical prices and migration guidance Start over"
+      ],
+      "cols": [],
+      "sources": 0
+    },
+    {
+      "path": "/compare?models=gpt-5-2,unknown",
+      "status": 200,
+      "h1": [
+        "Compare AI models"
+      ],
+      "robots": [
+        "noindex, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare"
+      ],
+      "alert": [
+        "Unknown model ID. Replace the empty slot with a listed model. Start over"
+      ],
+      "cols": [],
+      "sources": 0
+    },
+    {
+      "path": "/compare/gpt-vs-gemini",
+      "status": 200,
+      "h1": [
+        "GPT-5.2 vs Gemini 3.1 Pro Preview"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare/gpt-vs-gemini"
+      ],
+      "alert": [],
+      "cols": [],
+      "sources": 0
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "unique": 73,
+      "total": 73,
+      "equal": true
+    }
+  ]
+}

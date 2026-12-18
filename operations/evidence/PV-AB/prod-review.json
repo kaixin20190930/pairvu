@@ -1,0 +1,220 @@
+{
+  "unit": "PV-AB",
+  "role": "pv12_qa",
+  "stage": "production",
+  "releaseSha": "6635235cf7c0496825c292c1e3d4956699d56474",
+  "platformVersion": "4c1a2db5-5b62-43e0-bad4-062db281b619",
+  "origin": "https://pairvu.com",
+  "windowUTC": [
+    "2026-12-18T06:52:36.048793+00:00",
+    "2026-12-18T06:52:48.641417+00:00"
+  ],
+  "method": "Public GET only, redirects and retries disabled. Remaining local checks reused on exact SHA.",
+  "requests": [
+    {
+      "path": "/api/health",
+      "time": "2026-12-18T06:52:36.048924+00:00",
+      "status": 200,
+      "sha256": "c46d820f99ee79465ac3d152773dbb52a8811bb075730fc2eed63c60840b0e41",
+      "ok": true,
+      "buildSha": "6635235cf7c0496825c292c1e3d4956699d56474",
+      "platformVersion": "4c1a2db5-5b62-43e0-bad4-062db281b619",
+      "result": "PASS"
+    },
+    {
+      "path": "/models",
+      "time": "2026-12-18T06:52:38.772798+00:00",
+      "status": 200,
+      "sha256": "f580e17186695aaf7474c8f7fbc494a3c0a06bd0118973c4d3b3eaad949f1f11",
+      "h1": [
+        "AI model directory"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/models"
+      ],
+      "rows": 31,
+      "picks": 31,
+      "tray": true,
+      "family": true,
+      "result": "PASS"
+    },
+    {
+      "path": "/compare",
+      "time": "2026-12-18T06:52:38.774496+00:00",
+      "status": 200,
+      "sha256": "36a890c937330cd30f8288bfae0e1d264052ed9eba186c0accbb22f162bad213",
+      "h1": [
+        "Compare AI models"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare"
+      ],
+      "alerts": [],
+      "slots": 2,
+      "cols": [],
+      "sources": 0,
+      "result": "PASS"
+    },
+    {
+      "path": "/compare?models=gemini-4-carbon,gpt-5-2,gpt-6-2-sol",
+      "time": "2026-12-18T06:52:38.774826+00:00",
+      "status": 200,
+      "sha256": "bb42cdc8a7e93eb5409730cd706ed59a0e790ce57ccf3a518c682b3ac81ec7cc",
+      "h1": [
+        "Compare AI models"
+      ],
+      "robots": [
+        "noindex, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare"
+      ],
+      "alerts": [],
+      "slots": 3,
+      "cols": [
+        "gemini-4-carbon",
+        "gpt-5-2",
+        "gpt-6-2-sol"
+      ],
+      "sources": 17,
+      "result": "PASS"
+    },
+    {
+      "path": "/compare?models=gemini-decision-2,nemotron-3-5-decision,kimi-k2-5,qwen-4-max-preview,qwen3-8b",
+      "time": "2026-12-18T06:52:40.512701+00:00",
+      "status": 200,
+      "sha256": "7a94b4b7c8b82dc0470d561fca1f7e3103f74b663f0f538ea2b57d821e6644ac",
+      "h1": [
+        "Compare AI models"
+      ],
+      "robots": [
+        "noindex, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare"
+      ],
+      "alerts": [],
+      "slots": 5,
+      "cols": [
+        "gemini-decision-2",
+        "nemotron-3-5-decision",
+        "kimi-k2-5",
+        "qwen-4-max-preview",
+        "qwen3-8b"
+      ],
+      "sources": 23,
+      "verified": [
+        "Structured decisions",
+        "generated text output N/A",
+        "Hosted price unknown",
+        "Historical reference only",
+        "DeepInfra",
+        "NVIDIA",
+        "CNY",
+        "Infrastructure-dependent"
+      ],
+      "result": "PASS"
+    },
+    {
+      "path": "/compare?a=gpt-5-2&b=gemini-3-1-pro-preview",
+      "time": "2026-12-18T06:52:41.593079+00:00",
+      "status": 200,
+      "sha256": "f16d2dae1ef87784d07d887b8e68b805c62a065b2625d59d9dd705d38d8d8bb3",
+      "h1": [
+        "Compare AI models"
+      ],
+      "robots": [
+        "noindex, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare"
+      ],
+      "alerts": [],
+      "slots": 2,
+      "cols": [
+        "gpt-5-2",
+        "gemini-3-1-pro-preview"
+      ],
+      "sources": 9,
+      "result": "PASS"
+    },
+    {
+      "path": "/compare?models=gpt-5-2,gemini-4-carbon,kimi-k2-5,gemini-4-argon",
+      "time": "2026-12-18T06:52:43.203500+00:00",
+      "status": 200,
+      "sha256": "fcd6799d762d28038a2d41351b6c5e98ff8e2f0f2c24b5628af7c222cfb8cfa4",
+      "h1": [
+        "Compare AI models"
+      ],
+      "robots": [
+        "noindex, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare"
+      ],
+      "alerts": [
+        "A/B comparison blocked. Gemini Developer API since 2026-12-15: requests from existing projects using gemini-4-argon route to gemini-4-carbon at Carbon rates. New projects cannot call Argon. Both IDs would run Carbon on an existing project. Review historical prices and migration guidance Start over"
+      ],
+      "slots": 4,
+      "cols": [],
+      "sources": 0,
+      "result": "PASS"
+    },
+    {
+      "path": "/models/gpt-5-2",
+      "time": "2026-12-18T06:52:44.165763+00:00",
+      "status": 200,
+      "sha256": "4cb8594d5738f9e553e6aa998813f53e28b3a81047a33a336f622bd33ae887de",
+      "h1": [
+        "GPT-5.2"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/models/gpt-5-2"
+      ],
+      "verified": [
+        "Developer · family",
+        "gpt-5.2-2025-12-11",
+        "OpenAI API",
+        "2027-01-11"
+      ],
+      "result": "PASS"
+    },
+    {
+      "path": "/compare/gpt-vs-gemini",
+      "time": "2026-12-18T06:52:45.724772+00:00",
+      "status": 200,
+      "sha256": "f42eb25066c4653ee9ac9f55348e9fecd970f1bfdd5c15942fad6cdbb3217f3d",
+      "h1": [
+        "GPT-5.2 vs Gemini 3.1 Pro Preview"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare/gpt-vs-gemini"
+      ],
+      "result": "PASS"
+    },
+    {
+      "path": "/sitemap.xml",
+      "time": "2026-12-18T06:52:46.385350+00:00",
+      "status": 200,
+      "sha256": "b0f17eceb779a21bcab4f269759200765fc083e1bb8c8ef5cd98b44bc0390123",
+      "count": 73,
+      "unique": 73,
+      "parameterURLs": 0,
+      "matchesBaseline": true,
+      "result": "PASS"
+    }
+  ],
+  "result": "PASS"
+}
