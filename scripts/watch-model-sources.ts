@@ -1,3 +1,5 @@
+import { execFile, execFileSync } from "node:child_process";
+import { promisify } from "node:util";
 import { existsSync, mkdirSync, readFileSync, renameSync, rmdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { inventory, observe, review, snapshot, type Observation } from "./model-source-watch";
@@ -7,13 +9,58 @@ const file = dir + "state.json";
 const sources = inventory();
 const limit = 3 * 1024 * 1024;
 
-async function readPublic(source: string) {
+const run = promisify(execFile);
+// Next types require NODE_ENV, but these system utilities must inherit no environment.
+const emptyEnv = {} as NodeJS.ProcessEnv;
+const accepts = "text/html, application/xhtml+xml, text/plain, text/markdown";
+const agent = "PairvuSourceReview/1.0 (+https://pairvu.com)";
+const affected = (url: URL) => url.hostname === "huggingface.co" || url.hostname === "dev.meta.ai";
+
+function systemProxy() {
+  if (process.platform !== "darwin") return;
+  try {
+    const lines = execFileSync("/usr/sbin/scutil", ["--proxy"], {
+      encoding: "utf8", env: emptyEnv, timeout: 1500, maxBuffer: 65536, stdio: ["ignore", "pipe", "ignore"],
+    }).split(/\r?\n/);
+    const field = (name: string) => {
+      const values = lines.filter(line => line.split(":", 1)[0].trim() === name);
+      return values.length === 1 ? values[0].slice(values[0].indexOf(":") + 1).trim() : undefined;
+    };
+    const port = field("HTTPSPort") ?? "";
+    if (field("HTTPSEnable") === "1" && field("HTTPSProxy") === "127.0.0.1" &&
+        /^[1-9]\d{0,4}$/.test(port) && Number(port) <= 65535) return "http://127.0.0.1:" + port;
+  } catch { /* No readable system settings. Keep the existing direct path. */ }
+}
+
+// No curl config, inherited credentials, URL expansion or automatic redirects.
+async function viaLoopback(url: URL, proxy: string, remaining: number) {
+  if (remaining <= 0) throw new Error("ETIMEDOUT");
+  const {stdout, stderr} = await run("/usr/bin/curl", [
+    "-q", "--silent", "--globoff", "--proto", "=https", "--proxy", proxy,
+    "--max-time", String(remaining / 1000), "--max-filesize", String(limit),
+    "--compressed", "--user-agent", agent, "--header", "Accept: " + accepts,
+    "--write-out", "%{stderr}%{http_code}\n%{content_type}\n%{redirect_url}", "--url", url.href,
+  ], {env: emptyEnv, encoding: "buffer", maxBuffer: limit, timeout: remaining}).catch((e: NodeJS.ErrnoException & {killed?: boolean}) => {
+    const code = Number(e.code);
+    if (code === 63 || e.code === "ERR_CHILD_PROCESS_STDIO_MAXBUFFER") throw new Error("Response too large");
+    if (code === 28 || e.killed) throw new Error("ETIMEDOUT");
+    throw new Error(Number.isInteger(code) ? "CURL_" + code : "Proxy transport failed");
+  });
+  const [status, type, location] = stderr.toString("utf8").split("\n");
+  if (!/^[2-5]\d\d$/.test(status) || location === undefined) throw new Error("Invalid proxy response metadata");
+  return new Response(status === "200" ? new Uint8Array(stdout) : null, {
+    status: Number(status), headers: {"content-type": type, location},
+  });
+}
+
+async function readPublic(source: string, proxy?: string) {
+  const deadline = Date.now() + 12_000;
   const signal = AbortSignal.timeout(12_000);
   let url = new URL(source);
   for (let hop = 0; hop <= 3; hop++) {
-    const response = await fetch(url, {
+    const response = proxy && affected(url) ? await viaLoopback(url, proxy, deadline - Date.now()) : await fetch(url, {
       signal, credentials: "omit", redirect: "manual", referrerPolicy: "no-referrer",
-      headers: {Accept: "text/html, application/xhtml+xml, text/plain, text/markdown", "User-Agent": "PairvuSourceReview/1.0 (+https://pairvu.com)"},
+      headers: {Accept: accepts, "User-Agent": agent},
     });
     try {
       const location = response.headers.get("location");
@@ -48,12 +95,18 @@ async function readPublic(source: string) {
 
 type State = Record<string, Observation>;
 
-async function check(state: State) {
-  const queue = sources.values();
+async function check(state: State, failedOnly: boolean) {
+  const selected = sources.filter(({url}) => !failedOnly || state[url]?.status === "error");
+  const proxy = selected.some(({url}) => affected(new URL(url))) ? systemProxy() : undefined;
+  const queue = selected.values();
   async function worker() {
     for (const {url} of queue) {
-      const reading = await readPublic(url).catch((error: Error) =>
-        error.name === "TypeError" ? new Error("Network, URL or decoding failure") : error);
+      const reading = await readPublic(url, proxy).catch((error: Error) => {
+        if (error.name === "TimeoutError" || error.name === "AbortError") return new Error("ETIMEDOUT");
+        const code = (error.cause as NodeJS.ErrnoException | undefined)?.code;
+        if (code && /^[A-Z][A-Z_0-9]{1,63}$/.test(code)) return new Error(code);
+        return error.name === "TypeError" ? new Error("Network, URL or decoding failure") : error;
+      });
       state[url] = observe(state[url], reading, new Date().toISOString());
     }
   }
@@ -83,8 +136,9 @@ function report(state: State) {
 
 async function main() {
   const [action = "queue", ...args] = process.argv.slice(2);
-  if (!(action === "review" ? args.length === 3 : (action === "check" || action === "queue") && !args.length)) {
-    throw new Error('Use queue, check, or review <version> <applied|noise> "<reason>"');
+  const failedOnly = action === "check" && args.length === 1 && args[0] === "--failed";
+  if (!failedOnly && !(action === "review" ? args.length === 3 : (action === "check" || action === "queue") && !args.length)) {
+    throw new Error('Use queue, check [--failed], or review <version> <applied|noise> "<reason>"');
   }
   const write = action !== "queue";
   if (write) {
@@ -93,7 +147,7 @@ async function main() {
   }
   try {
     const state: State = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
-    if (action === "check") await check(state);
+    if (action === "check") await check(state, failedOnly);
     if (action === "review") {
       const [version, result, reason] = args;
       const match = sources.find(s => state[s.url]?.pending?.version === version);
