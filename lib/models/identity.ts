@@ -1,3 +1,4 @@
+import { supplierReviews } from "./supplier-reviews";
 import type { ModelRecord, Source } from "./catalog";
 
 // Editorial groups for browsing. Family membership does not imply a common API or checkpoint.
@@ -28,6 +29,8 @@ export type Forwarding = {
 export function withIdentity(record: ModelRecord) {
   const { family: defaultFamily, developerId } = families[record.provider];
   const family = record.familyName ?? defaultFamily;
+  const reviews = supplierReviews(record);
+  const active = reviews.service?.state === "verified";
   const primary = record.pricing[0];
   const historical = record.lifecycle === "Retired" || !!record.forwarding;
   const pricing = record.pricing.map(quote => ({
@@ -55,8 +58,10 @@ export function withIdentity(record: ModelRecord) {
     responseVersion: null, // The public catalog contains no observed API responses.
     historical,
     task: primary.decisionOnly ? "Decision" : "Generation",
-    status: record.lifecycle ?? "Unverified",
-    statusSource: record.lifecycleSource ?? record.sources[0],
+    reviews,
+    status: record.lifecycle ?? (active ? "Current" : "Unverified"),
+    statusSource: record.lifecycleSource ?? reviews.service?.source ?? record.sources[0],
+    availabilityStatus: record.availabilityStatus ?? reviews.service?.scope,
     evidence: [...new Map([...record.sources, ...record.pricing.map(q => q.source), version.source]
       .map(s => [s.url + "|" + s.accessed, s])).values()],
     inputQuote: historical ? undefined : primary.inputPerMillion,

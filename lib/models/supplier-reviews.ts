@@ -1,0 +1,92 @@
+import type { ModelRecord, Source } from "./catalog";
+
+// A review covers only the named channel and scope. Original field dates stay on the catalog.
+type ReviewState = "verified" | "pending" | "historical" | "expired" | "conflict";
+type Review = {
+  state: ReviewState;
+  scope: string;
+  source: Source;
+  due: string;
+  endsBefore?: string;
+};
+const review20261218 = { checked: "2026-12-18", due: "2026-12-21" };
+const claude = {
+  label: "Anthropic Claude API lifecycle",
+  url: "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+};
+const glm = { label: "GLM-5 API and context", url: "https://docs.z.ai/guides/llm/glm-5" };
+export const geminiCacheChange = {
+  effective: "2027-01-12",
+  scope: "Gemini 4 Standard on the Gemini API, including Carbon and Neon. Cache writes will cost 1.25× the applicable base input rate. Reads stay at 0.05×. Writes can be disabled. Batch is unchanged.",
+  source: { label: "Google cache pricing notice", url: "https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes", accessed: review20261218.checked },
+};
+
+type ReviewPlan = {
+  scope: string;
+  state?: ReviewState;
+  source?: "model" | "policy" | Pick<Source, "url" | "label">;
+  checked?: string;
+  due?: string;
+  endsBefore?: string;
+};
+const openai = { scope: "OpenAI API model listing, window and Standard rates. Confirm account eligibility.", source: "model" } as const;
+const anthropic = { scope: "Active on the Claude API. Check the selected billing tier.", source: claude };
+const beijing = { scope: "Alibaba Model Studio hosted pricing in Beijing. Verify regional access and input tier." };
+
+// Explicit membership avoids inheriting a review just by matching a developer or family.
+const hosted: Record<string, ReviewPlan> = {
+  "gpt-6-3-astra": openai, "gpt-6-2-astra": openai, "gpt-6-astra": openai, "gpt-6-2-sol": openai,
+  "gpt-6-luna": openai, "gpt-6-1-terra": openai, "gpt-5-2": openai,
+  "claude-opus-5-5": anthropic, "claude-sonnet-5-5": anthropic, "claude-haiku-5-5": anthropic, "fable-5-2": anthropic,
+  "claude-opus-4-5": { state: "historical", source: "policy", scope: "Deprecated on the Claude API. Retirement scheduled for 2027-01-22." },
+  "gemini-4-argon": { state: "historical", source: "policy", scope: "Gemini Developer API forwards existing projects to Carbon and blocks new projects." },
+  "gemini-4-carbon": { scope: "Paid Gemini Developer API Standard rate and migration target." },
+  "gemini-4-neon": { scope: "Gemini API paid tier, Standard rates and window." },
+  "gemini-3-1-pro-preview": { state: "pending", source: "model", scope: "Gemini API Preview. Confirm endpoint continuity before use." },
+  "gemini-decision-2": { state: "pending", source: "policy", scope: "Google Decisions API Preview. Check eligibility and data residency." },
+  "nemotron-3-5-decision": { scope: "DeepInfra third-party NVFP4 decision inference. Input-only billing." },
+  "amazon-ergo": { scope: "Active on Amazon Bedrock. Global is the first quote. US cross-Region has separate rates." },
+  "deepseek-v4-1-flash": { scope: "DeepSeek Flash-1214 pricing. Check peak hours and cache status." },
+  "deepseek-v3-2": { state: "pending", scope: "DeepSeek lists newer API versions. Verify a V3.2 endpoint and exact rate." },
+  "kimi-k2-5": { state: "pending", scope: "Kimi K2 is restricted to existing users with retirement planned by end of December 2026. Exact rate unconfirmed." },
+  "minimax-m2-1": { state: "pending", scope: "MiniMax lists newer rates. Confirm M2.1 access and its own price." },
+  "qwen3-8-27b": beijing, "qwen3-8-2-4t-a95b": beijing, "qwen3-5-397b-a17b": beijing,
+  "qwen3-8b": { state: "pending", scope: "Beijing LoRA custom deployment only. No ordinary base-model API rate confirmed." },
+  "qwen-4-max-preview": { state: "historical", source: "policy", scope: "Alibaba Model Studio retired the Preview ID and forwards it to Qwen4-Max." },
+  "glm-5": { scope: "Z.ai international API listing and published window.", source: glm },
+  "mai-code-2-flash": { state: "pending", endsBefore: "2027-05-17", scope: "GitHub Copilot promotional credits only. Verify Foundry preview access and pricing separately." },
+  "muse-wonder": { state: "pending", scope: "Meta Model API Preview, Standard only. Check location restrictions." },
+};
+
+type WeightReview = { checked: string; due: string; path?: string; state?: ReviewState; endsBefore?: string };
+const downloads: Record<string, WeightReview> = {
+  "deepseek-v3-2": { ...review20261218, path: "deepseek-ai/DeepSeek-V3.2" },
+  "minimax-m2-1": { ...review20261218, path: "MiniMaxAI/MiniMax-M2.1" },
+  "glm-5": { ...review20261218, path: "zai-org/GLM-5/tree/main" },
+  "amazon-ergo": review20261218, "nemotron-3-5-decision": review20261218,
+  "deepseek-v4-1-flash": review20261218, "kimi-k2-5": review20261218,
+  "qwen3-8b": review20261218, "qwen3-8-27b": review20261218,
+  "qwen3-8-2-4t-a95b": review20261218, "qwen3-5-397b-a17b": review20261218,
+};
+
+export function supplierReviews(m: ModelRecord) {
+  const plan: ReviewPlan | undefined = hosted[m.slug];
+  const quote = m.pricing[0];
+  const source = plan?.source === "policy" ? m.lifecycleSource : plan?.source === "model" ? m.sources[0]
+    : plan?.source ?? quote.source;
+  const service: Review | undefined = plan && source && {
+    state: plan.state ?? "verified", scope: plan.scope,
+    source: { ...source, accessed: plan.checked ?? review20261218.checked },
+    due: plan.due ?? review20261218.due, endsBefore: plan.endsBefore ?? quote.endsBefore,
+  };
+  const download = downloads[m.slug];
+  const path = download?.path;
+  const owner = path ? { label: m.name + " official weights", url: "https://huggingface.co/" + path }
+    : m.artifacts?.[0]?.source ?? m.sources.find(s => s.url.startsWith("https://huggingface.co/"));
+  const weights: Review | undefined = m.openWeights && download && owner ? {
+    state: download.state ?? "verified", endsBefore: download.endsBefore, scope: "Owner weight release. Verify license and local runtime requirements.",
+    source: { ...owner, accessed: download.checked }, due: download.due,
+  } : undefined;
+  const notice = m.slug === "gemini-4-carbon" || m.slug === "gemini-4-neon" ? geminiCacheChange : undefined;
+  return { service, weights, notice };
+}

@@ -3790,6 +3790,10 @@ button:not(:disabled):active {
 .task-controls button,.task-choices summary { cursor:pointer; }
 .task-next { background:#f7fbff; border-left:4px solid var(--accent); padding:1rem; border-radius:.7rem; }
 .task-next p { margin:.6rem 0; }
+.task-picks { display:flex; flex-wrap:wrap; gap:.45rem; margin:.75rem 0; }
+.task-picks button { cursor:pointer; padding:.45rem .7rem; border-radius:1rem; border:1px solid var(--line-strong); color:inherit; background:var(--panel); font:inherit; font-size:.9rem; }
+.task-pick { display:inline-flex; align-items:center; gap:.4rem; padding:.4rem 0; }
+.task-pick input { width:1.1rem; height:1.1rem; accent-color:var(--accent); }
 .task-results { padding:0; list-style:none; }
 .task-results li { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; padding:1.1rem; background:var(--panel); border-bottom:1px solid var(--line); }
 .task-results h3,.task-results p { margin:.3rem 0; }

@@ -2,7 +2,57 @@
 
 **Pairvu 的规划目标为 AI 模型选型与迁移决策平台。** 维持英文、免费、可追溯的公开模型证据库，新增独立迁移验证试点，以具体业务的失败证据、合格成本、延迟和回退条件支持上线决策。[完整 PRD v1.4](product/PAIRVU_PRD_2026-12-18.md)记录客户、竞品、数据要求、交互、商业假设及 PV-01 至 PV-10 的验收约定。本段为当前计划入口，下文历次计划及边界按原日期保留。
 
-### 当前执行 · 第二阶段 C
+### 当前执行 · 供应商复核与任务覆盖
+
+[本轮契约](../operations/contracts/PV-SOURCES.md) · [主 PRD](product/PAIRVU_PRD_2026-12-18.md#供应商复核与任务证据)。沿用 PV-02、PV-03 公开初筛和原有预算。基线 `4057da3` 中 13 个型号出现在至少一个任务的编辑清单，17 个型号未标明已核实的生命周期，两组有重叠。此次按渠道复核，不把所有型号改成可推荐。目录和模型组合保留原网址，不新增定时任务、模型调用、采集服务或收费。
+
+**维护入口。** 在仓库执行 `pnpm exec tsx scripts/review-model-sources.ts`，可追加 `YYYY-MM-DD` 查看该日的复核队列。日期按北京时间解释，仅把现有记录与指定日期比较。命令按研发方归集托管渠道、权重、原文链接和复查状态，并列出六类任务的覆盖缺口。它只读本地资料，不访问厂商、不写回数据。指定日期不构成历史快照。
+
+1. 每日优先核对重点渠道的更新日志、下线与费率公告。重大变化以 24 小时内人工核实为目标。原周一 09:30 内容复查优先查到期项及限制项，下次复查目标为 2026-12-21。普通规格按月复核。原 GSC 周报与观察窗口不变。
+2. 打开清单里的官方依据核对具体型号和渠道。变更事实时更新[主数据](../lib/models/catalog.ts)或其引用的数据文件，在[供应商复核记录](../lib/models/supplier-reviews.ts)逐型号更新核验范围、日期、状态及下次复查日。不得改动旧批次的公共日期来替代逐条核验。
+3. 只有任务依据变化才改[任务匹配](../lib/models/task-choices.ts)。复查名义窗口与实际端点、预览与正式、原币与美元、托管与权重是否混用。新证据未确认前保留历史并暂停相关推荐。发现冲突时记录双方链接和日期。
+4. 再读清单，核对缺口、每类数量差异及受影响视图。零缺口表示有记录，仍须跟进待核项。每次生产变更沿用独立验收及 GitHub 优先的发布门禁。
+
+**2026-12-18 覆盖基线。** 31 条托管渠道复核中，20 条有当前依据，8 条保留待核或准入限制，3 条为历史、弃用或转发。11 条权重发布记录另计。28 个型号有针对具体任务的说明，另外 3 个历史型号显示排除原因。原生命周期未核实的 17 个减少到 4 个。初筛按空白基线、无额外限制计算，同一型号可出现在不同任务。
+
+| 任务 | 可评估 | 待核 | 排除 |
+|---|---:|---:|---:|
+| 编程 | 11 | 15 | 5 |
+| 长文档 | 19 | 7 | 5 |
+| 提取 | 10 | 16 | 5 |
+| Agent | 12 | 14 | 5 |
+| 结构化决策 | 1 | 1 | 29 |
+| 私有部署 | 10 | 0 | 21 |
+
+**2026-12-18 供应商复核。** 复用当天 PV-01/02 逐卡核查及原资料，补查各渠道与任务适配所需的官方说明。表内合计 31 个型号，数字按研发方去重，托管方单列在依据里。限公开文档，未登录供应商账号、下载权重或验证实际调用资格。
+
+| 研发方及型号数 | 本轮依据和判断 |
+|---|---|
+| OpenAI · 7 | 核对 [Luna](https://developers.openai.com/api/docs/models/gpt-6-luna)、[Terra](https://developers.openai.com/api/docs/models/gpt-6.1-terra)、[6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra)、[6.2 Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra)、[6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol)、[6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra)、[5.2](https://developers.openai.com/api/docs/models/gpt-5.2) 型号页的 Standard 报价及窗口。账号资格另核，5.2 欧盟特定服务档的限制保留。 |
+| Anthropic · 5 | [状态表](https://platform.claude.com/docs/en/about-claude/model-deprecations)列 Fable 5.2 及 Opus、Sonnet、Haiku 5.5 为 Active。Opus 4.5 已弃用，有报价也不作为新候选。保留 [Haiku](https://platform.claude.com/docs/en/models/haiku-5-5/overview) 长提示分档。 |
+| Google · 5 | [Neon](https://aistudio.google.com/docs/models/gemini-4-neon)、[Carbon](https://aistudio.google.com/docs/models/gemini-4-carbon) 按付费渠道处理。[下线公告](https://aistudio.google.com/docs/deprecations)确认 Argon 转发，3.1 Pro Preview 保持预览。[Decision 2](https://aistudio.google.com/docs/pricing#gemini-decision-2) 按决策输入计费。 |
+| Alibaba · 5 | 3.8 两款和 3.5-397B 按[北京托管报价](https://help.aliyun.com/en/model-studio/model-pricing)。[3-8B](https://help.aliyun.com/en/model-studio/model-deployment-token) 仅核到定制部署的对应费率。另有已退役的 [Qwen4-Max-Preview](https://help.aliyun.com/en/model-studio/qwen4-max)，旧请求转发，不独立推荐。 |
+| DeepSeek · 2 | [当前价目](https://api-docs.deepseek.com/quick_start/pricing/)列 Flash-1214 峰谷价。旧 V3.2 无已确认的精确托管价，[模型权重](https://huggingface.co/deepseek-ai/DeepSeek-V3.2)另查。 |
+| NVIDIA · 1 | [NVIDIA 模型卡](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4)和 [DeepInfra 托管](https://deepinfra.com/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4)分开，决策输入单价不用于自托管推算。 |
+| Amazon · 1 | [Ergo](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html) 的 Global 与 US 跨区报价分列，权重许可单独检查。 |
+| Microsoft · 1 | [MAI Code 2 Flash](https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/) 在 Copilot 和 Foundry 有不同的准入条件，不互套报价。 |
+| Meta · 1 | [Muse Wonder](https://dev.meta.ai/docs/muse-wonder) 按[预览](https://dev.meta.ai/docs/overview)和 [Standard 计费](https://dev.meta.ai/docs/pricing-rate-limits)核对。 |
+| Z.ai · 1 | [GLM-5](https://docs.z.ai/guides/llm/glm-5) 核对编程与 Agent 定位、[费率](https://docs.z.ai/guides/overview/pricing)和[权重文件](https://huggingface.co/zai-org/GLM-5/tree/main)。 |
+| Moonshot AI · 1 | [Kimi K2.5 权重](https://huggingface.co/moonshotai/Kimi-K2.5)与国际 API 分开，保留新用户限制和计划退役提示。 |
+| MiniMax · 1 | [现价表](https://platform.minimax.io/docs/pricing/overview)未确认 M2.1 的当前托管报价，保留[权重卡](https://huggingface.co/MiniMaxAI/MiniMax-M2.1)。 |
+
+**需要按时回看的公告。** 下列时间均沿用供应商口径。维护者在原有内容复查中核对变化，不提前覆盖现行数字。
+
+| 时间 | 渠道与动作 |
+|---|---|
+| 2026 年 12 月底前 | [Kimi 国际 API](https://platform.kimi.ai/docs/pricing/chat)计划退役 K2 系列，尚无精确停服时刻。核对新老账号和实际公告。 |
+| 2027-01-11 | [OpenAI](https://developers.openai.com/api/docs/deprecations) 复核 GPT-5.2 欧盟数据驻留 Fast 与 Priority，Standard 分开。 |
+| 2027-01-12 | [Gemini API 缓存政策](https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes)影响 Carbon 与 Neon。届时写入按该档基础输入价 1.25 倍，读取仍为 0.05 倍，可关闭写入。Batch 暂不变。 |
+| 2027-01-22 | [Anthropic](https://platform.claude.com/docs/en/about-claude/model-deprecations) 复查 Opus 4.5 退役及别名。 |
+| 2027-03-01 | [OpenAI](https://developers.openai.com/api/docs/pricing) 太平洋时间 2 月 28 日结束 6.2 Astra、Sol 的 Ultrafast 促销，复核新倍率。 |
+| 2027-05-17 | [GitHub Copilot](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing) 复核 MAI Code 2 Flash 促销结束后的费率，不能套用到 Foundry。 |
+
+### 第二阶段 C
 
 **C 已上线并通过独立复验。** 生产提交 `89fd82ec94778be5a7b26330d57f8598d9789a06`，Cloudflare 版本 `af85bb7e-d61d-4925-ba63-fb3279e3a2a3`。本地完成六类任务与约束检查，Chrome 实测从 Agent 工作流筛选到双模型对比。北京时间 2026-12-18 15:42:55 至 15:43:35 完成线上复验，6 个只读请求均通过，原 73 个网址和 GSC 复查保持不变。[按任务选型](https://pairvu.com/compare#tasks) · [发布与验收原件索引](../operations/evidence/PV-C/release-record.json)。
 

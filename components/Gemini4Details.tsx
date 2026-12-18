@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import {geminiCacheChange as cache} from '@/lib/models/supplier-reviews';
 import {argonStatus, geminiSchedules, gemini4Sources as sources} from '@/lib/models/catalog';
 
 export function Gemini4Pricing() {
@@ -15,6 +16,7 @@ export function Gemini4Pricing() {
       </tbody>
     </table></div>
     <p><a href={sources.carbonPricing.url}>Carbon rates</a> · checked {sources.carbonPricing.accessed}. <a href={sources.pricing.url}>Historical pricing source</a> · checked November 24 and December 1, 2026. Google did not state a timezone for the introductory price boundary.</p>
+    <p><strong>From {cache.effective}</strong> · {cache.scope} <a href={cache.source.url}>{cache.source.label}</a> · checked {cache.source.accessed}.</p>
     <p>These Developer API rates have no Free tier or explicit caching. Thinking tokens, internal tool instructions and function declarations when grounding are billed. Search, Maps and other tools can add charges. Check Cloud, consumer and other processing plans separately.</p>
   </section>;
 }
