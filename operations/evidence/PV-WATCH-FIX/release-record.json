@@ -1,0 +1,74 @@
+{
+  "unit": "PV-WATCH-FIX",
+  "baseline": "b5b56f2aeea4dc4259037b25eaf77b5446fba9f5",
+  "diagnosis": {
+    "direct": "Qwen3-8B on Hugging Face and both dev.meta.ai sources failed with ECONNRESET. All three returned usable HTTP 200 documents with the existing macOS loopback proxy.",
+    "openai": "GPT-6 Luna already readable on direct recheck. Original cause undetermined.",
+    "zai": "GLM-5 blog delivered only a 596-byte HTML shell on both paths. The original article and benchmark table rendered in a browser. Manual review remains separate from automated observations."
+  },
+  "controllerReadback": {
+    "previousGood": 44,
+    "selectedFailures": 16,
+    "total": 60,
+    "counts": {
+      "initial": 59,
+      "error": 1
+    },
+    "pending": 0,
+    "last": "2026-12-18T13:23:33.377Z",
+    "failures": [
+      [
+        "https://z.ai/blog/glm-5",
+        "Blocked, empty or unrecognized document"
+      ]
+    ],
+    "covered": 31,
+    "uncovered": [],
+    "all": 31,
+    "decisions": 0,
+    "unchanged": true,
+    "byHost": {
+      "huggingface.co": 12,
+      "developers.openai.com": 1,
+      "dev.meta.ai": 2
+    },
+    "restored": 15,
+    "readbackMatches": true,
+    "unchangedMeaning": "Digest of the 44 complete prior good entries matched after retry.",
+    "limitations": "First observations are not factual approvals. Local monitoring depends on the review machine, connectivity and configuration."
+  },
+  "schedules": {
+    "contentUnchanged": true,
+    "contentActive": true,
+    "gscUnchanged": true,
+    "unchangedSchedule": true
+  },
+  "nextAction": "Original weekly check automatically runs 2026-12-21 09:30 Asia/Shanghai on the local workspace. Verify dynamic GLM-5 blog manually. Human decisions required for any fact changes.",
+  "validation": "Developer typecheck passed after correcting the empty environment type. Scoped diff and local links passed.",
+  "migrations": "None",
+  "release": {
+    "event": "release-prepared",
+    "candidateSha": "678a8fd5a1916655a9d7b047a017373040f041d2",
+    "remote": "origin",
+    "branch": "main",
+    "remoteSha": "678a8fd5a1916655a9d7b047a017373040f041d2",
+    "checkedAt": "2026-12-18T13:26:19.585Z",
+    "action": "deploy",
+    "artifactSha256": "73b05d701852377c750815231b174ced5985cba0af078b29a3903bf14ef47727",
+    "initialCheckedAt": "2026-12-18T13:25:31.600Z"
+  },
+  "versionFromWrangler": "5a581481-850d-4f39-872f-a03a1f587f32",
+  "guardedCommandExit": 0,
+  "independentAcceptance": {
+    "local": {
+      "file": "local-review.json",
+      "sha256": "b838940a0f66bf1932b91d3e203e6f1db814cf12b9c9dcef7d05a47486f00c33",
+      "result": "PASS"
+    },
+    "prod": {
+      "file": "prod-review.json",
+      "sha256": "bf7b4a7db3320dc2b483bb2fa284a571edf1cef31b9fff3e1acc717a5cad3e4b",
+      "result": "PASS"
+    }
+  }
+}

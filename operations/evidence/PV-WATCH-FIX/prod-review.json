@@ -1,0 +1,39 @@
+{
+  "unit": "PV-WATCH-FIX",
+  "stage": "production",
+  "role": "pv12_qa",
+  "windowUTC": [
+    "2026-12-18T13:27:18.015604+00:00",
+    "2026-12-18T13:27:22.781477+00:00"
+  ],
+  "releaseSha": "678a8fd5a1916655a9d7b047a017373040f041d2",
+  "platformVersion": "5a581481-850d-4f39-872f-a03a1f587f32",
+  "method": "Two public GETs, no redirects or retries.",
+  "limitations": "Release health and original sitemap set only. No supplier requests, local monitoring, configuration, schedule or GSC access by production reviewer.",
+  "requests": [
+    {
+      "url": "https://pairvu.com/api/health",
+      "timeUTC": "2026-12-18T13:27:18.015700+00:00",
+      "result": "PASS",
+      "status": 200,
+      "sha256": "a432d3f34a9c9e0fba475aebb18b0302454d136062683d59bd6a8ee50a017060",
+      "exitCode": 0,
+      "ok": true,
+      "buildSha": "678a8fd5a1916655a9d7b047a017373040f041d2",
+      "platformVersion": "5a581481-850d-4f39-872f-a03a1f587f32"
+    },
+    {
+      "url": "https://pairvu.com/sitemap.xml",
+      "timeUTC": "2026-12-18T13:27:20.836699+00:00",
+      "result": "PASS",
+      "status": 200,
+      "sha256": "b0f17eceb779a21bcab4f269759200765fc083e1bb8c8ef5cd98b44bc0390123",
+      "exitCode": 0,
+      "count": 73,
+      "unique": 73,
+      "matchesOriginal73": true,
+      "matchesPreviousSitemapHash": true
+    }
+  ],
+  "result": "PASS"
+}

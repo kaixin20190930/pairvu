@@ -1,0 +1,36 @@
+{
+  "unit": "PV-WATCH-FIX",
+  "stage": "local",
+  "role": "pv12_qa",
+  "candidateSha": "678a8fd5a1916655a9d7b047a017373040f041d2",
+  "baseline": "b5b56f2aeea4dc4259037b25eaf77b5446fba9f5",
+  "result": "PASS",
+  "checks": [
+    "Candidate parent matches HEAD. git diff --check passed. Candidate vs index and worktree both clean. Five-file diff limited to local maintenance reader, roadmap, PRD, contract and registry. Public app, catalog, dependencies, inventory, manual review and snapshot code unchanged from PV-WATCH 466bc5d. Reuse its local approval and catalog evidence.",
+    "Static review of check --failed selection and unrestricted check selection. Allowlisted source inventory unaffected. Only exact huggingface.co and dev.meta.ai hostnames use the enabled macOS loopback HTTPS proxy. Other hosts retain direct path. No TLS bypass, environment credentials, config loading, automatic redirect following or shell command. Bounded timeout and size, content and same-origin validation preserved.",
+    "Single offline stdin run. Transpiled the exact candidate reader in memory, replaced executable entry point with callable main and proxy parser, virtualized module URL, filesystem, process, scutil, curl and fetch. Used the original inventory, snapshot, observe and review helpers. Disabled proxy, non-loopback, zero, out-of-range, duplicate and malformed port rejected. Enabled exact IPv4 loopback accepted.",
+    "Synthetic input mimics 16 failed URLs and 44 good records, including reviewed and pending cases. Only the 16 failures selected, 12 Hugging Face and 2 Meta over the simulated proxy and 2 direct. All 44 untouched records deep-equal. Valid documents recovered to initial, pending or unchanged as appropriate. Blocked HTML, app shell, bad content type, cross-origin redirect, timeout, size cap and HTTP 403 remained errors. Last success, pending version, decisions and baseline retained. No public catalog update."
+  ],
+  "syntheticOnly": {
+    "inventory": 60,
+    "selected": 16,
+    "proxy": 14,
+    "direct": 2,
+    "unchangedPriorRecords": 44,
+    "validSettings": 1,
+    "rejectedSettings": 6,
+    "syntheticCounts": {
+      "reviewed": 1,
+      "pending": 2,
+      "initial": 49,
+      "error": 7,
+      "unchanged": 1
+    },
+    "retainedAlertsAndReviewHistory": true,
+    "locked": false,
+    "result": "PASS"
+  },
+  "cleanup": "All test values and state existed in memory only. Simulated lock released. Process exited. No fixture files or real state access. Only the requested review record was written.",
+  "limitations": "No real vendor requests, network transport, active proxy, persistent retry, scheduling, GSC or production checks by local QA. Synthetic error counts are not real recovery counts. The controller handles real observations separately.",
+  "verifiedUtc": "2026-12-18T13:24:18.511431+00:00"
+}
