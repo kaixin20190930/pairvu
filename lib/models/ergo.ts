@@ -12,6 +12,7 @@ export const ergoSources = {
 
 export const ergoModel: ModelRecord = {
   slug: "amazon-ergo", lifecycle: "Current", lifecycleSource: ergoSources.aws, name: "Amazon Ergo 1.0", modelId: "amazon.ergo-1.0",
+  artifacts: ["MXFP4", "MXFP8", "BF16"].map(format => ({ format, source: ergoSources.weights })),
   provider: "Amazon", releaseDate: "2026-12-01", openWeights: true,
   parameters: "1.1T total / 55B active", contextTokens: 1048576,
   availabilityStatus: "Active on Amazon Bedrock Global and US cross-Region inference; no In-Region inference",

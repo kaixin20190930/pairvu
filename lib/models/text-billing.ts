@@ -1,3 +1,5 @@
+import { gpt6Specs } from "./openai-gpt6";
+const sol = gpt6Specs["gpt-6-2-sol"];
 export const billingChecked='2026-12-12';
 export const tokenFields=['uncachedInput','cacheRead','cacheWrite30m','cacheWrite12h','output'] as const;
 export type TokenField=typeof tokenFields[number];
@@ -5,7 +7,9 @@ export type TextUsage=Record<TokenField,number>;
 export type TextMode='Standard'|'Fast'|'Batch';
 export const textBilling={
  astra:{name:'GPT-6.3 Astra',url:'https://developers.openai.com/api/docs/models/gpt-6.3-astra',short:[8,.4,10,20,40],long:[16,.8,20,40,60]},
- sol:{name:'GPT-6.2 Sol',url:'https://developers.openai.com/api/docs/models/gpt-6.2-sol',short:[2,.1,2.5,5,10],long:[4,.2,5,10,15]},
+ sol:{name:sol.name,url:`https://developers.openai.com/api/docs/models/${sol.id}`,
+   short:[sol.input,sol.cached,sol.write30,sol.write12,sol.output],
+   long:[sol.input*2,sol.cached*2,sol.write30*2,sol.write12*2,sol.output*1.5]},
 } as const;
 export function calculateTextCost(usage:TextUsage,mode:TextMode){
  if(!['Standard','Fast','Batch'].includes(mode))throw Error('Choose Standard, Fast or Batch.');

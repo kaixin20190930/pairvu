@@ -41,7 +41,7 @@ export const decisionPairSeo = {
 
 export const decisionModels: ModelRecord[] = [
   {
-    slug: geminiDecision, name: "Gemini Decision 2", provider: "Google", modelId: geminiDecision,
+    slug: geminiDecision, familyName: "Gemini Decision", name: "Gemini Decision 2", provider: "Google", modelId: geminiDecision,
     lifecycle: "Preview", lifecycleSource: s.specs, releaseDate: "2026-12-15", openWeights: false,
     contextTokens: 262144, modality: "Text, images, audio, video and PDFs → choices, probabilities or scores",
     availabilityStatus: "Decision model · Google Decisions API",
@@ -50,7 +50,8 @@ export const decisionModels: ModelRecord[] = [
     pricing: [{provider: "Google", region: "Google AI Studio", mode: "Standard paid tier", currency: "USD", inputPerMillion: 0.10, decisionOnly: true, accessedAt: decisionChecked, source: s.pricing}],
   },
   {
-    slug: nemotronDecision, name: "NVIDIA Nemotron 3.5 Decision", provider: "NVIDIA", modelId: "NVIDIA-Nemotron-3.5-Decision-8B",
+    slug: nemotronDecision, checkpointFamily: true, name: "NVIDIA Nemotron 3.5 Decision", provider: "NVIDIA", modelId: "NVIDIA-Nemotron-3.5-Decision-8B",
+    artifacts: [{ format: "BF16", source: s.bf16 }, { format: "NVFP4", source: s.nvfp4 }],
     lifecycle: "Current", lifecycleSource: s.nvidia, releaseDate: "2026-12-15", openWeights: true,
     contextTokens: 131072, parameters: "8.49B", modality: "Text or JSON → JSON decisions, probabilities and scores",
     availabilityStatus: "Decision model · BF16 and NVFP4 weights available",

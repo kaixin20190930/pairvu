@@ -8,6 +8,9 @@ import type { MetadataRoute } from "next";
 import { comparisons, publishedModelSlugs } from "@/lib/models/catalog";
 import { deepseekFlashChecked, deepseekFlashLegacyPairs, deepseekFlashPairSlug, deepseekFlashSlug } from "@/lib/models/deepseek-flash";
 const lifecycleUpdated = new Set([
+  // Shared identity facts now appear in every profile and editorial comparison.
+  ...publishedModelSlugs.map(slug => `/models/${slug}`),
+  ...comparisons.map(pair => `/compare/${pair.slug}`),
   "/", "/models", "/compare", "/llm-pricing", "/leaderboard", "/models/gemini-decision-2",
   "/models/gemini-4-argon", "/models/gemini-4-carbon", "/models/gemini-4-neon", "/models/gemini-3-1-pro-preview",
   "/models/gpt-6-2-sol", "/models/gpt-6-2-astra", "/models/gpt-5-2", "/models/claude-opus-4-5",

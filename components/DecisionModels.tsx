@@ -1,13 +1,18 @@
 import Link from "next/link";
-import { type ModelRecord, priceText } from "@/lib/models/catalog";
-import { decisionChecked, decisionModels, decisionPair, decisionPairSeo, decisionSeo, decisionSources as s, geminiDecision, nemotronDecision } from "@/lib/models/decision-models";
+import { IdentityFacts } from "./IdentityFacts";
+import { channelText, type CatalogEntry } from "@/lib/models/identity";
+import { modelMap, priceText } from "@/lib/models/catalog";
+import { decisionChecked, decisionPair, decisionPairSeo, decisionSeo, decisionSources as s, geminiDecision, nemotronDecision } from "@/lib/models/decision-models";
 import { SourceList } from "./SourceList";
 
+const decisionModels = [modelMap.get(geminiDecision)!, modelMap.get(nemotronDecision)!];
 const [google, nvidia] = decisionModels;
+const googleRate = google.pricing[0].inputPerMillion!.toFixed(2);
+const hostedRate = nvidia.pricing[0].inputPerMillion!;
 const pairPath = `/compare/${decisionPair.slug}`;
 const indexSource = "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index";
 
-function CostTable({ models }: { models: ModelRecord[] }) {
+function CostTable({ models }: { models: CatalogEntry[] }) {
   return <>
     <p>Illustrative USD costs for equal volumes of billable tokens. Providers can count tokens and reuse shared input differently. Compare the actual bill per correct decision before choosing a service.</p>
     <div className="table-wrap"><table className="model-table">
@@ -19,7 +24,7 @@ function CostTable({ models }: { models: ModelRecord[] }) {
   </>;
 }
 
-function Benchmark({ models }: { models: ModelRecord[] }) {
+function Benchmark({ models }: { models: CatalogEntry[] }) {
   return <section id="decision-index">
     <h2>Artificial Analysis Decision Index</h2>
     <p>The <a href={indexSource}>v2.1 index</a> evaluates structured judgments across tasks including document analysis and tool selection. These third-party index points describe the tested configurations. Pairvu has not rerun the evaluation.</p>
@@ -44,15 +49,15 @@ function GeminiDetails() {
     <p>Use the <a href={s.specs.url}>Decisions API</a> for 1 to 1,000 questions about the same text, images, audio, video or PDF. Choose yes/no (<code>noul</code>), multiple choice (<code>choice</code>) or rubric scoring (<code>score</code>). Each returns calibrated probabilities with zero generated output tokens.</p>
     <p>Google Cloud lists this model in Preview. The US and EU endpoints carry no data residency commitment during Preview, including Priority PayGo. Check your data policy before sending sensitive files.</p>
     <h2>Pricing and cost examples</h2>
-    <p><a href={s.pricing.url}>Google AI Studio</a> lists a free tier and standard paid input at $0.10 per million tokens. A request pays once for shared content, plus each question’s instructions, criteria and formatting. Output carries no charge. The Batch API is unsupported.</p>
+    <p><a href={s.pricing.url}>Google AI Studio</a> lists a free tier and standard paid input at ${googleRate} per million tokens. A request pays once for shared content, plus each question’s instructions, criteria and formatting. Output carries no charge. The Batch API is unsupported.</p>
     <CostTable models={[google]}/>
-    <p>For example, 2,000 shared tokens plus ten questions of 50 tokens each, including formatting, total 2,500 billed tokens per request. One million such requests would cost $250 at the standard rate.</p>
+    <p>For example, 2,000 shared tokens plus ten questions of 50 tokens each, including formatting, total 2,500 billed tokens per request. One million such requests would cost ${2500 * Number(googleRate)} at the standard rate.</p>
     <Benchmark models={[google]}/>
     <h2>When should you use it?</h2>
     <p>Start here to flag missing fields in scanned invoices, classify large queues against fixed criteria or avoid operating your own inference servers. For a written explanation or original draft, consider a generative model such as <Link href="/models/gemini-4-carbon">Gemini 4 Carbon</Link>.</p>
     <Faq items={[
       ["What is Gemini Decision 2 used for?", "Use it to classify content, judge relevance or score a document against a rubric."],
-      ["How much does Gemini Decision 2 cost?", "The standard paid tier charges $0.10 per million input tokens, including the questions."],
+      ["How much does Gemini Decision 2 cost?", `The standard paid tier charges $${googleRate} per million input tokens, including the questions.`],
       ["Does Gemini Decision 2 generate text?", "No. It scores defined outcomes and generates zero output tokens."],
       ["How many questions can one request include?", "Up to 1,000, provided all content and questions fit the 262,144-token limit."],
       ["Can Gemini Decision 2 run locally?", "Google lists hosted access. Downloadable weights have not been published in the cited materials."],
@@ -76,7 +81,7 @@ function NemotronDetails() {
     <h2>License and commercial deployment</h2>
     <p>Both released checkpoints use OpenMDW License Agreement 1.1. For commercial deployment, review the <a href={s.nvfp4.url + "/blob/main/LICENSE"}>LICENSE</a> and retain the copyright and model-origin attributions in the <a href={s.nvfp4.url + "/blob/main/NOTICE"}>NOTICE</a>. The <a href={s.bf16.url}>model card</a> separately identifies the NVIDIA Nemotron Open Model License for the Diffusion ancestor and Apache 2.0 for the underlying Ministral model.</p>
     <h2>Hosted pricing vs self-hosting</h2>
-    <p><a href={s.hosted.url}>DeepInfra</a> quotes $0.042 per million tokens for third-party NVFP4 hosting. NVIDIA has no universal self-hosting rate. Budget for GPU time, utilization and operations. For short pilots, benchmark the hosted endpoint before committing hardware.</p>
+    <p><a href={s.hosted.url}>DeepInfra</a> quotes ${hostedRate} per million tokens for third-party NVFP4 hosting. NVIDIA has no universal self-hosting rate. Budget for GPU time, utilization and operations. For short pilots, benchmark the hosted endpoint before committing hardware.</p>
     <Benchmark models={[nvidia]}/>
     <h3>Separate evaluation · Decision Index 0.4.1</h3>
     <p>The <a href={s.nvfp4.url}>NVIDIA model card</a> reports a full score of 56.53 in NVFP4 throughput mode on one RTX PRO 6000. This evaluation uses its own scoring method. Keep the two results separate.</p>
@@ -90,7 +95,7 @@ function NemotronDetails() {
   </>;
 }
 
-export function DecisionProfile({ model }: { model: ModelRecord }) {
+export function DecisionProfile({ model }: { model: CatalogEntry }) {
   const gemini = model.slug === geminiDecision;
   const alternative = gemini ? nvidia : google;
   return <main className="model-shell" style={{ overflowWrap: "anywhere" }}>
@@ -99,7 +104,7 @@ export function DecisionProfile({ model }: { model: ModelRecord }) {
     <h1>{decisionSeo[gemini ? geminiDecision : nemotronDecision].h1}</h1>
     <p className="lede">{model.summary}</p>
     <dl className="stat-grid">
-      <div><dt>Provider</dt><dd>{model.provider}</dd></div>
+      <IdentityFacts model={model}/>
       <div><dt>Release</dt><dd><a href={model.sources[0].url}>{model.releaseDate}</a></dd></div>
       <div><dt>Access</dt><dd>{model.lifecycle} · {model.availabilityStatus}</dd></div>
       <div><dt>{gemini ? "API model ID" : "Checkpoint family"}</dt><dd>{model.modelId}</dd></div>
@@ -120,7 +125,9 @@ export function DecisionProfile({ model }: { model: ModelRecord }) {
 }
 
 export function DecisionComparison() {
-  const rows: [string, (model: ModelRecord) => string | undefined][] = [
+  const rows: [string, (model: CatalogEntry) => string | undefined][] = [
+    ["Developer · family", m => m.developer.name + " · " + m.family.name],
+    ["Channels", channelText],
     ["Released", m => m.releaseDate],
     ["Model or family", m => m.modelId],
     ["Parameters", m => m.parameters ?? "Undisclosed"],

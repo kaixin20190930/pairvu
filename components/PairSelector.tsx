@@ -1,46 +1,117 @@
 import Link from "next/link";
-import { argonPolicy, argonRoute, argonStatus, comparisons, formatTokens, modelMap, models, priceText, type ModelRecord } from "@/lib/models/catalog";
+import { argonStatus, comparisons, fxSnapshot, modelMap, models, priceText } from "@/lib/models/catalog";
+import { type CatalogEntry, channelText, versionText } from "@/lib/models/identity";
+import { CompareEditor } from "./CompareEditor";
+
 export type PairQuery = Record<string, string | string[] | undefined>;
-function sameCarbonRoute({a, b}: PairQuery) {
-  const forwarded = argonRoute(argonPolicy.checked, "existing", argonPolicy.channel);
-  return forwarded === argonPolicy.replacement &&
-    ((a === argonPolicy.requested && b === forwarded) || (b === argonPolicy.requested && a === forwarded));
+type Selection = { ids: string[]; error?: string; conflict?: boolean };
+const blank = ["", ""];
+
+export function selectionFor(query: PairQuery): Selection {
+  const keys = Object.keys(query);
+  if (!keys.length) return { ids: blank };
+  if (keys.some(key => !["models", "a", "b"].includes(key))) return { ids: blank, error: "Unknown comparison parameter. Use the model picker to rebuild the link." };
+  if (keys.some(key => typeof query[key] !== "string")) return { ids: blank, error: "Each parameter must appear only once." };
+  if ("models" in query && keys.length > 1) return { ids: blank, error: "Use either models or the earlier a and b format in one link." };
+  const ids = typeof query.models === "string" ? query.models.split(",") : [String(query.a ?? ""), String(query.b ?? "")];
+  if (ids.length > 5) return { ids: blank, error: "Too many models. Choose up to five to create a new comparison." };
+  if (ids.length < 2) ids.push("");
+  const editable = ids.map(id => modelMap.has(id) ? id : "");
+  if (ids.includes("")) return { ids: editable, error: "A model is missing. Fill each slot and choose at least two models." };
+  if (editable.includes("")) return { ids: editable, error: "Unknown model ID. Replace the empty slot with a listed model." };
+  if (new Set(ids).size < ids.length) return { ids, error: "Duplicate model in this link. Choose different models." };
+
+  const routes = new Set<string>();
+  for (const id of ids) {
+    const model = modelMap.get(id)!;
+    if (!model.route) continue;
+    const key = model.routeChannel + "/" + model.route;
+    if (routes.has(key)) return { ids, conflict: true, error: "A/B comparison blocked. " + argonStatus + " Both IDs would run Carbon on an existing project." };
+    routes.add(key);
+  }
+  return { ids };
 }
 
-export function resolvePair(query: PairQuery) {
-  const valid = typeof query.a === "string" && typeof query.b === "string" && query.a !== query.b && modelMap.has(query.a) && modelMap.has(query.b);
-  return valid && !sameCarbonRoute(query) ? [modelMap.get(query.a as string)!, modelMap.get(query.b as string)!] : null;
+const facts: [string, (model: CatalogEntry) => string][] = [
+  ["Developer", m => m.developer.name],
+  ["Family", m => m.family.name],
+  ["Task", m => m.task],
+  ["Request ID", m => m.requestId ?? "Unconfirmed"],
+  ["Checkpoint family", m => m.checkpointFamily ? m.modelId! : "Not separately listed"],
+  ["Aliases", m => m.aliases?.join(", ") ?? "None recorded"],
+  ["Version", versionText],
+  ["Release", m => m.releaseDate],
+  ["Service channels", channelText],
+  ["Access and deployment", m => m.accessAndDeployment ?? m.pricing[0].region],
+  ["Status", m => m.status + " · " + (m.availabilityStatus ?? "Verify access with the provider")],
+  ["Context / input limit", m => m.contextTokens.toLocaleString("en-US") + (m.task === "Decision" ? " input tokens" : " tokens") + (m.maxContextTokens ? " default · " + m.maxContextTokens.toLocaleString("en-US") + " Max Mode" : "")],
+  ["Inputs and outputs", m => m.modality ?? "Unconfirmed"],
+  ["Weights", m => m.openWeights ? "Downloadable" + (m.artifacts ? " · " + m.artifacts.map(a => a.format).join(", ") : "") : "Closed"],
+  ["Parameters", m => m.parameters ?? "Unknown"],
+];
+
+function Differences({ entries }: { entries: CatalogEntry[] }) {
+  const decisions = entries.filter(m => m.task === "Decision");
+  const mixed = decisions.length > 0 && decisions.length < entries.length;
+  const names = (items: CatalogEntry[]) => items.map(m => m.name).join(", ");
+  const downloadable = entries.filter(m => m.openWeights);
+  const unknown = entries.filter(m => !m.historical && m.inputQuote === undefined);
+  const limits = entries.map(m => m.contextTokens);
+  const min = Math.min(...limits), max = Math.max(...limits);
+  return <section className="difference-summary">
+    <h3>What differs</h3>
+    {mixed ? <p>Structured decisions · {names(decisions)}. Other selections generate text. Generated output prices and task costs cannot be compared across these groups.</p>
+      : <p>{min === max ? `All list ${min.toLocaleString("en-US")} tokens.`
+        : `Listed limits range from ${min.toLocaleString("en-US")} to ${max.toLocaleString("en-US")} tokens. Upper limit · ${names(entries.filter(m => m.contextTokens === max))}.`}
+        {decisions.length ? " These are input limits. Generated text output is not applicable." : " Check input and output allowances separately before sizing a request."}</p>}
+    <p>{downloadable.length ? `Downloadable weights · ${names(downloadable)}. Budget for infrastructure and check license terms.` : "No downloadable weights are listed for this selection. Check provider access."}</p>
+    {unknown.length > 0 && <p>Hosted price unknown · {names(unknown)}. Do not treat missing rates as free.</p>}
+    {entries.filter(m => m.historical || m.lifecycle === "Deprecated").map(m => <p key={m.id}><strong>{m.name} · {m.historical ? "Historical reference only" : "Deprecated"}.</strong> {m.availabilityStatus}</p>)}
+    <p>Next, confirm service eligibility and billing tiers in the sources below. Compare measured results under matched conditions. No shared quality or cost ranking is implied.</p>
+  </section>;
 }
+
+function Comparison({ entries }: { entries: CatalogEntry[] }) {
+  const researched = entries.length === 2 && comparisons.find(c => entries.some(m => m.slug === c.a) && entries.some(m => m.slug === c.b));
+  return <>
+    <Differences entries={entries}/>
+    <div className="comparison-results">
+      <label className="differences-toggle"><input type="checkbox"/> Only show differences</label>
+      <p className="note">Share the URL in your address bar. It always opens the latest public records. Response versions have not been independently observed.</p>
+      <div className="table-wrap model-browser" tabIndex={0} role="region" aria-label="Model comparison">
+        <table className="model-table comparison-table">
+          <thead><tr><th scope="col">Fact</th>{entries.map(m => <th scope="col" key={m.id}><Link href={`/models/${m.slug}`}>{m.name}</Link></th>)}</tr></thead>
+          <tbody>
+            {facts.map(([label, render]) => {
+              const values = entries.map(render);
+              return <tr key={label} className={new Set(values).size === 1 ? "same-fact" : undefined}>
+                <th scope="row">{label}</th>{entries.map((m, i) => <td key={m.id}>{values[i]}</td>)}
+              </tr>;
+            })}
+            <tr><th scope="row">Dated quotes / 1M tokens</th>{entries.map(m => <td key={m.id}>{m.pricing.map((q, index) =>
+              <p key={index}><strong>{q.provider}</strong><br/>{priceText(q)}{q.inputPerMillion !== undefined && q.note ? " · " + q.note : ""}
+                {q.detailsHref && <> · <Link href={q.detailsHref}>Full tariff</Link></>}<br/>
+                <a href={q.source.url}>Source</a> · {q.accessedAt}</p>)}</td>)}</tr>
+            <tr><th scope="row">Evidence and check dates</th>{entries.map(m => <td key={m.id}>{m.evidence.map(s =>
+              <p key={s.url + s.accessed}><a href={s.url}>{s.label}</a> · {s.accessed}</p>)}</td>)}</tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {entries.some(m => m.pricing.some(q => q.currency === "CNY")) && <p>CNY conversion uses <a href={fxSnapshot.source.url}>USD 1 = CNY {fxSnapshot.cnyPerUsd}</a> on {fxSnapshot.date}. Use the original rate for billing.</p>}
+    {researched && <Link href={`/compare/${researched.slug}`}>Read the researched {entries[0].name} and {entries[1].name} comparison</Link>}
+  </>;
+}
+
 export function PairSelector({ query }: { query: PairQuery }) {
-  const pair = resolvePair(query);
-  const selected = (value: string | string[] | undefined) => typeof value === "string" && modelMap.has(value) ? value : "";
-  const researched = pair && comparisons.find(c => (c.a === pair[0].slug && c.b === pair[1].slug) || (c.b === pair[0].slug && c.a === pair[1].slug));
-  const facts: { label: string; render: (model: ModelRecord) => string }[] = [
-    { label: "Context", render: model => formatTokens(model.contextTokens) + " tokens" + (model.maxContextTokens ? ` default; ${formatTokens(model.maxContextTokens)} Max Mode` : "") },
-    { label: "Parameters", render: model => model.parameters ?? "Not established in this record" },
-    { label: "Modality", render: model => model.modality ?? "See linked specification" },
-    { label: "Status", render: model => `${model.lifecycle ?? "Unverified"} · ${model.availabilityStatus ?? "Current access not verified"}` },
-  ];
+  const { ids, error, conflict } = selectionFor(query);
+  const options = models.map(m => ({
+    slug: m.slug, label: m.name + (m.historical ? " (historical)" : m.lifecycle === "Deprecated" ? " (deprecated)" : ""),
+  }));
   return <section aria-labelledby="pair-heading">
-    <h2 id="pair-heading">Choose two models</h2>
-    <form action="/compare" method="get" className="directory-controls">
-      {(["a", "b"] as const).map((name, index) => <label key={name}>Model {index === 0 ? "A" : "B"}<select name={name} defaultValue={selected(query[name])}><option value="">Select a model</option>{models.map(model => <option key={model.slug} value={model.slug}>{model.name}{model.slug === argonPolicy.requested ? " (historical)" : model.lifecycle === "Deprecated" ? " (deprecated)" : ""}</option>)}</select></label>)}
-      <button type="submit">Compare</button>
-    </form>
-    {sameCarbonRoute(query) ? <p role="alert">
-      A/B comparison blocked. {argonStatus} Both IDs would run Carbon on an existing project.
-      {" "}<Link href="/compare/gemini-4-argon-vs-gemini-4-carbon">Review historical prices and migration guidance</Link>
-    </p> : Object.keys(query).length > 0 && !pair && <p role="alert">Choose two different listed models. Each selector must have one value.</p>}
-    {pair && <>
-      {pair.some(model => model.slug === argonPolicy.requested) && <p className="note">Historical reference only. {argonStatus}</p>}
-      {pair[0].pricing[0].decisionOnly !== pair[1].pricing[0].decisionOnly && <p className="note">These models serve different tasks. A decision model returns structured judgments. Generated text pricing does not apply, so output rates cannot establish which task costs less.</p>}
-      <div className="table-wrap"><table className="model-table"><thead><tr><th>Fact</th>{pair.map(model => <th key={model.slug}><Link href={`/models/${model.slug}`}>{model.name}</Link></th>)}</tr></thead><tbody>
-        {facts.map(({ label, render }) => <tr key={label}><th>{label}</th>{pair.map(model => <td key={model.slug}>{render(model)}</td>)}</tr>)}
-        <tr><th>Dated price quotes / 1M tokens</th>{pair.map(model => <td key={model.slug}>{model.pricing.map((quote, index) => <p key={index}>{priceText(quote)}{quote.inputPerMillion !== undefined && quote.note ? ` · ${quote.note}` : ""} · <a href={quote.source.url}>{quote.source.label}</a> · checked {quote.accessedAt}</p>)}</td>)}</tr>
-        <tr><th>Specification sources</th>{pair.map(model => <td key={model.slug}>{[...new Map(model.sources.map(source => [source.url, source])).values()].map(source => <p key={source.url}><a href={source.url}>{source.label}</a> · checked {source.accessed}</p>)}</td>)}</tr>
-      </tbody></table></div>
-      <p>These are dated specifications and channel-specific quotes. They do not establish matched workload quality, latency or cost per successful task.</p>
-      {researched && <p><Link href={`/compare/${researched.slug}`}>Read the researched {pair[0].name} and {pair[1].name} comparison</Link></p>}
-    </>}
+    <h2 id="pair-heading">Choose two to five models</h2>
+    <CompareEditor key={ids.join(",")} initial={ids} options={options}/>
+    {error && <p role="alert">{error} {conflict && <Link href="/compare/gemini-4-argon-vs-gemini-4-carbon">Review historical prices and migration guidance</Link>} <Link href="/compare">Start over</Link></p>}
+    {!error && ids.every(Boolean) && <Comparison entries={ids.map(id => modelMap.get(id)!)}/>}
   </section>;
 }

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import {argonStatus, gemini4Sources as sources} from '@/lib/models/catalog';
+import {argonStatus, geminiSchedules, gemini4Sources as sources} from '@/lib/models/catalog';
 
 export function Gemini4Pricing() {
   return <section>
@@ -9,9 +9,9 @@ export function Gemini4Pricing() {
     <div className="table-wrap"><table className="model-table">
       <thead><tr><th>Model and billing dates</th><th>Input</th><th>Implicit cached input</th><th>Output including thinking</th></tr></thead>
       <tbody>
-        <tr><th>Carbon since December 1, 2026, including forwarded requests since December 15</th><td>$4</td><td>$0.20</td><td>$20</td></tr>
-        <tr><th>Argon · historical December 1–14, 2026</th><td>$4</td><td>$0.20</td><td>$20</td></tr>
-        <tr><th>Both · introductory rates through November 30, 2026</th><td>$2</td><td>$0.10</td><td>$10</td></tr>
+        {([geminiSchedules.carbon, geminiSchedules.argon, geminiSchedules.introduction]).map(rate =>
+          <tr key={rate.mode}><th>{rate.mode}{rate === geminiSchedules.carbon ? ", including forwarded requests since December 15" : rate === geminiSchedules.introduction ? " · both models" : ""}</th><td>${rate.inputPerMillion}</td><td>${rate.cachedInputPerMillion.toFixed(2)}</td><td>${rate.outputPerMillion}</td></tr>
+        )}
       </tbody>
     </table></div>
     <p><a href={sources.carbonPricing.url}>Carbon rates</a> · checked {sources.carbonPricing.accessed}. <a href={sources.pricing.url}>Historical pricing source</a> · checked November 24 and December 1, 2026. Google did not state a timezone for the introductory price boundary.</p>

@@ -1,0 +1,76 @@
+import type { ModelRecord, Source } from "./catalog";
+
+// Editorial groups for browsing. Family membership does not imply a common API or checkpoint.
+const families: Record<string, { developerId: string; family: string }> = {
+  Google: { developerId: "google", family: "Gemini" },
+  NVIDIA: { developerId: "nvidia", family: "Nemotron" },
+  OpenAI: { developerId: "openai", family: "GPT" },
+  Anthropic: { developerId: "anthropic", family: "Claude" },
+  Amazon: { developerId: "amazon", family: "Ergo" },
+  Microsoft: { developerId: "microsoft", family: "MAI" },
+  DeepSeek: { developerId: "deepseek", family: "DeepSeek" },
+  "Qwen / Alibaba": { developerId: "alibaba", family: "Qwen" },
+  "Z.ai": { developerId: "z-ai", family: "GLM" },
+  "Moonshot AI": { developerId: "moonshot-ai", family: "Kimi" },
+  MiniMax: { developerId: "minimax", family: "MiniMax" },
+  Meta: { developerId: "meta", family: "Muse" },
+};
+
+export type Forwarding = {
+  requested: string;
+  replacement: string;
+  channel: string;
+  condition: string;
+  effective?: string;
+  source: Source;
+};
+
+export function withIdentity(record: ModelRecord) {
+  const { family: defaultFamily, developerId } = families[record.provider];
+  const family = record.familyName ?? defaultFamily;
+  const primary = record.pricing[0];
+  const historical = record.lifecycle === "Retired" || !!record.forwarding;
+  const pricing = record.pricing.map(quote => ({
+    ...quote,
+    unit: quote.provider === "Self-hosted" ? "Infrastructure" : quote.decisionOnly ? "1M input tokens" : "1M tokens",
+    channel: quote.provider === "Google" ? (quote.decisionOnly ? "Google Decisions API" : "Gemini Developer API")
+      : quote.provider === "Anthropic" ? "Claude API" : quote.provider === "OpenAI" ? "OpenAI API" : quote.provider,
+  }));
+  const channels = [...new Set(pricing.map(quote => quote.channel))];
+  if (record.openWeights && !channels.includes("Self-hosted")) channels.push("Self-hosted");
+  const version = record.version ?? { snapshot: null, source: record.sources[0] };
+  const id = record.slug;
+  const requestId = record.checkpointFamily ? undefined : record.modelId;
+  return {
+    ...record,
+    id,
+    requestId,
+    developer: { id: developerId, name: record.provider },
+    family: { id: developerId + "/" + family.toLowerCase().replaceAll(" ", "-"), name: family },
+    version,
+    channels,
+    pricing,
+    route: record.forwarding?.replacement ?? requestId,
+    routeChannel: record.forwarding?.channel ?? pricing[0].channel,
+    responseVersion: null, // The public catalog contains no observed API responses.
+    historical,
+    task: primary.decisionOnly ? "Decision" : "Generation",
+    status: record.lifecycle ?? "Unverified",
+    statusSource: record.lifecycleSource ?? record.sources[0],
+    evidence: [...new Map([...record.sources, ...record.pricing.map(q => q.source), version.source]
+      .map(s => [s.url + "|" + s.accessed, s])).values()],
+    inputQuote: historical ? undefined : primary.inputPerMillion,
+  };
+}
+
+export type CatalogEntry = ReturnType<typeof withIdentity>;
+
+export function versionText(entry: CatalogEntry) {
+  const snapshot = entry.version.snapshot;
+  return snapshot ? `Documented snapshot · ${snapshot}` : "Fixed snapshot unconfirmed";
+}
+
+export function channelText(entry: CatalogEntry) {
+  const unconfirmed = !entry.historical && entry.inputQuote === undefined;
+  return entry.channels.map(channel => unconfirmed && channel !== "Self-hosted" ? `${channel} (rate unconfirmed)` : channel).join(" · ");
+}
