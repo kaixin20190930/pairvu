@@ -1,0 +1,179 @@
+{
+  "unit": "PV-SOURCES",
+  "stage": "production",
+  "role": "pv12_qa",
+  "windowUTC": [
+    "2026-12-18T08:18:12.100513+00:00",
+    "2026-12-18T08:18:25.561930+00:00"
+  ],
+  "releaseSha": "c6cddc9d49510339283d7b559b654fa22dcc51e2",
+  "platformVersion": "295117a2-3399-493d-9b7a-e1fa2daf0576",
+  "method": "Public GETs only, automatic retries and redirects disabled. Local interaction and function results reused from same SHA.",
+  "tlsBeforeHttp": [],
+  "requests": [
+    {
+      "url": "https://pairvu.com/api/health",
+      "timeUTC": "2026-12-18T08:18:12.100630+00:00",
+      "result": "PASS",
+      "status": 200,
+      "sha256": "3194841493af2ecb31fa2644cbbaab67815be2102029f4e3901fc47749cb33f6",
+      "exitCode": 0,
+      "ok": true,
+      "buildSha": "c6cddc9d49510339283d7b559b654fa22dcc51e2",
+      "platformVersion": "295117a2-3399-493d-9b7a-e1fa2daf0576"
+    },
+    {
+      "url": "https://pairvu.com/models",
+      "timeUTC": "2026-12-18T08:18:14.219555+00:00",
+      "result": "PASS",
+      "status": 200,
+      "sha256": "61a2544c7e8b881cadbc5de82621c8f4020b2bf360438e74e21d7a033a083b95",
+      "exitCode": 0,
+      "directory": {
+        "Current": 20,
+        "Deprecated": 2,
+        "Unverified": 4,
+        "Preview": 3,
+        "Current / Preview": 1,
+        "Retired": 1
+      },
+      "unverified": [
+        "deepseek-v3-2",
+        "kimi-k2-5",
+        "minimax-m2-1",
+        "qwen3-8b"
+      ],
+      "statuses": {
+        "amazon-ergo": "Current",
+        "fable-5-2": "Current",
+        "claude-haiku-5-5": "Current",
+        "claude-opus-4-5": "Deprecated",
+        "claude-opus-5-5": "Current",
+        "claude-sonnet-5-5": "Current",
+        "deepseek-v4-1-flash": "Current",
+        "deepseek-v3-2": "Unverified",
+        "gemini-3-1-pro-preview": "Preview",
+        "gemini-4-argon": "Deprecated",
+        "gemini-4-carbon": "Current",
+        "gemini-4-neon": "Current",
+        "gemini-decision-2": "Preview",
+        "glm-5": "Current",
+        "gpt-5-2": "Current",
+        "gpt-6-astra": "Current",
+        "gpt-6-luna": "Current",
+        "gpt-6-1-terra": "Current",
+        "gpt-6-3-astra": "Current",
+        "gpt-6-2-astra": "Current",
+        "gpt-6-2-sol": "Current",
+        "kimi-k2-5": "Unverified",
+        "mai-code-2-flash": "Current / Preview",
+        "minimax-m2-1": "Unverified",
+        "muse-wonder": "Preview",
+        "nemotron-3-5-decision": "Current",
+        "qwen-4-max-preview": "Retired",
+        "qwen3-8b": "Unverified",
+        "qwen3-5-397b-a17b": "Current",
+        "qwen3-8-2-4t-a95b": "Current",
+        "qwen3-8-27b": "Current"
+      }
+    },
+    {
+      "url": "https://pairvu.com/compare",
+      "timeUTC": "2026-12-18T08:18:15.905974+00:00",
+      "result": "PASS",
+      "status": 200,
+      "sha256": "fda8ce0dd970c592c43472fbddb35f3efd7c59cb7489be3b23432a657d3ce1fe",
+      "exitCode": 0,
+      "canonical": [
+        "https://pairvu.com/compare"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "options": [
+        "Coding",
+        "Long documents",
+        "Data extraction",
+        "Agent workflows",
+        "Structured decisions",
+        "Private deployment"
+      ],
+      "initial": 4,
+      "additional": 27,
+      "disclosure": "Review 27 other models \u00b7 candidates, evidence gaps and exclusions",
+      "distinct": 31,
+      "outcomes": {
+        "Evaluate first": 1,
+        "Alternative": 10,
+        "Verify first": 15,
+        "Excluded": 5
+      },
+      "datedServiceSources": 31,
+      "picks": 5
+    },
+    {
+      "url": "https://pairvu.com/compare?models=claude-opus-5-5,gemini-4-carbon,amazon-ergo,gpt-6-2-astra,glm-5",
+      "timeUTC": "2026-12-18T08:18:17.039733+00:00",
+      "result": "PASS",
+      "status": 200,
+      "sha256": "4c350f1acf7e7e907184eda5ef16ed2ab2db96e9aa7e65fa373f69ab36154fc6",
+      "exitCode": 0,
+      "canonical": [
+        "https://pairvu.com/compare"
+      ],
+      "robots": [
+        "noindex, follow"
+      ],
+      "headings": [
+        "Fact",
+        "Claude Opus 5.5",
+        "Gemini 4 Carbon",
+        "Amazon Ergo 1.0",
+        "GPT-6.2 Astra",
+        "GLM-5"
+      ],
+      "inComparison": [
+        "Claude Opus 5.5",
+        "Gemini 4 Carbon",
+        "Amazon Ergo 1.0",
+        "GPT-6.2 Astra",
+        "GLM-5"
+      ]
+    },
+    {
+      "url": "https://pairvu.com/models/deepseek-v3-2",
+      "timeUTC": "2026-12-18T08:18:19.767998+00:00",
+      "result": "PASS",
+      "status": 200,
+      "sha256": "1b3a19e32b3279379e9a9fb7a88130507485537be5c273784ca791c99e0275d7",
+      "exitCode": 0,
+      "channel": "Channel review DeepSeek lists newer API versions. Verify a V3.2 endpoint and exact rate. Channel source \u00b7 checked 2026-12-18 Weight release \u00b7 checked 2026-12-18",
+      "links": {
+        "Channel source": "https://api-docs.deepseek.com/quick_start/pricing",
+        "Weight release": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2"
+      }
+    },
+    {
+      "url": "https://pairvu.com/llm-pricing",
+      "timeUTC": "2026-12-18T08:18:21.480267+00:00",
+      "result": "PASS",
+      "status": 200,
+      "sha256": "e4c6a35b2658446507603f6baa0444b199047169af445f5fb8ceec362ca4c505",
+      "exitCode": 0,
+      "cacheNotice": "From 2027-01-12 \u00b7 Gemini 4 Standard on the Gemini API, including Carbon and Neon. Cache writes will cost 1.25\u00d7 the applicable base input rate. Reads stay at 0.05\u00d7. Writes can be disabled. Batch is unchanged. Google cache pricing notice \u00b7 checked 2026-12-18 .",
+      "source": "https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes"
+    },
+    {
+      "url": "https://pairvu.com/sitemap.xml",
+      "timeUTC": "2026-12-18T08:18:23.619058+00:00",
+      "result": "PASS",
+      "status": 200,
+      "sha256": "b0f17eceb779a21bcab4f269759200765fc083e1bb8c8ef5cd98b44bc0390123",
+      "exitCode": 0,
+      "count": 73,
+      "unique": 73,
+      "matchesPVAB": true
+    }
+  ],
+  "result": "PASS"
+}

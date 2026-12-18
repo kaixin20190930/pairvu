@@ -1,0 +1,30 @@
+{
+  "unit": "PV-SOURCES",
+  "release": {
+    "event": "release-prepared",
+    "candidateSha": "c6cddc9d49510339283d7b559b654fa22dcc51e2",
+    "remote": "origin",
+    "branch": "main",
+    "remoteSha": "c6cddc9d49510339283d7b559b654fa22dcc51e2",
+    "checkedAt": "2026-12-18T08:16:03.828Z",
+    "action": "deploy",
+    "artifactSha256": "6bbb0e9f8e3254852b95ab937142e19cef12c04a8e6c6f22ce8109fe4a9b630d",
+    "initialCheckedAt": "2026-12-18T08:15:00.485Z",
+    "platformVersion": "295117a2-3399-493d-9b7a-e1fa2daf0576"
+  },
+  "platformEvidence": "Wrangler Current Version ID and independent production health. Wrapper summary did not parse platformVersion.",
+  "migration": "none",
+  "checks": "pnpm typecheck, git diff --check, read-only review list, independent local and production acceptance. Supplier review applies to public listings. No signed-in access or inference tests.",
+  "cleanup": "Stopped controller-managed local service, confirmed port 3496 clear, restored generated next-env.d.ts and verified exact candidate before release.",
+  "gsc": "unchanged",
+  "reviews": {
+    "local-review": {
+      "file": "local-review.json",
+      "sha256": "f4884fcb7cc0fb2e4f8d24835bb76114c7213b8f992437611d7ded578d476862"
+    },
+    "prod-review": {
+      "file": "prod-review.json",
+      "sha256": "18577524f7e9456d27e60e02c5f3df2e7dc2720a6dc399fec41039c33122bdba"
+    }
+  }
+}
