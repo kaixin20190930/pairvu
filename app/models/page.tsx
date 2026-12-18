@@ -29,7 +29,7 @@ export default function Page() {
   return <main className="model-shell">
     <p className="eyebrow">Source-linked directory</p>
     <h1>AI model directory</h1>
-    <p className="lede">Choose two to five models across families. Your selection stays in place as you filter. Unconfirmed hosted prices remain unknown.</p>
+    <p className="lede">Choose two to five models across families. Your selection stays in place as you filter. Unconfirmed hosted prices remain unknown. <Link href="/compare#tasks">Choose by task</Link></p>
     <ModelDirectory rows={rows}/>
     <div className="pill-links">
       <Link href="/compare">Compare models</Link><Link href="/benchmarks">Browse benchmarks</Link><Link href="/llm-pricing">Review pricing</Link>
