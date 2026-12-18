@@ -1,0 +1,38 @@
+{
+  "unit": "PV-C",
+  "release": {
+    "event": "release-prepared",
+    "candidateSha": "89fd82ec94778be5a7b26330d57f8598d9789a06",
+    "remote": "origin",
+    "branch": "main",
+    "remoteSha": "89fd82ec94778be5a7b26330d57f8598d9789a06",
+    "checkedAt": "2026-12-18T07:40:33.327Z",
+    "action": "deploy",
+    "artifactSha256": "96bd182c7accec493ab1e3470821882b49741fd72529a6f2a3da468ce01f26f9",
+    "initialCheckedAt": "2026-12-18T07:39:44.444Z",
+    "platformVersion": "af85bb7e-d61d-4925-ba63-fb3279e3a2a3"
+  },
+  "platformEvidence": "Wrangler Current Version ID and independent production health. Wrapper summary did not parse platformVersion.",
+  "migration": "none",
+  "checks": "pnpm typecheck, git diff --check, independent local and production acceptance. Browser navigation interrupted, then completed in Chrome on the same candidate. One TLS handshake failed before sending the comparison GET. Only this remaining request was completed separately.",
+  "cleanup": "Stopped controller-managed local service, confirmed port 3495 clear, restored generated next-env.d.ts and verified exact candidate before release.",
+  "gsc": "unchanged",
+  "reviews": {
+    "local-partial": {
+      "file": "local-partial.json",
+      "sha256": "812827aa15305220ec34b6ea98f909e4117135218af74f4ccb767f712d4d07a5"
+    },
+    "local-review": {
+      "file": "local-review.json",
+      "sha256": "3f4792a22f4723a7347eba336d55a61d40c62eff9f459d609add25c150157f45"
+    },
+    "prod-partial": {
+      "file": "prod-partial.json",
+      "sha256": "4e6ba1bc51c814910e85ab15704813eb26fc6dd767bc08dfbf5583bb62872fb9"
+    },
+    "prod-review": {
+      "file": "prod-review.json",
+      "sha256": "f47db4419a04efe12afa8661f34be8356187d1d334befab7ecca698c1533e882"
+    }
+  }
+}

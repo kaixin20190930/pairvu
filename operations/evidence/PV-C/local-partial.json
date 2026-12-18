@@ -1,0 +1,20 @@
+{
+  "unit": "PV-C",
+  "stage": "local",
+  "role": "pv12_qa",
+  "date": "2026-12-18",
+  "candidateSha": "89fd82ec94778be5a7b26330d57f8598d9789a06",
+  "baseline": "0bbc66ef41db14187a250973d87d4de084eaa820",
+  "result": "PARTIAL",
+  "checks": [
+    "Both git diff and git diff --cached empty vs exact candidate before Next generated next-env.d.ts. Baseline to candidate diff check passed. Inspected changed task logic, UI, scoped CSS, home and directory links, retained batch guidance, dated evidence and tariff limits.",
+    "Compared A+B 6635235 against candidate. Reuse unchanged PairSelector, sitemap, catalog and identities from operations/evidence/PV-AB for advanced guards and 73 routes. Parameter indexing and canonical rules unchanged.",
+    "Function check against 31 records using node --import tsx: 6 tasks, priority, reasons, sources, current Carbon retained on coding, Opus 5.5 alternative. Forwarded Argon, retired Qwen, older Opus 4.5 and inappropriate decision model excluded. Unpriced Kimi and out-of-list GPT-5.2 Verify first. Carbon+Opus+Argon route guard works.",
+    "Carbon fits 1048576 and $4, fails one token more or $3.99. Weights coding only Ergo. Zero cap or 99999999 minimum leave no candidates. NonUSD Qwen3-8B verify with cap. Decision only Nemotron at 0.042, none at .041, Gemini Decision 2 stays verify, excludes Carbon. Private ignores hosted cap, excludes closed weights. Flash .149 excluded in extraction."
+  ],
+  "functionOutput": "coding [ 'claude-opus-5-5', 'gemini-4-carbon', 'amazon-ergo' ] [\n  'claude-opus-5-5=Evaluate first',\n  'gemini-4-carbon=Alternative',\n  'amazon-ergo=Alternative',\n  'gpt-6-2-astra=Verify first'\n]\ncontext [ 'gemini-4-carbon', 'fable-5-2' ] [\n  'gemini-4-carbon=Evaluate first',\n  'fable-5-2=Alternative',\n  'gpt-6-2-sol=Verify first',\n  'gpt-6-2-astra=Verify first'\n]\nextraction [ 'deepseek-v4-1-flash', 'gemini-4-carbon' ] [\n  'deepseek-v4-1-flash=Evaluate first',\n  'gemini-4-carbon=Alternative',\n  'claude-haiku-5-5=Verify first',\n  'gpt-6-luna=Verify first'\n]\nagents [\n  'deepseek-v4-1-flash',\n  'claude-opus-5-5',\n  'amazon-ergo',\n  'gemini-4-carbon',\n  'fable-5-2'\n] [\n  'deepseek-v4-1-flash=Evaluate first',\n  'claude-opus-5-5=Alternative',\n  'amazon-ergo=Alternative',\n  'gemini-4-carbon=Alternative',\n  'fable-5-2=Alternative'\n]\ndecisions [ 'nemotron-3-5-decision' ] [\n  'nemotron-3-5-decision=Evaluate first',\n  'gemini-decision-2=Verify first'\n]\nprivate [ 'deepseek-v4-1-flash', 'amazon-ergo' ] [\n  'deepseek-v4-1-flash=Evaluate first',\n  'amazon-ergo=Alternative',\n  'qwen3-8b=Verify first',\n  'glm-5=Verify first'\n]\nPASS\napp/models/page.tsx: Unconfirmed hosted prices remain unknown. <Link href=\"/compare#tasks\">Choose by task</Link></p>\napp/page.tsx:ls</Link><Link className=\"secondary-link-button\" href=\"/compare#tasks\">Choose by task</Link><Link className=\"secondary-\n",
+  "browser": {
+    "history": "First Chrome navigation interrupted at 86s, previous tab binding unavailable upon reconnect. No verified interaction yet."
+  },
+  "cleanup": "Controller manages port 3495 and restores generated Next file"
+}

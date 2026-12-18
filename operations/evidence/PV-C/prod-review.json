@@ -1,0 +1,157 @@
+{
+  "unit": "PV-C",
+  "stage": "production",
+  "role": "pv12_qa",
+  "windowUTC": [
+    "2026-12-18T07:42:55.598345+00:00",
+    "2026-12-18T07:43:35.136658+00:00"
+  ],
+  "releaseSha": "89fd82ec94778be5a7b26330d57f8598d9789a06",
+  "platformVersion": "af85bb7e-d61d-4925-ba63-fb3279e3a2a3",
+  "method": "Public GETs only, automatic retries and redirects disabled. TLS handshake error curl 35 (HTTP 000, empty body) before GET #5 was sent. Manually restored only that connection after other requests completed. Same SHA local checks reused.",
+  "requests": [
+    {
+      "url": "https://pairvu.com/api/health",
+      "timeUTC": "2026-12-18T07:42:55.598613+00:00",
+      "result": "PASS",
+      "status": 200,
+      "sha256": "d8b21384b5bbd7bfb787edc0cf905af9584a73eeadd728e476d64b6c4347c37f",
+      "exitCode": 0,
+      "ok": true,
+      "buildSha": "89fd82ec94778be5a7b26330d57f8598d9789a06",
+      "platformVersion": "af85bb7e-d61d-4925-ba63-fb3279e3a2a3"
+    },
+    {
+      "url": "https://pairvu.com/",
+      "timeUTC": "2026-12-18T07:42:57.666075+00:00",
+      "result": "PASS",
+      "status": 200,
+      "sha256": "f7169226173e24f103d154bd00289bb04a3b188ae700c80e8741d3aa741dca49",
+      "exitCode": 0,
+      "taskLinks": [
+        "Choose by task"
+      ]
+    },
+    {
+      "url": "https://pairvu.com/models",
+      "timeUTC": "2026-12-18T07:42:57.666204+00:00",
+      "result": "PASS",
+      "status": 200,
+      "sha256": "1a4301c11d99b6dcdb1be6e94b2003c8a79cfb10ddb36e00a80b69301528bf30",
+      "exitCode": 0,
+      "taskLinks": [
+        "Choose by task"
+      ]
+    },
+    {
+      "url": "https://pairvu.com/compare",
+      "timeUTC": "2026-12-18T07:42:57.668108+00:00",
+      "result": "PASS",
+      "status": 200,
+      "sha256": "c39541f1ca1a2031920962798108b0ed8f2a192187fc82f00807d8be1db551cb",
+      "exitCode": 0,
+      "canonical": [
+        "https://pairvu.com/compare"
+      ],
+      "robots": [
+        "index, follow"
+      ],
+      "options": [
+        "Coding",
+        "Long documents",
+        "Data extraction",
+        "Agent workflows",
+        "Structured decisions",
+        "Private deployment"
+      ],
+      "currentOptionsIncludingBlank": 32,
+      "inputs": [
+        "numeric",
+        "decimal",
+        "checkbox"
+      ],
+      "labels": [
+        "Minimum window (tokens)",
+        "Max USD / 1M input tokens",
+        "Require downloadable weights"
+      ],
+      "outcomes": [
+        "Evaluate first",
+        "Alternative",
+        "Alternative",
+        "Verify first"
+      ],
+      "datedLinksPerResult": [
+        3,
+        2,
+        1,
+        2
+      ],
+      "tariff": true,
+      "nextCheck": true,
+      "batch": true
+    },
+    {
+      "url": "https://pairvu.com/compare?models=deepseek-v4-1-flash,amazon-ergo",
+      "timeUTC": "2026-12-18T07:43:32.837497+00:00",
+      "result": "PASS",
+      "status": 200,
+      "sha256": "a2f3bef3c2888503a6eaefc75f33c0b6049e2408a78a59f1a94d05ba4b4c437e",
+      "exitCode": 0,
+      "canonical": [
+        "https://pairvu.com/compare"
+      ],
+      "robots": [
+        "noindex, follow"
+      ],
+      "headings": [
+        "Fact",
+        "DeepSeek V4.1 Flash-1214",
+        "Amazon Ergo 1.0"
+      ],
+      "rows": [
+        "Developer",
+        "Family",
+        "Task",
+        "Request ID",
+        "Checkpoint family",
+        "Aliases",
+        "Version",
+        "Release",
+        "Service channels",
+        "Access and deployment",
+        "Status",
+        "Context / input limit",
+        "Inputs and outputs",
+        "Weights",
+        "Parameters",
+        "Dated quotes / 1M tokens",
+        "Evidence and check dates"
+      ],
+      "inComparison": [
+        "Amazon Ergo 1.0",
+        "DeepSeek V4.1 Flash-1214"
+      ]
+    },
+    {
+      "url": "https://pairvu.com/sitemap.xml",
+      "timeUTC": "2026-12-18T07:43:00.565045+00:00",
+      "result": "PASS",
+      "status": 200,
+      "sha256": "b0f17eceb779a21bcab4f269759200765fc083e1bb8c8ef5cd98b44bc0390123",
+      "exitCode": 0,
+      "count": 73,
+      "unique": 73,
+      "matchesPVAB": true
+    }
+  ],
+  "result": "PASS",
+  "initialTransportError": {
+    "url": "https://pairvu.com/compare?models=deepseek-v4-1-flash,amazon-ergo",
+    "timeUTC": "2026-12-18T07:42:57.670495+00:00",
+    "result": "PARTIAL",
+    "status": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "exitCode": 35
+  }
+}
