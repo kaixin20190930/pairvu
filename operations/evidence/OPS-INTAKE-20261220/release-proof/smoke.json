@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 2,
+  "unitId": "OPS-INTAKE-20261220",
+  "releaseSha": "6a466ef87cfc38aa91d1c5298e89c12015ba3602",
+  "platformVersion": "787f6dc6-33c5-4981-ae9f-98ea83665c0d",
+  "scope": "http",
+  "result": "PASS",
+  "checkedAt": "2026-12-20T08:19:05Z",
+  "checks": [
+    {
+      "kind": "health",
+      "url": "https://pairvu.com/api/health",
+      "status": 200,
+      "body": {
+        "ok": true,
+        "service": "pairvu",
+        "release": "public-beta",
+        "buildSha": "6a466ef87cfc38aa91d1c5298e89c12015ba3602",
+        "platformVersion": "787f6dc6-33c5-4981-ae9f-98ea83665c0d"
+      }
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/models",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/models/gpt-live-1-2",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/models/muse-glimmer-1-5",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/llm-pricing",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/compare",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/sitemap.xml",
+      "status": 200
+    }
+  ]
+}

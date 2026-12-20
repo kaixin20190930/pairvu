@@ -1,0 +1,310 @@
+{
+  "unitId": "OPS-INTAKE-20261220",
+  "candidateSha": "9f9e8e1d91d3dd815494de18bb1574c46de6a1b7",
+  "baselineSha": "7e7fe230644c0d0c33e7e49f1af5d303cab47c66",
+  "reviewerThreadId": "/root/ops_reviewer",
+  "result": "FAIL",
+  "checks": [
+    {
+      "name": "exact identity and provenance",
+      "status": "PASS",
+      "details": {
+        "modelCount": 33,
+        "uniqueSlugs": 33,
+        "exactNewSlugs": [
+          "gpt-live-1-2",
+          "muse-glimmer-1-5"
+        ],
+        "heliumAbsent": true,
+        "sourceLinks": 10,
+        "releaseAndCheckedDates": {
+          "release": "2026-12-18",
+          "checked": "2026-12-20"
+        },
+        "liveIdentity": {
+          "family": "GPT",
+          "task": "Generation",
+          "channel": "OpenAI Live Sessions",
+          "modality": "Text and audio input and output; video input only"
+        },
+        "museIdentity": {
+          "family": "Muse",
+          "channel": "DeepInfra",
+          "sourceModelId": "meta-models/Muse-Glimmer-1.5-30B"
+        },
+        "scope": "Generation is broad generated-output vs Decision type; voice/audio distinctions explicit in channel, modality and profile.",
+        "failures": []
+      }
+    },
+    {
+      "name": "Live pricing and modality",
+      "status": "FAIL",
+      "details": {
+        "nativeUnit": "minute",
+        "tariff": {
+          "activeAudio": 0.05,
+          "activeAudioVideo": 0.07,
+          "standby": 0.02
+        },
+        "exampleUsd": 0.5,
+        "tokenRatesAbsent": true,
+        "contextUnknown": true,
+        "weightsUnknown": true,
+        "backendSeparate": true,
+        "rows": {
+          "home": " GPT-Live-1.2 OpenAI · GPT OpenAI Live Sessions Not disclosed USD 0.05/min active audio · USD 0.07/min active audio + video (combined) · USD 0.02/min standby · billed per second Unconfirmed ",
+          "pricing": " GPT-Live-1.2 OpenAI · GPT OpenAI Live Sessions Not disclosed USD 0.05/min active audio · USD 0.07/min active audio + video (combined) · USD 0.02/min standby · billed per second · OpenAI Live Sessions duration pricing · checked 2026-12-20 Unconfirmed ",
+          "directory": " GPT-Live-1.2 gpt-live-1.2 OpenAI · GPT Channels · OpenAI Live Sessions Not disclosed Unconfirmed Current · Listed in public Live Sessions API documentation; account eligibility and actual calls unverified Status source · checked 2026-12-20 USD 0.05/min active audio · USD 0.07/min active audio + video (combined) · USD 0.02/min standby · billed per second Audio and video use the combined rate during that interval. Standby requires inference to be paused through the session configuration; silence and waiting for backend results can still be active. Backend models and paid tools are billed separately. Price source · checked 2026-12-20 "
+        },
+        "failures": [
+          {
+            "case": "Detail profile contradicts approved input-only video modality",
+            "expected": "Video is input only; video output unsupported, independently downloadable weights unconfirmed",
+            "actual": "Video output and public downloadable weights are unconfirmed.",
+            "catalogModality": "Text and audio input and output; video input only",
+            "source": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+            "file": "/private/tmp/pairvu-intake-qa-evidence.FkWPYgrb/live.html"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Muse hosting and weights",
+      "status": "PASS",
+      "details": {
+        "hostedProvider": "DeepInfra",
+        "nativeRates": [
+          0.3,
+          1.2,
+          0.04
+        ],
+        "selfHostedUnit": "Infrastructure",
+        "selfHostedNoTokenRate": true,
+        "unknownOutputLimit": true,
+        "license": "Open weights · Apache-2.0",
+        "weightFormats": [
+          "BF16",
+          "NVFP4",
+          "GGUF / packed INT4",
+          "DFlash2 draft head"
+        ],
+        "vendorEvaluationOnly": true,
+        "familyLineage": true,
+        "directoryRow": " Muse Glimmer 1.5 meta-models/Muse-Glimmer-1.5-30B Meta · Muse Channels · DeepInfra · Self-hosted 1.048576M Downloadable Current · Official weight release and third-party DeepInfra listing documented; account access and API calls unverified Status source · checked 2026-12-20 USD 0.3 uncached input / 1.2 out · USD 0.04 cached input · Third-party hosted API · Published hosted token rates Model ID meta-models/Muse-Glimmer-1.5-30B. Confirm channel access and service limits. This is DeepInfra's quote; direct Meta API pricing remains unconfirmed. Price source · checked 2026-12-20 ",
+        "failures": []
+      }
+    },
+    {
+      "name": "integration and regression",
+      "status": "PASS",
+      "details": {
+        "oldModelRecordsUnchanged": 31,
+        "canonicalOldPreserved": 73,
+        "canonicalTotal": 75,
+        "newPaths": [
+          "/models/gpt-live-1-2",
+          "/models/muse-glimmer-1-5"
+        ],
+        "oldBestAndBenchmarksUnchanged": true,
+        "existingRouteConflictStillBlocked": true,
+        "tokenDirectoryBandsExcludeLive": true,
+        "newModelTaskChecks": [
+          {
+            "task": "coding",
+            "goal": "fit",
+            "oldEligibleUnchanged": true,
+            "newModelsNotEligible": true
+          },
+          {
+            "task": "coding",
+            "goal": "cost",
+            "oldEligibleUnchanged": true,
+            "newModelsNotEligible": true
+          },
+          {
+            "task": "context",
+            "goal": "fit",
+            "oldEligibleUnchanged": true,
+            "newModelsNotEligible": true
+          },
+          {
+            "task": "context",
+            "goal": "cost",
+            "oldEligibleUnchanged": true,
+            "newModelsNotEligible": true
+          },
+          {
+            "task": "extraction",
+            "goal": "fit",
+            "oldEligibleUnchanged": true,
+            "newModelsNotEligible": true
+          },
+          {
+            "task": "extraction",
+            "goal": "cost",
+            "oldEligibleUnchanged": true,
+            "newModelsNotEligible": true
+          },
+          {
+            "task": "agents",
+            "goal": "fit",
+            "oldEligibleUnchanged": true,
+            "newModelsNotEligible": true
+          },
+          {
+            "task": "agents",
+            "goal": "cost",
+            "oldEligibleUnchanged": true,
+            "newModelsNotEligible": true
+          },
+          {
+            "task": "decisions",
+            "goal": "fit",
+            "oldEligibleUnchanged": true,
+            "newModelsNotEligible": true
+          },
+          {
+            "task": "decisions",
+            "goal": "cost",
+            "oldEligibleUnchanged": true,
+            "newModelsNotEligible": true
+          },
+          {
+            "task": "private",
+            "goal": "fit",
+            "oldEligibleUnchanged": true,
+            "newModelsNotEligible": true
+          },
+          {
+            "task": "private",
+            "goal": "cost",
+            "oldEligibleUnchanged": true,
+            "newModelsNotEligible": true
+          }
+        ],
+        "oldMonthlyCost": 70,
+        "oldTextCosts": [
+          7,
+          1.75
+        ],
+        "liveBaselineTokenCostShortlistEmpty": true,
+        "oldSourceMappingsPreserved": true,
+        "sourceInventoryCount": 65,
+        "routeEntrySSR": [
+          {
+            "name": "home",
+            "bytes": 12699,
+            "sha256": "be26bc05f90f6ff582dd9dbdfa8ba09696d9d34661136f96289740b151a3e27a"
+          },
+          {
+            "name": "directory",
+            "bytes": 31070,
+            "sha256": "04d8242454f2b6c6df2852dd02960e2562b70b2cf833c90c9b79ed7f687ff36c"
+          },
+          {
+            "name": "live",
+            "bytes": 8044,
+            "sha256": "3401b4bcf40b2498d1c2b88ffb763648bdcce42686589333417cb7c16f2a4fa7"
+          },
+          {
+            "name": "muse",
+            "bytes": 9127,
+            "sha256": "2c5f32f26c88475d4a6766dc66957a8f5d480e9a7042f9f57f6b68a45c01d233"
+          },
+          {
+            "name": "pricing",
+            "bytes": 43163,
+            "sha256": "7f5858bab8bbd72ff8382eafa3b158494557d29e5409b42e69f76bdb576ac046"
+          },
+          {
+            "name": "compare",
+            "bytes": 95222,
+            "sha256": "840b5644e3830ce561d8170e4e4143cdfb80eb470dd21e61ba38f46ba99d45f9"
+          },
+          {
+            "name": "dynamic",
+            "bytes": 102499,
+            "sha256": "5e06ce4697d9f6ab9b01a9ed45f380422a90cc91a6f2e8e7de3f71b461b928a2"
+          },
+          {
+            "name": "old",
+            "bytes": 17923,
+            "sha256": "2d6c15f92f14beff9e540b1b2e2e2cadc8106a4ea15c944496514849dff60b85"
+          }
+        ],
+        "noHTTPOrHydrationClaim": true,
+        "failures": []
+      }
+    },
+    {
+      "name": "isolation and hygiene",
+      "status": "PASS",
+      "details": {
+        "candidate": "9f9e8e1d91d3dd815494de18bb1574c46de6a1b7",
+        "baseline": "7e7fe230644c0d0c33e7e49f1af5d303cab47c66",
+        "changedFiles": [
+          "app/llm-pricing/page.tsx",
+          "app/models/[slug]/page.tsx",
+          "app/models/page.tsx",
+          "app/sitemap.ts",
+          "components/DecemberIntakeDetails.tsx",
+          "components/DecisionModels.tsx",
+          "components/ModelDirectory.tsx",
+          "components/ModelTable.tsx",
+          "components/PairSelector.tsx",
+          "components/TaskChoices.tsx",
+          "components/TextTokenCalculator.tsx",
+          "lib/models/catalog.ts",
+          "lib/models/december-intake.ts",
+          "lib/models/identity.ts",
+          "lib/models/supplier-reviews.ts",
+          "lib/models/task-choices.ts",
+          "lib/models/workload-billing.ts",
+          "operations/contracts/OPS-INTAKE-20261220.md",
+          "operations/evidence/OPS-INTAKE-20261220/approved-draft-v1.md",
+          "operations/model-intake-20261220-plan.json",
+          "operations/task-registry.json",
+          "scripts/model-source-watch.ts",
+          "scripts/verify-model-intake-20261220.tsx"
+        ],
+        "candidateStatus": "clean",
+        "mainRoot": {
+          "head": "7e7fe230644c0d0c33e7e49f1af5d303cab47c66",
+          "status": "M docs/README.md\n?? docs/PAIRVU_MODEL_OPERATIONS_ROADMAP.md\n?? docs/product/PAIRVU_MODEL_OPERATIONS_PRD.md",
+          "docHashes": [
+            "f0c321a6962255b0dab2dbd891f4230adb78bd6a3da6831c24f4f085ef1fb19e",
+            "15d6ca1d627044be3d27d6c520a5ba6414516b5a3af531d0ff2cc940c3fe6bac",
+            "b5f1939e8c1a3d635f12d8c55aba9b7aab4441f2f7180dea9de35590928e4598"
+          ]
+        },
+        "pilot": {
+          "head": "d0791c440c10fd284cc68d9321b6fd57e0038231",
+          "stateSha256": "adaee9771e4a3026ff950405dbf69b5d1a721f695f9492faa3c299cb20245840",
+          "automationSha256": "bf2c266e02cdce7d9e349d8bb68a7f0434f9e0e19f53f4f8b91ef578987782d2",
+          "matchesOriginal": true
+        },
+        "approvedDraftSha256": "7b965321fd31c62328677490507aa3986f6b6399054589b7e6df463ffabfac71",
+        "temporaryBaselineArchiveCleaned": true,
+        "routeArtifactsRetained": "/private/tmp/pairvu-intake-qa-evidence.FkWPYgrb",
+        "noServerStartedByQA": true,
+        "noVendorAPICalls": true,
+        "noProductionWrites": true,
+        "noCustomerData": true,
+        "failures": []
+      }
+    }
+  ],
+  "evidence": {
+    "independentScript": "/private/tmp/pairvu-intake-qa-evidence.FkWPYgrb/independent.ts",
+    "routeSSR": "/private/tmp/pairvu-intake-qa-evidence.FkWPYgrb",
+    "developerEvidence": "/private/tmp/pairvu-intake-dev-evidence.20261220"
+  },
+  "limitations": [
+    "Local route-entry static React SSR and independent data probes only. No local HTTP server or browser hydration because the earlier developer Next dev attempt failed environment prerequisites (Miniflare EPERM/SQLite and watch EMFILE). No actual vendor/API/customer/production actions; previously controller-verified source evidence from approved draft reused."
+  ],
+  "validation": {
+    "freshTypecheck": "exit 0, tsc --noEmit --incremental false",
+    "diffCheck": "PASS",
+    "worktreeClean": true
+  }
+}

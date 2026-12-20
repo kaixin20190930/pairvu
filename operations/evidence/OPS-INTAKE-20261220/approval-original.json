@@ -1,0 +1,28 @@
+{
+  "recordedAt": "2026-12-20T08:00:50.842Z",
+  "userTurnStartedAt": "2026-12-20T07:54:09.000Z",
+  "threadId": "01a2918f-182b-7532-9c4a-29b1ff338fb4",
+  "turnId": "01a29271-9ebb-7660-b092-51ce7ef0abc6",
+  "authorization": "确认 A、B v1，C 延续待审。请在独立 Worktree 中完成开发、独立验收和发布，同时继续14天只读试运行，不要影响主产品开发线。",
+  "approved": [
+    "manual-20261220-gpt-live-1-2-v1",
+    "manual-20261220-muse-glimmer-1-5-v1"
+  ],
+  "pending": [
+    "manual-carryover-gemini-helium-v1"
+  ],
+  "draftSha256": "7b965321fd31c62328677490507aa3986f6b6399054589b7e6df463ffabfac71",
+  "sourceRechecked": "2026-12-20",
+  "origin": "https://pairvu.com",
+  "source": "manual prestart supplement; excluded from pilot counters",
+  "pilot": {
+    "worktree": "/private/tmp/pairvu-model-operations",
+    "branchSha": "d0791c440c10fd284cc68d9321b6fd57e0038231",
+    "automationFileSha256": "bf2c266e02cdce7d9e349d8bb68a7f0434f9e0e19f53f4f8b91ef578987782d2",
+    "stateSha256": "adaee9771e4a3026ff950405dbf69b5d1a721f695f9492faa3c299cb20245840"
+  },
+  "baselineProduction": {
+    "buildSha": "10dc83f7058fc179b31c57f7167374f625719fdf",
+    "platformVersion": "dafdbca4-8a68-429c-b7f1-58c82634d34e"
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 2,
+  "unitId": "OPS-INTAKE-20261220",
+  "qaCandidateSha": "6a466ef87cfc38aa91d1c5298e89c12015ba3602",
+  "candidateSha": "6a466ef87cfc38aa91d1c5298e89c12015ba3602",
+  "releaseSha": "6a466ef87cfc38aa91d1c5298e89c12015ba3602",
+  "platformVersion": "787f6dc6-33c5-4981-ae9f-98ea83665c0d",
+  "scope": "http",
+  "origin": "https://pairvu.com",
+  "reviewerThreadId": "/root/ops_reviewer",
+  "result": "PASS",
+  "deploymentCompletedAt": "2026-12-20T08:18:29Z",
+  "checkedAt": "2026-12-20T08:19:05Z",
+  "reviewedAt": "2026-12-20T08:21:39.121Z",
+  "httpTargets": [
+    {
+      "kind": "health",
+      "name": "health",
+      "url": "https://pairvu.com/api/health",
+      "status": 200,
+      "startedAt": "2026-12-20T08:19:01Z",
+      "finishedAt": "2026-12-20T08:19:03Z",
+      "seconds": 1.933547,
+      "artifact": "/private/tmp/pairvu-intake-prod-qa.hSJXreqZ/health.body",
+      "sha256": "24791b1284ee31658ea517adcfdd38237c2a06594a966c3c0babc3bea450d24f",
+      "bytes": 165,
+      "body": {
+        "ok": true,
+        "service": "pairvu",
+        "release": "public-beta",
+        "buildSha": "6a466ef87cfc38aa91d1c5298e89c12015ba3602",
+        "platformVersion": "787f6dc6-33c5-4981-ae9f-98ea83665c0d"
+      }
+    },
+    {
+      "kind": "http",
+      "name": "home",
+      "url": "https://pairvu.com/",
+      "status": 200,
+      "startedAt": "2026-12-20T08:19:01Z",
+      "finishedAt": "2026-12-20T08:19:03Z",
+      "seconds": 2.053007,
+      "artifact": "/private/tmp/pairvu-intake-prod-qa.hSJXreqZ/home.body",
+      "sha256": "0d0d4edb9a5ecf91b06f04ec819e98a470d11ffed20991e9c4d644bae44670bb",
+      "bytes": 72130
+    },
+    {
+      "kind": "http",
+      "name": "directory",
+      "url": "https://pairvu.com/models",
+      "status": 200,
+      "startedAt": "2026-12-20T08:19:01Z",
+      "finishedAt": "2026-12-20T08:19:05Z",
+      "seconds": 3.652711,
+      "artifact": "/private/tmp/pairvu-intake-prod-qa.hSJXreqZ/directory.body",
+      "sha256": "e6ee369b35464d2deae18ccb6e3652913921046ed43cece7f99e2d0bcd32db63",
+      "bytes": 97778
+    },
+    {
+      "kind": "http",
+      "name": "live",
+      "url": "https://pairvu.com/models/gpt-live-1-2",
+      "status": 200,
+      "startedAt": "2026-12-20T08:19:01Z",
+      "finishedAt": "2026-12-20T08:19:04Z",
+      "seconds": 2.513523,
+      "artifact": "/private/tmp/pairvu-intake-prod-qa.hSJXreqZ/live.body",
+      "sha256": "dd2233c281cbf76744ec0bc3fb2de0cd96629d843901cddf202d92bcb0d20028",
+      "bytes": 55446
+    },
+    {
+      "kind": "http",
+      "name": "muse",
+      "url": "https://pairvu.com/models/muse-glimmer-1-5",
+      "status": 200,
+      "startedAt": "2026-12-20T08:19:01Z",
+      "finishedAt": "2026-12-20T08:19:04Z",
+      "seconds": 2.750304,
+      "artifact": "/private/tmp/pairvu-intake-prod-qa.hSJXreqZ/muse.body",
+      "sha256": "ddb9f086a441319cc980fd1e6137b18e840070967256e02cd79d66f4c995dea2",
+      "bytes": 58717
+    },
+    {
+      "kind": "http",
+      "name": "pricing",
+      "url": "https://pairvu.com/llm-pricing",
+      "status": 200,
+      "startedAt": "2026-12-20T08:19:01Z",
+      "finishedAt": "2026-12-20T08:19:05Z",
+      "seconds": 3.320457,
+      "artifact": "/private/tmp/pairvu-intake-prod-qa.hSJXreqZ/pricing.body",
+      "sha256": "aa1144869d263740811c1b2d380570d973e29d38ff3bb2f5a073f0f27b1ae9df",
+      "bytes": 174491
+    },
+    {
+      "kind": "http",
+      "name": "compare",
+      "url": "https://pairvu.com/compare",
+      "status": 200,
+      "startedAt": "2026-12-20T08:19:01Z",
+      "finishedAt": "2026-12-20T08:19:05Z",
+      "seconds": 3.542657,
+      "artifact": "/private/tmp/pairvu-intake-prod-qa.hSJXreqZ/compare.body",
+      "sha256": "fb2ca353f3224208675c4446531f4428d9adaa1b24143c5da9bd2fbd636de0de",
+      "bytes": 271865
+    },
+    {
+      "kind": "http",
+      "name": "sitemap",
+      "url": "https://pairvu.com/sitemap.xml",
+      "status": 200,
+      "startedAt": "2026-12-20T08:19:01Z",
+      "finishedAt": "2026-12-20T08:19:04Z",
+      "seconds": 2.546258,
+      "artifact": "/private/tmp/pairvu-intake-prod-qa.hSJXreqZ/sitemap.body",
+      "sha256": "a5df814985e29614722fe308c0f12e7e0cfa1a9f24b4aa4a0e42c5b3f622eb2c",
+      "bytes": 12903
+    }
+  ],
+  "checks": [
+    {
+      "name": "exact production release and platform version",
+      "status": "PASS",
+      "details": {
+        "ok": true,
+        "service": "pairvu",
+        "release": "public-beta",
+        "buildSha": "6a466ef87cfc38aa91d1c5298e89c12015ba3602",
+        "platformVersion": "787f6dc6-33c5-4981-ae9f-98ea83665c0d"
+      }
+    },
+    {
+      "name": "home pricing units and profile links",
+      "status": "PASS",
+      "details": {
+        "canonical": "https://pairvu.com",
+        "liveRow": "GPT-Live-1.2 OpenAI · GPT OpenAI Live Sessions Not disclosed USD 0.05/min active audio · USD 0.07/min active audio + video (combined) · USD 0.02/min standby · billed per second Unconfirmed",
+        "museRow": "Muse Glimmer 1.5 Meta · Muse DeepInfra · Self-hosted 1.048576M USD 0.3 uncached input / 1.2 out · USD 0.04 cached input · Third-party hosted API · Published hosted token rates Open",
+        "newProfileLinks": true,
+        "directoryProfiles": null
+      }
+    },
+    {
+      "name": "directory pricing units and profile links",
+      "status": "PASS",
+      "details": {
+        "canonical": "https://pairvu.com/models",
+        "liveRow": "GPT-Live-1.2 gpt-live-1.2 OpenAI · GPT Channels · OpenAI Live Sessions Not disclosed Unconfirmed Current · Listed in public Live Sessions API documentation; account eligibility and actual calls unverified Status source · checked 2026-12-20 USD 0.05/min active audio · USD 0.07/min active audio + video (combined) · USD 0.02/min standby · billed per second Audio and video use the combined rate during that interval. Standby requires inference to be paused through the session configuration; silence and waiting for backend results can still be active. Backend models and paid tools are billed separately. Price source · checked 2026-12-20",
+        "museRow": "Muse Glimmer 1.5 meta-models/Muse-Glimmer-1.5-30B Meta · Muse Channels · DeepInfra · Self-hosted 1.048576M Downloadable Current · Official weight release and third-party DeepInfra listing documented; account access and API calls unverified Status source · checked 2026-12-20 USD 0.3 uncached input / 1.2 out · USD 0.04 cached input · Third-party hosted API · Published hosted token rates Model ID meta-models/Muse-Glimmer-1.5-30B. Confirm channel access and service limits. This is DeepInfra's quote; direct Meta API pricing remains unconfirmed. Price source · checked 2026-12-20",
+        "newProfileLinks": true,
+        "directoryProfiles": 33
+      }
+    },
+    {
+      "name": "pricing pricing units and profile links",
+      "status": "PASS",
+      "details": {
+        "canonical": "https://pairvu.com/llm-pricing",
+        "liveRow": "GPT-Live-1.2 OpenAI · GPT OpenAI Live Sessions Not disclosed USD 0.05/min active audio · USD 0.07/min active audio + video (combined) · USD 0.02/min standby · billed per second · OpenAI Live Sessions duration pricing · checked 2026-12-20 Unconfirmed",
+        "museRow": "Muse Glimmer 1.5 Meta · Muse DeepInfra · Self-hosted 1.048576M USD 0.3 uncached input / 1.2 out · USD 0.04 cached input · Third-party hosted API · Published hosted token rates · DeepInfra Muse Glimmer 1.5 30B hosted pricing · checked 2026-12-20 Open",
+        "newProfileLinks": true,
+        "directoryProfiles": null
+      }
+    },
+    {
+      "name": "Live profile identity, duration rates and modality",
+      "status": "PASS",
+      "details": {
+        "canonical": "https://pairvu.com/models/gpt-live-1-2",
+        "nativeUnit": "USD/min billed per second",
+        "rates": [
+          0.05,
+          0.07,
+          0.02
+        ],
+        "workedExampleUSD": 0.5,
+        "modalities": "text/audio input and output; video input only, video output unsupported",
+        "tokenRatesContextWeightsUnknown": true,
+        "backendAndToolSeparate": true,
+        "originalSourceLinks": [
+          "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+          "https://developers.openai.com/api/docs/changelog",
+          "https://developers.openai.com/api/docs/pricing#live-session-duration",
+          "https://developers.openai.com/api/docs/guides/voice-latency-cost",
+          "https://deploymentsafety.openai.com/gpt-live-1-2"
+        ]
+      }
+    },
+    {
+      "name": "Muse profile hosting, weights and evidence",
+      "status": "PASS",
+      "details": {
+        "canonical": "https://pairvu.com/models/muse-glimmer-1-5",
+        "developer": "Meta",
+        "hostedChannel": "DeepInfra third-party",
+        "rateUnit": "USD/1M tokens",
+        "hostedRates": [
+          0.3,
+          1.2,
+          0.04
+        ],
+        "contextTokens": 1048576,
+        "outputLimitUnknown": true,
+        "selfHostedVariable": true,
+        "license": "Apache-2.0",
+        "vendorEvaluationsOnly": true,
+        "originalSourceLinks": [
+          "https://dev.meta.ai/docs/muse-glimmer",
+          "https://research.meta.ai/blog/muse-glimmer-1-5",
+          "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "https://dev.meta.ai/models/muse-glimmer",
+          "https://deepinfra.com/meta-models/Muse-Glimmer-1.5-30B"
+        ]
+      }
+    },
+    {
+      "name": "compare selection and estimator availability labels",
+      "status": "PASS",
+      "details": {
+        "canonical": "https://pairvu.com/compare",
+        "comparisonAndEstimatorOptions": {
+          "gpt-live-1-2": [
+            "GPT-Live-1.2",
+            "GPT-Live-1.2",
+            "GPT-Live-1.2",
+            "GPT-Live-1.2 · unavailable",
+            "GPT-Live-1.2 · unavailable"
+          ],
+          "muse-glimmer-1-5": [
+            "Muse Glimmer 1.5",
+            "Muse Glimmer 1.5",
+            "Muse Glimmer 1.5",
+            "Muse Glimmer 1.5 · unavailable",
+            "Muse Glimmer 1.5 · unavailable"
+          ]
+        },
+        "note": "Both models selectable in factual comparison; separate text estimator marks unavailable. No dynamic query or hydration tested on production."
+      }
+    },
+    {
+      "name": "sitemap canonical route inventory",
+      "status": "PASS",
+      "details": {
+        "canonicalRoutes": 75,
+        "distinct": 75,
+        "profiles": 33,
+        "newPaths": [
+          "/models/gpt-live-1-2",
+          "/models/muse-glimmer-1-5"
+        ],
+        "oldPaths": 73,
+        "heliumAbsent": true,
+        "exactCandidateSitemapMatch": true,
+        "expectedArtifact": "/private/tmp/pairvu-intake-prod-qa.hSJXreqZ/expected-sitemap.json",
+        "expectedSha256": "5de4bade0a64ab223a37c6ab777d0afe2d8fc45c01c0d6b90f992cf951f9e797"
+      }
+    }
+  ],
+  "artifactDirectory": "/private/tmp/pairvu-intake-prod-qa.hSJXreqZ",
+  "limitations": [
+    "Read-only HTTPS GETs to eight frozen targets only. HTML body-visible text, model options, links, canonical metadata and sitemap checked; no browser hydration, dynamic compare query, actual API calls, account/credential use, GSC, forms/uploads or production writes. Prior independent local SSR/data tests prove dynamic comparison and numeric regression, not production interactive execution."
+  ],
+  "postCheckIsolation": {
+    "releaseWorktreeHead": "6a466ef87cfc38aa91d1c5298e89c12015ba3602",
+    "releaseWorktreeClean": true,
+    "pilotHead": "d0791c440c10fd284cc68d9321b6fd57e0038231",
+    "pilotStateSha256": "adaee9771e4a3026ff950405dbf69b5d1a721f695f9492faa3c299cb20245840",
+    "pilotAutomationSha256": "bf2c266e02cdce7d9e349d8bb68a7f0434f9e0e19f53f4f8b91ef578987782d2",
+    "mainUnrelatedDocStatusPreserved": true
+  }
+}

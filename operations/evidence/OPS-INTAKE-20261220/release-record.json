@@ -1,0 +1,48 @@
+{
+  "unit": "OPS-INTAKE-20261220",
+  "baseline": "7e7fe230644c0d0c33e7e49f1af5d303cab47c66",
+  "approved": [
+    "manual-20261220-gpt-live-1-2-v1",
+    "manual-20261220-muse-glimmer-1-5-v1"
+  ],
+  "pending": [
+    "manual-carryover-gemini-helium-v1"
+  ],
+  "releaseSha": "6a466ef87cfc38aa91d1c5298e89c12015ba3602",
+  "productionVersion": "787f6dc6-33c5-4981-ae9f-98ea83665c0d",
+  "productionVerifiedAt": "2026-12-20T08:21:39.121Z",
+  "formalStatus": "CLOSED",
+  "guardedDeployExit": 0,
+  "artifactSha256": "740f9f8f557f0720635eb9999eabfda19da0b350b192215402209bfe80ff30d1",
+  "migrations": "None required; no migration or worker binding diff.",
+  "activation": "Public profiles GPT-Live-1.2 and Muse Glimmer 1.5, native USD/min display in directory/price/compare and scope-aware token estimators; 33 profiles and 75 canonical routes.",
+  "independentAcceptance": {
+    "initial": {
+      "file": "local-review-initial-fail.json",
+      "sha256": "e043d6c6ed78d61aa7d7332157842b5f651dc7a407e652ff1a5eca82c9180dc1",
+      "result": "FAIL"
+    },
+    "initialCandidate": "9f9e8e1d91d3dd815494de18bb1574c46de6a1b7",
+    "repair": "Live details explicitly states video is input-only; video output unsupported, weights unconfirmed.",
+    "final": {
+      "file": "local-review-final.json",
+      "sha256": "c92e1b25960df7514b580bd58f9506ed1e5d55d25c5a21fe50f8bb6dcf3f871b",
+      "result": "PASS"
+    },
+    "production": {
+      "file": "production-review-original.json",
+      "sha256": "228af7583798b58be428d1f52eeda63e0426b10ffc83cbe511692a1fd3955d83",
+      "result": "PASS"
+    },
+    "proof": "release-proof/manifest.json",
+    "productionHttp": "Eight GETs, all 200, exact SHA/version and body checks."
+  },
+  "isolation": {
+    "pilotBranchSha": "d0791c440c10fd284cc68d9321b6fd57e0038231",
+    "automationFileSha256": "bf2c266e02cdce7d9e349d8bb68a7f0434f9e0e19f53f4f8b91ef578987782d2",
+    "prestartStateSha256": "adaee9771e4a3026ff950405dbf69b5d1a721f695f9492faa3c299cb20245840",
+    "status": "Active, frozen dates, source roster and state/schedule hashes verified unchanged. Main checkout dirty docs preserved. Manual prestart approval/publication outside pilot metric counters."
+  },
+  "limits": "Local route-entry SSR and scoped functional assertions; actual dev HTTP blocked by local Miniflare/SQLite/watch environment. Independent production HTTP/body verification; no browser hydration, model API calls, payment or customer writes. No change to GSC or recommendation rankings.",
+  "nextAction": "Active read-only trial begins 2026-12-21 00:00 Shanghai. Carryover Helium remains pending. New material findings prompt user confirmation; no automatic production changes."
+}
