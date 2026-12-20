@@ -1,0 +1,89 @@
+import assert from "node:assert/strict";
+import { renderToStaticMarkup } from "react-dom/server";
+import type { ReactNode } from "react";
+import { AppRouterContext, type AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
+import ComparePage, { generateMetadata } from "../app/compare/page";
+import StaticComparison, { generateMetadata as staticMetadata } from "../app/compare/[slug]/page";
+import FixedComparison from "../app/compare/chatgpt-vs-claude-vs-gemini/page";
+import sitemap from "../app/sitemap";
+import { selectionFor, type PairQuery } from "../components/PairSelector";
+import { fictionalSwitchTemplate, parseSwitchRun } from "../lib/models/switch-check-input";
+import { buildSwitchReport, emptySwitchGates, fictionalSwitchNotice, sanitizedSwitchReport } from "../lib/models/switch-check";
+
+const router: AppRouterInstance = { back() {}, forward() {}, refresh() {}, push() {}, replace() {}, prefetch() {} };
+const render = (page: ReactNode) => renderToStaticMarkup(<AppRouterContext.Provider value={router}>{page}</AppRouterContext.Provider>);
+const staticHtml = async (slug: string) => render(await StaticComparison({ params: Promise.resolve({ slug }) }));
+const dynamicHtml = async (query: PairQuery) => render(await ComparePage({ searchParams: Promise.resolve(query) }));
+
+async function main() {
+  const active = [
+    ["qwen3-5-397b-a17b-vs-qwen3-8-27b", "qwen3-5-397b-a17b,qwen3-8-27b"],
+    ["gpt-6-3-astra-vs-gpt-6-2-sol", "gpt-6-3-astra,gpt-6-2-sol"],
+    ["gemini-decision-2-vs-nemotron-3-5-decision", "gemini-decision-2,nemotron-3-5-decision"],
+  ];
+  for (const [slug, ids] of active) {
+    const html = await staticHtml(slug);
+    for (const anchor of ["workload-cost", "switch-check"]) assert.ok(html.includes(`href="/compare?models=${ids}#${anchor}"`), `${slug}: ${anchor}`);
+    assert.equal((await staticMetadata({ params: Promise.resolve({ slug }) })).alternates?.canonical, `/compare/${slug}`);
+    const dynamic = await dynamicHtml({ models: ids });
+    assert.ok(dynamic.includes(`data-comparison-result="${ids}"`));
+    assert.ok(dynamic.includes('id="workload-cost"') && dynamic.includes('id="switch-check"'));
+    assert.ok(dynamic.includes("Selected catalog models for planning"));
+    assert.ok(dynamic.includes("Run a sample comparison"));
+    assert.ok(!dynamic.includes("Fictional example · No models were called"));
+  }
+  const historical = [
+    ["qwen-4-max-preview-vs-gpt-5-2", "qwen-4-max-preview"],
+    ["gemini-4-argon-vs-gemini-4-carbon", "gemini-4-argon"],
+  ];
+  for (const [slug, retired] of historical) {
+    const html = await staticHtml(slug);
+    assert.ok(html.includes(`/compare?replacement=${retired}#tasks`));
+    assert.ok(!html.includes(`href="/compare?models=${retired},`));
+    assert.ok((await dynamicHtml({ replacement: retired })).includes(`data-replacement-entry="${retired}"`));
+  }
+  assert.ok(render(FixedComparison()).includes("/compare?replacement=claude-opus-4-5#tasks"));
+  const missing = await dynamicHtml({ models: "deepseek-v3-2,gpt-live-1-2" });
+  assert.ok(missing.includes("Hosted price unknown") && missing.includes("A text-token workload cannot estimate this tariff"));
+  const decision = await dynamicHtml({ models: active[2][1] });
+  assert.ok(decision.includes("Decision-only API. Its billed input and structured decisions do not use this text generation tariff."));
+  for (const query of [{ models: "unknown,gpt-6-2-sol" }, { models: "gpt-6-2-sol,gpt-6-2-sol" }, { models: "gemini-4-argon,gemini-4-carbon" }]) {
+    assert.ok(selectionFor(query).error);
+    assert.ok(!(await dynamicHtml(query)).includes("data-comparison-result="));
+  }
+  assert.equal(selectionFor({ models: "gpt-6-3-astra,gpt-6-2-sol,gpt-6-2-astra,gpt-6-luna,gpt-6-1-terra" }).ids.length, 5);
+  assert.deepEqual((await generateMetadata({ searchParams: Promise.resolve({}) })).robots, { index: true, follow: true });
+  assert.equal((await generateMetadata({ searchParams: Promise.resolve({ models: active[0][1] }) })).alternates?.canonical, "/compare");
+  assert.deepEqual((await generateMetadata({ searchParams: Promise.resolve({ models: active[0][1] }) })).robots, { index: false, follow: true });
+  const urls = sitemap().map(route => route.url);
+  assert.equal(urls.length, 75);
+  assert.equal(new Set(urls).size, 75);
+  assert.ok(urls.every(url => !url.includes("?") && !url.includes("#")));
+
+  const baseline = parseSwitchRun(JSON.stringify(fictionalSwitchTemplate("baseline")));
+  const candidate = parseSwitchRun(JSON.stringify(fictionalSwitchTemplate("candidate")));
+  assert.ok("run" in baseline && "run" in candidate);
+  const report = buildSwitchReport(baseline.run, candidate.run, emptySwitchGates);
+  assert.equal(report.baseline?.qualified, 2);
+  assert.equal(report.candidate.qualified, 2);
+  assert.equal(report.baseline?.attempted, 3);
+  assert.equal(report.candidate.attempted, 3);
+  assert.ok(Math.abs(report.baseline!.totalCost! - .024) < 1e-10);
+  assert.ok(Math.abs(report.candidate.totalCost! - .009) < 1e-10);
+  assert.equal(report.rows[1].outcome, "new-failure");
+  assert.equal(report.rows[2].outcome, "improved");
+  assert.equal(report.decision, "defer");
+  assert.equal(report.costComparable, false);
+  assert.deepEqual(report.gates, emptySwitchGates);
+  const output = sanitizedSwitchReport(report, null, "fictional-example");
+  assert.ok("fictionalExample" in output);
+  assert.equal(output.fictionalExample, true);
+  assert.equal(output.exampleNotice, fictionalSwitchNotice);
+  const templateOutput = sanitizedSwitchReport(report, null, "unverified-template");
+  assert.ok("templateSourceUnverified" in templateOutput);
+  assert.equal(templateOutput.templateSourceUnverified, true);
+  assert.ok(!("fictionalExample" in sanitizedSwitchReport(report)));
+  for (const term of ["fictional-model-", "fictional-case-", "fictional-input-", "fictional-config-", "fictional-scenario", "fictional-attempt-"]) assert.ok(!JSON.stringify(output).includes(term));
+  console.log("PASS: comparison carryover, retirement and missing tariffs, selection guards, 75 canonical routes, and fictional report/export.");
+}
+main().catch(error => { console.error(error); process.exitCode = 1; });

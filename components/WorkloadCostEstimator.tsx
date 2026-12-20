@@ -100,7 +100,7 @@ export function WorkloadCostEstimator({ records, initialBaseline = "", initialMo
       </div>)}
       {selection.candidates.length < 4 && <button type="button" onClick={() => update({ ...selection, candidates: [...selection.candidates, ""] })}>+ Add candidate</button>}
     </div>
-    <p className="note">When models are carried over from a comparison, the first is the baseline. Select another model or leave the baseline empty for stand-alone subtotals.</p>
+    <p className="note">When models are carried over from a comparison, the first is suggested as the planning baseline. Select another model or leave the baseline empty for stand-alone subtotals.</p>
     <div className="task-controls workload-controls">
       {workloadFields.map(field => <label key={field}>{labels[field]}<input inputMode="numeric" value={input[field]} onChange={event => setInput({ ...input, [field]: event.target.value })} placeholder="Enter a count"/></label>)}
       <label>Processing mode<select value={mode} onChange={event => setMode(event.target.value as WorkloadMode | "")}><option value="">Choose mode</option>{workloadModes.map(item => <option key={item}>{item}</option>)}</select></label>

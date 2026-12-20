@@ -213,10 +213,12 @@ export const switchRecovery = [
   "Restore only a confirmed, available and tested original configuration or fallback. Otherwise pause affected traffic and reconcile before resuming.",
   "Operational release requires separate authorization.",
 ] as const;
-export function sanitizedSwitchReport(report: SwitchReport, input?: EconomicsInput | null) {
+export const fictionalSwitchNotice = "Fictional example · No models were called";
+export function sanitizedSwitchReport(report: SwitchReport, input?: EconomicsInput | null, source?: "fictional-example" | "unverified-template") {
   const projection = input ? switchEconomics(report, input) : null;
   const economics = projection && input ? { assumptions: { monthlyQualified: input.monthlyQualified, sharePercent: input.sharePercent, fixedMonthly: input.fixedMonthly, oneTime: input.oneTime }, ...projection } : null;
-  return { schemaVersion: 1, decision: report.decision, scope: report.scenario === null ? "all" : "declared-scenario",
+  return { schemaVersion: 1, ...(source === "fictional-example" ? { fictionalExample: true, exampleNotice: fictionalSwitchNotice } : source === "unverified-template" ? { templateSourceUnverified: true } : {}),
+    decision: report.decision, scope: report.scenario === null ? "all" : "declared-scenario",
     change: report.change, reasons: report.reasons, knownFailures: report.knownFailures, recovery: switchRecovery,
     gates: report.gates, basis: report.basis, baseline: report.baseline ?? null, candidate: report.candidate, grid: report.grid, alignment: report.alignment,
     costComparable: report.costComparable, timingComparable: report.timingComparable, fullCostComparable: report.fullCostComparable, economics,

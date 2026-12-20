@@ -56,7 +56,7 @@ export function markDecisionSignal(flag: DecisionFlagV2) {
 }
 
 // Keep the v1 page lifecycle above intact; v2 measures each parameter navigation separately.
-function measurementAllowed() {
+export function measurementAllowed() {
   if (navigator.doNotTrack === "1" || (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl) return false;
   try { return sessionStorage.getItem("pairvu.metrics.optout") !== "1"; } catch { return false; }
 }

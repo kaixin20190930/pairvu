@@ -3,12 +3,20 @@
 import { useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { fictionalSwitchTemplate, parseSwitchRun, SWITCH_FILE_BYTES, SWITCH_CASE_LIMIT, SWITCH_ATTEMPT_LIMIT, type SwitchCase, type SwitchRun } from "@/lib/models/switch-check-input";
-import { applicationValid, buildSwitchReport, emptySwitchGates, endToEnd, sanitizedSwitchReport, switchEconomics, switchRecovery, switchScenarios, type EconomicsInput, type SwitchGates, type SwitchReport, type SwitchRow, type SwitchStats } from "@/lib/models/switch-check";
+import { applicationValid, buildSwitchReport, emptySwitchGates, endToEnd, fictionalSwitchNotice, sanitizedSwitchReport, switchEconomics, switchRecovery, switchScenarios, type EconomicsInput, type SwitchGates, type SwitchReport, type SwitchRow, type SwitchStats } from "@/lib/models/switch-check";
+import { measurementAllowed } from "./DecisionAnalytics";
 
 type Side = "baseline" | "candidate";
 type Slot = { status: "empty" | "reading" } | { status: "error"; error: string } | { status: "ready"; run: SwitchRun };
 type Slots = Record<Side, Slot>;
 const emptySlots = (): Slots => ({ baseline: { status: "empty" }, candidate: { status: "empty" } });
+const feedbackLabels = {
+  sample_ready: "Fictional sample ready",
+  own_start: "Explicit own-results intent",
+  own_complete: "Voluntarily marked own comparison complete",
+  own_export: "Voluntary own summary export intent",
+} as const;
+type FeedbackStep = keyof typeof feedbackLabels;
 const decisionText = { insufficient: "Evidence insufficient", retain: "Retain the verified current setup and retest", defer: "Defer change and retest", shadow: "Conditional limited shadow pilot", "partial-shadow": "Conditional shadow pilot for the declared scenario only" };
 const alignmentText: Record<SwitchRow["alignment"], string> = {
   matched: "Exact declared alignment", provisional: "Provisional legacy metadata match", single: "Single side", "missing-baseline": "Missing baseline case", "missing-candidate": "Missing candidate case",
@@ -116,8 +124,10 @@ function Economics({ report, currency, values, setValues }: { report: SwitchRepo
   </section>;
 }
 
-export function SwitchCheck() {
+export function SwitchCheck({ planningModels = [] }: { planningModels?: string[] }) {
   const [mode, setMode] = useState<"paired" | "single">("paired");
+  const [sample, setSample] = useState(false);
+  const [sampleError, setSampleError] = useState(false);
   const [slots, setSlots] = useState<Slots>(emptySlots);
   const [gate, setGate] = useState<SwitchGates>(emptySwitchGates);
   const [thresholds, setThresholds] = useState({ minQualifiedPercent: "", maxP95Seconds: "", maxCost: "" });
@@ -125,12 +135,33 @@ export function SwitchCheck() {
   const [economics, setEconomics] = useState<EconomicsValues>(emptyEconomics);
   const [filter, setFilter] = useState("all");
   const [revision, setRevision] = useState(0);
+  const [feedback, setFeedback] = useState({ sample_ready: false, own_start: false, own_complete: false, own_export: false });
+  const [feedbackConsent, setFeedbackConsent] = useState(false);
   const sequence = useRef({ baseline: 0, candidate: 0 });
+  function markFeedback(step: FeedbackStep) {
+    // This bounded preview is component-local. It does not emit a signal or persist a record.
+    if (measurementAllowed()) setFeedback(current => current[step] ? current : { ...current, [step]: true });
+  }
   function invalidateReport() {
-    setGate(emptySwitchGates); setThresholds({ minQualifiedPercent: "", maxP95Seconds: "", maxCost: "" }); setScenario(null); setEconomics(emptyEconomics); setFilter("all"); setRevision(value => value + 1);
+    setGate(emptySwitchGates); setThresholds({ minQualifiedPercent: "", maxP95Seconds: "", maxCost: "" }); setScenario(null); setEconomics(emptyEconomics); setFilter("all"); setRevision(value => value + 1); setFeedbackConsent(false);
   }
   function reset(nextMode = mode) {
-    sequence.current.baseline++; sequence.current.candidate++; setMode(nextMode); setSlots(emptySlots()); invalidateReport();
+    sequence.current.baseline++; sequence.current.candidate++; setMode(nextMode); setSlots(emptySlots()); setSample(false); setSampleError(false); invalidateReport();
+  }
+  function runSample() {
+    if (sample) return;
+    if (Object.values(slots).some(value => value.status !== "empty") && !window.confirm("Replace your local results with the fictional example?")) return;
+    const exampleBaseline = parseSwitchRun(JSON.stringify(fictionalSwitchTemplate("baseline")));
+    const exampleCandidate = parseSwitchRun(JSON.stringify(fictionalSwitchTemplate("candidate")));
+    if (!("run" in exampleBaseline) || !("run" in exampleCandidate)) { setSampleError(true); return; }
+    reset("paired");
+    setSample(true);
+    setSlots({ baseline: { status: "ready", run: exampleBaseline.run }, candidate: { status: "ready", run: exampleCandidate.run } });
+    markFeedback("sample_ready");
+  }
+  function useOwnResults() {
+    if (sample) reset("paired");
+    markFeedback("own_start");
   }
   async function load(side: Side, file: File | null) {
     const ticket = ++sequence.current[side];
@@ -150,6 +181,14 @@ export function SwitchCheck() {
   const candidate = slots.candidate.status === "ready" ? slots.candidate.run : undefined;
   const baseline = mode === "paired" && slots.baseline.status === "ready" ? slots.baseline.run : undefined;
   const report = candidate && (mode === "single" || baseline) ? buildSwitchReport(baseline, candidate, { ...gate, ...Object.fromEntries(Object.entries(thresholds).map(([key, value]) => [key, decimal(value)])) }, scenario) : undefined;
+  const importedTemplate = !sample && [baseline, candidate].some(run => run?.format === "native" && run.taskVersion === "fictional-task-v1" && ["fictional-baseline", "fictional-candidate"].includes(run.runId));
+  const ownPairedReport = Boolean(!sample && baseline && candidate && report && !report.comparisonError && !importedTemplate && report.rows.some(row => row.alignment === "matched" && ["both-pass", "improved", "new-failure", "both-fail"].includes(row.outcome)));
+  function exportReport() {
+    if (!report) return;
+    const summary = sanitizedSwitchReport(report, parseEconomics(economics), sample ? "fictional-example" : importedTemplate ? "unverified-template" : undefined);
+    downloadJson(summary, sample ? "switch-check-fictional-summary.json" : "switch-check-summary.json");
+    if (ownPairedReport && feedbackConsent) markFeedback("own_export");
+  }
   const gateLabels = { sameConditions: "I confirmed the same workload, criteria, conditions and cost/timing boundaries.", identityConfirmed: "I verified the effective identities, permissions and frozen configurations.", holdoutConfirmed: "I confirmed this declared held-out sample was independent of tuning and suitable for the stated scope.", rollbackConfirmed: "I tested recovery or fallback and confirmed who can stop and reconcile.", baselineCurrentConfirmed: "I separately confirmed the baseline is the healthy current setup (for a retain recommendation).", thresholdsFrozen: "I set these quality, latency and budget thresholds before the evaluation." } as const;
   function slot(side: Side) {
     const value = slots[side];
@@ -160,6 +199,10 @@ export function SwitchCheck() {
   return <section id="switch-check" className="switch-check" aria-labelledby="switch-check-heading">
     <p className="eyebrow">Local result comparison</p><h2 id="switch-check-heading">Switch Check</h2>
     <p>Compare one candidate with an optional current model, rules or manual baseline using your own pre-evaluated text-result JSON. Files stay in this browser's memory. This tool checks declared alignment, outcomes, costs and decision gates; semantic judgments come from your supplied evaluation.</p>
+    <div className="switch-actions"><button className="switch-sample-action" type="button" onClick={runSample}>Run a sample comparison</button><button type="button" onClick={useOwnResults}>Use my own results</button></div>
+    {planningModels.length > 0 && <p className="note">Selected catalog models for planning: {planningModels.join(" · ")}. Imported run identities come from the files. The fictional example uses invented identities.</p>}
+    {sampleError && <p role="alert">The fictional example could not be loaded.</p>}
+    {sample ? <p role="status"><strong>{fictionalSwitchNotice}.</strong> Choose “Use my own results” to clear the sample and start a local import.</p> : <>
     <div className="switch-import">
       <label>Evaluation mode<select value={mode} onChange={event => reset(event.target.value as typeof mode)}><option value="paired">Compare baseline and candidate</option><option value="single">Single candidate only</option></select></label>
       <div className="switch-grid">{mode === "paired" && slot("baseline")}{slot("candidate")}</div>
@@ -171,14 +214,17 @@ export function SwitchCheck() {
         <p>Attempt statuses: ok, incomplete, auth, network, quota, access, timeout, protocol, failed. Cost is a nonnegative amount in the declared uppercase currency; select api, full or unknown scope and estimate, invoice, user_reported or unknown basis. Timing is request, end-to-end or unknown, in seconds per attempt. Use null for unmeasured amounts, booleans and timing, rather than inventing zero. Unrecognized fields are ignored. Legacy <code>{'{"model":"…","results":[…]}'}</code> document-feedback exports are supported with provisional metadata equality only; exact fingerprints, verified identity, latency and costs remain unknown.</p>
       </details>
     </div>
+    </>}
     {!report || !candidate ? <p role="status">Load valid results for the selected evaluation mode to see a decision. A new or invalid file clears the previous report.</p> : <div key={revision} className="switch-report">
       <div className="switch-decision" aria-live="polite"><h3>{decisionText[report.decision]}</h3><p>{report.change}. Scope: {scenario ?? "all declared cases"}.</p>
+        {sample && <><p><strong>{fictionalSwitchNotice}.</strong> The invented outcomes do not represent any catalog model.</p>{report.baseline && report.baseline.totalCost != null && report.baseline.totalCost > 0 && report.candidate.totalCost != null && <p>Baseline qualifies {report.baseline.qualified}/{report.baseline.attempted} and candidate qualifies {report.candidate.qualified}/{report.candidate.attempted} tasks. Invented recorded totals: {amount(report.baseline.totalCost, "USD")} → {amount(report.candidate.totalCost, "USD")} ({((report.baseline.totalCost - report.candidate.totalCost) / report.baseline.totalCost * 100).toFixed(1)}% lower in this example). New failures: {report.rows.filter(row => row.outcome === "new-failure").map(row => `Case ${row.index}`).join(", ") || "None"}. Improvements: {report.rows.filter(row => row.outcome === "improved").map(row => `Case ${row.index}`).join(", ") || "None"}.</p>}</>}
+        {importedTemplate && <p className="note">At least one imported file uses fictional template identifiers. Its source is unverified and is excluded from own-results completion feedback.</p>}
         {report.decision === "shadow" || report.decision === "partial-shadow" ? <p>Declared gates pass for this scope. A limited shadow test may be considered under separate authorization and monitoring. Keep recovery ready; this result grants no deployment authority.</p> : <p>Resolve the evidence or failures below before relying on any migration recommendation. Preserve the existing setup only if its current route is verified healthy, or use a tested fallback.</p>}
         {!!report.knownFailures.length && <ul>{report.knownFailures.map(reason => <li key={reason}><strong>{reason}</strong></li>)}</ul>}
         {!!report.reasons.length && <ul>{report.reasons.map(reason => <li key={reason}>{reason}</li>)}</ul>}
       </div>
       {baseline && <section><h3>Declare the decision gates</h3><div className="task-controls">
-        <label>Evaluation scope<select value={scenario ?? ""} onChange={event => {setScenario(event.target.value || null); setGate(emptySwitchGates); setEconomics(emptyEconomics); setFilter("all"); setRevision(value => value + 1);}}><option value="">All declared cases</option>{switchScenarios(baseline, candidate).map(value => <option key={value} value={value}>{value}</option>)}</select></label>
+        <label>Evaluation scope<select value={scenario ?? ""} onChange={event => {setScenario(event.target.value || null); setGate(emptySwitchGates); setEconomics(emptyEconomics); setFilter("all"); setFeedbackConsent(false); setRevision(value => value + 1);}}><option value="">All declared cases</option>{switchScenarios(baseline, candidate).map(value => <option key={value} value={value}>{value}</option>)}</select></label>
         <label>Minimum end-to-end qualification (%)<input inputMode="decimal" value={thresholds.minQualifiedPercent} onChange={event => {setThresholds({...thresholds,minQualifiedPercent:event.target.value});setGate({...gate,thresholdsFrozen:false});}}/></label>
         <label>Maximum P95 per recorded attempt (seconds)<input inputMode="decimal" value={thresholds.maxP95Seconds} onChange={event => {setThresholds({...thresholds,maxP95Seconds:event.target.value});setGate({...gate,thresholdsFrozen:false});}}/></label>
         <label>Maximum total candidate cost in scope ({candidate.currency ?? "declared currency"})<input inputMode="decimal" value={thresholds.maxCost} onChange={event => {setThresholds({...thresholds,maxCost:event.target.value});setGate({...gate,thresholdsFrozen:false});}}/></label>
@@ -192,7 +238,9 @@ export function SwitchCheck() {
       {report.rows.filter(row => isVisible(row, filter)).length === 0 && <p>No cases match this filter.</p>}
       <div className="switch-cases">{report.rows.filter(row => isVisible(row, filter)).map(row => <details key={row.index}><summary>Case {row.index} · {outcomeText[row.outcome]} · {alignmentText[row.alignment]}{row.newIssue ? " · New issue" : ""}</summary><div className="switch-grid">{baseline && <CaseDetails item={row.baseline} run={baseline} title="Baseline"/>}<CaseDetails item={row.candidate} run={candidate} title="Candidate"/></div></details>)}</div>
       <h3>Retest and recovery</h3><ol>{switchRecovery.map(step => <li key={step}>{step}</li>)}</ol>
-      <button type="button" onClick={() => downloadJson(sanitizedSwitchReport(report, parseEconomics(economics)), "switch-check-summary.json")}>Download anonymized summary (JSON)</button><p className="note">Export contains aggregate counts, amounts, classifications, gate conditions, generated decision limitations, recovery steps and anonymous case indexes. Local evidence, user text, identities, filenames and input fingerprints stay on this device. Refresh or clear to discard local state.</p>
+      {ownPairedReport && <div className="switch-confirmations"><label><input type="checkbox" checked={feedbackConsent} onChange={event => setFeedbackConsent(event.target.checked)}/> I want to record my own completion or export intent in this tab's local-only feedback preview.</label><div><button type="button" disabled={!feedbackConsent} onClick={() => markFeedback("own_complete")}>Mark my own comparison complete locally</button></div></div>}
+      <button type="button" onClick={exportReport}>Download anonymized summary (JSON)</button><p className="note">Export contains aggregate counts, amounts, classifications, gate conditions, generated decision limitations, recovery steps and anonymous case indexes. Local evidence, user text, identities, filenames and input fingerprints stay on this device. Refresh or clear to discard local state.</p>
     </div>}
+    <details className="switch-feedback"><summary>Local-only feedback preview</summary><p>These are boolean indicators for this page only. Nothing here is sent or saved. Own completion and export require an explicit choice and at least one exactly aligned, content-judged pair. Known fictional template imports are excluded. Opt-out, Do Not Track and Global Privacy Control pause new indicators.</p><ul>{Object.entries(feedbackLabels).map(([step, label]) => <li key={step}>{label} · {feedback[step as FeedbackStep] ? "Recorded locally" : "Unknown / no explicit action"}</li>)}</ul><p className="note">A voluntary self-report or download intent does not verify the source, external adoption or successful saving of a file.</p></details>
   </section>;
 }

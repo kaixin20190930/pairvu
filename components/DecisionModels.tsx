@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ComparisonActions } from "./ComparisonActions";
 import { IdentityFacts } from "./IdentityFacts";
 import { channelText, type CatalogEntry } from "@/lib/models/identity";
 import { modelMap, priceText } from "@/lib/models/catalog";
@@ -145,6 +146,7 @@ export function DecisionComparison() {
     <h2>Which decision model should you choose?</h2>
     <p className="lede">{decisionPair.verdict}</p>
     <p>Google offers an official hosted API for a quick rollout. For text tasks, an existing GPU fleet may make local inference practical. Check memory at peak load and include operator time in your budget.</p>
+    <ComparisonActions entries={decisionModels}/>
     <h2>Side-by-side specifications</h2>
     <div className="table-wrap"><table className="model-table">
       <thead><tr><th>Fact</th>{decisionModels.map(m => <th key={m.slug}><Link href={`/models/${m.slug}`}>{m.name}</Link></th>)}</tr></thead>
