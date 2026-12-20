@@ -1,6 +1,6 @@
 # Pairvu 按次迁移验证试点执行手册
 
-2026-12-20 · PV-07 · v1.0 · [主 PRD](PAIRVU_PRD_2026-12-18.md) · [现行 Roadmap](../PAIRVU_MODEL_CONTENT_ROADMAP.md)
+2026-12-20 · PV-07 · v1.1 · [主 PRD](PAIRVU_PRD_2026-12-18.md) · [现行 Roadmap](../PAIRVU_MODEL_CONTENT_ROADMAP.md)
 
 ## 1 客户和报价
 
@@ -89,3 +89,143 @@
 首批启动于 2026-12-20，手工回顾日期为 2026-12-27 和 2027-01-03。优先为客户确认的单笔固定范围准备 [Stripe 发票草稿](https://docs.stripe.com/invoicing/dashboard)，需要付款链接时参考 [Stripe 单次付款链接](https://docs.stripe.com/payment-links)。客户范围确认及站长审核发出前，保留草稿状态或未分享链接，使用前确认付款方式为单次。第一周未得到范围确认时，保留线索及回复状态，继续判断资格，不记录虚构成交或创建收款对象。
 
 普通来源健康检查、GSC 和原观察窗口按此前节点执行。试点进展单独在私有台账回顾，禁止将内部样例、免费报告、兴趣回复、测试付款和自身账号操作计为外部实付。
+
+## 6 P0 Delivery Templates
+
+以下四份英文模板供客户自行复制填写，或由交付负责人在约定范围内协助整理。空白代表待填，未知使用 `unknown`（原生 JSON 使用对应 `null` 或枚举 `unknown`）。可选诊断只在客户有真实判据时填写。所有原始样本、提示词、输出、身份映射及细粒度业务资料留在客户获准环境，向 Pairvu 分享仅限另行确认的脱敏汇总与案例证据。模板就绪代表人工流程可用，实际客户交付尚未发生。
+
+### 6.1 Scope and evaluation manifest
+
+| Field | Customer entry |
+|---|---|
+| Workflow, intended change, reason and decision deadline | [Fill in] |
+| Decision owner, evaluation owner, authorized execution environment | [Fill in] |
+| Baseline kind, requested ID, returned ID, snapshot, channel and effective route | [Fill in; model/manual/rules or historical result] |
+| Candidate kind, requested ID, returned ID, snapshot, channel and effective route | [Fill in] |
+| Baseline / candidate frozen configuration version and fingerprint | [Fill in separately] |
+| Dataset version, selection criteria, case count, source permissions | [Fill in; up to 100 prepared cases for this pilot] |
+| Task, prompt, output schema, preprocessing and rubric versions | [Fill in; include tool/graph configuration if applicable] |
+| Run date, tool permissions, sampling parameters, token/output limits, timeouts, retry rules | [Fill in separately for each run] |
+| Intended difference and other conditions kept equal; material deviations | [Fill in; distinguish changes from unknowns] |
+| Required task acceptance, critical errors, independent review and held-out rules | [Fill in before inspecting results] |
+| Segment requirements (task, language, size, difficulty, category) | [Fill in; include minimum sample counts and essential groups] |
+| Quality floor, critical failure rule, P95 limit, total budget, maximum cost per accepted task | [Fill in before evaluation; specify unit, currency and timing boundary] |
+| Cost basis, included expenses, shared cost allocation and timing boundary | [Estimate/invoice/user-reported; API/full/unknown; request/end-to-end/unknown] |
+| Stop conditions, fallback configuration, recovery owner and reconciliation procedure | [Fill in; record what has actually been checked] |
+| Scope confirmation, data-sharing permission, agreed fee/timing and review date | [Customer and delivery owner confirmation; payment is separate] |
+
+若历史模型不可复跑，可使用实际历史结果，明确配置或判据是否与候选可比较及具体未知项。预设门槛及样本分组在看结果前冻结。事后诊断另列，改变提示、参数或判据时保留原版本。未经核实的运行身份不可标为已验证。材料、权限或时间不齐时先交付资格诊断，避免收款后失去交付条件。
+
+### 6.2 Paired case and attempt worksheet (CSV-ready)
+
+客户可将现有表格整理为下列四种逻辑记录。表头可直接复制；行数不限于虚构示例。列名仅服务手工交付，现阶段网站直接读取的是[原生 JSON v1 或旧文书反馈 JSON](../../operations/contracts/PV-4.md)，CSV 由交付负责人在获准环境协助整理映射，不需要上传原文，也没有自动 CSV 导入功能。
+
+**Case manifest**（同一 `case_id` 对应同一个原任务，双方复用）。
+
+```csv
+case_id,input_hash,alignment_hash,split,scenario,task_type,language,size_band,difficulty,category,input_ref,expected_format_ref,critical_check_ref
+```
+
+`input_hash` 与 `alignment_hash` 是客户用固定规范生成或核对的相同输入及对齐指纹，不能仅按行号推定；`split` 使用 `holdout` / `development` / `historical` / `unknown`。`scenario` 填写预先冻结的一项分组，客户需要复合分组时使用双方一致的分组标识。`task_type` 等独立维度及本地引用只在人工工作表中使用，保持原维度和组分母；现行 JSON 只接收一个 `scenario`。`input_ref` 等仅指向客户本地证据，可留空，分享时移除私有原始链接。
+
+**Case result**（每个 run 的原任务一行，未执行也保留原任务行；成本及耗时以 attempt 表及分项记录为准）。
+
+```csv
+run_id,case_id,qualified,critical,reason,evidence,diagnostics,review_state
+```
+
+`qualified` 和 `critical` 使用 `pass` / `fail` / `unknown`（`critical=fail` 代表关键检查未通过）。运行/交付失败时 content judgment 保持 `unknown`，在端到端交付结果中单独统计。多维质量和人工评审状态记录在复核表中；`evidence` 和 `diagnostics` 可写已授权的简要诊断（例如同一图指标的数值、定义和版本），它们在 v1 中仅用于展示；不得把它们自动转成合格判定。
+
+**Attempt and cost log**（每个实际尝试一行，重试保留顺序；同一批每次调用及其它已测费用只计一次）。
+
+```csv
+run_id,case_id,attempt_id,attempt_order,status,parsed,delivered,cost,currency,cost_scope,cost_basis,timing_boundary,seconds,input,uncached_input,cache_read,cache_write,cache_write_30m,cache_write_12h,output,reasoning,model_fee,tool_fee,preprocessing_fee,review_fee,fallback_fee,other_fee,cost_evidence_ref,cost_allocation_note
+```
+
+`status` 为 `ok` / `incomplete` / `auth` / `network` / `quota` / `access` / `timeout` / `protocol` / `failed`。`parsed` 与 `delivered` 需分别填写，终态必须成功、可解析、已交付才允许内容合格。`attempt_order` 是每个任务内的正序；没有尝试的任务映射为空数组。`cost` 采用声明币种及口径下已核实的单次费用；API 口径只含适用 API 费用，完整口径包含实际预处理、工具、重试、审核、回退等。列内金额按约定分配到尝试时，依据原记录及计算说明保证总额守恒，不重复计模型费或推理 token。整批共用费用无法合理分配或任何适用费用未知时，单列已知费用及缺口，完整成本标未知。无法确认的零费用不填 0。客户可在必要时单列完整任务时间如下，以免将尝试时间误当用户等待。
+
+**Task elapsed time**（客户实际测量的单个任务耗时，含适用的尝试间隔、排队、预处理和人工复核）。
+
+```csv
+run_id,case_id,timing_start,timing_end,total_elapsed_seconds,elapsed_scope,review_seconds,measurement_evidence_ref
+```
+
+手工检查映射到原生 v1 时，按 run 生成 `schemaVersion: 1`、`runId`、`kind`、`taskVersion`、`rubricVersion`、`identity`（`requestedId`、`returnedId`、`snapshot`、`channel`、`route`、`configHash`、`verified`）及 `timing`、`currency`、`costScope`、`costBasis`；按原任务将 manifest 与对应 run 的 result 合并生成 `cases`，以 `attempt_order` 排好 `attempts`，映射其 `id`、`status`、`parsed`、`delivered`、`cost`、`seconds` 和可选 `usage`。同一 run 头的口径保持一致。结构化分项费用、整体任务时间及多维标签暂由人工汇总，不映射为未支持字段。转换前后核对双方任务数、重复 ID、原未执行数、尝试数、已知费用、配对和判据版本，转换后的文件仍保留在客户获准环境。完整手册已有 5 MB / 500 任务 / 每任务 20 次尝试 / 每文件 5,000 次尝试上限，按次收费仍限 100 条已备样本。
+
+### 6.3 Blinded review and disagreements
+
+先冻结评审规则（举例包括事实错误、遗漏、虚构、格式错误、引用不支持、可能更有用的新结果），按预先约定的样本抽取策略在客户环境为同一任务的两份结果生成随机 A/B 标识，避免从输出角色或文件名暴露模型身份。模型映射由评审组织者单独持有，独立评分锁定后才揭盲。保留评审不足或无法判定的案例；无实际盲审能力时注明由谁如何评价。
+
+```csv
+case_id,blind_side,rubric_version,metric_id,metric_value,unit,metric_verdict,error_category,critical,reason,evidence_ref,reviewer_code,reviewed_at,review_round,adjudication
+```
+
+| Review or decision field | Customer entry |
+|---|---|
+| Frozen metric definition, unit, threshold and required evidence | [Fill in per metric; pass/fail/unknown] |
+| Independent reviewers and blind mapping held outside the worksheet | [Fill in; disclose deviations] |
+| Critical error definition, disagreement and adjudication rule | [Fill in] |
+| Agreed verdicts and unresolved cases | [Fill in; keep original and amended labels separately] |
+| Label-revision reason, evidence, date and affected IDs | [Fill in when applicable] |
+
+图结构任务的 influential terms、clusters、connections、missing links 或 graph differences 由客户自己的同版本图分析/评价流程产生；若任务确需这些指标，在本表记录定义、单位、阈值及匿名证据，按原任务审核。不假设图结构相似度等于业务可用性，图算法、可视化和自动评价尚未进入产品。
+
+### 6.4 Migration decision report (customer copy)
+
+依据 [Switch Check](https://pairvu.com/compare#switch-check) 已核实的计算以及人工工作表整理本节。仅填实际结果；以下为空白报告结构，可作为 Markdown、文档表格或客户现有报告使用。
+
+**Migration decision** — [Retain current / Defer and retest / Insufficient evidence / Conditional limited shadow test]
+
+**Scope and evidence**
+
+- Workflow / baseline / candidate / channel / versions / configuration difference: [Fill in]
+- Dataset, task and rubric versions, known evidence and limitations: [Fill in]
+- Exact aligned / provisional / missing / unexecuted cases: [Fill in, distinguish approved cohort]
+- Blocking failures and critical regressions: [Anonymous case IDs and concise evidence]
+
+| Metric | Baseline | Candidate | Difference / coverage |
+|---|---|---|---|
+| Planned / attempted tasks / total attempts / retries | — | — | — |
+| Request OK / parsed / application-valid / assessed / accepted | — | — | — |
+| Known critical failures / unknown checks | — | — | — |
+| Content acceptance among assessed / end-to-end acceptance among attempted | — | — | — |
+| All-attempt P50 / P95 and measured attempt count | — | — | — |
+| Successful-attempt P50 / P95 and measured count | — | — | — |
+| Complete task elapsed P50 / P95 (manual where measured) | — | — | — |
+| Known total cost and scope/basis/currency | — | — | — |
+| Cost per 1,000 attempts / original attempted tasks / accepted tasks | — | — | — |
+
+**Paired and segmented outcomes**（只在同判据、有内容裁决的已配对任务内生成四格，运行错误、未知和未对齐另列）。
+
+| Segment (include overall) | Exact matches / judged pairs | Both accepted | Improved | Newly failed | Both failed | Unaligned / operational / unresolved | Critical findings |
+|---|---|---|---|---|---|---|---|
+| [Fill in] | — | — | — | — | — | — | — |
+
+**Decision gates**
+
+| Pre-agreed condition | Observed result / coverage | Pass / fail / unknown |
+|---|---|---|
+| Minimum end-to-end quality and essential segment requirements | — | — |
+| New critical errors and material regressions | — | — |
+| P95 with agreed timing boundary | — | — |
+| Candidate total budget and cost per accepted task | — | — |
+| Identity, matching conditions, independent evidence and verified recovery | — | — |
+
+**Economics and action**
+
+- Full comparable cost per accepted task = all applicable measured costs / accepted distinct attempted tasks; if no accepted task or a required cost/acceptance is unknown, mark the ratio unavailable. Convert to per 1,000 only for display. If denominators or scope differ, show quantities and unresolved evidence first.
+- Assumed monthly accepted volume, eligible share, additional fixed cost, one-time migration cost; gross/net difference and payback: [Fill only when the full-cost inputs are known and comparable].
+- One focused corrective change and retest: [Owner, unchanged frozen baseline, predeclared new version if any, independent sample, actual costs and date].
+- Stop conditions, verified fallback, recovery owner and reconciliation steps: [Fill in].
+- Final customer decision, decision owner, date and evidence of later adoption: [Pending until the customer confirms].
+
+人工分项不覆盖 Switch Check 的原始输出；将其匿名 JSON 作为报告附录并明确手工指标及来源。按相同任务与币种、费用范围、依据及时间边界比较；未完成的复测、未回执和未知值明确列出。报告及关键证据在客户许可范围内交付。
+
+## 7 P1 / P2 start conditions
+
+P0 已准备好以上文件模板，保持原 199 美元服务范围并记录每单人工投入。首批只有自动客服的流程反馈，尚无客户业务样本或实际购买确认。继续 12 月 27 日、2027 年 1 月 3 日的原客户复核，在私有台账记录经真实样本确认的缺口、现有人工处理时间与客户反馈。
+
+- P1 仅在合格外部客户确认实际流程及样本后择项推进多维标签和分项质量、费用组成和完整任务耗时、合格成本上限、可打印报告。若 CSV 转换成为实际重复负担，再评估所需格式的本地导入。保持现有 JSON v1、硬门槛、原始结果、隐私与公开 URL。每项启动前确认用户样本、必要反例、可判定验收及授权。
+- P2 依赖已确认的专项需求和商业结果，按独立证据决定图结构专项、盲审流程自动化、授权的模型执行及持续回归。复用 P0 的人工模板和已上线基础能力，保留原商业门槛、来源周检、14 天只读运营试点和 GSC 节点。
+
+本轮只完成文档和人工 P0 模板，没有新增运行功能、开发测试或生产发布。
