@@ -3805,3 +3805,16 @@ button:not(:disabled):active {
   .task-results li { grid-template-columns:minmax(0,1fr); gap:.5rem; }
   .task-controls .weights-control { grid-column:auto; }
 }
+
+/* Repeated text workload estimates */
+.workload-cost { scroll-margin-top:1rem; overflow-wrap:anywhere; }
+.workload-controls { margin:1rem 0; align-items:start; }
+.workload-model-slot { display:grid; gap:.4rem; min-width:0; }
+.workload-controls > button { align-self:center; }
+.workload-results { display:grid; gap:1rem; }
+.workload-result { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:1rem; min-width:0; }
+.workload-result h3 { margin-top:0; }
+.workload-totals { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr)); gap:1rem; margin:.8rem 0; }
+.workload-totals dt { color:var(--muted); font-size:.9rem; }
+.workload-totals dd { margin:.25rem 0 0; font-size:1.2rem; font-weight:700; }
+.workload-result summary { cursor:pointer; font-weight:650; }

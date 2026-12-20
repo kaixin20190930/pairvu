@@ -71,6 +71,8 @@ export function TaskChoices({ records, selected, initialCurrent = "" }: { record
   const shortlist = [current, ...alternatives.slice(0, 3)].map(id => results.find(r => r.model.id === id)).filter((r): r is typeof results[number] => Boolean(r));
   const visible = new Set(shortlist.map(r => r.model.id));
   const rest = results.filter(r => !visible.has(r.model.id));
+  const costSelection = chosen.includes(current) ? [current, ...chosen.filter(id => id !== current)] : chosen;
+  const costHref = costSelection.length >= 2 ? `/compare?models=${costSelection.join(",")}#workload-cost` : baseline ? `/compare?replacement=${baseline.id}#workload-cost` : "#workload-cost";
   const interact = (activeTask = task) => { setInteracted(true); markDecisionSignal(`task_${activeTask}_interaction`); };
   const renderResult = ({model, outcome, reason}: typeof results[number]) => <li key={model.id}>
     <div><strong>{outcome}</strong>{model.id === current && " · Current model"}{selected.includes(model.id) && " · In comparison"}
@@ -133,6 +135,7 @@ export function TaskChoices({ records, selected, initialCurrent = "" }: { record
           </div>
           {chosen.length >= 2 && <Link className="primary-link-button" href={`/compare?models=${chosen.join(",")}#pair-heading`} onClick={() => {interact(); markDecisionSignal("candidate_selected");}}>Compare {chosen.length} candidates</Link>}
         </>}
+        <p><Link href={costHref}>Estimate monthly cost for {costSelection.length >= 2 ? "these picks" : baseline ? baseline.name : "a model"}</Link>{baseline && costSelection.length >= 2 && !costSelection.includes(baseline.id) && <> · <Link href={`/compare?replacement=${baseline.id}#workload-cost`}>Use current model as cost baseline</Link></>}</p>
         {task === "decisions" && <Link href="/compare/gemini-decision-2-vs-nemotron-3-5-decision">Check hosted and local decision evidence</Link>}
       </div>
       <ul className="task-results">{shortlist.map(renderResult)}</ul>
