@@ -1,0 +1,152 @@
+{
+  "unit": "PV-3C",
+  "stage": "production",
+  "role": "independent_qa",
+  "windowUTC": [
+    "2026-12-20T05:01:39.693092+00:00",
+    "2026-12-20T05:01:45.744562+00:00"
+  ],
+  "releaseSha": "3efe970e1d4e0e7d095bffd3b6a051596b9e0035",
+  "platformVersion": "849c43cf-971a-4c7d-abe3-df915b2cc5bb",
+  "method": "Four public production HTTPS GETs only; curl redirects disabled; no retry or browser, no event POST. Parsed HTML DOM text/attributes (React comments excluded), response digests and previous sitemap hash comparison.",
+  "limitations": "Public HTTP and release version verification only. The sample presents retained anonymized aggregate evidence; underlying cases, model responses, account access, actual invoices, business outcomes and migration readiness are unverified. No model invocation, external source requests, telemetry, database, payments, GSC or task changes. Local arithmetic/denominator acceptance remains separate.",
+  "requests": [
+    {
+      "url": "https://pairvu.com/api/health",
+      "timeUTC": "2026-12-20T05:01:39.693438+00:00",
+      "result": "PASS",
+      "status": 200,
+      "exitCode": 0,
+      "sha256": "512812ebfd9414eac965fb4b1566f70ff4ce3f3aacfa81b792333b315510fb78",
+      "ok": true,
+      "service": "pairvu",
+      "release": "public-beta",
+      "buildSha": "3efe970e1d4e0e7d095bffd3b6a051596b9e0035",
+      "platformVersion": "849c43cf-971a-4c7d-abe3-df915b2cc5bb"
+    },
+    {
+      "url": "https://pairvu.com/compare",
+      "timeUTC": "2026-12-20T05:01:41.307961+00:00",
+      "result": "PASS",
+      "status": 200,
+      "exitCode": 0,
+      "sha256": "cab18c9942f9a9e9aa75c13b300fc793e0d0628b0c85e4f76953f79f5ebf6c9b",
+      "robots": [
+        "index, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare"
+      ],
+      "reportAnchor": true,
+      "reportLinks": [
+        {
+          "href": "#migration-report",
+          "section": "",
+          "text": "Read a migration report"
+        },
+        {
+          "href": "#migration-report",
+          "section": "tasks",
+          "text": "Read a migration report"
+        },
+        {
+          "href": "#migration-report",
+          "section": "workload-cost",
+          "text": "See a migration report using measured qualification and observed token usage."
+        }
+      ],
+      "taskAnchor": true,
+      "workloadAnchor": true,
+      "anonymousPublicSample": true,
+      "qualification": [
+        "8/12",
+        "9/12",
+        "8/12",
+        "8/12"
+      ],
+      "pairedOutcomes": [
+        [
+          "GPT-4o mini → Luna default",
+          "8/12 → 9/12",
+          "8",
+          "1",
+          "0",
+          "3",
+          "Calibrate and retest"
+        ],
+        [
+          "Luna default → Luna low",
+          "9/12 → 8/12",
+          "8",
+          "0",
+          "1",
+          "3",
+          "Keep blanket effort reduction deferred"
+        ],
+        [
+          "Luna default → Luna none",
+          "9/12 → 8/12",
+          "8",
+          "0",
+          "1",
+          "3",
+          "Defer effort reduction; investigate semantic contradiction"
+        ]
+      ],
+      "attemptCost": [
+        "$0.0045174",
+        "$0.0085559",
+        "$0.0052174",
+        "$0.0045859"
+      ],
+      "perThousandQualified": [
+        "$0.564675",
+        "$0.950656",
+        "$0.652175",
+        "$0.573238"
+      ],
+      "verifiedNarrativeBounds": 18,
+      "noPrivateProjectIdentifiers": true,
+      "noReportControls": true,
+      "tableCount": 6
+    },
+    {
+      "url": "https://pairvu.com/llm-pricing",
+      "timeUTC": "2026-12-20T05:01:43.075185+00:00",
+      "result": "PASS",
+      "status": 200,
+      "exitCode": 0,
+      "sha256": "a1b91b40813dc56a9cd453e5ca2d5d7d71882ad177688717d950fe86330fc022",
+      "robots": [
+        "index, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/llm-pricing"
+      ],
+      "oldAnchor": true,
+      "newAnchor": true,
+      "reportLink": [
+        {
+          "href": "/compare#migration-report",
+          "section": "workload-cost",
+          "text": "See a migration report using measured qualification and observed token usage."
+        }
+      ]
+    },
+    {
+      "url": "https://pairvu.com/sitemap.xml",
+      "timeUTC": "2026-12-20T05:01:44.618029+00:00",
+      "result": "PASS",
+      "status": 200,
+      "exitCode": 0,
+      "sha256": "b0f17eceb779a21bcab4f269759200765fc083e1bb8c8ef5cd98b44bc0390123",
+      "count": 73,
+      "unique": 73,
+      "models": 31,
+      "matchesPreviousSitemapHash": true,
+      "previousSitemapSha256": "b0f17eceb779a21bcab4f269759200765fc083e1bb8c8ef5cd98b44bc0390123",
+      "previousReleaseSha": "a962e0e8fa96eaa6a0388eafacb54841851f0663"
+    }
+  ],
+  "result": "PASS"
+}

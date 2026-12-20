@@ -1,0 +1,780 @@
+{
+  "unit": "PV-3C",
+  "stage": "local",
+  "role": "independent_qa",
+  "candidateSha": "3efe970e1d4e0e7d095bffd3b6a051596b9e0035",
+  "baseline": "e3c6e73bd4eaa418c84899fa588a3e69ce05072d",
+  "verifiedUtc": "2026-12-20T04:57:24.534830+00:00",
+  "result": "PASS",
+  "candidateBinding": {
+    "independentWorktree": true,
+    "headEqualsCandidate": true,
+    "indexClean": true,
+    "worktreeRuntimeMatchesCandidate": true,
+    "worktreeException": "Generated next-env.d.ts during controller-managed development server. Reviewer made no project changes.",
+    "candidateDiffCheck": "PASS"
+  },
+  "checks": [
+    {
+      "name": "All seven independent decision supplement pairing rows and four-grid identities",
+      "status": "PASS",
+      "details": [
+        {
+          "scenario": 1,
+          "pairs": 12,
+          "beforePass": 8,
+          "afterPass": 9,
+          "bothPass": 8,
+          "improved": 1,
+          "newFailure": 0,
+          "bothFail": 3,
+          "change": 1
+        },
+        {
+          "scenario": 2,
+          "pairs": 12,
+          "beforePass": 9,
+          "afterPass": 8,
+          "bothPass": 8,
+          "improved": 0,
+          "newFailure": 1,
+          "bothFail": 3,
+          "change": -1
+        },
+        {
+          "scenario": 3,
+          "pairs": 12,
+          "beforePass": 9,
+          "afterPass": 8,
+          "bothPass": 8,
+          "improved": 0,
+          "newFailure": 1,
+          "bothFail": 3,
+          "change": -1
+        },
+        {
+          "scenario": 4,
+          "pairs": 24,
+          "beforePass": 18,
+          "afterPass": 24,
+          "bothPass": 18,
+          "improved": 6,
+          "newFailure": 0,
+          "bothFail": 0,
+          "change": 6
+        },
+        {
+          "scenario": 5,
+          "pairs": 24,
+          "beforePass": 19,
+          "afterPass": 23,
+          "bothPass": 18,
+          "improved": 5,
+          "newFailure": 1,
+          "bothFail": 0,
+          "change": 4
+        },
+        {
+          "scenario": 6,
+          "pairs": 4,
+          "beforePass": 3,
+          "afterPass": 4,
+          "bothPass": 3,
+          "improved": 1,
+          "newFailure": 0,
+          "bothFail": 0,
+          "change": 1
+        },
+        {
+          "scenario": 7,
+          "pairs": 4,
+          "beforePass": 3,
+          "afterPass": 3,
+          "bothPass": 3,
+          "improved": 0,
+          "newFailure": 0,
+          "bothFail": 1,
+          "change": 0
+        }
+      ]
+    },
+    {
+      "name": "Public three pairings and original 12-attempt cohorts",
+      "status": "PASS",
+      "details": {
+        "qualified": [
+          8,
+          9,
+          8,
+          8
+        ],
+        "http200": [
+          12,
+          12,
+          12,
+          12
+        ],
+        "auth": {
+          "pairs": 0,
+          "attemptsPerSide": 1,
+          "failedPerSide": 1,
+          "unexecutedPerSide": 11
+        }
+      }
+    },
+    {
+      "name": "Model return identity, default strength inferred, separate citation/diagnostic/performance denominators",
+      "status": "PASS",
+      "details": {
+        "returned": [
+          "gpt-4o-mini-2024-07-18",
+          "gpt-6-luna",
+          "gpt-6-luna",
+          "gpt-6-luna"
+        ],
+        "raw": [
+          [
+            98,
+            103
+          ],
+          [
+            105,
+            105
+          ],
+          [
+            109,
+            109
+          ],
+          [
+            117,
+            118
+          ]
+        ],
+        "filtered": [
+          [
+            98,
+            98
+          ],
+          [
+            105,
+            105
+          ],
+          [
+            109,
+            109
+          ],
+          [
+            117,
+            117
+          ]
+        ],
+        "delivery": [
+          7,
+          12,
+          12,
+          12
+        ],
+        "partial": [
+          null,
+          1,
+          0,
+          0
+        ],
+        "score": [
+          null,
+          0,
+          1,
+          2
+        ],
+        "timing": [
+          [
+            6.146,
+            8.234
+          ],
+          [
+            11.24,
+            21.201
+          ],
+          [
+            6.269,
+            9.75
+          ],
+          [
+            4.608,
+            5.946
+          ]
+        ]
+      }
+    },
+    {
+      "name": "All four attempt costs, independent per request/original/qualified denominator math, no hidden loss",
+      "status": "PASS",
+      "details": {
+        "derived": [
+          {
+            "total": 0.0045174,
+            "perRequest": 0.00037645,
+            "perThousandTasks": 0.37645,
+            "perThousandQualified": "0.564675"
+          },
+          {
+            "total": 0.0085559,
+            "perRequest": 0.0007129916666666667,
+            "perThousandTasks": 0.7129916666666667,
+            "perThousandQualified": "0.950656"
+          },
+          {
+            "total": 0.0052174,
+            "perRequest": 0.0004347833333333333,
+            "perThousandTasks": 0.4347833333333333,
+            "perThousandQualified": "0.652175"
+          },
+          {
+            "total": 0.0045859,
+            "perRequest": 0.0003821583333333334,
+            "perThousandTasks": 0.3821583333333334,
+            "perThousandQualified": "0.573238"
+          }
+        ],
+        "retries": {
+          "perRequest": 0.002,
+          "perThousandRequests": 2,
+          "perThousandTasks": 2.4000000000000004,
+          "perThousandQualified": 3
+        }
+      }
+    },
+    {
+      "name": "Luna recorded usage and independent cost recomputation; reasoning included in output",
+      "status": "PASS",
+      "details": [
+        {
+          "usage": {
+            "ordinaryInput": 7304,
+            "cacheWrite30m": 3704,
+            "cacheRead": 0,
+            "totalInput": 11008,
+            "output": 14725,
+            "reasoning": 7432
+          },
+          "subtotal": 0.0085559
+        },
+        {
+          "usage": {
+            "ordinaryInput": 7304,
+            "cacheWrite30m": 3704,
+            "cacheRead": 0,
+            "totalInput": 11008,
+            "output": 8048,
+            "reasoning": 1038
+          },
+          "subtotal": 0.0052174
+        },
+        {
+          "usage": {
+            "ordinaryInput": 7304,
+            "cacheWrite30m": 3704,
+            "cacheRead": 0,
+            "totalInput": 11008,
+            "output": 6785,
+            "reasoning": 0
+          },
+          "subtotal": 0.0045858999999999995
+        }
+      ]
+    },
+    {
+      "name": "Post-hoc routing evidence retained and arithmetic bounded",
+      "status": "PASS",
+      "details": {
+        "derivedFromHistoricalResults": true,
+        "defaultTasks": 5,
+        "lowTasks": 7,
+        "qualified": 9,
+        "rawCitations": [
+          103,
+          103
+        ],
+        "deliveryCount": 12,
+        "cost": 0.0070489,
+        "p50": 9.721,
+        "p95": 21.201
+      }
+    },
+    {
+      "name": "Pairing rejection and zero/unknown/invalid/split cost denominators",
+      "status": "PASS",
+      "details": {
+        "zeroQualified": {
+          "perRequest": 0.001,
+          "perThousandRequests": 1,
+          "perThousandTasks": 1,
+          "perThousandQualified": null
+        },
+        "unknownQualified": {
+          "perRequest": 0.001,
+          "perThousandRequests": 1,
+          "perThousandTasks": 1,
+          "perThousandQualified": null
+        },
+        "unknownRequests": {
+          "perRequest": null,
+          "perThousandRequests": null,
+          "perThousandTasks": 1,
+          "perThousandQualified": 1.3333333333333333
+        }
+      }
+    },
+    {
+      "name": "SSR parsed HTML /compare",
+      "status": "PASS",
+      "details": {
+        "status": 200,
+        "robots": [
+          "index, follow"
+        ],
+        "canonical": [
+          "https://pairvu.com/compare"
+        ],
+        "anchors": [
+          "migration-report",
+          "tasks",
+          "workload-cost",
+          "pair-heading"
+        ],
+        "reportLinks": [
+          {
+            "href": "#migration-report",
+            "section": "",
+            "text": "Read a migration report"
+          },
+          {
+            "href": "#migration-report",
+            "section": "tasks",
+            "text": "Read a migration report"
+          },
+          {
+            "href": "#migration-report",
+            "section": "workload-cost",
+            "text": "See a migration report using measured qualification and observed token usage."
+          }
+        ],
+        "returnLinks": [
+          {
+            "href": "#tasks",
+            "section": "migration-report",
+            "text": "Find a replacement"
+          },
+          {
+            "href": "#workload-cost",
+            "section": "migration-report",
+            "text": "Estimate monthly text cost"
+          },
+          {
+            "href": "/llm-pricing",
+            "section": "migration-report",
+            "text": "Published API prices"
+          }
+        ],
+        "marker": [],
+        "tableCount": 6,
+        "validatedNarrativeBoundaries": 36,
+        "noReportControls": true,
+        "noPrivateProjectIdentifiers": true
+      }
+    },
+    {
+      "name": "SSR parsed HTML /llm-pricing",
+      "status": "PASS",
+      "details": {
+        "status": 200,
+        "robots": [
+          "index, follow"
+        ],
+        "canonical": [
+          "https://pairvu.com/llm-pricing"
+        ],
+        "oldAnchor": true,
+        "newAnchor": true,
+        "reportLink": [
+          {
+            "href": "/compare#migration-report",
+            "section": "workload-cost",
+            "text": "See a migration report using measured qualification and observed token usage."
+          }
+        ]
+      }
+    },
+    {
+      "name": "SSR parsed HTML /compare?models=gpt-6-2-sol,gpt-6-luna",
+      "status": "PASS",
+      "details": {
+        "status": 200,
+        "robots": [
+          "noindex, follow"
+        ],
+        "canonical": [
+          "https://pairvu.com/compare"
+        ],
+        "anchors": [
+          "migration-report",
+          "tasks",
+          "workload-cost",
+          "pair-heading"
+        ],
+        "reportLinks": [
+          {
+            "href": "#migration-report",
+            "section": "",
+            "text": "Read a migration report"
+          },
+          {
+            "href": "#migration-report",
+            "section": "tasks",
+            "text": "Read a migration report"
+          },
+          {
+            "href": "#migration-report",
+            "section": "workload-cost",
+            "text": "See a migration report using measured qualification and observed token usage."
+          }
+        ],
+        "returnLinks": [
+          {
+            "href": "#tasks",
+            "section": "migration-report",
+            "text": "Find a replacement"
+          },
+          {
+            "href": "#workload-cost",
+            "section": "migration-report",
+            "text": "Estimate monthly text cost"
+          },
+          {
+            "href": "/llm-pricing",
+            "section": "migration-report",
+            "text": "Published API prices"
+          }
+        ],
+        "marker": [
+          "gpt-6-2-sol,gpt-6-luna"
+        ]
+      }
+    },
+    {
+      "name": "Public runtime privacy and change boundaries",
+      "status": "PASS",
+      "details": "Changed report runtime contains anonymized aggregate and public model/price references only; no private project names, local paths, raw originals, sample IDs, logs, or credential data. The report section has no form/input/button/select. Existing catalog identity, sitemap, estimator math, selection, analytics and API/migration files unchanged. Static internal links only."
+    }
+  ],
+  "renderedTables": {
+    "Requested and returned model identities": [
+      [
+        "Metric",
+        "GPT-4o mini",
+        "Luna default",
+        "Luna low",
+        "Luna none"
+      ],
+      [
+        "Requested model",
+        "gpt-4o-mini",
+        "gpt-6-luna",
+        "gpt-6-luna",
+        "gpt-6-luna"
+      ],
+      [
+        "Returned model",
+        "gpt-4o-mini-2024-07-18",
+        "gpt-6-luna",
+        "gpt-6-luna",
+        "gpt-6-luna"
+      ],
+      [
+        "Reasoning effort",
+        "Unreported",
+        "Omitted · medium per docs, no response echo",
+        "Low · requested and echoed",
+        "None · requested and echoed"
+      ]
+    ],
+    "Request, application and task qualification": [
+      [
+        "Metric",
+        "GPT-4o mini",
+        "Luna default",
+        "Luna low",
+        "Luna none"
+      ],
+      [
+        "Original tasks attempted",
+        "12",
+        "12",
+        "12",
+        "12"
+      ],
+      [
+        "HTTP requests attempted",
+        "12",
+        "12",
+        "12",
+        "12"
+      ],
+      [
+        "HTTP 200",
+        "12/12",
+        "12/12",
+        "12/12",
+        "12/12"
+      ],
+      [
+        "Parseable results",
+        "12/12",
+        "12/12",
+        "12/12",
+        "12/12"
+      ],
+      [
+        "HTTP failures / unexecuted / retries",
+        "0 / 0 / 0",
+        "0 / 0 / 0",
+        "0 / 0 / 0",
+        "0 / 0 / 0"
+      ],
+      [
+        "Application-valid results (standalone)",
+        "Not separately reported",
+        "Not separately reported",
+        "Not separately reported",
+        "Not separately reported"
+      ],
+      [
+        "Passed original preset criteria",
+        "8/12",
+        "9/12",
+        "8/12",
+        "8/12"
+      ]
+    ],
+    "Paired outcomes across the same original tasks": [
+      [
+        "Pair",
+        "Preset pass A → B",
+        "Both pass",
+        "Improved",
+        "New failure",
+        "Both fail",
+        "Decision"
+      ],
+      [
+        "GPT-4o mini → Luna default",
+        "8/12 → 9/12",
+        "8",
+        "1",
+        "0",
+        "3",
+        "Calibrate and retest"
+      ],
+      [
+        "Luna default → Luna low",
+        "9/12 → 8/12",
+        "8",
+        "0",
+        "1",
+        "3",
+        "Keep blanket effort reduction deferred"
+      ],
+      [
+        "Luna default → Luna none",
+        "9/12 → 8/12",
+        "8",
+        "0",
+        "1",
+        "3",
+        "Defer effort reduction; investigate semantic contradiction"
+      ]
+    ],
+    "Citation, structure and diagnostic counts": [
+      [
+        "Metric",
+        "GPT-4o mini",
+        "Luna default",
+        "Luna low",
+        "Luna none"
+      ],
+      [
+        "Verbatim quotations before filtering",
+        "98/103",
+        "105/105",
+        "109/109",
+        "117/118"
+      ],
+      [
+        "Verbatim quotations after app filtering",
+        "98/98",
+        "105/105",
+        "109/109",
+        "117/117"
+      ],
+      [
+        "Required delivery count (3 priorities, 5–12 line comments)",
+        "7/12",
+        "12/12",
+        "12/12",
+        "12/12"
+      ],
+      [
+        "Partially on-topic label matches",
+        "Not separately reported",
+        "1/4",
+        "0/4",
+        "0/4"
+      ],
+      [
+        "Raw score differs from application recomputation",
+        "Not separately reported",
+        "0/12",
+        "1/12",
+        "2/12"
+      ]
+    ],
+    "Observed duration and estimated API costs": [
+      [
+        "Metric",
+        "GPT-4o mini",
+        "Luna default",
+        "Luna low",
+        "Luna none"
+      ],
+      [
+        "P50 (nearest rank)",
+        "6.146 s",
+        "11.240 s",
+        "6.269 s",
+        "4.608 s"
+      ],
+      [
+        "P95 (nearest rank)",
+        "8.234 s",
+        "21.201 s",
+        "9.750 s",
+        "5.946 s"
+      ],
+      [
+        "Estimated API cost · all 12 recorded attempts",
+        "$0.0045174",
+        "$0.0085559",
+        "$0.0052174",
+        "$0.0045859"
+      ],
+      [
+        "Estimated API cost / request",
+        "$0.0003764500",
+        "$0.0007129917",
+        "$0.0004347833",
+        "$0.0003821583"
+      ],
+      [
+        "Estimated API cost / 1,000 requests",
+        "$0.376450",
+        "$0.712992",
+        "$0.434783",
+        "$0.382158"
+      ],
+      [
+        "Estimated API cost / 1,000 original attempted tasks",
+        "$0.376450",
+        "$0.712992",
+        "$0.434783",
+        "$0.382158"
+      ],
+      [
+        "Estimated API cost / 1,000 preset-qualified tasks",
+        "$0.564675",
+        "$0.950656",
+        "$0.652175",
+        "$0.573238"
+      ]
+    ],
+    "Token usage for the recorded configurations": [
+      [
+        "Metric",
+        "GPT-4o mini",
+        "Luna default",
+        "Luna low",
+        "Luna none"
+      ],
+      [
+        "Ordinary input tokens",
+        "Not separately reported",
+        "7,304",
+        "7,304",
+        "7,304"
+      ],
+      [
+        "Cache writes · 30-minute retention",
+        "Not separately reported",
+        "3,704",
+        "3,704",
+        "3,704"
+      ],
+      [
+        "Cache reads",
+        "Not separately reported",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "Total input tokens",
+        "Not separately reported",
+        "11,008",
+        "11,008",
+        "11,008"
+      ],
+      [
+        "Billed output tokens",
+        "Not separately reported",
+        "14,725",
+        "8,048",
+        "6,785"
+      ],
+      [
+        "Reasoning tokens (included in output)",
+        "Not separately reported",
+        "7,432",
+        "1,038",
+        "0"
+      ],
+      [
+        "Subtotal recomputed from listed token categories",
+        "Unavailable",
+        "$0.0085559",
+        "$0.0052174",
+        "$0.0045859"
+      ]
+    ]
+  },
+  "reusedEvidence": [
+    {
+      "path": "operations/evidence/PV-3A/local-review.json",
+      "sha": "472f26c83270684c30c10508c91e76a12fc796de",
+      "scope": "Replacement task controls, selection, comparison and analytics safety. New anchor navigation and SEO rendered locally."
+    },
+    {
+      "path": "operations/evidence/PV-3B/local-review.json",
+      "sha": "a962e0e8fa96eaa6a0388eafacb54841851f0663",
+      "scope": "Existing cost calculator arithmetic, real browser interaction and local input privacy. Unchanged calculation; new report link checked SSR."
+    },
+    {
+      "path": "operations/evidence/PV-SOURCES/local-review.json",
+      "sha": "c6cddc9d49510339283d7b559b654fa22dcc51e2",
+      "scope": "Published catalog provenance; model identity/source files unchanged."
+    }
+  ],
+  "limitations": [
+    "Reviewed historical anonymized aggregates and reproduced arithmetic, not underlying private documents, judgments, raw responses, invoices or production credentials. No actual provider requests, production migration, account/route confirmation, full cost or user outcomes. Three local HTML GETs only; no browser (server-rendered static report per contract), external traffic or POST. Developer typecheck reused per contract."
+  ],
+  "cleanup": "No browser or mutable test assets were created. Temporary arithmetic/SSR outputs consolidated into the original retained review and removed. Controller handles local server, generated next-env.d.ts, Git and release.",
+  "nextAction": "Exact local independent PASS to controller for GitHub-first release gates. Production HTTP verification remains outstanding and separate."
+}

@@ -1,0 +1,41 @@
+{
+  "unit": "PV-3C",
+  "baseline": "e3c6e73bd4eaa418c84899fa588a3e69ce05072d",
+  "releaseSha": "3efe970e1d4e0e7d095bffd3b6a051596b9e0035",
+  "productionVerifiedAt": "2026-12-20T05:01:39.693092Z",
+  "releasePreflight": {
+    "event": "release-prepared",
+    "candidateSha": "3efe970e1d4e0e7d095bffd3b6a051596b9e0035",
+    "remote": "origin",
+    "branch": "main",
+    "remoteSha": "3efe970e1d4e0e7d095bffd3b6a051596b9e0035",
+    "checkedAt": "2026-12-20T05:00:12.015Z",
+    "action": "deploy",
+    "artifactSha256": "c5fbb4076c52461d89936ed67a7290bbe3d796b2bebce4f9fca6312cfd5ebe46",
+    "initialCheckedAt": "2026-12-20T04:59:12.318Z"
+  },
+  "versionFromWrangler": "849c43cf-971a-4c7d-abe3-df915b2cc5bb",
+  "guardedCommandExit": 0,
+  "activation": "Read-only anonymized example migration report enabled in /compare#migration-report, reachable from task choices and existing monthly estimator on compare and pricing.",
+  "schedules": {
+    "filesCompared": 4,
+    "unchanged": true,
+    "gscUnchanged": true
+  },
+  "migrations": "None.",
+  "validation": "Developer typecheck and targeted seven historical pairings, denominator and usage arithmetic; controller validated history/links, exact isolated candidate, fresh remote equality, generated-file restoration, guarded deployment and removed only its disposable worktree. Independent QA local 11 and production 4 PASS, no new browser checks for static server-rendered report.",
+  "limitations": "Historical 2026-12-18 anonymized fictional-document experiment only. Underlying private drafts, original judgments, invoices, production credentials, response snapshots and operational rollback not reverified. No model invocation, upload/import or migration; unknown full-cost and production user outcomes. Stage 4 is the user-result import/decision generation unit.",
+  "nextAction": "Original weekly content and GSC checks continue automatically, original observation windows unchanged. Stage 4 requires separate user authorization.",
+  "independentAcceptance": {
+    "local": {
+      "file": "local-review.json",
+      "sha256": "bed58aa471731828977f7deff445dad3a00ae0f2418615aeb4ecbfd1aa2088fe",
+      "result": "PASS"
+    },
+    "prod": {
+      "file": "prod-review.json",
+      "sha256": "ad6b0b81c793f84c210ef69d7fe3027fc9a9c9e1b1038936318ef4f9e442d754",
+      "result": "PASS"
+    }
+  }
+}
