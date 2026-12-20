@@ -1,4 +1,5 @@
 import type { CatalogEntry } from "./identity";
+import { durationPriceText, intakeTaskGuidance } from "./december-intake";
 
 // Serialize only the facts used by the local selector. The catalog stays on the server.
 export function taskRecord(m: CatalogEntry) {
@@ -12,6 +13,7 @@ export function taskRecord(m: CatalogEntry) {
     sources: m.sources, policy: m.statusSource, reviews: m.reviews,
     startsOn: quote.startsOn, endsBefore: quote.endsBefore,
     price: m.inputQuote, currency: quote.currency, mode: quote.mode, region: quote.region,
+    durationPrice: quote.durationRates ? durationPriceText(quote.durationRates) : undefined,
     service: quote.provider, priceSource: quote.source, tariff: quote.detailsHref,
   };
 }
@@ -253,7 +255,7 @@ export function assessTask(records: TaskRecord[], task: Task, limits: Constraint
     if (m.historical || m.status === "Deprecated" || m.status === "Retired" || service?.state === "historical") {
       add("Excluded", m.access ?? "A historical or deprecated model cannot serve as a new live baseline.");
     } else if (m.kind !== kind) {
-      add("Excluded", kind === "Decision" ? "This workflow requires a dedicated decision model." : "This workflow requires generated output. Decision models return structured judgments.");
+      add("Excluded", intakeTaskGuidance[id]?.[task] ?? (kind === "Decision" ? "This workflow requires a dedicated decision model." : "This workflow requires generated output. Decision models return structured judgments."));
     } else if (!isBaseline && baseline?.route && m.route === baseline.route) {
       add("Excluded", "This is the same documented service route as the baseline, not an independent alternative.");
     } else if (scope !== "any" && !baseline) {
@@ -265,11 +267,15 @@ export function assessTask(records: TaskRecord[], task: Task, limits: Constraint
     } else if (scope === "exact" && !exactKnown) {
       add("Verify first", "The required fixed snapshot or owner weight release is unconfirmed.");
     } else if ((limits.weights || local) && !m.open) {
-      add("Excluded", "Downloadable weights are required and none are listed.");
-    } else if (m.context < limits.minimum) {
+      add("Excluded", intakeTaskGuidance[id]?.private ?? "Downloadable weights are required and none are listed.");
+    } else if (m.context === null && limits.minimum > 0) {
+      add("Verify first", "The model has no published token context limit. " + (intakeTaskGuidance[id]?.[task] ?? "Verify the actual request allowance."));
+    } else if (m.context !== null && m.context < limits.minimum) {
       add("Excluded", "The listed window falls below your minimum.");
     } else if (cap !== null && m.currency === "USD" && m.price !== undefined && m.price > cap) {
       add("Excluded", "The listed first input tier exceeds your cap.");
+    } else if (intakeTaskGuidance[id]) {
+      add("Verify first", intakeTaskGuidance[id][task] + (m.durationPrice ? " The published tariff is session-duration billing; token-price comparisons do not apply." : ""));
     } else if ((limits.weights || local) && blocked(weights, on)) {
       add("Verify first", "Confirm a current download from the model owner for this exact version.");
     } else if (local && limits.minimum && ["deepseek-v3-2", "minimax-m2-1", "glm-5"].includes(id)) {

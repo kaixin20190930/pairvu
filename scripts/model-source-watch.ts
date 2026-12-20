@@ -6,7 +6,7 @@ const hosts = new Set([
   "aistudio.google.com", "blog.google", "docs.cloud.google.com", "developer.nvidia.com",
   "deepinfra.com", "huggingface.co", "developers.openai.com", "docs.aws.amazon.com",
   "api-docs.deepseek.com", "www.deepseek.com", "platform.claude.com", "www.anthropic.com",
-  "microsoft.ai", "docs.github.com", "dev.meta.ai", "docs.z.ai", "z.ai", "platform.kimi.ai",
+  "microsoft.ai", "docs.github.com", "dev.meta.ai", "research.meta.ai", "docs.z.ai", "z.ai", "platform.kimi.ai",
   "platform.minimax.io", "www.minimax.io", "help.aliyun.com", "qwenlm.github.io",
 ]);
 

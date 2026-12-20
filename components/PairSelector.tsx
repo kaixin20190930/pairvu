@@ -45,9 +45,9 @@ const facts: [string, (model: CatalogEntry) => string][] = [
   ["Service channels", channelText],
   ["Access and deployment", m => m.accessAndDeployment ?? m.pricing[0].region],
   ["Status", m => m.status + " · " + (m.availabilityStatus ?? "Verify access with the provider")],
-  ["Context / input limit", m => m.contextTokens.toLocaleString("en-US") + (m.task === "Decision" ? " input tokens" : " tokens") + (m.maxContextTokens ? " default · " + m.maxContextTokens.toLocaleString("en-US") + " Max Mode" : "")],
+  ["Context / input limit", m => m.contextTokens === null ? "Not disclosed" : m.contextTokens.toLocaleString("en-US") + (m.task === "Decision" ? " input tokens" : " tokens") + (m.maxContextTokens ? " default · " + m.maxContextTokens.toLocaleString("en-US") + " Max Mode" : "")],
   ["Inputs and outputs", m => m.modality ?? "Unconfirmed"],
-  ["Weights", m => m.openWeights ? "Downloadable" + (m.artifacts ? " · " + m.artifacts.map(a => a.format).join(", ") : "") : "Closed"],
+  ["Weights", m => m.openWeights ? "Downloadable" + (m.artifacts ? " · " + m.artifacts.map(a => a.format).join(", ") : "") : m.openWeights === null ? "Unconfirmed" : "Closed"],
   ["Parameters", m => m.parameters ?? "Unknown"],
 ];
 
@@ -56,15 +56,19 @@ function Differences({ entries }: { entries: CatalogEntry[] }) {
   const mixed = decisions.length > 0 && decisions.length < entries.length;
   const names = (items: CatalogEntry[]) => items.map(m => m.name).join(", ");
   const downloadable = entries.filter(m => m.openWeights);
-  const unknown = entries.filter(m => !m.historical && m.inputQuote === undefined);
-  const limits = entries.map(m => m.contextTokens);
+  const duration = entries.filter(m => m.pricing[0].durationRates);
+  const unknown = entries.filter(m => !m.historical && m.inputQuote === undefined && !m.pricing[0].durationRates);
+  const unknownContext = entries.filter(m => m.contextTokens === null);
+  const limits = entries.flatMap(m => m.contextTokens === null ? [] : [m.contextTokens]);
   const min = Math.min(...limits), max = Math.max(...limits);
   return <section className="difference-summary">
     <h3>What differs</h3>
     {mixed ? <p>Structured decisions · {names(decisions)}. Other selections generate text. Generated output prices and task costs cannot be compared across these groups.</p>
-      : <p>{min === max ? `All list ${min.toLocaleString("en-US")} tokens.`
+      : limits.length > 0 && <p>{min === max ? `${unknownContext.length ? "Documented limit" : "All list"} ${min.toLocaleString("en-US")} tokens.`
         : `Listed limits range from ${min.toLocaleString("en-US")} to ${max.toLocaleString("en-US")} tokens. Upper limit · ${names(entries.filter(m => m.contextTokens === max))}.`}
         {decisions.length ? " These are input limits. Generated text output is not applicable." : " Check input and output allowances separately before sizing a request."}</p>}
+    {unknownContext.length > 0 && <p>Context limit unconfirmed · {names(unknownContext)}.</p>}
+    {duration.length > 0 && <p>Session duration (USD/min, billed per second) · {names(duration)}. Token and session-duration prices have different billing units. An equal token workload cannot estimate session charges.</p>}
     <p>{downloadable.length ? `Downloadable weights · ${names(downloadable)}. Budget for infrastructure and check license terms.` : "No downloadable weights are listed for this selection. Check provider access."}</p>
     {unknown.length > 0 && <p>Hosted price unknown · {names(unknown)}. Do not treat missing rates as free.</p>}
     {entries.filter(m => m.historical || m.lifecycle === "Deprecated").map(m => <p key={m.id}><strong>{m.name} · {m.historical ? "Historical reference only" : "Deprecated"}.</strong> {m.availabilityStatus}</p>)}
@@ -89,8 +93,8 @@ function Comparison({ entries }: { entries: CatalogEntry[] }) {
                 <th scope="row">{label}</th>{entries.map((m, i) => <td key={m.id}>{values[i]}</td>)}
               </tr>;
             })}
-            <tr><th scope="row">Dated quotes / 1M tokens</th>{entries.map(m => <td key={m.id}>{m.pricing.map((q, index) =>
-              <p key={index}><strong>{q.provider}</strong><br/>{priceText(q)}{q.inputPerMillion !== undefined && q.note ? " · " + q.note : ""}
+            <tr><th scope="row">Dated quotes · per 1M tokens unless shown USD/min</th>{entries.map(m => <td key={m.id}>{m.pricing.map((q, index) =>
+              <p key={index}><strong>{q.provider}</strong><br/>{priceText(q)}{(q.inputPerMillion !== undefined || q.durationRates) && q.note ? " · " + q.note : ""}
                 {q.detailsHref && <> · <Link href={q.detailsHref}>Full tariff</Link></>}<br/>
                 <a href={q.source.url}>Source</a> · {q.accessedAt}</p>)}</td>)}</tr>
             <tr><th scope="row">Evidence and check dates</th>{entries.map(m => <td key={m.id}>{m.evidence.map(s =>

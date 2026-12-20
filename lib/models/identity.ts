@@ -35,9 +35,9 @@ export function withIdentity(record: ModelRecord) {
   const historical = record.lifecycle === "Retired" || !!record.forwarding;
   const pricing = record.pricing.map(quote => ({
     ...quote,
-    unit: quote.provider === "Self-hosted" ? "Infrastructure" : quote.decisionOnly ? "1M input tokens" : "1M tokens",
+    unit: quote.durationRates ? "minute" : quote.provider === "Self-hosted" ? "Infrastructure" : quote.decisionOnly ? "1M input tokens" : "1M tokens",
     channel: quote.provider === "Google" ? (quote.decisionOnly ? "Google Decisions API" : "Gemini Developer API")
-      : quote.provider === "Anthropic" ? "Claude API" : quote.provider === "OpenAI" ? "OpenAI API" : quote.provider,
+      : quote.provider === "Anthropic" ? "Claude API" : quote.provider === "OpenAI" ? (quote.durationRates ? "OpenAI Live Sessions" : "OpenAI API") : quote.provider,
   }));
   const channels = [...new Set(pricing.map(quote => quote.channel))];
   if (record.openWeights && !channels.includes("Self-hosted")) channels.push("Self-hosted");
@@ -76,6 +76,6 @@ export function versionText(entry: CatalogEntry) {
 }
 
 export function channelText(entry: CatalogEntry) {
-  const unconfirmed = !entry.historical && entry.inputQuote === undefined;
+  const unconfirmed = !entry.historical && entry.inputQuote === undefined && !entry.pricing[0].durationRates;
   return entry.channels.map(channel => unconfirmed && channel !== "Self-hosted" ? `${channel} (rate unconfirmed)` : channel).join(" · ");
 }

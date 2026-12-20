@@ -23,7 +23,7 @@ type Tariff =
 type Review = CatalogEntry["reviews"]["service"];
 export type WorkloadRecord = {
   id: string; name: string; status: string; historical: boolean; decision: boolean;
-  currency: PriceQuote["currency"]; provider: string; scope: string; context: number; quoteInput?: number; quoteOutput?: number;
+  currency: PriceQuote["currency"]; provider: string; scope: string; context: number | null; duration?: true; quoteInput?: number; quoteOutput?: number;
   source: Source; priceDate: string; startsOn?: string; endsBefore?: string;
   review: Review; notice?: CatalogEntry["reviews"]["notice"];
   tariff?: Tariff; unsupportedReason: string;
@@ -64,14 +64,16 @@ function tariffFor(model: CatalogEntry): Tariff | undefined {
 // Serialize the public facts needed for local arithmetic, leaving the full catalog on the server.
 export function workloadRecord(model: CatalogEntry): WorkloadRecord {
   const quote = model.pricing[0];
-  const unsupportedReason = model.id === "claude-haiku-5-5" ? "Complete cache and request-limit conditions for both Haiku prompt-length tiers are unavailable in this estimator."
+  const unsupportedReason = quote.durationRates ? "This model is priced by Live Sessions duration (USD/min, billed per second). A text-token workload cannot estimate this tariff."
+    : model.id === "muse-glimmer-1-5" ? "DeepInfra hosted token rates are published, but exact hosted request/output limits and cache-write conditions are unconfirmed in this estimator."
+    : model.id === "claude-haiku-5-5" ? "Complete cache and request-limit conditions for both Haiku prompt-length tiers are unavailable in this estimator."
     : model.id === "amazon-ergo" ? "The Bedrock Global and US cross-Region profiles require separate channel, cache and mode conditions. No regional rate is assumed."
     : "The exact current text-request limits, processing modes or cache tariffs are not covered by this estimator.";
   return {
     id: model.id, name: model.name, status: model.status, historical: model.historical,
     decision: model.task === "Decision", currency: quote.currency, provider: quote.provider, scope: `${quote.channel} · ${quote.region}`,
     quoteInput: quote.inputPerMillion, quoteOutput: quote.outputPerMillion,
-    context: model.contextTokens, source: quote.source, priceDate: quote.accessedAt, startsOn: quote.startsOn,
+    context: model.contextTokens, ...(quote.durationRates ? { duration: true as const } : {}), source: quote.source, priceDate: quote.accessedAt, startsOn: quote.startsOn,
     endsBefore: quote.endsBefore, review: model.reviews.service, notice: model.reviews.notice,
     tariff: tariffFor(model), unsupportedReason,
   };
@@ -100,6 +102,7 @@ export type WorkloadEstimate = AvailableEstimate | { available: false; reason: s
 const unavailable = (reason: string): WorkloadEstimate => ({ available: false, reason });
 
 export function workloadUnavailableReason(record: WorkloadRecord, on = new Date().toISOString().slice(0, 10)): string | null {
+  if (record.duration) return record.unsupportedReason;
   if (record.historical || record.status === "Retired" || record.status === "Deprecated") return "Historical, retired or forwarded ID. The old route is not a current standalone rate.";
   if (record.decision) return "Decision-only API. Its billed input and structured decisions do not use this text generation tariff.";
   if (record.currency !== "USD") return `The original quote is ${record.currency}. No currency conversion or USD estimate is applied.`;
@@ -108,7 +111,7 @@ export function workloadUnavailableReason(record: WorkloadRecord, on = new Date(
     || review.source.accessed > on || (review.endsBefore && review.endsBefore <= on)) return `Current hosted eligibility or pricing remains unconfirmed. ${review?.scope ?? ""}`;
   if (!record.source.url || !record.source.accessed || record.source.accessed > on || !record.priceDate || record.priceDate > on
     || (record.startsOn && record.startsOn > on) || (record.endsBefore && record.endsBefore <= on)) return "The quoted tariff is outside its documented effective or source-check period.";
-  if (!tariff) return record.unsupportedReason;
+  if (!tariff || record.context === null) return record.unsupportedReason;
   const expectedProvider = { openai: "OpenAI", deepseek: "DeepSeek", gemini: "Google", fable: "Anthropic" }[tariff.kind];
   const listedRates = tariff.kind === "openai" ? tariff.short : tariff.kind === "deepseek" ? tariff.offPeak : tariff.rates;
   if (record.provider !== expectedProvider || record.quoteInput !== listedRates[0] || record.quoteOutput !== listedRates[4]) {
@@ -140,7 +143,7 @@ export function estimateWorkload(record: WorkloadRecord, usage: Workload, mode: 
     conditions = "Native OpenAI API. Separate input limit 922,000, output limit 128,000. Cache writes use 30-minute and 12-hour retention as entered. No regional, Ultrafast or other mode premiums included.";
   } else {
     if (mode !== "Standard") return unavailable("Only the documented ordinary hosted text-request tariff is covered for this model.");
-    if (totalInput + usage.output > record.context) return unavailable("Input and billed output together exceed the published context window.");
+    if (record.context === null || totalInput + usage.output > record.context) return unavailable("Input and billed output together exceed the published context window.");
     if (usage.cacheWrite30m || usage.cacheWrite12h) return unavailable(tariff.kind === "fable"
       ? "Fable uses 5-minute and 1-hour cache-write tariffs. The requested 30-minute or 12-hour retention is unsupported; no write subtotal is inferred."
       : "No verified separate cache-write prices for the selected 30-minute or 12-hour retention on this API. A positive write count cannot be priced.");

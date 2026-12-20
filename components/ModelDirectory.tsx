@@ -4,7 +4,7 @@ import Link from "next/link";
 import { markDecisionSignal } from "./DecisionAnalytics";
 import { useState } from "react";
 export type DirectoryRow = {
-  slug: string; name: string; family: string; channels: string; snapshot: string | null; modelId?: string; aliases?: string[]; provider: string; open: boolean; context: number; contextLabel: string;
+  slug: string; name: string; family: string; channels: string; snapshot: string | null; modelId?: string; aliases?: string[]; provider: string; open: boolean | null; context: number | null; contextLabel: string;
   price: number | null; priceLabel: string; priceNote: string; priceDate: string; priceSource: string; priceDetailsHref?: string;
   lifecycle: string; status: string; statusSource: string; statusDate: string;
 };
@@ -14,7 +14,7 @@ export function filterDirectory(rows: DirectoryRow[], filters: {query?: string; 
     && (!filters.family || filters.family === row.family)
     && (!filters.latest || (row.lifecycle !== "Deprecated" && row.lifecycle !== "Retired" && (!astraVersions[row.slug] || astraVersions[row.slug].label === "Latest"))) && (!filters.provider || row.provider === filters.provider)
     && (!filters.weights || row.open === (filters.weights === "open"))
-    && (!filters.context || (filters.context === "large" ? row.context >= 1000000 : row.context < 1000000))
+    && (!filters.context || (row.context !== null && (filters.context === "large" ? row.context >= 1000000 : row.context < 1000000)))
     && (!filters.price || (row.price !== null && (filters.price === "low" ? row.price < 1 : filters.price === "mid" ? row.price >= 1 && row.price <= 4 : row.price > 4))));
   return filtered.sort((a, b) => {
     if (sort === "name") {const av=astraVersions[a.slug],bv=astraVersions[b.slug];return av&&bv ? bv.version-av.version : a.name.localeCompare(b.name);}
@@ -22,6 +22,7 @@ export function filterDirectory(rows: DirectoryRow[], filters: {query?: string; 
       if (a.price === null || b.price === null) return a.price === b.price ? a.name.localeCompare(b.name) : a.price === null ? 1 : -1;
       return (a.price - b.price) * (sort === "price-desc" ? -1 : 1) || a.name.localeCompare(b.name);
     }
+    if (a.context === null || b.context === null) return a.context === b.context ? a.name.localeCompare(b.name) : a.context === null ? 1 : -1;
     return (a.context - b.context) * (sort === "context-desc" ? -1 : 1) || a.name.localeCompare(b.name);
   });
 }
@@ -65,12 +66,12 @@ export function ModelDirectory({rows}: {rows: DirectoryRow[]}) {
       <p>No models match. Reset filters or widen the selected bands.</p>
       {filters.query.trim() && <p>Copy this gap note for your own records. Nothing was submitted. <code>Model lookup: {filters.query.trim()} · No match under current filters · Verify provider, API ID and channel.</code></p>}
     </div>}
-    <div className="table-wrap model-browser" tabIndex={0} role="region" aria-label="Model directory"><table className="model-table"><thead><tr><th>Pick</th><th>Model</th><th>Developer and family</th><th>Context</th><th>Weights</th><th>Lifecycle and access</th><th>Listed price / 1M</th></tr></thead><tbody>{visible.map(row => <tr key={row.slug} aria-selected={picked.includes(row.slug)}>
+    <div className="table-wrap model-browser" tabIndex={0} role="region" aria-label="Model directory"><table className="model-table"><thead><tr><th>Pick</th><th>Model</th><th>Developer and family</th><th>Context</th><th>Weights</th><th>Lifecycle and access</th><th>Listed price · per 1M tokens unless shown USD/min</th></tr></thead><tbody>{visible.map(row => <tr key={row.slug} aria-selected={picked.includes(row.slug)}>
       <td><input type="checkbox" aria-label={`Select ${row.name}`} checked={picked.includes(row.slug)} onChange={() => toggle(row.slug)} disabled={picked.length === 5 && !picked.includes(row.slug)}/></td>
-      <th><Link href={`/models/${row.slug}`}>{row.name}</Link>{row.modelId && <p>{row.modelId}</p>}{row.snapshot && row.snapshot !== row.modelId && <p>Snapshot: {row.snapshot}</p>}{row.aliases?.length && <p>Related IDs: {row.aliases.join(", ")}</p>}{astraVersions[row.slug]&&<> · {astraVersions[row.slug].label}</>}</th><td>{row.provider} · {row.family}<p>Channels · {row.channels}</p></td><td>{row.contextLabel}</td><td>{row.open ? "Downloadable" : "Closed"}</td>
+      <th><Link href={`/models/${row.slug}`}>{row.name}</Link>{row.modelId && <p>{row.modelId}</p>}{row.snapshot && row.snapshot !== row.modelId && <p>Snapshot: {row.snapshot}</p>}{row.aliases?.length && <p>Related IDs: {row.aliases.join(", ")}</p>}{astraVersions[row.slug]&&<> · {astraVersions[row.slug].label}</>}</th><td>{row.provider} · {row.family}<p>Channels · {row.channels}</p></td><td>{row.contextLabel}</td><td>{row.open === null ? "Unconfirmed" : row.open ? "Downloadable" : "Closed"}</td>
       <td>{row.lifecycle} · {row.status}<p><a href={row.statusSource}>Status source</a> · checked {row.statusDate}</p></td>
       <td>{row.priceLabel}{row.priceDetailsHref&&<> · <Link href={row.priceDetailsHref}>Full tariff</Link></>}<p>{row.priceNote}</p><a href={row.priceSource}>Price source</a> · checked {row.priceDate}</td>
     </tr>)}</tbody></table></div>
-    <p>Numeric bands and ordering use the first listed input quote in USD, retaining its billing conditions. Historical and unpriced quotes are excluded from numeric bands. Downloadable weights have model-specific license terms.</p>
+    <p>Numeric bands and ordering use the first listed input quote in USD, retaining its billing conditions. Historical, duration-priced and unpriced quotes are excluded from numeric token-price bands. Unknown context is excluded from numeric context bands. Downloadable weights have model-specific license terms.</p>
   </section>;
 }

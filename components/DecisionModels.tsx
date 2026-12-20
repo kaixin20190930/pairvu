@@ -109,7 +109,7 @@ export function DecisionProfile({ model }: { model: CatalogEntry }) {
       <div><dt>Release</dt><dd><a href={model.sources[0].url}>{model.releaseDate}</a></dd></div>
       <div><dt>Access</dt><dd>{model.lifecycle} · {model.availabilityStatus}</dd></div>
       <div><dt>{gemini ? "API model ID" : "Checkpoint family"}</dt><dd>{model.modelId}</dd></div>
-      <div><dt>Maximum input</dt><dd>{model.contextTokens.toLocaleString("en-US")} tokens</dd></div>
+      <div><dt>Maximum input</dt><dd>{model.contextTokens?.toLocaleString("en-US") ?? "Not disclosed"} tokens</dd></div>
       <div><dt>Parameters</dt><dd>{model.parameters ?? "Undisclosed"}</dd></div>
       <div><dt>Inputs and outputs</dt><dd>{model.modality}</dd></div>
     </dl>
@@ -132,7 +132,7 @@ export function DecisionComparison() {
     ["Released", m => m.releaseDate],
     ["Model or family", m => m.modelId],
     ["Parameters", m => m.parameters ?? "Undisclosed"],
-    ["Maximum input", m => m.contextTokens.toLocaleString("en-US") + " tokens"],
+    ["Maximum input", m => m.contextTokens?.toLocaleString("en-US") ?? "Not disclosed" + " tokens"],
     ["Inputs and outputs", m => m.modality],
     ["Access", m => m.lifecycle + " · " + m.availabilityStatus],
     ["Hosted pricing", m => priceText(m.pricing[0])],

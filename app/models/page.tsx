@@ -20,7 +20,7 @@ export default function Page() {
       channels: channelText(model), open: model.openWeights, context: model.contextTokens,
       contextLabel: formatTokens(model.contextTokens), price: input === undefined ? null
         : quote.currency === "CNY" ? input / fxSnapshot.cnyPerUsd : input,
-      priceLabel: priceText(quote), priceNote: quote.inputPerMillion !== undefined ? quote.note ?? "" : "",
+      priceLabel: priceText(quote), priceNote: quote.inputPerMillion !== undefined || quote.durationRates ? quote.note ?? "" : "",
       priceDate: quote.accessedAt, priceSource: quote.source.url, priceDetailsHref: quote.detailsHref,
       lifecycle: model.status, status: model.availabilityStatus ?? "Current access not verified",
       statusSource: model.statusSource.url, statusDate: model.statusSource.accessed,

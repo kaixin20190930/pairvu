@@ -55,11 +55,14 @@ const hosted: Record<string, ReviewPlan> = {
   "qwen-4-max-preview": { state: "historical", source: "policy", scope: "Alibaba Model Studio retired the Preview ID and forwards it to Qwen4-Max." },
   "glm-5": { scope: "Z.ai international API listing and published window.", source: glm },
   "mai-code-2-flash": { state: "pending", endsBefore: "2027-05-17", scope: "GitHub Copilot promotional credits only. Verify Foundry preview access and pricing separately." },
+  "gpt-live-1-2": { checked: "2026-12-20", due: "2026-12-27", scope: "OpenAI Live Sessions published duration tariff; account eligibility and calls unverified." },
+  "muse-glimmer-1-5": { checked: "2026-12-20", due: "2026-12-27", scope: "DeepInfra third-party hosted token rates; verify service limits and access." },
   "muse-wonder": { state: "pending", scope: "Meta Model API Preview, Standard only. Check location restrictions." },
 };
 
 type WeightReview = { checked: string; due: string; path?: string; state?: ReviewState; endsBefore?: string };
 const downloads: Record<string, WeightReview> = {
+  "muse-glimmer-1-5": { checked: "2026-12-20", due: "2026-12-27" },
   "deepseek-v3-2": { ...review20261218, path: "deepseek-ai/DeepSeek-V3.2" },
   "minimax-m2-1": { ...review20261218, path: "MiniMaxAI/MiniMax-M2.1" },
   "glm-5": { ...review20261218, path: "zai-org/GLM-5/tree/main" },
