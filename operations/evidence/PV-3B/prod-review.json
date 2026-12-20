@@ -1,0 +1,92 @@
+{
+  "unit": "PV-3B",
+  "stage": "production",
+  "role": "independent_qa",
+  "windowUTC": [
+    "2026-12-20T04:32:26.796123+00:00",
+    "2026-12-20T04:32:33.125182+00:00"
+  ],
+  "releaseSha": "a962e0e8fa96eaa6a0388eafacb54841851f0663",
+  "platformVersion": "81565a34-9b7b-4127-91d8-bed58fc29d50",
+  "method": "Four public production HTTPS GETs only; curl redirects disabled; no retry or browser, no event POST. Parsed HTML DOM text/attributes (React comments excluded), response digests and previous sitemap hash comparison.",
+  "limitations": "Public HTTP and release version verification only. No estimator input submission, telemetry write, database, external provider request, account access, actual API cost or workload outcomes, payments, GSC or task changes. Calculator arithmetic, user interaction and privacy checked separately in independent local review. Ten tariff estimates are conditional, twenty-one models unsupported.",
+  "requests": [
+    {
+      "url": "https://pairvu.com/api/health",
+      "timeUTC": "2026-12-20T04:32:26.796409+00:00",
+      "result": "PASS",
+      "status": 200,
+      "exitCode": 0,
+      "sha256": "43141b2d43221bc35e6e69aa501c6e4342d1d5ffd24b324bf2581d51d968a437",
+      "ok": true,
+      "service": "pairvu",
+      "release": "public-beta",
+      "buildSha": "a962e0e8fa96eaa6a0388eafacb54841851f0663",
+      "platformVersion": "81565a34-9b7b-4127-91d8-bed58fc29d50"
+    },
+    {
+      "url": "https://pairvu.com/compare?models=gpt-6-2-sol,gpt-6-luna",
+      "timeUTC": "2026-12-20T04:32:28.313586+00:00",
+      "result": "PASS",
+      "status": 200,
+      "exitCode": 0,
+      "sha256": "7259288f85161f6f194fa904caa779041bce51e47faac0b3622c62a0c160b08f",
+      "robots": [
+        "noindex, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare"
+      ],
+      "workloadAnchor": true,
+      "oldCalculatorAnchor": false,
+      "supportedTariffs": 10,
+      "catalogModels": 31,
+      "baselineOptionCount": 31,
+      "candidateOptionCount": 31,
+      "baselineSelected": [
+        "gpt-6-2-sol"
+      ],
+      "candidateSelected": [
+        "gpt-6-luna"
+      ],
+      "comparisonMarker": [
+        "gpt-6-2-sol,gpt-6-luna"
+      ]
+    },
+    {
+      "url": "https://pairvu.com/llm-pricing",
+      "timeUTC": "2026-12-20T04:32:29.732649+00:00",
+      "result": "PASS",
+      "status": 200,
+      "exitCode": 0,
+      "sha256": "faee04912c97c4f15a4f7ba577e3c304eb41d7c45d3e37458dbc9ba5df647fc8",
+      "robots": [
+        "index, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/llm-pricing"
+      ],
+      "workloadAnchor": true,
+      "oldCalculatorAnchor": true,
+      "supportedTariffs": 10,
+      "catalogModels": 31,
+      "baselineOptionCount": 31,
+      "candidateOptionCount": 31
+    },
+    {
+      "url": "https://pairvu.com/sitemap.xml",
+      "timeUTC": "2026-12-20T04:32:31.358000+00:00",
+      "result": "PASS",
+      "status": 200,
+      "exitCode": 0,
+      "sha256": "b0f17eceb779a21bcab4f269759200765fc083e1bb8c8ef5cd98b44bc0390123",
+      "count": 73,
+      "unique": 73,
+      "models": 31,
+      "matchesPreviousSitemapHash": true,
+      "previousSitemapSha256": "b0f17eceb779a21bcab4f269759200765fc083e1bb8c8ef5cd98b44bc0390123",
+      "previousReleaseSha": "472f26c83270684c30c10508c91e76a12fc796de"
+    }
+  ],
+  "result": "PASS"
+}

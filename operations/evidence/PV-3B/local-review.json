@@ -1,0 +1,444 @@
+{
+  "unit": "PV-3B",
+  "stage": "local",
+  "role": "independent_qa",
+  "candidateSha": "a962e0e8fa96eaa6a0388eafacb54841851f0663",
+  "baseline": "1c816d0f1d6e404b3621beb4f4c6244095e7ea26",
+  "verifiedUtc": "2026-12-20T04:28:30.997395+00:00",
+  "result": "PASS",
+  "candidateBinding": {
+    "independentWorktree": true,
+    "headEqualsCandidate": true,
+    "indexClean": true,
+    "worktreeRuntimeMatchesCandidate": true,
+    "worktreeException": "Generated next-env.d.ts during controller-managed development server. Reviewer made no project changes.",
+    "candidateDiffCheck": "PASS"
+  },
+  "checks": [
+    {
+      "name": "31 selectable public rows, precisely 10 supported native tariffs and source/quote data",
+      "status": "PASS",
+      "details": [
+        {
+          "id": "gpt-6-luna",
+          "priceDate": "2026-12-12",
+          "source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+          "scope": "OpenAI API · Global API"
+        },
+        {
+          "id": "gpt-6-1-terra",
+          "priceDate": "2026-12-12",
+          "source": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+          "scope": "OpenAI API · Global API"
+        },
+        {
+          "id": "gpt-6-3-astra",
+          "priceDate": "2026-12-12",
+          "source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+          "scope": "OpenAI API · OpenAI API"
+        },
+        {
+          "id": "deepseek-v4-1-flash",
+          "priceDate": "2026-12-15",
+          "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "scope": "DeepSeek · DeepSeek API"
+        },
+        {
+          "id": "gemini-4-carbon",
+          "priceDate": "2026-12-18",
+          "source": "https://aistudio.google.com/docs/pricing#gemini-4-carbon",
+          "scope": "Gemini Developer API · Gemini Developer API"
+        },
+        {
+          "id": "gpt-6-2-astra",
+          "priceDate": "2026-11-18",
+          "source": "https://developers.openai.com/api/docs/pricing",
+          "scope": "OpenAI API · Global API"
+        },
+        {
+          "id": "gpt-6-2-sol",
+          "priceDate": "2026-11-18",
+          "source": "https://developers.openai.com/api/docs/pricing",
+          "scope": "OpenAI API · Global API"
+        },
+        {
+          "id": "gpt-6-astra",
+          "priceDate": "2026-11-18",
+          "source": "https://developers.openai.com/api/docs/pricing",
+          "scope": "OpenAI API · Global API"
+        },
+        {
+          "id": "gemini-4-neon",
+          "priceDate": "2026-11-19",
+          "source": "https://aistudio.google.com/docs/pricing",
+          "scope": "Gemini Developer API · Gemini API paid tier"
+        },
+        {
+          "id": "fable-5-2",
+          "priceDate": "2026-12-12",
+          "source": "https://platform.claude.com/docs/en/models/fable-5-2/overview",
+          "scope": "Claude API · Claude API"
+        }
+      ]
+    },
+    {
+      "name": "Independent base workload arithmetic, signed delta, reverse and zero baseline",
+      "status": "PASS",
+      "details": {
+        "sol": [
+          0.04,
+          40
+        ],
+        "luna": [
+          0.002,
+          2
+        ],
+        "delta": {
+          "amount": -38,
+          "percent": -95
+        },
+        "zero": {
+          "amount": 0,
+          "percent": null
+        }
+      }
+    },
+    {
+      "name": "Independent six OpenAI tariffs, 272000/272001 all input categories and whole-request tier",
+      "status": "PASS",
+      "details": {
+        "gpt-6-3-astra": {
+          "base": 2.2554,
+          "long": 4.470815999999999
+        },
+        "gpt-6-2-astra": {
+          "base": 2.2554,
+          "long": 4.470815999999999
+        },
+        "gpt-6-astra": {
+          "base": 2.8197500000000004,
+          "long": 5.58952
+        },
+        "gpt-6-2-sol": {
+          "base": 0.56385,
+          "long": 1.1177039999999998
+        },
+        "gpt-6-luna": {
+          "base": 0.0281975,
+          "long": 0.055895200000000006
+        },
+        "gpt-6-1-terra": {
+          "base": 0.281925,
+          "long": 0.5588519999999999
+        }
+      }
+    },
+    {
+      "name": "Separate input/output limits; Standard/Fast/Batch/Flex and distinct cache retention",
+      "status": "PASS",
+      "details": "Native processing multipliers only; independent input/output bounds."
+    },
+    {
+      "name": "DeepSeek explicit peak/off-peak, write retention, limits, and rates",
+      "status": "PASS",
+      "details": {
+        "offPeak": 0.0027089999999999996,
+        "peak": 0.005417999999999999,
+        "rates": [
+          [
+            0.15,
+            0.003,
+            null,
+            null,
+            0.6
+          ],
+          [
+            0.3,
+            0.006,
+            null,
+            null,
+            1.2
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Gemini Carbon/Neon paid synchronous, shared window, output cap and Jan 12 notice",
+      "status": "PASS",
+      "details": {
+        "gemini-4-carbon": 0.0804,
+        "gemini-4-neon": 0.0603
+      }
+    },
+    {
+      "name": "Fable Standard only; 5-minute/1-hour writes outside selected retention and 1M combined, 128K output",
+      "status": "PASS",
+      "details": {
+        "perRequest": 0.1604
+      }
+    },
+    {
+      "name": "Invalid and unrepresentable counts, integer/monthly overflow and zero",
+      "status": "PASS",
+      "details": "9 malformed input strings, five typed invalid counts, monthly overflow, valid zero."
+    },
+    {
+      "name": "Unsupported status, original currency, historical/forwarded, decision-only and unknown",
+      "status": "PASS",
+      "details": {
+        "gemini-4-argon": "Historical, retired or forwarded ID. The old route is not a current standalone rate.",
+        "qwen-4-max-preview": "Historical, retired or forwarded ID. The old route is not a current standalone rate.",
+        "claude-opus-4-5": "Historical, retired or forwarded ID. The old route is not a current standalone rate.",
+        "gemini-decision-2": "Decision-only API. Its billed input and structured decisions do not use this text generation tariff.",
+        "nemotron-3-5-decision": "Decision-only API. Its billed input and structured decisions do not use this text generation tariff.",
+        "qwen3-8-27b": "The original quote is CNY. No currency conversion or USD estimate is applied.",
+        "deepseek-v3-2": "Current hosted eligibility or pricing remains unconfirmed. DeepSeek lists newer API versions. Verify a V3.2 endpoint and exact rate.",
+        "kimi-k2-5": "Current hosted eligibility or pricing remains unconfirmed. Kimi K2 is restricted to existing users with retirement planned by end of December 2026. Exact rate unconfirmed.",
+        "minimax-m2-1": "Current hosted eligibility or pricing remains unconfirmed. MiniMax lists newer rates. Confirm M2.1 access and its own price.",
+        "amazon-ergo": "The Bedrock Global and US cross-Region profiles require separate channel, cache and mode conditions. No regional rate is assumed.",
+        "claude-haiku-5-5": "Complete cache and request-limit conditions for both Haiku prompt-length tiers are unavailable in this estimator.",
+        "gpt-5-2": "The exact current text-request limits, processing modes or cache tariffs are not covered by this estimator.",
+        "mai-code-2-flash": "Current hosted eligibility or pricing remains unconfirmed. GitHub Copilot promotional credits only. Verify Foundry preview access and pricing separately.",
+        "muse-wonder": "Current hosted eligibility or pricing remains unconfirmed. Meta Model API Preview, Standard only. Check location restrictions."
+      }
+    },
+    {
+      "name": "Current date/quote alignment and exclusive effective bounds, preserved review reminder",
+      "status": "PASS",
+      "details": "11 provenance/validity counterexamples, reminder date is not expiry."
+    },
+    {
+      "name": "Comparable monthly difference only on identical workload/mode/period/date and available USD baseline",
+      "status": "PASS",
+      "details": "No deltas for unmatched workload, mode, period, date, currency, or unavailable/missing baseline."
+    },
+    {
+      "name": "SSR parsed HTML /llm-pricing",
+      "status": "PASS",
+      "details": {
+        "status": 200,
+        "newAnchor": true,
+        "oldAnchor": true,
+        "coverage": "10/31",
+        "robots": [
+          "index, follow"
+        ],
+        "canonical": [
+          "https://pairvu.com/llm-pricing"
+        ],
+        "markers": []
+      }
+    },
+    {
+      "name": "SSR parsed HTML /compare?models=gpt-6-2-sol,gpt-6-luna",
+      "status": "PASS",
+      "details": {
+        "status": 200,
+        "newAnchor": true,
+        "oldAnchor": false,
+        "coverage": "10/31",
+        "robots": [
+          "noindex, follow"
+        ],
+        "canonical": [
+          "https://pairvu.com/compare"
+        ],
+        "markers": [
+          [
+            "data-comparison-result",
+            "gpt-6-2-sol,gpt-6-luna"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "SSR parsed HTML /compare?replacement=gpt-6-2-sol",
+      "status": "PASS",
+      "details": {
+        "status": 200,
+        "newAnchor": true,
+        "oldAnchor": false,
+        "coverage": "10/31",
+        "robots": [
+          "noindex, follow"
+        ],
+        "canonical": [
+          "https://pairvu.com/compare"
+        ],
+        "markers": [
+          [
+            "data-replacement-entry",
+            "gpt-6-2-sol"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Replacement advice to shared estimator with selections carried over",
+      "status": "PASS",
+      "details": "Sol first as baseline, Luna candidate; all 31 identities and 21 unavailable options; matching comparison result and canonical/noindex."
+    },
+    {
+      "name": "Actual browser Standard monthly calculation and evidence",
+      "status": "PASS",
+      "details": "Sol 0.04/request and $40/month; Luna 0.002/request and $2/month; delta −$38 (−95%); distinct cache retention and dates/rates/conditions displayed."
+    },
+    {
+      "name": "Real zero, malformed input, unsupported model and unmatched base counterexamples",
+      "status": "PASS",
+      "details": "Zero requests retain per-request quote, no percent; negative input hides subtotals; structured decision estimate unavailable; CNY baseline does not produce USD delta."
+    },
+    {
+      "name": "Estimator data local; no new telemetry or external traffic",
+      "status": "PASS",
+      "details": "Existing page summaries intercepted in-memory; no new measurement fields, usage counts, or raw query in payload. No other POST/external request or browser page errors."
+    },
+    {
+      "name": "Source reuse, local-only and unchanged runtime boundaries",
+      "status": "PASS",
+      "details": "Existing GPT-6, Astra/Sol, Luna/Terra, DeepSeek, Carbon, Neon and Fable structured rates cross-checked against source catalog and tested arithmetic. Fable and Neon extracted typed constants without value changes. Catalog identity, sitemap, old TextTokenCalculator, analytics schemas/API/repository, PairSelector and migrations untouched; parameter metadata unchanged. Unsupported 21 models remain selectable and produce a reason."
+    }
+  ],
+  "browser": {
+    "journey": "/compare?replacement=gpt-6-2-sol → extraction, cost, family → select Sol and Luna → /compare?models=gpt-6-2-sol,gpt-6-luna#workload-cost → enter six synthetic inputs, Standard → zero, malformed input, Decision, CNY baseline counterexamples → /models. Intercepted all events and disallowed other POST or external network.",
+    "events": [
+      {
+        "path": "/compare",
+        "purpose": "model_decision_v2",
+        "flags": [
+          "task_extraction_interaction",
+          "candidate_selected",
+          "replacement_advice_viewed"
+        ],
+        "keys": [
+          "anonymousSessionId",
+          "eventName",
+          "idempotencyKey",
+          "pagePath",
+          "properties"
+        ],
+        "propertyKeys": [
+          "candidate_selected",
+          "comparison_rendered",
+          "purpose",
+          "replacement_advice_viewed",
+          "source_availability",
+          "source_evaluation",
+          "source_pricing",
+          "source_specification",
+          "task_agents_interaction",
+          "task_coding_interaction",
+          "task_context_interaction",
+          "task_decisions_interaction",
+          "task_extraction_interaction",
+          "task_private_interaction"
+        ],
+        "hasRawPath": false,
+        "booleanFlags": true
+      },
+      {
+        "path": "/compare",
+        "purpose": "model_decision_v1",
+        "flags": [],
+        "keys": [
+          "anonymousSessionId",
+          "eventName",
+          "idempotencyKey",
+          "pagePath",
+          "properties"
+        ],
+        "propertyKeys": [
+          "comparison_click",
+          "model_click",
+          "purpose",
+          "source_availability",
+          "source_evaluation",
+          "source_pricing",
+          "source_specification",
+          "task_batch",
+          "task_coding",
+          "task_context"
+        ],
+        "hasRawPath": false,
+        "booleanFlags": true
+      },
+      {
+        "path": "/compare",
+        "purpose": "model_decision_v2",
+        "flags": [
+          "comparison_rendered"
+        ],
+        "keys": [
+          "anonymousSessionId",
+          "eventName",
+          "idempotencyKey",
+          "pagePath",
+          "properties"
+        ],
+        "propertyKeys": [
+          "candidate_selected",
+          "comparison_rendered",
+          "purpose",
+          "replacement_advice_viewed",
+          "source_availability",
+          "source_evaluation",
+          "source_pricing",
+          "source_specification",
+          "task_agents_interaction",
+          "task_coding_interaction",
+          "task_context_interaction",
+          "task_decisions_interaction",
+          "task_extraction_interaction",
+          "task_private_interaction"
+        ],
+        "hasRawPath": false,
+        "booleanFlags": true
+      }
+    ],
+    "blockedExternalOrOtherRequests": [],
+    "browserPageErrors": [],
+    "diagnostics": [
+      "Independent cached Playwright launch completed after approval/runner delay. A contingency probe was concurrently run by controller while the independent launch was pending; independent judgment uses only the reviewer browser results. Controller raw evidence exists separately."
+    ]
+  },
+  "initialSSRDiagnostics": [
+    {
+      "name": "SSR /llm-pricing",
+      "status": "FAIL",
+      "details": "false == true"
+    },
+    {
+      "name": "SSR /compare?models=gpt-6-2-sol,gpt-6-luna",
+      "status": "FAIL",
+      "details": "false == true"
+    },
+    {
+      "name": "SSR /compare?replacement=gpt-6-2-sol",
+      "status": "FAIL",
+      "details": "false == true"
+    }
+  ],
+  "initialSSRResolution": "The first direct raw HTML substring assertion did not accommodate React comments between dynamic text parts. Same requested SSR checks verified via parsed HTML text and attributes on all three pages; independent real browser also confirms 10/31 and valid parameter metadata. No runtime source was changed.",
+  "reusedEvidence": [
+    {
+      "path": "operations/evidence/PV-3A/local-review.json",
+      "sha": "472f26c83270684c30c10508c91e76a12fc796de",
+      "scope": "Prior task/route and analytics safety. New handoff, parameter metadata and local event payload directly exercised."
+    },
+    {
+      "path": "operations/evidence/PV-3A/prod-review.json",
+      "sha": "472f26c83270684c30c10508c91e76a12fc796de",
+      "scope": "Prior production inventory and route evidence, not current release verification."
+    },
+    {
+      "path": "operations/evidence/PV-SOURCES/local-review.json",
+      "sha": "c6cddc9d49510339283d7b559b654fa22dcc51e2",
+      "scope": "Original scoped provider/lifecycle/pricing provenance. Catalog identity unchanged; new estimator tariff arithmetic independently checked."
+    }
+  ],
+  "limitations": [
+    "No live provider research, account eligibility, actual API usage, cost per accepted task, payment, whole-business ROI, production telemetry, or production verification. Initial support covers ten conditional native USD hosted text tariffs; 21 explanations for unsupported models. Developer typecheck reused per contract."
+  ],
+  "cleanup": "Independent disposable context/browser closed. In-memory event interceptions only, no external traffic or actual event POST. Temporary probe and intermediate reviewer files removed after copying evidence into this original. Controller handles separate worktree service, generated next-env.d.ts, Git and release.",
+  "nextAction": "Exact local independent PASS to controller for GitHub-first release gates. Production HTTP verification remains outstanding and separate."
+}

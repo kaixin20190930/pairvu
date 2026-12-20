@@ -1,0 +1,47 @@
+{
+  "unit": "PV-3B",
+  "baseline": "1c816d0f1d6e404b3621beb4f4c6244095e7ea26",
+  "releaseSha": "a962e0e8fa96eaa6a0388eafacb54841851f0663",
+  "productionVerifiedAt": "2026-12-20T04:32:26Z",
+  "releasePreflight": {
+    "event": "release-prepared",
+    "candidateSha": "a962e0e8fa96eaa6a0388eafacb54841851f0663",
+    "remote": "origin",
+    "branch": "main",
+    "remoteSha": "a962e0e8fa96eaa6a0388eafacb54841851f0663",
+    "checkedAt": "2026-12-20T04:31:13.240Z",
+    "action": "deploy",
+    "artifactSha256": "6b3935d55ee55124d9d0cfb9fc1c04921193d03a2dfccf31f46186fe648df4d9",
+    "initialCheckedAt": "2026-12-20T04:30:13.651Z"
+  },
+  "versionFromWrangler": "81565a34-9b7b-4127-91d8-bed58fc29d50",
+  "guardedCommandExit": 0,
+  "activation": "Workload estimator enabled in /compare and /llm-pricing. 31 selectable models, ten conditionally estimable native USD text tariffs. Legacy single-request tool and v1/v2 measurement retained.",
+  "schedules": {
+    "filesCompared": 4,
+    "unchanged": true,
+    "gscUnchanged": true
+  },
+  "migrations": "None.",
+  "validation": "Developer typecheck and focused arithmetic; controller validated documentation links, exact isolated candidate, fresh remote equality, generated-file restoration, guarded deployment and removed only its disposable worktree. Independent QA local 19 and production 4 PASS; a bounded controller browser fallback ran in parallel due a delayed reviewer tool response; original review signed using reviewer-run browser. No real telemetry writes.",
+  "limitations": "Same specified text-request volume, mode and token pattern only. 21 catalog models have no supported tariff including other currencies, unknown/retired/decision routes or missing exact billing conditions. No production model invocation or actual bill, acceptance quality or successful-task cost observed. No new telemetry, GSC or source/date refresh.",
+  "nextAction": "Original weekly content and GSC checks continue automatically, original observation windows unchanged. Stage 3C requires separate user authorization.",
+  "independentAcceptance": {
+    "local": {
+      "file": "local-review.json",
+      "sha256": "52823cf186a9fc8216f56280477b58a186f1a827ee863f7244405babdf0a27bb",
+      "result": "PASS"
+    },
+    "prod": {
+      "file": "prod-review.json",
+      "sha256": "cff0352a408d4b87b3e8dab1be9984515b22b3ea2d7abe6db2401fa9420b2ffa",
+      "result": "PASS"
+    }
+  },
+  "controllerBrowserDiagnostic": {
+    "file": "controller-browser-diagnostic.json",
+    "sha256": "3df5cbf88375aff7cf2aff852c850e8991c3c995a436b8291e6b2ea8f57ee8c6",
+    "result": "PASS",
+    "reason": "Existing cached browser fallback while independent tool approval was pending. No new cases or production writes."
+  }
+}
