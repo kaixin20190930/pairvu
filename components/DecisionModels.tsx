@@ -103,6 +103,7 @@ export function DecisionProfile({ model }: { model: CatalogEntry }) {
     <p className="eyebrow">Decision model · checked {decisionChecked}</p>
     <h1>{decisionSeo[gemini ? geminiDecision : nemotronDecision].h1}</h1>
     <p className="lede">{model.summary}</p>
+    <p><Link className="primary-link-button" href={`/compare?replacement=${model.id}#tasks`}>Find a replacement for {model.name}</Link></p>
     <dl className="stat-grid">
       <IdentityFacts model={model}/>
       <div><dt>Release</dt><dd><a href={model.sources[0].url}>{model.releaseDate}</a></dd></div>

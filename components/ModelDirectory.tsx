@@ -1,6 +1,7 @@
 "use client";
 import {astraVersions} from "@/lib/models/astra-versions";
 import Link from "next/link";
+import { markDecisionSignal } from "./DecisionAnalytics";
 import { useState } from "react";
 export type DirectoryRow = {
   slug: string; name: string; family: string; channels: string; snapshot: string | null; modelId?: string; aliases?: string[]; provider: string; open: boolean; context: number; contextLabel: string;
@@ -29,6 +30,7 @@ export function ModelDirectory({rows}: {rows: DirectoryRow[]}) {
   const [sort, setSort] = useState("name");
   const [picked, setPicked] = useState<string[]>([]);
   function toggle(slug: string) {
+    if (!picked.includes(slug) && picked.length < 5) markDecisionSignal("candidate_selected");
     setPicked(list => list.includes(slug) ? list.filter(id => id !== slug) : list.length < 5 ? [...list, slug] : list);
   }
   const controls = [

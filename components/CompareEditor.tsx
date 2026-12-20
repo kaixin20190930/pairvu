@@ -1,5 +1,6 @@
 "use client";
 
+import { markDecisionSignal } from "./DecisionAnalytics";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -16,7 +17,7 @@ export function CompareEditor({ initial, options }: { initial: string[]; options
       const label = "Model " + "ABCDE"[index];
       return <div key={index} className="model-slot">
         <label>{label}
-          <select required value={value} onChange={event => setIds(ids.map((id, i) => i === index ? event.target.value : id))}>
+          <select required value={value} onChange={event => { if (event.target.value) markDecisionSignal("candidate_selected"); setIds(ids.map((id, i) => i === index ? event.target.value : id)); }}>
             <option value="">Select a model</option>
             {options.map(option => <option key={option.slug} value={option.slug}>{option.label}</option>)}
           </select>

@@ -10,6 +10,7 @@ const blank = ["", ""];
 export function selectionFor(query: PairQuery): Selection {
   const keys = Object.keys(query);
   if (!keys.length) return { ids: blank };
+  if (keys.length === 1 && typeof query.replacement === "string" && modelMap.has(query.replacement)) return { ids: blank };
   if (keys.some(key => !["models", "a", "b"].includes(key))) return { ids: blank, error: "Unknown comparison parameter. Use the model picker to rebuild the link." };
   if (keys.some(key => typeof query[key] !== "string")) return { ids: blank, error: "Each parameter must appear only once." };
   if ("models" in query && keys.length > 1) return { ids: blank, error: "Use either models or the earlier a and b format in one link." };
@@ -112,6 +113,6 @@ export function PairSelector({ query }: { query: PairQuery }) {
     <h2 id="pair-heading">Choose two to five models</h2>
     <CompareEditor key={ids.join(",")} initial={ids} options={options}/>
     {error && <p role="alert">{error} {conflict && <Link href="/compare/gemini-4-argon-vs-gemini-4-carbon">Review historical prices and migration guidance</Link>} <Link href="/compare">Start over</Link></p>}
-    {!error && ids.every(Boolean) && <Comparison entries={ids.map(id => modelMap.get(id)!)}/>}
+    {!error && ids.every(Boolean) && <div data-comparison-result={ids.join(",")}><Comparison entries={ids.map(id => modelMap.get(id)!)}/></div>}
   </section>;
 }

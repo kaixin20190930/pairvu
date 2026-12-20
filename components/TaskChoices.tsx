@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { assessTask, tasks, type Task, type TaskRecord } from "@/lib/models/task-choices";
+import { useEffect, useState } from "react";
+import { markDecisionSignal } from "./DecisionAnalytics";
+import { assessTask, goals, manualBaseline, tasks, type Goal, type Scope, type Task, type TaskRecord } from "@/lib/models/task-choices";
 
 const batch = [
   ["claude-haiku-5-5", "USD $0.05 input / $0.25 output per million up to 100K prompt tokens, then $0.25 / $1.25."],
@@ -13,85 +14,116 @@ const batch = [
 function Evidence({ model: m, local }: { model: TaskRecord; local: boolean }) {
   const { service, weights, notice } = m.reviews;
   const review = local ? weights : service;
-  const sources = [m.spec, m.policy, ...(weights ? [weights.source] : []), ...(local ? [] : [m.priceSource])];
+  const sources = [...m.sources, m.policy, ...(weights ? [weights.source] : []), ...(local ? [] : [m.priceSource])];
   const unique = [...new Map(sources.map(s => [s.url + s.accessed, s])).values()];
   return <div className="task-evidence">
     <p>{local ? "Hosted status · " : ""}{m.status} · {m.context.toLocaleString("en-US")} {m.kind === "Decision" ? "input tokens" : "catalog tokens"} · {m.open ? "Downloadable weights" : "Closed weights"}</p>
     {!local && !m.historical && <p>{m.service} · {m.region} · {m.mode} · {m.price === undefined ? "Input rate unknown" : `${m.currency} ${m.price} per 1M input tokens`}
-      {m.kind === "Decision" && " · Generated text output N/A"}{m.tariff && <> · <Link href={m.tariff}>See peak rates</Link></>}</p>}
-    {review && <p><a href={review.source.url}>{local ? "Weight release" : "Channel review"}</a> · checked {review.source.accessed}</p>}
+      {m.kind === "Decision" ? " · Generated text output N/A" : m.output === undefined ? " · Output rate unknown" : ` · ${m.currency} ${m.output} per 1M output tokens`}{m.tariff && <> · <Link href={m.tariff}>See peak rates</Link></>}</p>}
+    {review && <p><a data-decision-source-role={local ? "specification" : "availability"} href={review.source.url}>{local ? "Weight release" : "Channel review"}</a> · checked {review.source.accessed}</p>}
     <details><summary>Sources and access</summary>
       {review && <p>{review.scope} Review target · {review.due}.</p>}
+      {!local && m.priceNote && <p>{m.priceNote}</p>}
       {m.access && m.access !== review?.scope && <p>{m.access}</p>}
-      {!local && notice && <p>From {notice.effective} · {notice.scope} <a href={notice.source.url}>{notice.source.label}</a> · checked {notice.source.accessed}</p>}
+      {!local && notice && <p>From {notice.effective} · {notice.scope} <a data-decision-source-role="pricing" href={notice.source.url}>{notice.source.label}</a> · checked {notice.source.accessed}</p>}
       {unique.filter(s => s.url !== review?.source.url || s.accessed !== review.source.accessed)
         .map(source => <p key={source.url + source.accessed}><a href={source.url}>{source.label}</a> · checked {source.accessed}</p>)}
     </details>
   </div>;
 }
 
-export function TaskChoices({ records, selected }: { records: TaskRecord[]; selected: string[] }) {
-  const [task, setTask] = useState<Task>("coding");
-  const [current, setCurrent] = useState("");
+export function TaskChoices({ records, selected, initialCurrent = "" }: { records: TaskRecord[]; selected: string[]; initialCurrent?: string }) {
+  const defaultTask = (id: string): Task => records.find(m => m.id === id)?.kind === "Decision" ? "decisions" : "coding";
+  const [task, setTask] = useState<Task>(() => defaultTask(initialCurrent));
+  const [current, setCurrent] = useState(initialCurrent);
+  const [goal, setGoal] = useState<Goal>("fit");
+  const [scope, setScope] = useState<Scope>("any");
+  const [outage, setOutage] = useState(false);
+  const [interacted, setInteracted] = useState(Boolean(initialCurrent));
+  useEffect(() => {
+    if (!initialCurrent) return;
+    setCurrent(initialCurrent);
+    setOutage(false);
+    setTask(records.find(m => m.id === initialCurrent)?.kind === "Decision" ? "decisions" : "coding");
+    setInteracted(true);
+  }, [initialCurrent, records]);
   const [windowText, setWindowText] = useState("");
   const [cap, setCap] = useState("");
   const [weights, setWeights] = useState(false);
   const [picked, setPicked] = useState<{ key: string; ids: string[] }>();
-  const local = task === "private";
+  const local = task === "private" || goal === "private";
+  const baseline = records.find(m => m.id === current);
   const minimum = Number(windowText);
   const ceiling = local || cap === "" ? null : Number(cap);
   const error = !/^\d*$/.test(windowText) || !Number.isSafeInteger(minimum)
     ? "Enter the minimum window as a whole number of tokens."
     : ceiling !== null && (!/^(?:\d+\.?\d*|\.\d+)$/.test(cap) || !Number.isFinite(ceiling))
       ? "Enter a nonnegative input rate in USD." : null;
-  const { results, eligible } = assessTask(records, task, { current, minimum, ceiling, weights }, selected);
-
-  const key = [task, current, ...selected].join(",");
-  const defaults = [...new Set([...selected.filter(id => eligible.includes(id)), ...eligible])].slice(0, 5);
+  const { results, eligible } = assessTask(records, task, { current, minimum, ceiling, weights, goal, scope, outage }, selected);
+  const alternatives = eligible.filter(id => id !== current);
+  const baselineResult = results.find(r => r.model.id === current);
+  const retired = baseline?.historical || baseline?.status === "Deprecated" || baseline?.status === "Retired";
+  const key = [task, current, goal, scope, ...selected].join(",");
+  const visibleEligible = [...(eligible.includes(current) ? [current] : []), ...alternatives.slice(0, 3)];
+  const defaults = [...new Set([...selected.filter(id => eligible.includes(id)), ...visibleEligible])].slice(0, 5);
   const chosen = picked?.key === key ? picked.ids.filter(id => eligible.includes(id)) : defaults;
   const remove = (id: string) => setPicked({key, ids: chosen.filter(x => x !== id)});
-  const first = eligible.length && task !== "decisions" ? eligible : Object.keys(tasks[task].options);
-  const visible = new Set([current, ...selected, ...first.slice(0, 4)]);
+  const shortlist = [current, ...alternatives.slice(0, 3)].map(id => results.find(r => r.model.id === id)).filter((r): r is typeof results[number] => Boolean(r));
+  const visible = new Set(shortlist.map(r => r.model.id));
   const rest = results.filter(r => !visible.has(r.model.id));
+  const interact = (activeTask = task) => { setInteracted(true); markDecisionSignal(`task_${activeTask}_interaction`); };
   const renderResult = ({model, outcome, reason}: typeof results[number]) => <li key={model.id}>
     <div><strong>{outcome}</strong>{model.id === current && " · Current model"}{selected.includes(model.id) && " · In comparison"}
       <h3><Link href={`/models/${model.id}`}>{model.name}</Link></h3><p>{reason}</p>
       {eligible.length >= 2 && eligible.includes(model.id) && <label className="task-pick">
         <input type="checkbox" checked={chosen.includes(model.id)} disabled={chosen.length === 5 && !chosen.includes(model.id)}
           aria-label={`Compare ${model.name}`}
-          onChange={event => event.target.checked ? setPicked({key, ids: [...chosen, model.id]}) : remove(model.id)}/>
+          onChange={event => { interact(); if (event.target.checked) { setPicked({key, ids: [...chosen, model.id]}); markDecisionSignal("candidate_selected"); } else remove(model.id); }}/>
         Compare
       </label>}
     </div>
     <Evidence model={model} local={local}/>
   </li>;
 
-  return <section id="tasks" className="task-choices" aria-labelledby="task-heading">
-    <h2 id="task-heading">Start with your task</h2>
-    <p>Screen all {records.length} models. Start with the shortlist or expand the other results. The first eligible alternative follows editorial order. Confirm account access and measure quality on your own cases before switching.</p>
-    <div className="task-controls">
-      <label>Task<select value={task} onChange={event => setTask(event.target.value as Task)}>
+  return <section id="tasks" className="task-choices" aria-labelledby="task-heading" data-replacement-entry={initialCurrent || undefined}>
+    <h2 id="task-heading">Find a model or replacement</h2>
+    <p>Screen {records.length} models against your task, goal and hard limits. Start with a short evaluation list and verify the evidence on your own workload.</p>
+    <div className="task-controls" onChange={event => { if (!(event.target instanceof HTMLSelectElement && event.target.name === "task")) interact(); }}>
+      <label>Task<select name="task" value={task} onChange={event => { const next = event.target.value as Task; setTask(next); interact(next); }}>
         {Object.entries(tasks).map(([id, t]) => <option key={id} value={id}>{t.title}</option>)}
       </select></label>
-      <label>Current model (optional)<select value={current} onChange={event => setCurrent(event.target.value)}>
-        <option value="">No baseline</option>
+      <label>Current solution<select value={current} onChange={event => { setCurrent(event.target.value); setOutage(false); }}>
+        <option value="">First model / no baseline</option>
+        <option value={manualBaseline}>Manual work or rules</option>
         {records.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}
       </select></label>
+      <label>Goal<select value={goal} onChange={event => setGoal(event.target.value as Goal)}>{Object.entries(goals).map(([id, title]) => <option key={id} value={id}>{title}</option>)}</select></label>
+      <label>Model identity<select value={scope} onChange={event => setScope(event.target.value as Scope)}>
+        <option value="any">Any family</option><option value="family">Keep current family</option><option value="exact">Keep exact version or weight release</option>
+      </select></label>
+      {baseline && <label>Current setup<select value={outage ? "outage" : "working"} onChange={event => setOutage(event.target.value === "outage")}><option value="working">Working / planned change</option><option value="outage">Failing or unavailable now</option></select></label>}
       <label>Minimum window (tokens)<input inputMode="numeric" placeholder="Any" value={windowText} onChange={event => setWindowText(event.target.value)}/></label>
       <label>Max USD / 1M input tokens<input inputMode="decimal" disabled={local} placeholder={local ? "Not applicable" : "No cap"} value={local ? "" : cap} onChange={event => setCap(event.target.value)}/></label>
       <label className="weights-control"><input type="checkbox" checked={local || weights} disabled={local} onChange={event => setWeights(event.target.checked)}/> Require downloadable weights</label>
-      <button type="button" onClick={() => {setCurrent("");setWindowText("");setCap("");setWeights(false);setPicked(undefined);}}>Reset constraints</button>
+      <button type="button" onClick={() => {setCurrent(initialCurrent);setGoal("fit");setScope("any");setOutage(false);setWindowText("");setCap("");setWeights(false);setPicked(undefined);interact();}}>Reset constraints</button>
     </div>
     <p className="note">{local
-      ? "Local generation requires weights. The API price cap is inactive. Download access does not establish commercial permission, hardware compatibility or private operating cost."
+      ? "Local deployment requires weights. The API price cap is inactive. Download access does not establish commercial permission, hardware compatibility or private operating cost."
       : "The cap checks only the first listed USD input tier, excluding output, tools, peak or longer-input surcharges. It cannot predict your total bill."} The window is a published limit, not a guarantee of usable input.</p>
-    {error ? <p role="alert">{error}</p> : <section data-decision-task={task}>
+    {error ? <p role="alert">{error}</p> : <section data-decision-task={task} data-replacement-advice={interacted && current ? "true" : undefined}>
       <div className="task-next">
-        <strong>Next check</strong> · {tasks[task].check}
-        <p role="status">{eligible.length === 0 ? "No match for evaluation under these constraints. Review the reasons below or adjust a limit."
-          : eligible.length === 1 ? "One candidate for evaluation. Check its evidence before proceeding." : `${eligible.length} candidates for evaluation.`}</p>
+        <strong>Baseline</strong> · {baseline ? <Link href={`/models/${baseline.id}`}>{baseline.name}</Link> : current === manualBaseline ? "Manual or rule-based workflow" : "First model selection"}
+        {baseline && <p>{retired ? <>{baseline.access} <a data-decision-source-role="availability" href={baseline.policy.url}>Official lifecycle guidance</a>{baseline.forwarding && <> · Documented target ID: <code>{baseline.forwarding.replacement}</code>. Verify the request and actual response version. Do not compare two names for the same route.</>}</> : outage ? "Preserve the failing baseline and confirm the incident; the public catalog does not establish operational availability." : "Retain current settings if they meet your acceptance criteria. First test one configuration change at a time (reasoning, caching or request size when supported)."}</p>}
+        {scope === "exact" && <p>Keep exact identity. Verify the actual response snapshot or artifact revision and format before changing channel or deployment. The catalog does not pin weight revision hashes.</p>}
+        {local && goal === "channel" && <p>Changing hosted providers requires an API workflow. The private deployment task keeps its local weight constraint.</p>}
+        {goal === "channel" && !local && baseline && <p>Check {baseline.channel} and the profile's published service details for an alternate channel serving the same version. Confirm the account, region and version rather than assuming equivalent hosting.</p>}
+        {current === manualBaseline && <p>Freeze the current rules or manual acceptance cases, including exceptions and review time, before trying a model. There is no model price baseline.</p>}
+        <p role="status">{alternatives.length === 0 ? baseline && outage ? "No verified backup under these constraints. Pause the affected step, reconcile incomplete or duplicate work and confirm a tested fallback before resuming." : retired ? "No independent alternative qualified. Follow the documented migration guidance and verify the target; do not silently relax the limits." : baselineResult?.outcome === "Keep as baseline" ? "No alternative qualified. Keep the healthy baseline if it still meets the acceptance criteria." : "No alternative qualified. Review the blockers below and verify missing evidence before changing your setup."
+          : `${alternatives.length} separate catalog candidate${alternatives.length === 1 ? "" : "s"} for evaluation. ${outage && baseline ? "Pause the affected step and reconcile pending work until a fallback is tested." : "Public evidence supports evaluation; compatibility and results remain unverified."}`}</p>
+        <p><strong>Next check</strong> · {tasks[task].check}</p>
+        {goal === "cost" && !local && <p>First-tier rates are ordered by input then output within the same currency. Actual workload cost also depends on token counts, applicable tiers and accepted outputs.</p>}
         {eligible.length >= 2 && <>
-          <p>Choose 2–5 to compare. Eligible models from your comparison get the first slots. {chosen.length === 5 && "Remove one to add another."}</p>
+          <p>Choose 2–5 to compare. Use the complete list below to change the selection. {chosen.length === 5 && "Remove one to add another."}</p>
           <div className="task-picks">
             {chosen.map(id => {
               const name = records.find(m => m.id === id)!.name;
@@ -99,12 +131,12 @@ export function TaskChoices({ records, selected }: { records: TaskRecord[]; sele
             })}
             {chosen.length > 0 && <button type="button" onClick={() => setPicked({key, ids: []})}>Clear picks</button>}
           </div>
-          {chosen.length >= 2 && <Link className="primary-link-button" href={`/compare?models=${chosen.join(",")}#pair-heading`}>Compare {chosen.length} candidates</Link>}
+          {chosen.length >= 2 && <Link className="primary-link-button" href={`/compare?models=${chosen.join(",")}#pair-heading`} onClick={() => {interact(); markDecisionSignal("candidate_selected");}}>Compare {chosen.length} candidates</Link>}
         </>}
         {task === "decisions" && <Link href="/compare/gemini-decision-2-vs-nemotron-3-5-decision">Check hosted and local decision evidence</Link>}
       </div>
-      <ul className="task-results">{results.filter(r => visible.has(r.model.id)).map(renderResult)}</ul>
-      <details key={task}>
+      <ul className="task-results">{shortlist.map(renderResult)}</ul>
+      <details key={task} onToggle={event => { if (event.currentTarget.open) interact(); }}>
         <summary>Review {rest.length} other models · candidates, evidence gaps and exclusions</summary>
         <ul className="task-results">{rest.map(renderResult)}</ul>
         <a href="#task-heading">Back to filters and picks</a>
