@@ -24,7 +24,7 @@ export function LiveSessionPricing() {
 function LiveDetails() {
   return <>
     <section><h2>API, modalities and deployment</h2>
-      <p>Live Sessions endpoint <code>v1/live/sessions</code> uses model ID <code>gpt-live-1.2</code>. It supports text and audio inputs and outputs, plus video input. Video output and public downloadable weights are unconfirmed. Verify account eligibility and session configuration before integration. <a href={liveSources.model.url}>Model documentation</a>.</p>
+      <p>Live Sessions endpoint <code>v1/live/sessions</code> uses model ID <code>gpt-live-1.2</code>. It supports text and audio inputs and outputs, plus video input only. Video output is not supported. Public downloadable weights are unconfirmed. Verify account eligibility and session configuration before integration. <a href={liveSources.model.url}>Model documentation</a>.</p>
       <p>Evaluate voice customer support, voice assistants, live audiovisual interaction and real-time guidance. Test interruption handling, noisy environments, latency and charged video duration with representative sessions. Tools can delegate to backend models. The <a href={liveSources.safety.url}>provider system card</a> describes safety and session/backend responsibilities; Pairvu has no independent evaluation of these sessions.</p>
       <h3>Migration</h3><p>GPT-Realtime and other live-session products are alternative integration paths. Revalidate protocol, charging, idle behavior and supported modalities before migration. Complex tool or reasoning tasks need a separate backend model and its own cost budget.</p>
     </section>

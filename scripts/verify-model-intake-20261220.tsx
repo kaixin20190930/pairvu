@@ -145,6 +145,7 @@ async function main() {
   for (const slug of newSlugs) assert.ok(renderings.get("compare")!.includes(`value="${slug}"`));
   const liveHtml = text(renderings.get("live")!);
   for (const phrase of ["GPT-Live-1.2", "gpt-live-1.2", "v1/live/sessions", "$0.50", "$0.05", "$0.07", "$0.02", "Not disclosed", "Standby", "by the second", "backend", "video input", "2026-12-18", "2026-12-20"]) assert.ok(liveHtml.toLowerCase().includes(phrase.toLowerCase()), phrase);
+  assert.ok(liveHtml.includes("video input only. Video output is not supported. Public downloadable weights are unconfirmed."));
   const museHtml = text(renderings.get("muse")!);
   for (const phrase of ["Muse Glimmer 1.5", "1,048,576", "30B dense", "Apache-2.0", "NVFP4", "DFlash2", "$0.30", "$1.20", "$0.04", "74.1", "34.9", "65.0", "66.0", "xhigh", "Glimmer 1.0", "unconfirmed", "audio input is unsupported"]) assert.ok(museHtml.toLowerCase().includes(phrase.toLowerCase()), phrase);
   const dynamic = text(renderings.get("dynamic")!);
