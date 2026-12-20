@@ -1,0 +1,41 @@
+{
+  "unit": "PV-3A",
+  "baseline": "80498f7a2ebaba52f2b5364fddb5b1c7ac1cc19e",
+  "releaseSha": "472f26c83270684c30c10508c91e76a12fc796de",
+  "productionVerifiedAt": "2026-12-20T03:53:36.500678Z",
+  "releasePreflight": {
+    "event": "release-prepared",
+    "candidateSha": "472f26c83270684c30c10508c91e76a12fc796de",
+    "remote": "origin",
+    "branch": "main",
+    "remoteSha": "472f26c83270684c30c10508c91e76a12fc796de",
+    "checkedAt": "2026-12-20T03:52:10.259Z",
+    "action": "deploy",
+    "artifactSha256": "810fbab19d76cfea1b22a5267b32e0e39d0078f5e3ba12e4973aceed8319940b",
+    "initialCheckedAt": "2026-12-20T03:51:20.318Z"
+  },
+  "versionFromWrangler": "a05c092f-48c2-4d06-ac03-c62815560764",
+  "guardedCommandExit": 0,
+  "activation": "Public model profiles, /compare task choices and v2 decision signals active on deployment. Prior v1 window and SQL retained.",
+  "schedules": {
+    "filesCompared": 4,
+    "unchanged": true,
+    "gscUnchanged": true
+  },
+  "migrations": "None. Existing event storage only.",
+  "validation": "Developer typecheck and targeted rule checks. Controller checked history, document references, clean diff, local server shutdown, generated-file restoration, and remote SHA after fetch.",
+  "limitations": "Screening with published evidence only. No private runs, migration, production event injection, GSC submission or confirmation of real visitor outcomes. First v2 report starts at verified production time.",
+  "nextAction": "Weekly source review and GSC remain automatic. Confirm GLM-5 manually in original weekly review. Phase 3B workload pricing requires separate approval and applicable verified rates.",
+  "independentAcceptance": {
+    "local": {
+      "file": "local-review.json",
+      "sha256": "281098b27efd2321601fb57e0b3d6953624c92bc3cc4b09cc0c730769fd625ca",
+      "result": "PASS"
+    },
+    "prod": {
+      "file": "prod-review.json",
+      "sha256": "0aef3dff66684104940f6f9979a96e2a9bc5d2d7e513a99e00e20746099846c5",
+      "result": "PASS"
+    }
+  }
+}

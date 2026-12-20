@@ -1,0 +1,691 @@
+{
+  "unit": "PV-3A",
+  "stage": "local",
+  "role": "independent_qa",
+  "candidateSha": "472f26c83270684c30c10508c91e76a12fc796de",
+  "baseline": "80498f7a2ebaba52f2b5364fddb5b1c7ac1cc19e",
+  "verifiedUtc": "2026-12-20T03:47:11.256898+00:00",
+  "result": "PASS",
+  "candidateBinding": {
+    "indexEqualsCandidate": true,
+    "worktreeRuntimeMatchesCandidate": true,
+    "worktreeException": "Generated next-env.d.ts during controller-managed development server, outside the staged candidate. Reviewer made no project changes.",
+    "candidateDiffCheck": "PASS"
+  },
+  "checks": [
+    {
+      "name": "All six tasks screen 31 distinct profiles, separate kinds and reject retired/forwarded entries",
+      "status": "PASS",
+      "details": {
+        "coding": 11,
+        "context": 19,
+        "extraction": 10,
+        "agents": 12,
+        "decisions": 1,
+        "private": 10
+      }
+    },
+    {
+      "name": "Normal same-family extraction cost objective and opposing tariff condition",
+      "status": "PASS",
+      "details": [
+        "gpt-6-2-sol",
+        "gpt-6-luna",
+        "gpt-6-1-terra"
+      ]
+    },
+    {
+      "name": "No-model and manual baselines, family scope without named model must not weaken restriction",
+      "status": "PASS",
+      "details": {
+        "first": "claude-haiku-5-5",
+        "manual": 7
+      }
+    },
+    {
+      "name": "Exact identity and outage differentiate healthy baseline and unverified versions",
+      "status": "PASS",
+      "details": {
+        "healthy": "Keep as baseline",
+        "outage": "Baseline under investigation",
+        "alias": "Verify first"
+      }
+    },
+    {
+      "name": "Historical/forwarded alternative and migration goal",
+      "status": "PASS",
+      "details": {
+        "argon": [
+          "gemini-4-neon"
+        ],
+        "opus": [
+          "claude-opus-5-5",
+          "claude-sonnet-5-5",
+          "fable-5-2"
+        ]
+      }
+    },
+    {
+      "name": "Window/cap/weights still gate all candidate goals and unknown service stays unverified",
+      "status": "PASS",
+      "details": {
+        "cap": [
+          "gpt-6-luna"
+        ],
+        "private": [
+          "deepseek-v4-1-flash",
+          "qwen3-8-27b",
+          "qwen3-5-397b-a17b"
+        ]
+      }
+    },
+    {
+      "name": "Missing or future channel, missing output rate and conflicting weight evidence",
+      "status": "PASS",
+      "details": "Synthetic clones only"
+    },
+    {
+      "name": "Quality, latency and hosted-channel choices stay conditional",
+      "status": "PASS",
+      "details": {
+        "quality": [
+          "gpt-6-2-sol",
+          "gemini-4-carbon",
+          "gpt-6-1-terra",
+          "gemini-4-neon",
+          "gpt-6-3-astra"
+        ],
+        "latency": [
+          "gpt-6-2-sol",
+          "claude-haiku-5-5",
+          "gpt-6-luna"
+        ],
+        "channel": [
+          "gpt-6-2-sol"
+        ]
+      }
+    },
+    {
+      "name": "Comparison parameters, 31 replacement IDs, old format, 2–5, invalid and same-route",
+      "status": "PASS",
+      "details": "31 replacement parameters, 4 counts, 10 invalid cases"
+    },
+    {
+      "name": "Strict v1 and v2 schemas, six task signals, paths, query and raw property rejection",
+      "status": "PASS",
+      "details": {
+        "v1flags": 9,
+        "v2flags": 13
+      }
+    },
+    {
+      "name": "All 31 actual local profile GETs with own CTA and canonical",
+      "status": "PASS",
+      "details": {
+        "ordinary": 29,
+        "decision": 2
+      }
+    },
+    {
+      "name": "Detail replacement CTA to preselected baseline",
+      "status": "PASS",
+      "details": "Sol / coding default; replacement advice marker rendered"
+    },
+    {
+      "name": "Six task interactions, cost, family and constraints",
+      "status": "PASS",
+      "details": "Correct Sol/Luna/Terra, weights exclusion, retained local-mode cap/window/weights, invalid input hides result, official channel-review link clicked without navigation"
+    },
+    {
+      "name": "Selection -> valid dynamic comparison",
+      "status": "PASS",
+      "details": "Share only model IDs; 2 result columns, canonical /compare, noindex/follow"
+    },
+    {
+      "name": "Invalid dynamic comparison and legacy link",
+      "status": "PASS",
+      "details": "Same-route comparison blocked without marker; old a/b links produce valid result marker"
+    },
+    {
+      "name": "Tab privacy opt-out",
+      "status": "PASS",
+      "details": "No v1 or v2 event transport during interaction and finalized navigation in opted-out tab"
+    },
+    {
+      "name": "Intercepted analytics v1/v2",
+      "status": "PASS",
+      "details": "Replacement interaction finalizes six task flags and availability link, v1 remains present, invalid route has no rendered-comparison flag, valid new and legacy routes each produce rendered flags, no raw query/constraints enter transport"
+    },
+    {
+      "name": "Read-only v1/v2 SQL summaries and 28-day boundary",
+      "status": "PASS",
+      "details": "In-memory SQLite from intercepted flags plus one 29-day-old excluded row: v1 3 /compare summaries; v2 4, with valid dynamic comparison=2, candidate selection=1, replacement advice=1, each task interaction=1."
+    },
+    {
+      "name": "Privacy and routing boundary source review",
+      "status": "PASS",
+      "details": "Both generations check DNT/GPC and session opt-out at setup and finalization. Existing server route keeps origin, DNT/GPC and headless filtering; strict schemas now support v2 and repository skips legacy anonymous-session upsert for both purposes. Browser opt-out tested by setting the same tab flag as the existing privacy button. No live event POST was used."
+    }
+  ],
+  "profiles": [
+    {
+      "id": "amazon-ergo",
+      "status": 200,
+      "cta": true,
+      "canonical": true
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "status": 200,
+      "cta": true,
+      "canonical": true
+    },
+    {
+      "id": "claude-opus-4-5",
+      "status": 200,
+      "cta": true,
+      "canonical": true
+    },
+    {
+      "id": "claude-opus-5-5",
+      "status": 200,
+      "cta": true,
+      "canonical": true
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "status": 200,
+      "cta": true,
+      "canonical": true
+    },
+    {
+      "id": "deepseek-v3-2",
+      "status": 200,
+      "cta": true,
+      "canonical": true
+    },
+    {
+      "id": "deepseek-v4-1-flash",
+      "status": 200,
+      "cta": true,
+      "canonical": true
+    },
+    {
+      "id": "fable-5-2",
+      "status": 200,
+      "cta": true,
+      "canonical": true
+    },
+    {
+      "id": "gemini-3-1-pro-preview",
+      "status": 200,
+      "cta": true,
+      "canonical": true
+    },
+    {
+      "id": "gemini-4-argon",
+      "status": 200,
+      "cta": true,
+      "canonical": true
+    },
+    {
+      "id": "gemini-4-carbon",
+      "status": 200,
+      "cta": true,
+      "canonical": true
+    },
+    {
+      "id": "gemini-4-neon",
+      "status": 200,
+      "cta": true,
+      "canonical": true
+    },
+    {
+      "id": "gemini-decision-2",
+      "status": 200,
+      "cta": true,
+      "canonical": true
+    },
+    {
+      "id": "glm-5",
+      "status": 200,
+      "cta": true,
+      "canonical": true
+    },
+    {
+      "id": "gpt-5-2",
+      "status": 200,
+      "cta": true,
+      "canonical": true
+    },
+    {
+      "id": "gpt-6-1-terra",
+      "status": 200,
+      "cta": true,
+      "canonical": true
+    },
+    {
+      "id": "gpt-6-2-astra",
+      "status": 200,
+      "cta": true,
+      "canonical": true
+    },
+    {
+      "id": "gpt-6-2-sol",
+      "status": 200,
+      "cta": true,
+      "canonical": true
+    },
+    {
+      "id": "gpt-6-3-astra",
+      "status": 200,
+      "cta": true,
+      "canonical": true
+    },
+    {
+      "id": "gpt-6-astra",
+      "status": 200,
+      "cta": true,
+      "canonical": true
+    },
+    {
+      "id": "gpt-6-luna",
+      "status": 200,
+      "cta": true,
+      "canonical": true
+    },
+    {
+      "id": "kimi-k2-5",
+      "status": 200,
+      "cta": true,
+      "canonical": true
+    },
+    {
+      "id": "mai-code-2-flash",
+      "status": 200,
+      "cta": true,
+      "canonical": true
+    },
+    {
+      "id": "minimax-m2-1",
+      "status": 200,
+      "cta": true,
+      "canonical": true
+    },
+    {
+      "id": "muse-wonder",
+      "status": 200,
+      "cta": true,
+      "canonical": true
+    },
+    {
+      "id": "nemotron-3-5-decision",
+      "status": 200,
+      "cta": true,
+      "canonical": true
+    },
+    {
+      "id": "qwen-4-max-preview",
+      "status": 200,
+      "cta": true,
+      "canonical": true
+    },
+    {
+      "id": "qwen3-5-397b-a17b",
+      "status": 200,
+      "cta": true,
+      "canonical": true
+    },
+    {
+      "id": "qwen3-8-2-4t-a95b",
+      "status": 200,
+      "cta": true,
+      "canonical": true
+    },
+    {
+      "id": "qwen3-8-27b",
+      "status": 200,
+      "cta": true,
+      "canonical": true
+    },
+    {
+      "id": "qwen3-8b",
+      "status": 200,
+      "cta": true,
+      "canonical": true
+    }
+  ],
+  "browser": {
+    "environment": "local controller server, isolated existing Playwright headless browser",
+    "journey": "/models/gpt-6-2-sol → /compare?replacement=gpt-6-2-sol#tasks → /compare?models=gpt-6-2-sol,gpt-6-luna#pair-heading → same-route blocked comparison → legacy a/b result → /models. Separate opted-out context. Source link click default prevented.",
+    "events": [
+      {
+        "path": "/models/gpt-6-2-sol",
+        "purpose": "model_decision_v1",
+        "flags": [],
+        "keys": [
+          "anonymousSessionId",
+          "eventName",
+          "idempotencyKey",
+          "pagePath",
+          "properties"
+        ],
+        "propertyKeys": [
+          "comparison_click",
+          "model_click",
+          "purpose",
+          "source_availability",
+          "source_evaluation",
+          "source_pricing",
+          "source_specification",
+          "task_batch",
+          "task_coding",
+          "task_context"
+        ],
+        "hasRawPath": false,
+        "booleanFlags": true
+      },
+      {
+        "path": "/models/gpt-6-2-sol",
+        "purpose": "model_decision_v2",
+        "flags": [],
+        "keys": [
+          "anonymousSessionId",
+          "eventName",
+          "idempotencyKey",
+          "pagePath",
+          "properties"
+        ],
+        "propertyKeys": [
+          "candidate_selected",
+          "comparison_rendered",
+          "purpose",
+          "replacement_advice_viewed",
+          "source_availability",
+          "source_evaluation",
+          "source_pricing",
+          "source_specification",
+          "task_agents_interaction",
+          "task_coding_interaction",
+          "task_context_interaction",
+          "task_decisions_interaction",
+          "task_extraction_interaction",
+          "task_private_interaction"
+        ],
+        "hasRawPath": false,
+        "booleanFlags": true
+      },
+      {
+        "path": "/compare",
+        "purpose": "model_decision_v2",
+        "flags": [
+          "task_coding_interaction",
+          "task_context_interaction",
+          "task_extraction_interaction",
+          "task_agents_interaction",
+          "task_decisions_interaction",
+          "task_private_interaction",
+          "candidate_selected",
+          "replacement_advice_viewed",
+          "source_availability"
+        ],
+        "keys": [
+          "anonymousSessionId",
+          "eventName",
+          "idempotencyKey",
+          "pagePath",
+          "properties"
+        ],
+        "propertyKeys": [
+          "candidate_selected",
+          "comparison_rendered",
+          "purpose",
+          "replacement_advice_viewed",
+          "source_availability",
+          "source_evaluation",
+          "source_pricing",
+          "source_specification",
+          "task_agents_interaction",
+          "task_coding_interaction",
+          "task_context_interaction",
+          "task_decisions_interaction",
+          "task_extraction_interaction",
+          "task_private_interaction"
+        ],
+        "hasRawPath": false,
+        "booleanFlags": true
+      },
+      {
+        "path": "/compare",
+        "purpose": "model_decision_v1",
+        "flags": [
+          "source_pricing"
+        ],
+        "keys": [
+          "anonymousSessionId",
+          "eventName",
+          "idempotencyKey",
+          "pagePath",
+          "properties"
+        ],
+        "propertyKeys": [
+          "comparison_click",
+          "model_click",
+          "purpose",
+          "source_availability",
+          "source_evaluation",
+          "source_pricing",
+          "source_specification",
+          "task_batch",
+          "task_coding",
+          "task_context"
+        ],
+        "hasRawPath": false,
+        "booleanFlags": true
+      },
+      {
+        "path": "/compare",
+        "purpose": "model_decision_v2",
+        "flags": [
+          "comparison_rendered"
+        ],
+        "keys": [
+          "anonymousSessionId",
+          "eventName",
+          "idempotencyKey",
+          "pagePath",
+          "properties"
+        ],
+        "propertyKeys": [
+          "candidate_selected",
+          "comparison_rendered",
+          "purpose",
+          "replacement_advice_viewed",
+          "source_availability",
+          "source_evaluation",
+          "source_pricing",
+          "source_specification",
+          "task_agents_interaction",
+          "task_coding_interaction",
+          "task_context_interaction",
+          "task_decisions_interaction",
+          "task_extraction_interaction",
+          "task_private_interaction"
+        ],
+        "hasRawPath": false,
+        "booleanFlags": true
+      },
+      {
+        "path": "/compare",
+        "purpose": "model_decision_v1",
+        "flags": [],
+        "keys": [
+          "anonymousSessionId",
+          "eventName",
+          "idempotencyKey",
+          "pagePath",
+          "properties"
+        ],
+        "propertyKeys": [
+          "comparison_click",
+          "model_click",
+          "purpose",
+          "source_availability",
+          "source_evaluation",
+          "source_pricing",
+          "source_specification",
+          "task_batch",
+          "task_coding",
+          "task_context"
+        ],
+        "hasRawPath": false,
+        "booleanFlags": true
+      },
+      {
+        "path": "/compare",
+        "purpose": "model_decision_v2",
+        "flags": [],
+        "keys": [
+          "anonymousSessionId",
+          "eventName",
+          "idempotencyKey",
+          "pagePath",
+          "properties"
+        ],
+        "propertyKeys": [
+          "candidate_selected",
+          "comparison_rendered",
+          "purpose",
+          "replacement_advice_viewed",
+          "source_availability",
+          "source_evaluation",
+          "source_pricing",
+          "source_specification",
+          "task_agents_interaction",
+          "task_coding_interaction",
+          "task_context_interaction",
+          "task_decisions_interaction",
+          "task_extraction_interaction",
+          "task_private_interaction"
+        ],
+        "hasRawPath": false,
+        "booleanFlags": true
+      },
+      {
+        "path": "/compare",
+        "purpose": "model_decision_v1",
+        "flags": [],
+        "keys": [
+          "anonymousSessionId",
+          "eventName",
+          "idempotencyKey",
+          "pagePath",
+          "properties"
+        ],
+        "propertyKeys": [
+          "comparison_click",
+          "model_click",
+          "purpose",
+          "source_availability",
+          "source_evaluation",
+          "source_pricing",
+          "source_specification",
+          "task_batch",
+          "task_coding",
+          "task_context"
+        ],
+        "hasRawPath": false,
+        "booleanFlags": true
+      },
+      {
+        "path": "/compare",
+        "purpose": "model_decision_v2",
+        "flags": [
+          "comparison_rendered"
+        ],
+        "keys": [
+          "anonymousSessionId",
+          "eventName",
+          "idempotencyKey",
+          "pagePath",
+          "properties"
+        ],
+        "propertyKeys": [
+          "candidate_selected",
+          "comparison_rendered",
+          "purpose",
+          "replacement_advice_viewed",
+          "source_availability",
+          "source_evaluation",
+          "source_pricing",
+          "source_specification",
+          "task_agents_interaction",
+          "task_coding_interaction",
+          "task_context_interaction",
+          "task_decisions_interaction",
+          "task_extraction_interaction",
+          "task_private_interaction"
+        ],
+        "hasRawPath": false,
+        "booleanFlags": true
+      }
+    ],
+    "blockedExternalOrOtherRequests": [],
+    "browserPageErrors": [],
+    "diagnostics": [
+      "Sandbox Chrome launch failed SIGABRT/EPERM. Escalated existing headless browser with disposable profile, no install.",
+      "locator.inputValue: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('#tasks').getByLabel('Task', { exact: true }); exact label locator corrected to actual select[name=task] and same probe passed."
+    ]
+  },
+  "sqlAggregate": {
+    "v1": {
+      "page_path": "/compare",
+      "finalized_page_views": 3,
+      "document_sessions": 3,
+      "views_with_model_click": 0,
+      "views_with_comparison_click": 0,
+      "views_with_coding_candidate_click": 0,
+      "views_with_context_candidate_click": 0,
+      "views_with_batch_candidate_click": 0,
+      "views_with_pricing_source_click": 1,
+      "views_with_specification_source_click": 0,
+      "views_with_evaluation_source_click": 0,
+      "views_with_availability_source_click": 0
+    },
+    "v2": {
+      "page_path": "/compare",
+      "finalized_navigation_summaries": 4,
+      "document_sessions": 4,
+      "with_coding_interaction": 1,
+      "with_context_interaction": 1,
+      "with_extraction_interaction": 1,
+      "with_agents_interaction": 1,
+      "with_decisions_interaction": 1,
+      "with_private_interaction": 1,
+      "with_candidate_selection": 1,
+      "with_valid_dynamic_comparison": 2,
+      "with_replacement_advice": 1,
+      "with_pricing_source_click": 0,
+      "with_specification_source_click": 0,
+      "with_evaluation_source_click": 0,
+      "with_availability_source_click": 1
+    }
+  },
+  "reusedEvidence": [
+    {
+      "path": "operations/evidence/PV-SOURCES/local-review.json",
+      "sha": "c6cddc9d49510339283d7b559b654fa22dcc51e2",
+      "scope": "Catalog values, dated price/channel evidence, model identity and existing reviews; catalog and identity files unchanged."
+    },
+    {
+      "path": "operations/evidence/PV-AB/local-review.json",
+      "sha": "6635235cf7c0496825c292c1e3d4956699d56474",
+      "scope": "Unchanged advanced table rendering, catalog options and selection constraints; changed replacement parameter, valid marker and same-route guard directly retested on candidate."
+    }
+  ],
+  "limitations": [
+    "No external source refetch, account access, actual model execution, compatibility, quality, latency or savings assessment. No production telemetry write or production verification. DNT/GPC were inspected in source; tab opt-out was exercised in browser. Developer typecheck reused per contract."
+  ],
+  "cleanup": "Both disposable browser contexts and browser closed, no external traffic, no actual event transport, SQLite in-memory connection closed. Only reviewer evidence file remains. Controller manages local server, generated next-env.d.ts, Git and release.",
+  "nextAction": "Return exact candidate PASS to controller for authorized GitHub-first release gates. Production verification remains outstanding and separate."
+}

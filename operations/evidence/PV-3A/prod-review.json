@@ -1,0 +1,158 @@
+{
+  "unit": "PV-3A",
+  "stage": "production",
+  "role": "independent_qa",
+  "windowUTC": [
+    "2026-12-20T03:53:36.500573+00:00",
+    "2026-12-20T03:53:43.357748+00:00"
+  ],
+  "releaseSha": "472f26c83270684c30c10508c91e76a12fc796de",
+  "platformVersion": "a05c092f-48c2-4d06-ac03-c62815560764",
+  "method": "Six public production HTTPS GETs only; curl redirects disabled; no retry or browser, no event POST. HTML response digest and parsed DOM tags captured; sitemap prior SHA256 compared.",
+  "limitations": "Public HTTP and release version verification only. No production event transport, database, external provider access, account access, operational model quality, payments or GSC/automation changes. Browser interaction and event privacy accepted separately in local independent review.",
+  "requests": [
+    {
+      "url": "https://pairvu.com/api/health",
+      "timeUTC": "2026-12-20T03:53:36.500678+00:00",
+      "result": "PASS",
+      "status": 200,
+      "exitCode": 0,
+      "sha256": "8ec5462783b906559881bd304132898fcc6b7c7936f3e1de0ac07e539d179895",
+      "ok": true,
+      "service": "pairvu",
+      "release": "public-beta",
+      "buildSha": "472f26c83270684c30c10508c91e76a12fc796de",
+      "platformVersion": "a05c092f-48c2-4d06-ac03-c62815560764"
+    },
+    {
+      "url": "https://pairvu.com/models/gpt-6-2-sol",
+      "timeUTC": "2026-12-20T03:53:37.996990+00:00",
+      "result": "PASS",
+      "status": 200,
+      "exitCode": 0,
+      "sha256": "9839d1b0485e58d5a4f856233d9e5bae6a0b454fe5b1220ae7fba4d296b481d6",
+      "robots": [
+        "index, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/models/gpt-6-2-sol"
+      ],
+      "replacementCTA": [
+        {
+          "href": "/compare?replacement=gpt-6-2-sol#tasks",
+          "text": "Find a replacement for GPT-6.2 Sol"
+        }
+      ]
+    },
+    {
+      "url": "https://pairvu.com/models/gemini-decision-2",
+      "timeUTC": "2026-12-20T03:53:39.548767+00:00",
+      "result": "PASS",
+      "status": 200,
+      "exitCode": 0,
+      "sha256": "11289605a22ab61f0f29a4b3e4d141fad3ecb6293ff2b058dc2413626d929122",
+      "robots": [
+        "index, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/models/gemini-decision-2"
+      ],
+      "replacementCTA": [
+        {
+          "href": "/compare?replacement=gemini-decision-2#tasks",
+          "text": "Find a replacement for Gemini Decision 2"
+        }
+      ]
+    },
+    {
+      "url": "https://pairvu.com/compare?replacement=gpt-6-2-sol",
+      "timeUTC": "2026-12-20T03:53:40.411800+00:00",
+      "result": "PASS",
+      "status": 200,
+      "exitCode": 0,
+      "sha256": "bc96a6000c10886f872b08cf9388e8cf2a1d3ba650bc46562e23b7b224bb2058",
+      "robots": [
+        "noindex, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare"
+      ],
+      "replacementEntry": [
+        "gpt-6-2-sol"
+      ],
+      "replacementAdvice": [
+        "true"
+      ],
+      "comparisonMarker": [],
+      "preselectedOptions": [
+        {
+          "select": "(unnamed)",
+          "value": ""
+        },
+        {
+          "select": "(unnamed)",
+          "value": ""
+        },
+        {
+          "select": "task",
+          "value": "coding"
+        },
+        {
+          "select": "(unnamed)",
+          "value": "gpt-6-2-sol"
+        },
+        {
+          "select": "(unnamed)",
+          "value": "fit"
+        },
+        {
+          "select": "(unnamed)",
+          "value": "any"
+        },
+        {
+          "select": "(unnamed)",
+          "value": "working"
+        }
+      ]
+    },
+    {
+      "url": "https://pairvu.com/compare?models=gpt-6-2-sol,gpt-6-luna",
+      "timeUTC": "2026-12-20T03:53:41.438934+00:00",
+      "result": "PASS",
+      "status": 200,
+      "exitCode": 0,
+      "sha256": "1eacd4e49dc272643586eb010c47cbf47f00e76b80602a2eb1448b2397de435f",
+      "robots": [
+        "noindex, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare"
+      ],
+      "replacementEntry": [],
+      "replacementAdvice": [],
+      "comparisonMarker": [
+        "gpt-6-2-sol,gpt-6-luna"
+      ],
+      "tableHeader": [
+        "Fact",
+        "GPT-6.2 Sol",
+        "GPT-6 Luna"
+      ]
+    },
+    {
+      "url": "https://pairvu.com/sitemap.xml",
+      "timeUTC": "2026-12-20T03:53:42.673556+00:00",
+      "result": "PASS",
+      "status": 200,
+      "exitCode": 0,
+      "sha256": "b0f17eceb779a21bcab4f269759200765fc083e1bb8c8ef5cd98b44bc0390123",
+      "count": 73,
+      "unique": 73,
+      "models": 31,
+      "matchesPreviousSitemapHash": true,
+      "previousSitemapSha256": "b0f17eceb779a21bcab4f269759200765fc083e1bb8c8ef5cd98b44bc0390123",
+      "previousReleaseSha": "678a8fd5a1916655a9d7b047a017373040f041d2"
+    }
+  ],
+  "result": "PASS"
+}
