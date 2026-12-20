@@ -2,6 +2,15 @@
   "schemaVersion": 1,
   "units": [
     {
+      "id": "PV-FLOW",
+      "title": "Existing comparison entry actions, fictional Switch Check sample and privacy-bounded measurement",
+      "priority": 0,
+      "dependsOn": [],
+      "mode": "runtime",
+      "autoEligible": false,
+      "requiredEvidence": ["static links and safe model context", "sample and real-mode isolation", "mobile and navigation", "privacy and measurement boundaries", "bounded regression and cleanup"]
+    },
+    {
       "id": "PIVOT-10",
       "title": "Only two existing best pages: vendor/API vs license/self-host content",
       "priority": 0,
