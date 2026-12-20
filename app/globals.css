@@ -3818,3 +3818,19 @@ button:not(:disabled):active {
 .workload-totals dt { color:var(--muted); font-size:.9rem; }
 .workload-totals dd { margin:.25rem 0 0; font-size:1.2rem; font-weight:700; }
 .workload-result summary { cursor:pointer; font-weight:650; }
+
+/* Public migration decision report */
+.migration-report { scroll-margin-top:1rem; overflow-wrap:anywhere; margin:3rem 0; line-height:1.55; }
+.report-decision,.report-note { padding:1.15rem; border-radius:14px; border:1px solid var(--line); background:var(--panel); }
+.report-decision { border-left:4px solid var(--accent); background:#f7fbff; }
+.report-decision h3,.report-note h4 { margin:0 0 .45rem; }
+.report-key-facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:1rem; margin:1rem 0; }
+.report-key-facts dt,.report-key-facts small { color:var(--muted); font-size:.9rem; }
+.report-key-facts dd { margin:.15rem 0; color:var(--accent-strong); font-size:1.55rem; font-weight:700; }
+.report-links { display:flex; flex-wrap:wrap; gap:.75rem 1.25rem; margin:1rem 0 1.75rem; }
+.report-table { min-width:38rem; }
+.report-table td { min-width:7rem; }
+.report-table th:first-child { min-width:10rem; }
+.report-note { margin:1rem 0; }
+.report-note p:last-child { margin-bottom:0; }
+.report-next li { margin-bottom:.75rem; }

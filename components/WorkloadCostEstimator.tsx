@@ -54,7 +54,7 @@ function EstimateRow({ record, result, baseline, first }: { record: WorkloadReco
 }
 
 type Selection = { baseline: string; candidates: string[] };
-export function WorkloadCostEstimator({ records, initialBaseline = "", initialModels = [] }: { records: WorkloadRecord[]; initialBaseline?: string; initialModels?: string[] }) {
+export function WorkloadCostEstimator({ records, initialBaseline = "", initialModels = [], reportHref = "/compare#migration-report" }: { records: WorkloadRecord[]; initialBaseline?: string; initialModels?: string[]; reportHref?: string }) {
   const key = [initialBaseline, ...initialModels].join(",");
   const firstModel = initialBaseline || initialModels[0] || "";
   const initialCandidates = initialModels.filter(id => id !== firstModel);
@@ -91,7 +91,7 @@ export function WorkloadCostEstimator({ records, initialBaseline = "", initialMo
 
   return <section id="workload-cost" className="workload-cost" aria-labelledby="workload-heading">
     <h2 id="workload-heading">Estimate monthly text API cost</h2>
-    <p>Compare one repeated billable text-request pattern at current published rates. {count} of {records.length} catalog models have supported tariffs; the other models remain selectable with an explanation.</p>
+    <p>Compare one repeated billable text-request pattern at current published rates. {count} of {records.length} catalog models have supported tariffs; the other models remain selectable with an explanation. <Link href={reportHref}>See a migration report using measured qualification and observed token usage.</Link></p>
     <div className="task-controls workload-controls">
       <label>Baseline model (optional)<select value={selection.baseline} onChange={event => changeBaseline(event.target.value)}>{modelOptions(selection.baseline, true)}</select></label>
       {selection.candidates.map((id, index) => <div key={index} className="workload-model-slot">
