@@ -1,0 +1,291 @@
+{
+  "unit": "PV-4",
+  "stage": "local",
+  "role": "independent_qa",
+  "candidateSha": "10dc83f7058fc179b31c57f7167374f625719fdf",
+  "baseline": "60d55344c1d0974126cd33688d0a9002f71dc2b3",
+  "verifiedUtc": "2026-12-20T05:32:10.160698+00:00",
+  "result": "PASS",
+  "candidateBinding": {
+    "independentWorktree": true,
+    "headEqualsCandidate": true,
+    "indexClean": true,
+    "worktreeRuntimeMatchesCandidate": true,
+    "worktreeException": "Generated next-env.d.ts during controller-managed development server. Reviewer made no project changes.",
+    "candidateDiffCheck": "PASS"
+  },
+  "checks": [
+    {
+      "name": "Native versioned template, equal totals and escaped unknown extra fields",
+      "status": "PASS",
+      "details": {
+        "grid": {
+          "bothPass": 1,
+          "improved": 1,
+          "newFailure": 1,
+          "bothFail": 0,
+          "operational": 0,
+          "unresolved": 0,
+          "unaligned": 0
+        },
+        "qualified": [
+          2,
+          2
+        ],
+        "decision": "defer"
+      }
+    },
+    {
+      "name": "Native malformed, missing/duplicate IDs, invalid/unsupported fields, size and terminal validation",
+      "status": "PASS",
+      "details": {
+        "invalidCases": 25
+      }
+    },
+    {
+      "name": "Legacy prototype metadata, topic/quote/word checks, operational 401 and unknowns",
+      "status": "PASS",
+      "details": {
+        "provisional": 2,
+        "grid": {
+          "bothPass": 1,
+          "improved": 0,
+          "newFailure": 1,
+          "bothFail": 0,
+          "operational": 0,
+          "unresolved": 0,
+          "unaligned": 0
+        },
+        "auth": 1
+      }
+    },
+    {
+      "name": "Same run ID/route/config refusal, different verified configuration accepted and cross-format blocked",
+      "status": "PASS",
+      "details": {
+        "differentConfig": "shadow"
+      }
+    },
+    {
+      "name": "ID/fingerprint/version/split/scenario alignment and missing pair accounting",
+      "status": "PASS",
+      "details": {
+        "counterexamples": 10
+      }
+    },
+    {
+      "name": "Single side and rule/manual baseline are distinct from API request or migration",
+      "status": "PASS",
+      "details": {
+        "single": "insufficient",
+        "rules": "Declared change in workflow type"
+      }
+    },
+    {
+      "name": "Operational vs content vs end-to-end attempt denominators, all-attempt cost and success/all p50/p95",
+      "status": "PASS",
+      "details": {
+        "counts": [
+          3,
+          2,
+          3,
+          1,
+          1
+        ],
+        "total": 0.06,
+        "units": {
+          "perAttempt": 0.02,
+          "perThousandAttempts": 20,
+          "perThousandTasks": 30,
+          "perThousandQualified": 60
+        },
+        "p50": 2,
+        "p95": 10,
+        "successfulP95": 1
+      }
+    },
+    {
+      "name": "Authentication failure anywhere in either imported run blocks all or scoped recommendations",
+      "status": "PASS",
+      "details": {
+        "scoped": "defer",
+        "reason": "Authentication failure recorded anywhere in the imported runs, including outside this scope. Stop the affected batch, reconcile attempts and resume only after a verified preflight."
+      }
+    },
+    {
+      "name": "Unknown and zero do not masquerade as cost/success, partial timing stays visible",
+      "status": "PASS",
+      "details": {
+        "unknown": 1,
+        "zeroCost": 0,
+        "zeroQualifiedUnit": null
+      }
+    },
+    {
+      "name": "Comparable full-cost monthly economics net 300 and payback 2 months; currencies/timing/basis safeguards",
+      "status": "PASS",
+      "details": {
+        "applicable": 1000,
+        "gross": 400.00000000000006,
+        "net": 300.00000000000006,
+        "paybackMonths": 1.9999999999999996
+      }
+    },
+    {
+      "name": "All gates, holdout and verified identity protect shadow, partial-scope and critical/no-regression boundary",
+      "status": "PASS",
+      "details": {
+        "normal": "shadow",
+        "scope": "partial-shadow",
+        "newFailure": "retain",
+        "critical": "retain"
+      }
+    },
+    {
+      "name": "Sanitized export retains fixed vocabulary and anonymous indexes but no user-supplied strings",
+      "status": "PASS",
+      "details": {
+        "scope": "declared-scenario",
+        "indexes": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "Native/legacy format mismatch and manual execution baseline",
+      "status": "PASS",
+      "details": {
+        "mixedAlignment": "format-mismatch",
+        "manualKind": "manual",
+        "manualConditional": "shadow"
+      }
+    },
+    {
+      "name": "Native two-file comparison and unchanged totals with new failure",
+      "status": "PASS",
+      "details": "2/3 vs 2/3, four-grid 1/1/1/0, evidence insufficient/defer boundary, old task/cost/report anchors intact."
+    },
+    {
+      "name": "New issues filter and escaped local details",
+      "status": "PASS",
+      "details": "Only case2, raw synthetic markers visible solely as local text, image markup not created, URL not clickable."
+    },
+    {
+      "name": "Safe local JSON export",
+      "status": "PASS",
+      "details": "Fixed filename; three anonymous indexes and accurate counts/amounts; no identity, raw strings/hash/URL/filename/formula. Download asset deleted."
+    },
+    {
+      "name": "Async stale-file and invalidation counterexample",
+      "status": "PASS",
+      "details": "Read suspended; error from newer invalid file supersedes old read and report stays cleared."
+    },
+    {
+      "name": "Single mode, reset and browser-memory boundary",
+      "status": "PASS",
+      "details": "No fake baseline, paired grid or economics; reset discards report and file, no marker in URL/storage."
+    },
+    {
+      "name": "Privacy disclosure and existing event boundary",
+      "status": "PASS",
+      "details": "Only intercepted preexisting page summary payloads, no private markers in transport or console; no actual POST or external requests."
+    },
+    {
+      "name": "Source privacy and state/race boundaries; existing entry points retained",
+      "status": "PASS",
+      "details": "SwitchCheck input state local, file inputs reset, per-side tickets guard stale text resolve/reject; reset increments both tickets. No fetch, storage, beacon, console, innerHTML or dynamic source link in new import/report code; object URL revoked in finally after click. New task/report/estimator links route to existing /compare#switch-check (and pricing estimator links there). Existing public catalog, sitemap, old selection, estimator arithmetic, static report arithmetic, analytics/API and migrations unaffected."
+    }
+  ],
+  "browser": {
+    "journey": "/compare#switch-check → two synthetic native file buffers → equal total 2/3 but new failure → New issues filter and escaped details → download and inspect anonymized JSON → suspended old file read; newer invalid read wins → switch to single candidate, reset → /privacy.",
+    "events": [
+      {
+        "path": "/compare",
+        "purpose": "model_decision_v1",
+        "containsMarker": false,
+        "hasRawPath": false,
+        "propertyKeys": [
+          "comparison_click",
+          "model_click",
+          "purpose",
+          "source_availability",
+          "source_evaluation",
+          "source_pricing",
+          "source_specification",
+          "task_batch",
+          "task_coding",
+          "task_context"
+        ],
+        "keys": [
+          "anonymousSessionId",
+          "eventName",
+          "idempotencyKey",
+          "pagePath",
+          "properties"
+        ]
+      },
+      {
+        "path": "/compare",
+        "purpose": "model_decision_v2",
+        "containsMarker": false,
+        "hasRawPath": false,
+        "propertyKeys": [
+          "candidate_selected",
+          "comparison_rendered",
+          "purpose",
+          "replacement_advice_viewed",
+          "source_availability",
+          "source_evaluation",
+          "source_pricing",
+          "source_specification",
+          "task_agents_interaction",
+          "task_coding_interaction",
+          "task_context_interaction",
+          "task_decisions_interaction",
+          "task_extraction_interaction",
+          "task_private_interaction"
+        ],
+        "keys": [
+          "anonymousSessionId",
+          "eventName",
+          "idempotencyKey",
+          "pagePath",
+          "properties"
+        ]
+      }
+    ],
+    "blockedExternalOrOtherRequests": [],
+    "browserPageErrors": [],
+    "consoleLeaks": [],
+    "assetHandling": "Test-only generated file buffers, downloaded output deleted. Existing cached Playwright used directly with authorized headless launch; no install or user data."
+  },
+  "reusedEvidence": [
+    {
+      "path": "operations/evidence/PV-3A/local-review.json",
+      "sha": "472f26c83270684c30c10508c91e76a12fc796de",
+      "scope": "Public selection, catalog profiles, parameter metadata and prior analytics schemas. Local import does not add measurement."
+    },
+    {
+      "path": "operations/evidence/PV-3B/local-review.json",
+      "sha": "a962e0e8fa96eaa6a0388eafacb54841851f0663",
+      "scope": "Existing cost estimator arithmetic and privacy. New tool uses a separate typed report pipeline."
+    },
+    {
+      "path": "operations/evidence/PV-3C/local-review.json",
+      "sha": "3efe970e1d4e0e7d095bffd3b6a051596b9e0035",
+      "scope": "Static sample report and shared denominator helpers unchanged; import arithmetic independently checked."
+    },
+    {
+      "path": "operations/evidence/PV-SOURCES/local-review.json",
+      "sha": "c6cddc9d49510339283d7b559b654fa22dcc51e2",
+      "scope": "Published catalog and source data unchanged."
+    }
+  ],
+  "limitations": [
+    "Only fictional/synthetic in-browser file buffers, no private samples or independent semantic grading. Identity, conditions, labels, cost and timing are importer-declared; legacy alignment remains provisional. Shadow/partial recommendation does not authorize implementation, rollout, actual billing or model calls. No production imports/events/verification, no external traffic, no real model/financial operation. Developer typecheck reused per contract."
+  ],
+  "cleanup": "Independent disposable context/browser closed. Optional test download deleted; file buffers and synthetic DOM discarded. Temporary probe and intermediate reviewer outputs consolidated into the immutable original and removed. Controller handles local server, generated next-env.d.ts, Git and release.",
+  "nextAction": "Exact local independent PASS to controller for GitHub-first release gates. Production HTTP verification remains outstanding and separate."
+}

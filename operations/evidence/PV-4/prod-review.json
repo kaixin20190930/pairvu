@@ -1,0 +1,142 @@
+{
+  "unit": "PV-4",
+  "stage": "production",
+  "role": "independent_qa",
+  "windowUTC": [
+    "2026-12-20T05:41:01.301546+00:00",
+    "2026-12-20T05:41:07.569062+00:00"
+  ],
+  "releaseSha": "10dc83f7058fc179b31c57f7167374f625719fdf",
+  "platformVersion": "dafdbca4-8a68-429c-b7f1-58c82634d34e",
+  "method": "Four public production HTTPS GETs only; curl redirects disabled; no retry or browser, no file import, upload or event POST. Parsed HTML DOM text/attributes (React comments excluded), response digests and previous sitemap hash comparison.",
+  "limitations": "Public HTTP and release version verification only. No production file imports or exported personal data, underlying private project review, provider or payment activity, event transport, database, external source requests, account access, actual operational decisions, GSC or task changes. Browser import/export/race/privacy and arithmetic were separately accepted using synthetic data on exact local candidate.",
+  "requests": [
+    {
+      "url": "https://pairvu.com/api/health",
+      "timeUTC": "2026-12-20T05:41:01.301695+00:00",
+      "result": "PASS",
+      "status": 200,
+      "exitCode": 0,
+      "sha256": "d74a3006019df9f7f45ae00ca356533c46f1d242c3dbf46abf4f09d06335a7ad",
+      "ok": true,
+      "service": "pairvu",
+      "release": "public-beta",
+      "buildSha": "10dc83f7058fc179b31c57f7167374f625719fdf",
+      "platformVersion": "dafdbca4-8a68-429c-b7f1-58c82634d34e"
+    },
+    {
+      "url": "https://pairvu.com/compare?models=gpt-6-2-sol,gpt-6-luna",
+      "timeUTC": "2026-12-20T05:41:03.281601+00:00",
+      "result": "PASS",
+      "status": 200,
+      "exitCode": 0,
+      "sha256": "9dd1018e7ecd1543662390f0bd3b7496e390a11fa5eeef54ec04ed661c4a360e",
+      "robots": [
+        "noindex, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare"
+      ],
+      "switchAnchor": true,
+      "oldAnchors": [
+        "tasks",
+        "workload-cost",
+        "migration-report",
+        "pair-heading"
+      ],
+      "comparisonMarker": [
+        "gpt-6-2-sol,gpt-6-luna"
+      ],
+      "switchLinks": [
+        {
+          "href": "#switch-check",
+          "section": "",
+          "text": "Switch Check"
+        },
+        {
+          "href": "#switch-check",
+          "section": "tasks",
+          "text": "Compare your local results"
+        },
+        {
+          "href": "#switch-check",
+          "section": "workload-cost",
+          "text": "Compare your local results"
+        },
+        {
+          "href": "#switch-check",
+          "section": "migration-report",
+          "text": "Compare your local results"
+        }
+      ],
+      "fileInputs": [
+        {
+          "type": "file",
+          "accept": ".json,application/json"
+        },
+        {
+          "type": "file",
+          "accept": ".json,application/json"
+        }
+      ],
+      "templateButtons": [
+        "Download fictional baseline template",
+        "Download fictional candidate template"
+      ],
+      "noUploadForm": true,
+      "localNoticeChecks": [
+        "Switch Check",
+        "Baseline results JSON",
+        "Candidate results JSON",
+        "Files stay in this browser's memory",
+        "pre-evaluated text-result JSON",
+        "semantic judgments come from your supplied evaluation",
+        "Compare baseline and candidate",
+        "Single candidate only",
+        "Maximum 5 MB",
+        "Templates contain invented data showing equal aggregate pass counts and one new failure",
+        "JSON format and required fields",
+        "schemaVersion: 1",
+        "Legacy",
+        "Load valid results for the selected evaluation mode to see a decision. A new or invalid file clears the previous report."
+      ]
+    },
+    {
+      "url": "https://pairvu.com/privacy",
+      "timeUTC": "2026-12-20T05:41:04.992849+00:00",
+      "result": "PASS",
+      "status": 200,
+      "exitCode": 0,
+      "sha256": "b5afbae83e74313cb9dde67176a59738cae273b673a6d32cedae777108424fdf",
+      "robots": [
+        "index, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/privacy"
+      ],
+      "privacyDisclosure": true,
+      "disclosureChecks": [
+        "Switch Check local files",
+        "browser reads it into memory",
+        "File contents, names, local identifiers, conditions and report details are excluded from network requests, decision measurement and browser storage",
+        "Clear the tool or refresh to discard its local state",
+        "Downloading the optional anonymized report saves a separate local JSON file with aggregate metrics and anonymous case indexes."
+      ]
+    },
+    {
+      "url": "https://pairvu.com/sitemap.xml",
+      "timeUTC": "2026-12-20T05:41:06.774238+00:00",
+      "result": "PASS",
+      "status": 200,
+      "exitCode": 0,
+      "sha256": "b0f17eceb779a21bcab4f269759200765fc083e1bb8c8ef5cd98b44bc0390123",
+      "count": 73,
+      "unique": 73,
+      "models": 31,
+      "matchesPreviousSitemapHash": true,
+      "previousSitemapSha256": "b0f17eceb779a21bcab4f269759200765fc083e1bb8c8ef5cd98b44bc0390123",
+      "previousReleaseSha": "3efe970e1d4e0e7d095bffd3b6a051596b9e0035"
+    }
+  ],
+  "result": "PASS"
+}

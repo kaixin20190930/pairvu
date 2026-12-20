@@ -1,0 +1,41 @@
+{
+  "unit": "PV-4",
+  "baseline": "60d55344c1d0974126cd33688d0a9002f71dc2b3",
+  "releaseSha": "10dc83f7058fc179b31c57f7167374f625719fdf",
+  "productionVerifiedAt": "2026-12-20T05:41:01Z",
+  "releasePreflight": {
+    "event": "release-prepared",
+    "candidateSha": "10dc83f7058fc179b31c57f7167374f625719fdf",
+    "remote": "origin",
+    "branch": "main",
+    "remoteSha": "10dc83f7058fc179b31c57f7167374f625719fdf",
+    "checkedAt": "2026-12-20T05:39:39.466Z",
+    "action": "deploy",
+    "artifactSha256": "d82d91124b0457eb417f5a5a80ea33774ec77d2c2dc7351fea02ced45b49b719",
+    "initialCheckedAt": "2026-12-20T05:38:43.474Z"
+  },
+  "versionFromWrangler": "dafdbca4-8a68-429c-b7f1-58c82634d34e",
+  "guardedCommandExit": 0,
+  "activation": "Switch Check local JSON result importer and anonymized summary enabled in /compare#switch-check. Native v1 and provisional legacy document-feedback adapter; single baseline or single-side candidate. Report includes conditionally comparable cost/timing/decision gates.",
+  "schedules": {
+    "filesCompared": 4,
+    "unchanged": true,
+    "gscUnchanged": true
+  },
+  "migrations": "None.",
+  "validation": "Developer typecheck and targeted synthetic arithmetic, parser, decision cases. Controller reviewed history/links, exact isolated candidate, fresh remote equality, generated-file restoration, guarded deployment and removed only its disposable worktree. Independent QA local 20 and production 4 PASS; local browser tested synthetic file buffers, escaping, export and stale async file change with intercepted events; no real user data loaded by acceptance.",
+  "limitations": "Only already evaluated text-result files. Native evidence, case judgments, verification and threshold confirmations are supplied by the importer. Legacy metadata equality is provisional. No independent correctness judgment of user text, real model invocation or API credential handling, uploads, private result storage, payments, communications or migration. No production imports/events; production HTTP-only. User must verify actual route, complete cost, holdout and recovery before any separately authorized pilot.",
+  "nextAction": "Original weekly content and GSC checks continue automatically, original observation windows unchanged. Stage 5 paid trial requires separate user authorization, actual external customer inquiry and confirmed scope.",
+  "independentAcceptance": {
+    "local": {
+      "file": "local-review.json",
+      "sha256": "00e941e4915798174ead9cd1ee70827599cb2811e8e262b72f3656dadfde4749",
+      "result": "PASS"
+    },
+    "prod": {
+      "file": "prod-review.json",
+      "sha256": "a3298e9998a262e376e44f0345a6fb0e3192f05b1ff9ecf12a0da25a17ce795b",
+      "result": "PASS"
+    }
+  }
+}
