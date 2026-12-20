@@ -135,7 +135,7 @@ export function TaskChoices({ records, selected, initialCurrent = "" }: { record
           </div>
           {chosen.length >= 2 && <Link className="primary-link-button" href={`/compare?models=${chosen.join(",")}#pair-heading`} onClick={() => {interact(); markDecisionSignal("candidate_selected");}}>Compare {chosen.length} candidates</Link>}
         </>}
-        <p><Link href={costHref}>Estimate monthly cost for {costSelection.length >= 2 ? "these picks" : baseline ? baseline.name : "a model"}</Link>{baseline && costSelection.length >= 2 && !costSelection.includes(baseline.id) && <> · <Link href={`/compare?replacement=${baseline.id}#workload-cost`}>Use current model as cost baseline</Link></>} · <a href="#migration-report">Read a migration report</a></p>
+        <p><Link href={costHref}>Estimate monthly cost for {costSelection.length >= 2 ? "these picks" : baseline ? baseline.name : "a model"}</Link>{baseline && costSelection.length >= 2 && !costSelection.includes(baseline.id) && <> · <Link href={`/compare?replacement=${baseline.id}#workload-cost`}>Use current model as cost baseline</Link></>} · <a href="#migration-report">Read a migration report</a> · <a href="#switch-check">Compare your local results</a></p>
         {task === "decisions" && <Link href="/compare/gemini-decision-2-vs-nemotron-3-5-decision">Check hosted and local decision evidence</Link>}
       </div>
       <ul className="task-results">{shortlist.map(renderResult)}</ul>

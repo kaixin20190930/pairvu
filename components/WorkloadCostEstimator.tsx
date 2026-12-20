@@ -91,7 +91,7 @@ export function WorkloadCostEstimator({ records, initialBaseline = "", initialMo
 
   return <section id="workload-cost" className="workload-cost" aria-labelledby="workload-heading">
     <h2 id="workload-heading">Estimate monthly text API cost</h2>
-    <p>Compare one repeated billable text-request pattern at current published rates. {count} of {records.length} catalog models have supported tariffs; the other models remain selectable with an explanation. <Link href={reportHref}>See a migration report using measured qualification and observed token usage.</Link></p>
+    <p>Compare one repeated billable text-request pattern at current published rates. {count} of {records.length} catalog models have supported tariffs; the other models remain selectable with an explanation. <Link href={reportHref}>See a migration report using measured qualification and observed token usage.</Link> · <Link href={reportHref.startsWith("#") ? "#switch-check" : "/compare#switch-check"}>Compare your local results</Link></p>
     <div className="task-controls workload-controls">
       <label>Baseline model (optional)<select value={selection.baseline} onChange={event => changeBaseline(event.target.value)}>{modelOptions(selection.baseline, true)}</select></label>
       {selection.candidates.map((id, index) => <div key={index} className="workload-model-slot">

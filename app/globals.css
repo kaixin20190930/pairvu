@@ -3834,3 +3834,24 @@ button:not(:disabled):active {
 .report-note { margin:1rem 0; }
 .report-note p:last-child { margin-bottom:0; }
 .report-next li { margin-bottom:.75rem; }
+
+/* Local Switch Check result comparison */
+.switch-check { scroll-margin-top:1rem; margin:3rem 0; overflow-wrap:anywhere; line-height:1.55; }
+.switch-import,.switch-card,.switch-decision { border:1px solid var(--line); background:var(--panel); border-radius:14px; padding:1rem; min-width:0; }
+.switch-decision { border-left:4px solid var(--accent); background:#f7fbff; margin:1.5rem 0; }
+.switch-decision h3,.switch-card h4 { margin:0 0 .6rem; }
+.switch-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr)); gap:1rem; margin:.8rem 0; }
+.switch-check label { display:grid; gap:.3rem; font-weight:650; max-width:100%; min-width:0; }
+.switch-check select,.switch-check input:not([type=checkbox]),.switch-check button { max-width:100%; font:inherit; color:inherit; padding:.45rem .65rem; border:1px solid var(--line-strong); border-radius:.4rem; background:var(--panel-soft); overflow-wrap:anywhere; }
+.switch-check button,.switch-check summary { cursor:pointer; }
+.switch-actions { display:flex; flex-wrap:wrap; gap:.5rem; }
+.switch-facts { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:.3rem .6rem; font-size:.9rem; }
+.switch-facts dt { font-weight:650; }
+.switch-facts dd { margin:0; min-width:0; }
+.switch-confirmations { display:grid; gap:.6rem; margin:1rem 0; }
+.switch-confirmations label { display:flex; align-items:flex-start; font-weight:450; }
+.switch-confirmations input { flex:none; margin-top:.3rem; }
+.switch-table { min-width:26rem; }
+.switch-cases details { margin:.6rem 0; padding:.7rem; border:1px solid var(--line); border-radius:.6rem; }
+.switch-cases summary { font-weight:600; }
+.switch-attempts li { margin:.4rem 0; }

@@ -42,7 +42,7 @@ export function MigrationReportExample() {
       </ul>
     </div>
     <p>This read-only example uses retained anonymized results from an offline validation of 12 fictional documents with context enabled. The site has not rerun or independently reviewed the original samples. Current deployment and account access remain unverified. Any cutover needs separate authorization.</p>
-    <nav className="report-links" aria-label="Decision tools"><a href="#tasks">Find a replacement</a><a href="#workload-cost">Estimate monthly text cost</a><Link href="/llm-pricing">Published API prices</Link></nav>
+    <nav className="report-links" aria-label="Decision tools"><a href="#tasks">Find a replacement</a><a href="#workload-cost">Estimate monthly text cost</a><Link href="/llm-pricing">Published API prices</Link><a href="#switch-check">Compare your local results</a></nav>
 
     <h3>1. What was compared</h3>
     <p>The same scoring implementation, document set and context were used. Requests matched after excluding only the model and, for the configuration runs, the reasoning-effort field. Responses API, strict JSON, a 45-second limit and <code>store=false</code> were used. Each configuration ran once per item at different times without randomized order.</p>
