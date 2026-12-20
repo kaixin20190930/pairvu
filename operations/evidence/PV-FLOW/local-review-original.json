@@ -1,0 +1,319 @@
+{
+  "unitId": "PV-FLOW",
+  "candidateSha": "efc62da70e1b503478b6abd510bc2fe875b9fa3e",
+  "baseline": "0dad75e6cb6901d553fa9e919d98151422d99964",
+  "reviewerThreadId": "/root/stage3_qa",
+  "result": "PASS",
+  "reviewedAt": "2026-12-20T10:17:42.938708+00:00",
+  "outcomeMeaning": "All five required independent QA groups passed against exact local candidate. Browser tests were independently authored and interpreted by reviewer; controller operated the permitted launcher after the direct launcher waited for authorization. Prior environment and locator diagnostics preserved. No production release authorized or verified.",
+  "checks": [
+    {
+      "name": "static links and safe model context",
+      "status": "PASS",
+      "evidence": [
+        {
+          "name": "Current Qwen, Astra/Sol and dedicated Decision static-to-dynamic actions",
+          "status": "PASS",
+          "details": [
+            {
+              "static": "/compare/qwen3-5-397b-a17b-vs-qwen3-8-27b",
+              "actions": [
+                {
+                  "href": "/compare?models=qwen3-5-397b-a17b,qwen3-8-27b#workload-cost",
+                  "action": true,
+                  "text": "Estimate cost for these models"
+                },
+                {
+                  "href": "/compare?models=qwen3-5-397b-a17b,qwen3-8-27b#switch-check",
+                  "action": true,
+                  "text": "Try Switch Check"
+                }
+              ],
+              "dynamic": "qwen3-5-397b-a17b,qwen3-8-27b",
+              "noAutoSample": true
+            },
+            {
+              "static": "/compare/gpt-6-3-astra-vs-gpt-6-2-sol",
+              "actions": [
+                {
+                  "href": "/compare?models=gpt-6-3-astra,gpt-6-2-sol#workload-cost",
+                  "action": true,
+                  "text": "Estimate cost for these models"
+                },
+                {
+                  "href": "/compare?models=gpt-6-3-astra,gpt-6-2-sol#switch-check",
+                  "action": true,
+                  "text": "Try Switch Check"
+                }
+              ],
+              "dynamic": "gpt-6-3-astra,gpt-6-2-sol",
+              "noAutoSample": true
+            },
+            {
+              "static": "/compare/gemini-decision-2-vs-nemotron-3-5-decision",
+              "actions": [
+                {
+                  "href": "/compare?models=gemini-decision-2,nemotron-3-5-decision#workload-cost",
+                  "action": true,
+                  "text": "Estimate cost for these models"
+                },
+                {
+                  "href": "/compare?models=gemini-decision-2,nemotron-3-5-decision#switch-check",
+                  "action": true,
+                  "text": "Try Switch Check"
+                }
+              ],
+              "dynamic": "gemini-decision-2,nemotron-3-5-decision",
+              "noAutoSample": true
+            }
+          ]
+        },
+        {
+          "name": "Retired Qwen/Argon and fixed old three-model view use replacement routes",
+          "status": "PASS",
+          "details": [
+            {
+              "path": "/compare/qwen-4-max-preview-vs-gpt-5-2",
+              "replacement": "qwen-4-max-preview",
+              "actionLinks": [
+                {
+                  "href": "/compare?replacement=qwen-4-max-preview#tasks",
+                  "action": true,
+                  "text": "Find a replacement for Qwen 4 Max Preview"
+                }
+              ],
+              "noComparisonMarker": true
+            },
+            {
+              "path": "/compare/gemini-4-argon-vs-gemini-4-carbon",
+              "replacement": "gemini-4-argon",
+              "actionLinks": [
+                {
+                  "href": "/compare?replacement=gemini-4-argon#tasks",
+                  "action": true,
+                  "text": "Find a replacement for Gemini 4 Argon"
+                }
+              ],
+              "noComparisonMarker": true
+            },
+            {
+              "path": "/compare/chatgpt-vs-claude-vs-gemini",
+              "replacement": "claude-opus-4-5",
+              "actionLinks": [
+                {
+                  "href": "/compare?replacement=claude-opus-4-5#tasks",
+                  "action": true,
+                  "text": "Find a replacement for Claude Opus 4.5"
+                }
+              ],
+              "noComparisonMarker": true
+            }
+          ]
+        },
+        {
+          "name": "Unknown/missing tariffs, mixed duration units and invalid selections",
+          "status": "PASS",
+          "details": {
+            "unsupportedPriceAndMixedBilling": true,
+            "invalidNoMarker": [
+              "unknown,gpt-6-2-sol",
+              "gpt-6-2-sol,gpt-6-2-sol",
+              "gemini-4-argon,gemini-4-carbon"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "sample and real-mode isolation",
+      "status": "PASS",
+      "evidence": {
+        "existingFixture": "PASS: equal sample totals, per-case outcomes, defer, sanitized markers and absent gates.",
+        "browserChecks": [
+          {
+            "name": "Fictional one-click sample and safe export",
+            "status": "PASS",
+            "details": "2/3 both, .024/.009, 62.5% fictional only, case2 failure/case3 improvement, defer, no prechecked gates or file identities; repeat not additive; marked fictional download and no own signals."
+          },
+          {
+            "name": "Known fictional templates in own mode excluded",
+            "status": "PASS",
+            "details": "Use own clears sample and gate state, reimported template identifiers visibly unverified, no completion/export feedback, export flagged."
+          },
+          {
+            "name": "Explicit consent and own-mode local boolean boundaries",
+            "status": "PASS",
+            "details": "No consent: disabled complete and export does not mark intent; consent: explicit complete then explicit export flags locally, no request. Private synthetic detail escaped, sanitized output excludes strings and URLs."
+          },
+          {
+            "name": "Confirm/cancel replacement and clear real/sample isolation",
+            "status": "PASS",
+            "details": "Cancel retains own report/consent/details; accept replaces with fictional label and empty gates; use own clears fictitious sample and fresh real import starts without consent."
+          },
+          {
+            "name": "Invalid file/race, single-side and local memory",
+            "status": "PASS",
+            "details": "New invalid read clears prior export and wins delayed older read; single-side remains noncomparison, reset clears. No marker in URL/storage or event request."
+          }
+        ]
+      }
+    },
+    {
+      "name": "mobile and navigation",
+      "status": "PASS",
+      "evidence": {
+        "initialBrowser": [
+          {
+            "name": "Desktop preselected cost and switch actions, anchors, back/forward",
+            "status": "PASS",
+            "details": "Real Qwen static links; dynamic result valid, suggested baseline, no auto-report, anchor heading/buttons visible and history preserved. {\"desktopCost\":{\"headingTop\":16,\"controlTop\":150,\"width\":1250,\"scrollWidth\":1250},\"desktopSwitch\":{\"headingTop\":41,\"controlTop\":149,\"width\":1250,\"scrollWidth\":1250}}"
+          },
+          {
+            "name": "390px keyboard, both anchors, history and no document overflow",
+            "status": "PASS",
+            "details": "{\"mobileCost\":{\"headingTop\":16,\"controlTop\":255,\"width\":390,\"scrollWidth\":390},\"mobileSwitch\":{\"headingTop\":41,\"controlTop\":259,\"width\":390,\"scrollWidth\":390},\"mobileReport\":{\"width\":390,\"scrollWidth\":390}}"
+          }
+        ],
+        "supplement": {
+          "name": "Existing 2–5 model editor interaction complete",
+          "status": "PASS",
+          "details": "Original runner already added from 2 to 5 and rendered exact result. Focused 390px recheck used actual aria-label Remove Model E, verified 5 → 4 selections and new four-column comparison."
+        },
+        "locatorDiagnostic": "Initial runner exercised 2→5 and valid exact five-result marker, then timed out requesting Remove E. Unchanged CompareEditor has aria-label Remove Model E. Focused runner exercised actual visible control and rendered 5→4; no product defect."
+      }
+    },
+    {
+      "name": "privacy and measurement boundaries",
+      "status": "PASS",
+      "evidence": {
+        "existingChecks": {
+          "existingStrictSchemas": [
+            {
+              "purpose": "model_decision_v1",
+              "flags": 9,
+              "valid": true,
+              "unknownPrivateFieldsRejected": 11,
+              "invalidVersionPathAndTypeRejected": 6
+            },
+            {
+              "purpose": "model_decision_v2",
+              "flags": 13,
+              "valid": true,
+              "unknownPrivateFieldsRejected": 11,
+              "invalidVersionPathAndTypeRejected": 6
+            }
+          ],
+          "sourceReview": "Only measurementAllowed export and component-local state changed. No new schema, event transport, storage, privacy text, API or analytics repository diff. Source retains DNT/GPC and tab opt-out; local-only disclosures and known template exclusion verified in change."
+        },
+        "actualBrowser": {
+          "verifiedEventCount": 26,
+          "exactV1V2Fields": true,
+          "rawQueryOrMarker": false,
+          "externalTrafficOrActualPost": false,
+          "browserErrors": [],
+          "consoleLeaks": [],
+          "consentAndSampleOwnIntent": {
+            "name": "Explicit consent and own-mode local boolean boundaries",
+            "status": "PASS",
+            "details": "No consent: disabled complete and export does not mark intent; consent: explicit complete then explicit export flags locally, no request. Private synthetic detail escaped, sanitized output excludes strings and URLs."
+          },
+          "knownFictionalExclusion": {
+            "name": "Known fictional templates in own mode excluded",
+            "status": "PASS",
+            "details": "Use own clears sample and gate state, reimported template identifiers visibly unverified, no completion/export feedback, export flagged."
+          },
+          "storageAndInvalidation": {
+            "name": "Invalid file/race, single-side and local memory",
+            "status": "PASS",
+            "details": "New invalid read clears prior export and wins delayed older read; single-side remains noncomparison, reset clears. No marker in URL/storage or event request."
+          },
+          "oldExactPayloads": true
+        },
+        "supplement": [
+          {
+            "name": "DNT, GPC and existing tab opt-out",
+            "status": "PASS",
+            "details": "Each independent disposable context suppressed local indicators and intercepted legacy send attempts; sample remains usable."
+          },
+          {
+            "name": "Supplemental no-leak checks and existing transport",
+            "status": "PASS",
+            "details": "Only old v1/v2 exact boolean schemas, no marker, query or extra fields; no actual POST or external request."
+          }
+        ],
+        "measurementEnabling": "No new version, network, schema or persistence; local-only boolean preview remains untransmitted. DNT/GPC/session opt-out contexts create usable samples while all four preview indicators stay unknown and emit no old transport."
+      }
+    },
+    {
+      "name": "bounded regression and cleanup",
+      "status": "PASS",
+      "evidence": {
+        "exactCandidate": "HEAD equals candidate; candidate diff check passed. Only unrelated existing docs changes in working tree preserved. No generated next-env difference.",
+        "existingFixture": "Independently ran pnpm exec tsx scripts/verify-comparison-flow.tsx PASS.",
+        "developerValidation": "Reused exact candidate developer-reported typecheck PASS and build PASS (147 static pages); .next retained and app responded on local Next start. No repeat full build/typecheck.",
+        "inventory": {
+          "name": "Local sitemap exact prior accepted 75 URLs, 33 model profiles and canonical/noindex boundary",
+          "status": "PASS",
+          "details": {
+            "count": 75,
+            "unique": 75,
+            "modelProfiles": 33,
+            "sameBodyAsAcceptedInventory": true,
+            "digest": "a5df814985e29614722fe308c0f12e7e0cfa1a9f24b4aa4a0e42c5b3f622eb2c"
+          }
+        },
+        "cleanup": "Independent preview stopped; controller authorized same-process runners cleaned their preview and browser contexts. Final localhost endpoint unavailable (expected). All optional test downloads deleted, test file inputs synthetic memory buffers, no live telemetry, model/provider or customer data. Owned probe scripts removed after recording their SHA; original evidence artifacts retained for archive. .next and unrelated uncommitted docs preserved."
+      }
+    }
+  ],
+  "candidateBinding": {
+    "headEqualsCandidate": true,
+    "runtimeDiffNone": true,
+    "unrelatedDocsPreserved": true,
+    "candidateDiffCheck": "PASS"
+  },
+  "browserEnvironment": {
+    "initialEscalatedLaunch": "Aborted after 721.6 seconds with no session ID, output or artifact; authorization/runner wait unresolved.",
+    "sandboxAlternate": "Cached Chromium headless shell exited before browser creation: MachPortRendezvousServer bootstrap_check_in permission denied (1100). No navigation/events.",
+    "controllerRunner": "Recovered authorization and local server lifecycle using same-process permitted runner. Seven original actual browser checks passed; corrected one diagnostic selector in a focused supplementary run (no repeat of passing checks). All three supplemental checks passed.",
+    "retainedProbe": "/tmp/pairvu-flow-browser-probe.mjs",
+    "retainedProbeSha256": "e92e98eb14f3033a4ea02f733a77f15b8a69f8d38d8cd5fc69abecb25932149e",
+    "initialRunnerArtifact": "Browser probe localhost ERR_CONNECTION_REFUSED before navigation; original preserved separately.",
+    "executedBrowserOriginalSha256": "f3907863e5b0abe358d93bd9b9aff0b6d19954583abfd6e8ccb2a1356bb72f26",
+    "focusedProbe": "/tmp/pairvu-flow-browser-supplement.mjs",
+    "focusedProbeSha256": "84e2e3368a09ccb035ae7ce70b4ee85fc84f23cf4b409f55d820391af03f29bb",
+    "focusedProbeResult": "PASS; actual 5→4 and DNT/GPC/optout + exact old transport.",
+    "sourceProbeCleanup": "Exact authored scripts executed by runner and removed after completion. SHA256 retained. No app changes by reviewer."
+  },
+  "reusedEvidence": [
+    "PV-4 local/prod review for unchanged parser/runtime arithmetic and prior local privacy; PV-3A/B/C and PV-SOURCES for unchanged selection/task/price/report facts, prior schemas and public route behavior; OPS-INTAKE-20261220 production review for exact 75 URL inventory. Current source/app SSR/schema checks performed independently. Prior browser PASS does not replace changed PV-FLOW browser acceptance."
+  ],
+  "limitations": [
+    "Local QA using synthetic inputs only; no provider/model calls, actual event ingestion, customer data, payment, production release or production QA, GSC or task changes. Local preview booleans are voluntary intent, do not establish adoption/identity, actual saving or production usage. No new telemetry enabled. Developer typecheck/build reused on candidate per contract."
+  ],
+  "nextAction": "Controller can record QA PASS and move PV-FLOW to RELEASE_READY only. Separate explicit user authorization is required before any push or deployment. No further automatic implementation.",
+  "elapsed": "Approximately 28 minutes wall-clock through final browser supplement; initial unresolved launcher wait about 12 minutes and additional controller approval/runner waits excluded from diagnostic budget. Deterministic work and focused review stayed within bounded scope.",
+  "originalEvidence": [
+    {
+      "path": "/tmp/pairvu-flow-local-review-initial-blocked.json",
+      "sha256": "c1b3a07acef1a5fbb513bc4678ea2f6dca2c61ee2be5764f0a97d9db4957fe69",
+      "scope": "first incomplete environment review"
+    },
+    {
+      "path": "/tmp/pairvu-flow-browser-initial-evidence.json",
+      "sha256": "a3cedd82b9824fa9c603c106e48a2c48fee63ffefbd6167d737bd3756f4c5ed7",
+      "scope": "first controller Chromium connection refused before navigation"
+    },
+    {
+      "path": "/tmp/pairvu-flow-browser-executed-initial.json",
+      "sha256": "f3907863e5b0abe358d93bd9b9aff0b6d19954583abfd6e8ccb2a1356bb72f26",
+      "scope": "actual original browser 7 PASS + locator diagnostic"
+    },
+    {
+      "path": "/tmp/pairvu-flow-browser-supplement-evidence.json",
+      "sha256": "313233e3dcdba9c4ce97e2a308a81ae9c4dfb55610ff91d9db9b04a7896fd0dd",
+      "scope": "focused supplement 3 PASS"
+    }
+  ],
+  "rollback": "No runtime release to rollback. If later changes are needed, remove only PV-FLOW action links, fictional sample/feedback and scoped styles; preserve existing anchors, Switch Check parser and reports."
+}

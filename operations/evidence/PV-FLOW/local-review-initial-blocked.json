@@ -1,0 +1,212 @@
+{
+  "unitId": "PV-FLOW",
+  "candidateSha": "efc62da70e1b503478b6abd510bc2fe875b9fa3e",
+  "baseline": "0dad75e6cb6901d553fa9e919d98151422d99964",
+  "reviewerThreadId": "/root/stage3_qa",
+  "result": "FAIL",
+  "reviewedAt": "2026-12-20T10:10:58.977765+00:00",
+  "outcomeMeaning": "Incomplete independent acceptance. No observed product failure in executed checks. Browser launch/approval environment blocked three mandatory groups. Do not mark QA PASS or release-ready.",
+  "checks": [
+    {
+      "name": "static links and safe model context",
+      "status": "PASS",
+      "evidence": [
+        {
+          "name": "Current Qwen, Astra/Sol and dedicated Decision static-to-dynamic actions",
+          "status": "PASS",
+          "details": [
+            {
+              "static": "/compare/qwen3-5-397b-a17b-vs-qwen3-8-27b",
+              "actions": [
+                {
+                  "href": "/compare?models=qwen3-5-397b-a17b,qwen3-8-27b#workload-cost",
+                  "action": true,
+                  "text": "Estimate cost for these models"
+                },
+                {
+                  "href": "/compare?models=qwen3-5-397b-a17b,qwen3-8-27b#switch-check",
+                  "action": true,
+                  "text": "Try Switch Check"
+                }
+              ],
+              "dynamic": "qwen3-5-397b-a17b,qwen3-8-27b",
+              "noAutoSample": true
+            },
+            {
+              "static": "/compare/gpt-6-3-astra-vs-gpt-6-2-sol",
+              "actions": [
+                {
+                  "href": "/compare?models=gpt-6-3-astra,gpt-6-2-sol#workload-cost",
+                  "action": true,
+                  "text": "Estimate cost for these models"
+                },
+                {
+                  "href": "/compare?models=gpt-6-3-astra,gpt-6-2-sol#switch-check",
+                  "action": true,
+                  "text": "Try Switch Check"
+                }
+              ],
+              "dynamic": "gpt-6-3-astra,gpt-6-2-sol",
+              "noAutoSample": true
+            },
+            {
+              "static": "/compare/gemini-decision-2-vs-nemotron-3-5-decision",
+              "actions": [
+                {
+                  "href": "/compare?models=gemini-decision-2,nemotron-3-5-decision#workload-cost",
+                  "action": true,
+                  "text": "Estimate cost for these models"
+                },
+                {
+                  "href": "/compare?models=gemini-decision-2,nemotron-3-5-decision#switch-check",
+                  "action": true,
+                  "text": "Try Switch Check"
+                }
+              ],
+              "dynamic": "gemini-decision-2,nemotron-3-5-decision",
+              "noAutoSample": true
+            }
+          ]
+        },
+        {
+          "name": "Retired Qwen/Argon and fixed old three-model view use replacement routes",
+          "status": "PASS",
+          "details": [
+            {
+              "path": "/compare/qwen-4-max-preview-vs-gpt-5-2",
+              "replacement": "qwen-4-max-preview",
+              "actionLinks": [
+                {
+                  "href": "/compare?replacement=qwen-4-max-preview#tasks",
+                  "action": true,
+                  "text": "Find a replacement for Qwen 4 Max Preview"
+                }
+              ],
+              "noComparisonMarker": true
+            },
+            {
+              "path": "/compare/gemini-4-argon-vs-gemini-4-carbon",
+              "replacement": "gemini-4-argon",
+              "actionLinks": [
+                {
+                  "href": "/compare?replacement=gemini-4-argon#tasks",
+                  "action": true,
+                  "text": "Find a replacement for Gemini 4 Argon"
+                }
+              ],
+              "noComparisonMarker": true
+            },
+            {
+              "path": "/compare/chatgpt-vs-claude-vs-gemini",
+              "replacement": "claude-opus-4-5",
+              "actionLinks": [
+                {
+                  "href": "/compare?replacement=claude-opus-4-5#tasks",
+                  "action": true,
+                  "text": "Find a replacement for Claude Opus 4.5"
+                }
+              ],
+              "noComparisonMarker": true
+            }
+          ]
+        },
+        {
+          "name": "Unknown/missing tariffs, mixed duration units and invalid selections",
+          "status": "PASS",
+          "details": {
+            "unsupportedPriceAndMixedBilling": true,
+            "invalidNoMarker": [
+              "unknown,gpt-6-2-sol",
+              "gpt-6-2-sol,gpt-6-2-sol",
+              "gemini-4-argon,gemini-4-carbon"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "sample and real-mode isolation",
+      "status": "BLOCKED",
+      "evidence": {
+        "executed": "Existing targeted fixture reran PASS, including equal 2/3 original pass, .024/.009, new failure row 2 and improvement row 3, defer, no gates selected, safe sample and known-template export markers; source review confirmed per-side stale-read tickets, reset/confirm, consent, fictional and own state boundaries.",
+        "notExecuted": "Actual browser sample repeat, real/fictional transition, cancellation, real file import/export and invalidation/async race path due browser launch blocker."
+      }
+    },
+    {
+      "name": "mobile and navigation",
+      "status": "BLOCKED",
+      "evidence": {
+        "executed": "Actual local SSR dynamic marker, exact static links, valid 2 and targeted fixture 5-model selection; canonical/noindex correct.",
+        "notExecuted": "Real desktop and 390px clicks, anchor viewport, back/forward, keyboard and document overflow due browser launch blocker."
+      }
+    },
+    {
+      "name": "privacy and measurement boundaries",
+      "status": "BLOCKED",
+      "evidence": {
+        "executed": {
+          "existingStrictSchemas": [
+            {
+              "purpose": "model_decision_v1",
+              "flags": 9,
+              "valid": true,
+              "unknownPrivateFieldsRejected": 11,
+              "invalidVersionPathAndTypeRejected": 6
+            },
+            {
+              "purpose": "model_decision_v2",
+              "flags": 13,
+              "valid": true,
+              "unknownPrivateFieldsRejected": 11,
+              "invalidVersionPathAndTypeRejected": 6
+            }
+          ],
+          "sourceReview": "Only measurementAllowed export and component-local state changed. No new schema, event transport, storage, privacy text, API or analytics repository diff. Source retains DNT/GPC and tab opt-out; local-only disclosures and known template exclusion verified in change."
+        },
+        "notExecuted": "Actual browser intercepted event payload, private marker, storage, opt-out contexts and consent/sample/own intent behavior due browser launch blocker."
+      }
+    },
+    {
+      "name": "bounded regression and cleanup",
+      "status": "PASS",
+      "evidence": {
+        "exactCandidate": "HEAD equals candidate; candidate diff check passed. Only unrelated existing docs changes in working tree preserved. No generated next-env difference.",
+        "existingFixture": "Independently ran pnpm exec tsx scripts/verify-comparison-flow.tsx PASS.",
+        "developerValidation": "Reused exact candidate developer-reported typecheck PASS and build PASS (147 static pages); .next retained and app responded on local Next start. No repeat full build/typecheck.",
+        "inventory": {
+          "name": "Local sitemap exact prior accepted 75 URLs, 33 model profiles and canonical/noindex boundary",
+          "status": "PASS",
+          "details": {
+            "count": 75,
+            "unique": 75,
+            "modelProfiles": 33,
+            "sameBodyAsAcceptedInventory": true,
+            "digest": "a5df814985e29614722fe308c0f12e7e0cfa1a9f24b4aa4a0e42c5b3f622eb2c"
+          }
+        },
+        "cleanup": "Owned Next start session exited 130 and local endpoint no longer responds. No browser context ever created by reviewer; no models, production, event posts or user data. Alternate scratch and intermediate reviewer evidence consolidated and removed. Authored exact probe retained for controlled retry as recovery evidence only."
+      }
+    }
+  ],
+  "candidateBinding": {
+    "headEqualsCandidate": true,
+    "runtimeDiffNone": true,
+    "unrelatedDocsPreserved": true,
+    "candidateDiffCheck": "PASS"
+  },
+  "browserEnvironment": {
+    "initialEscalatedLaunch": "Aborted after 721.6 seconds with no session ID, output or artifact; authorization/runner wait unresolved.",
+    "sandboxAlternate": "Cached Chromium headless shell exited before browser creation: MachPortRendezvousServer bootstrap_check_in permission denied (1100). No navigation/events.",
+    "controllerRunner": "Exact authored command and artifact path provided to controller; no output observed at stop/recording. Do not start a later runner against stopped preview; restart local Next start only if a fresh permitted execution becomes available.",
+    "retainedProbe": "/tmp/pairvu-flow-browser-probe.mjs",
+    "retainedProbeSha256": "e92e98eb14f3033a4ea02f733a77f15b8a69f8d38d8cd5fc69abecb25932149e"
+  },
+  "reusedEvidence": [
+    "PV-4 local/prod review for unchanged parser/runtime arithmetic and prior local privacy; PV-3A/B/C and PV-SOURCES for unchanged selection/task/price/report facts, prior schemas and public route behavior; OPS-INTAKE-20261220 production review for exact 75 URL inventory. Current source/app SSR/schema checks performed independently. Prior browser PASS does not replace changed PV-FLOW browser acceptance."
+  ],
+  "limitations": [
+    "No production release or test, no provider calls, actual event ingestion, payment, GSC or task changes. Browser-dependent groups were not performed; no claim about changed user journey or privacy behavior."
+  ],
+  "nextAction": "Independent review of the exact candidate requires a permitted cached headless browser runner with interception. After approval restart local preview and execute the retained exact probe; separately preserve diagnostic and follow-up evidence. No automatic release.",
+  "elapsed": "Approximately 21 minutes wall-clock from preview preparation through cleanup, including approximately 12 minutes unresolved escalation wait; environment wait excluded from diagnostic budget. Deterministic work finished within the bounded acceptance scope."
+}

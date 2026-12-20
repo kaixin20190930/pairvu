@@ -1,0 +1,696 @@
+{
+  "checks": [
+    {
+      "name": "Desktop preselected cost and switch actions, anchors, back/forward",
+      "status": "PASS",
+      "details": "Real Qwen static links; dynamic result valid, suggested baseline, no auto-report, anchor heading/buttons visible and history preserved. {\"desktopCost\":{\"headingTop\":16,\"controlTop\":150,\"width\":1250,\"scrollWidth\":1250},\"desktopSwitch\":{\"headingTop\":41,\"controlTop\":149,\"width\":1250,\"scrollWidth\":1250}}"
+    },
+    {
+      "name": "Fictional one-click sample and safe export",
+      "status": "PASS",
+      "details": "2/3 both, .024/.009, 62.5% fictional only, case2 failure/case3 improvement, defer, no prechecked gates or file identities; repeat not additive; marked fictional download and no own signals."
+    },
+    {
+      "name": "Known fictional templates in own mode excluded",
+      "status": "PASS",
+      "details": "Use own clears sample and gate state, reimported template identifiers visibly unverified, no completion/export feedback, export flagged."
+    },
+    {
+      "name": "Explicit consent and own-mode local boolean boundaries",
+      "status": "PASS",
+      "details": "No consent: disabled complete and export does not mark intent; consent: explicit complete then explicit export flags locally, no request. Private synthetic detail escaped, sanitized output excludes strings and URLs."
+    },
+    {
+      "name": "Confirm/cancel replacement and clear real/sample isolation",
+      "status": "PASS",
+      "details": "Cancel retains own report/consent/details; accept replaces with fictional label and empty gates; use own clears fictitious sample and fresh real import starts without consent."
+    },
+    {
+      "name": "Invalid file/race, single-side and local memory",
+      "status": "PASS",
+      "details": "New invalid read clears prior export and wins delayed older read; single-side remains noncomparison, reset clears. No marker in URL/storage or event request."
+    },
+    {
+      "name": "390px keyboard, both anchors, history and no document overflow",
+      "status": "PASS",
+      "details": "{\"mobileCost\":{\"headingTop\":16,\"controlTop\":255,\"width\":390,\"scrollWidth\":390},\"mobileSwitch\":{\"headingTop\":41,\"controlTop\":259,\"width\":390,\"scrollWidth\":390},\"mobileReport\":{\"width\":390,\"scrollWidth\":390}}"
+    },
+    {
+      "name": "Browser probe",
+      "status": "FAIL",
+      "details": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('form.comparison-editor').getByRole('button', { name: 'Remove E' })\u001b[22m\n"
+    }
+  ],
+  "events": [
+    {
+      "path": "/compare/qwen3-5-397b-a17b-vs-qwen3-8-27b",
+      "purpose": "model_decision_v1",
+      "containsMarker": false,
+      "hasRawPath": false,
+      "propertyKeys": [
+        "comparison_click",
+        "model_click",
+        "purpose",
+        "source_availability",
+        "source_evaluation",
+        "source_pricing",
+        "source_specification",
+        "task_batch",
+        "task_coding",
+        "task_context"
+      ],
+      "keys": [
+        "anonymousSessionId",
+        "eventName",
+        "idempotencyKey",
+        "pagePath",
+        "properties"
+      ],
+      "booleanFlags": true
+    },
+    {
+      "path": "/compare/qwen3-5-397b-a17b-vs-qwen3-8-27b",
+      "purpose": "model_decision_v2",
+      "containsMarker": false,
+      "hasRawPath": false,
+      "propertyKeys": [
+        "candidate_selected",
+        "comparison_rendered",
+        "purpose",
+        "replacement_advice_viewed",
+        "source_availability",
+        "source_evaluation",
+        "source_pricing",
+        "source_specification",
+        "task_agents_interaction",
+        "task_coding_interaction",
+        "task_context_interaction",
+        "task_decisions_interaction",
+        "task_extraction_interaction",
+        "task_private_interaction"
+      ],
+      "keys": [
+        "anonymousSessionId",
+        "eventName",
+        "idempotencyKey",
+        "pagePath",
+        "properties"
+      ],
+      "booleanFlags": true
+    },
+    {
+      "path": "/compare",
+      "purpose": "model_decision_v1",
+      "containsMarker": false,
+      "hasRawPath": false,
+      "propertyKeys": [
+        "comparison_click",
+        "model_click",
+        "purpose",
+        "source_availability",
+        "source_evaluation",
+        "source_pricing",
+        "source_specification",
+        "task_batch",
+        "task_coding",
+        "task_context"
+      ],
+      "keys": [
+        "anonymousSessionId",
+        "eventName",
+        "idempotencyKey",
+        "pagePath",
+        "properties"
+      ],
+      "booleanFlags": true
+    },
+    {
+      "path": "/compare",
+      "purpose": "model_decision_v2",
+      "containsMarker": false,
+      "hasRawPath": false,
+      "propertyKeys": [
+        "candidate_selected",
+        "comparison_rendered",
+        "purpose",
+        "replacement_advice_viewed",
+        "source_availability",
+        "source_evaluation",
+        "source_pricing",
+        "source_specification",
+        "task_agents_interaction",
+        "task_coding_interaction",
+        "task_context_interaction",
+        "task_decisions_interaction",
+        "task_extraction_interaction",
+        "task_private_interaction"
+      ],
+      "keys": [
+        "anonymousSessionId",
+        "eventName",
+        "idempotencyKey",
+        "pagePath",
+        "properties"
+      ],
+      "booleanFlags": true
+    },
+    {
+      "path": "/compare/qwen3-5-397b-a17b-vs-qwen3-8-27b",
+      "purpose": "model_decision_v1",
+      "containsMarker": false,
+      "hasRawPath": false,
+      "propertyKeys": [
+        "comparison_click",
+        "model_click",
+        "purpose",
+        "source_availability",
+        "source_evaluation",
+        "source_pricing",
+        "source_specification",
+        "task_batch",
+        "task_coding",
+        "task_context"
+      ],
+      "keys": [
+        "anonymousSessionId",
+        "eventName",
+        "idempotencyKey",
+        "pagePath",
+        "properties"
+      ],
+      "booleanFlags": true
+    },
+    {
+      "path": "/compare/qwen3-5-397b-a17b-vs-qwen3-8-27b",
+      "purpose": "model_decision_v2",
+      "containsMarker": false,
+      "hasRawPath": false,
+      "propertyKeys": [
+        "candidate_selected",
+        "comparison_rendered",
+        "purpose",
+        "replacement_advice_viewed",
+        "source_availability",
+        "source_evaluation",
+        "source_pricing",
+        "source_specification",
+        "task_agents_interaction",
+        "task_coding_interaction",
+        "task_context_interaction",
+        "task_decisions_interaction",
+        "task_extraction_interaction",
+        "task_private_interaction"
+      ],
+      "keys": [
+        "anonymousSessionId",
+        "eventName",
+        "idempotencyKey",
+        "pagePath",
+        "properties"
+      ],
+      "booleanFlags": true
+    },
+    {
+      "path": "/compare",
+      "purpose": "model_decision_v1",
+      "containsMarker": false,
+      "hasRawPath": false,
+      "propertyKeys": [
+        "comparison_click",
+        "model_click",
+        "purpose",
+        "source_availability",
+        "source_evaluation",
+        "source_pricing",
+        "source_specification",
+        "task_batch",
+        "task_coding",
+        "task_context"
+      ],
+      "keys": [
+        "anonymousSessionId",
+        "eventName",
+        "idempotencyKey",
+        "pagePath",
+        "properties"
+      ],
+      "booleanFlags": true
+    },
+    {
+      "path": "/compare",
+      "purpose": "model_decision_v2",
+      "containsMarker": false,
+      "hasRawPath": false,
+      "propertyKeys": [
+        "candidate_selected",
+        "comparison_rendered",
+        "purpose",
+        "replacement_advice_viewed",
+        "source_availability",
+        "source_evaluation",
+        "source_pricing",
+        "source_specification",
+        "task_agents_interaction",
+        "task_coding_interaction",
+        "task_context_interaction",
+        "task_decisions_interaction",
+        "task_extraction_interaction",
+        "task_private_interaction"
+      ],
+      "keys": [
+        "anonymousSessionId",
+        "eventName",
+        "idempotencyKey",
+        "pagePath",
+        "properties"
+      ],
+      "booleanFlags": true
+    },
+    {
+      "path": "/compare/qwen3-5-397b-a17b-vs-qwen3-8-27b",
+      "purpose": "model_decision_v1",
+      "containsMarker": false,
+      "hasRawPath": false,
+      "propertyKeys": [
+        "comparison_click",
+        "model_click",
+        "purpose",
+        "source_availability",
+        "source_evaluation",
+        "source_pricing",
+        "source_specification",
+        "task_batch",
+        "task_coding",
+        "task_context"
+      ],
+      "keys": [
+        "anonymousSessionId",
+        "eventName",
+        "idempotencyKey",
+        "pagePath",
+        "properties"
+      ],
+      "booleanFlags": true
+    },
+    {
+      "path": "/compare/qwen3-5-397b-a17b-vs-qwen3-8-27b",
+      "purpose": "model_decision_v2",
+      "containsMarker": false,
+      "hasRawPath": false,
+      "propertyKeys": [
+        "candidate_selected",
+        "comparison_rendered",
+        "purpose",
+        "replacement_advice_viewed",
+        "source_availability",
+        "source_evaluation",
+        "source_pricing",
+        "source_specification",
+        "task_agents_interaction",
+        "task_coding_interaction",
+        "task_context_interaction",
+        "task_decisions_interaction",
+        "task_extraction_interaction",
+        "task_private_interaction"
+      ],
+      "keys": [
+        "anonymousSessionId",
+        "eventName",
+        "idempotencyKey",
+        "pagePath",
+        "properties"
+      ],
+      "booleanFlags": true
+    },
+    {
+      "path": "/compare",
+      "purpose": "model_decision_v1",
+      "containsMarker": false,
+      "hasRawPath": false,
+      "propertyKeys": [
+        "comparison_click",
+        "model_click",
+        "purpose",
+        "source_availability",
+        "source_evaluation",
+        "source_pricing",
+        "source_specification",
+        "task_batch",
+        "task_coding",
+        "task_context"
+      ],
+      "keys": [
+        "anonymousSessionId",
+        "eventName",
+        "idempotencyKey",
+        "pagePath",
+        "properties"
+      ],
+      "booleanFlags": true
+    },
+    {
+      "path": "/compare",
+      "purpose": "model_decision_v2",
+      "containsMarker": false,
+      "hasRawPath": false,
+      "propertyKeys": [
+        "candidate_selected",
+        "comparison_rendered",
+        "purpose",
+        "replacement_advice_viewed",
+        "source_availability",
+        "source_evaluation",
+        "source_pricing",
+        "source_specification",
+        "task_agents_interaction",
+        "task_coding_interaction",
+        "task_context_interaction",
+        "task_decisions_interaction",
+        "task_extraction_interaction",
+        "task_private_interaction"
+      ],
+      "keys": [
+        "anonymousSessionId",
+        "eventName",
+        "idempotencyKey",
+        "pagePath",
+        "properties"
+      ],
+      "booleanFlags": true
+    },
+    {
+      "path": "/compare/qwen3-5-397b-a17b-vs-qwen3-8-27b",
+      "purpose": "model_decision_v1",
+      "containsMarker": false,
+      "hasRawPath": false,
+      "propertyKeys": [
+        "comparison_click",
+        "model_click",
+        "purpose",
+        "source_availability",
+        "source_evaluation",
+        "source_pricing",
+        "source_specification",
+        "task_batch",
+        "task_coding",
+        "task_context"
+      ],
+      "keys": [
+        "anonymousSessionId",
+        "eventName",
+        "idempotencyKey",
+        "pagePath",
+        "properties"
+      ],
+      "booleanFlags": true
+    },
+    {
+      "path": "/compare/qwen3-5-397b-a17b-vs-qwen3-8-27b",
+      "purpose": "model_decision_v2",
+      "containsMarker": false,
+      "hasRawPath": false,
+      "propertyKeys": [
+        "candidate_selected",
+        "comparison_rendered",
+        "purpose",
+        "replacement_advice_viewed",
+        "source_availability",
+        "source_evaluation",
+        "source_pricing",
+        "source_specification",
+        "task_agents_interaction",
+        "task_coding_interaction",
+        "task_context_interaction",
+        "task_decisions_interaction",
+        "task_extraction_interaction",
+        "task_private_interaction"
+      ],
+      "keys": [
+        "anonymousSessionId",
+        "eventName",
+        "idempotencyKey",
+        "pagePath",
+        "properties"
+      ],
+      "booleanFlags": true
+    },
+    {
+      "path": "/compare",
+      "purpose": "model_decision_v1",
+      "containsMarker": false,
+      "hasRawPath": false,
+      "propertyKeys": [
+        "comparison_click",
+        "model_click",
+        "purpose",
+        "source_availability",
+        "source_evaluation",
+        "source_pricing",
+        "source_specification",
+        "task_batch",
+        "task_coding",
+        "task_context"
+      ],
+      "keys": [
+        "anonymousSessionId",
+        "eventName",
+        "idempotencyKey",
+        "pagePath",
+        "properties"
+      ],
+      "booleanFlags": true
+    },
+    {
+      "path": "/compare",
+      "purpose": "model_decision_v2",
+      "containsMarker": false,
+      "hasRawPath": false,
+      "propertyKeys": [
+        "candidate_selected",
+        "comparison_rendered",
+        "purpose",
+        "replacement_advice_viewed",
+        "source_availability",
+        "source_evaluation",
+        "source_pricing",
+        "source_specification",
+        "task_agents_interaction",
+        "task_coding_interaction",
+        "task_context_interaction",
+        "task_decisions_interaction",
+        "task_extraction_interaction",
+        "task_private_interaction"
+      ],
+      "keys": [
+        "anonymousSessionId",
+        "eventName",
+        "idempotencyKey",
+        "pagePath",
+        "properties"
+      ],
+      "booleanFlags": true
+    },
+    {
+      "path": "/compare/qwen3-5-397b-a17b-vs-qwen3-8-27b",
+      "purpose": "model_decision_v1",
+      "containsMarker": false,
+      "hasRawPath": false,
+      "propertyKeys": [
+        "comparison_click",
+        "model_click",
+        "purpose",
+        "source_availability",
+        "source_evaluation",
+        "source_pricing",
+        "source_specification",
+        "task_batch",
+        "task_coding",
+        "task_context"
+      ],
+      "keys": [
+        "anonymousSessionId",
+        "eventName",
+        "idempotencyKey",
+        "pagePath",
+        "properties"
+      ],
+      "booleanFlags": true
+    },
+    {
+      "path": "/compare/qwen3-5-397b-a17b-vs-qwen3-8-27b",
+      "purpose": "model_decision_v2",
+      "containsMarker": false,
+      "hasRawPath": false,
+      "propertyKeys": [
+        "candidate_selected",
+        "comparison_rendered",
+        "purpose",
+        "replacement_advice_viewed",
+        "source_availability",
+        "source_evaluation",
+        "source_pricing",
+        "source_specification",
+        "task_agents_interaction",
+        "task_coding_interaction",
+        "task_context_interaction",
+        "task_decisions_interaction",
+        "task_extraction_interaction",
+        "task_private_interaction"
+      ],
+      "keys": [
+        "anonymousSessionId",
+        "eventName",
+        "idempotencyKey",
+        "pagePath",
+        "properties"
+      ],
+      "booleanFlags": true
+    },
+    {
+      "path": "/compare",
+      "purpose": "model_decision_v1",
+      "containsMarker": false,
+      "hasRawPath": false,
+      "propertyKeys": [
+        "comparison_click",
+        "model_click",
+        "purpose",
+        "source_availability",
+        "source_evaluation",
+        "source_pricing",
+        "source_specification",
+        "task_batch",
+        "task_coding",
+        "task_context"
+      ],
+      "keys": [
+        "anonymousSessionId",
+        "eventName",
+        "idempotencyKey",
+        "pagePath",
+        "properties"
+      ],
+      "booleanFlags": true
+    },
+    {
+      "path": "/compare",
+      "purpose": "model_decision_v2",
+      "containsMarker": false,
+      "hasRawPath": false,
+      "propertyKeys": [
+        "candidate_selected",
+        "comparison_rendered",
+        "purpose",
+        "replacement_advice_viewed",
+        "source_availability",
+        "source_evaluation",
+        "source_pricing",
+        "source_specification",
+        "task_agents_interaction",
+        "task_coding_interaction",
+        "task_context_interaction",
+        "task_decisions_interaction",
+        "task_extraction_interaction",
+        "task_private_interaction"
+      ],
+      "keys": [
+        "anonymousSessionId",
+        "eventName",
+        "idempotencyKey",
+        "pagePath",
+        "properties"
+      ],
+      "booleanFlags": true
+    },
+    {
+      "path": "/compare/qwen3-5-397b-a17b-vs-qwen3-8-27b",
+      "purpose": "model_decision_v1",
+      "containsMarker": false,
+      "hasRawPath": false,
+      "propertyKeys": [
+        "comparison_click",
+        "model_click",
+        "purpose",
+        "source_availability",
+        "source_evaluation",
+        "source_pricing",
+        "source_specification",
+        "task_batch",
+        "task_coding",
+        "task_context"
+      ],
+      "keys": [
+        "anonymousSessionId",
+        "eventName",
+        "idempotencyKey",
+        "pagePath",
+        "properties"
+      ],
+      "booleanFlags": true
+    },
+    {
+      "path": "/compare/qwen3-5-397b-a17b-vs-qwen3-8-27b",
+      "purpose": "model_decision_v2",
+      "containsMarker": false,
+      "hasRawPath": false,
+      "propertyKeys": [
+        "candidate_selected",
+        "comparison_rendered",
+        "purpose",
+        "replacement_advice_viewed",
+        "source_availability",
+        "source_evaluation",
+        "source_pricing",
+        "source_specification",
+        "task_agents_interaction",
+        "task_coding_interaction",
+        "task_context_interaction",
+        "task_decisions_interaction",
+        "task_extraction_interaction",
+        "task_private_interaction"
+      ],
+      "keys": [
+        "anonymousSessionId",
+        "eventName",
+        "idempotencyKey",
+        "pagePath",
+        "properties"
+      ],
+      "booleanFlags": true
+    },
+    {
+      "path": "/compare",
+      "purpose": "model_decision_v2",
+      "containsMarker": false,
+      "hasRawPath": false,
+      "propertyKeys": [
+        "candidate_selected",
+        "comparison_rendered",
+        "purpose",
+        "replacement_advice_viewed",
+        "source_availability",
+        "source_evaluation",
+        "source_pricing",
+        "source_specification",
+        "task_agents_interaction",
+        "task_coding_interaction",
+        "task_context_interaction",
+        "task_decisions_interaction",
+        "task_extraction_interaction",
+        "task_private_interaction"
+      ],
+      "keys": [
+        "anonymousSessionId",
+        "eventName",
+        "idempotencyKey",
+        "pagePath",
+        "properties"
+      ],
+      "booleanFlags": true
+    }
+  ],
+  "blocked": [],
+  "errors": [],
+  "consoleLeaks": [],
+  "cleanup": "Disposable contexts/browser closed; downloaded test summaries deleted; synthetic files were memory buffers. All event POST requests intercepted; external traffic denied."
+}

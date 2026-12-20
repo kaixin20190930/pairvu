@@ -1,0 +1,14 @@
+{
+  "checks": [
+    {
+      "name": "Browser probe",
+      "status": "FAIL",
+      "details": "page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3496/compare/qwen3-5-397b-a17b-vs-qwen3-8-27b\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:3496/compare/qwen3-5-397b-a17b-vs-qwen3-8-27b\", waiting until \"networkidle\"\u001b[22m\n"
+    }
+  ],
+  "events": [],
+  "blocked": [],
+  "errors": [],
+  "consoleLeaks": [],
+  "cleanup": "Disposable contexts/browser closed; downloaded test summaries deleted; synthetic files were memory buffers. All event POST requests intercepted; external traffic denied."
+}

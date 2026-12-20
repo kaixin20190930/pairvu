@@ -1,0 +1,74 @@
+{
+  "unit": "PV-FLOW",
+  "baseline": "0dad75e6cb6901d553fa9e919d98151422d99964",
+  "candidateSha": "efc62da70e1b503478b6abd510bc2fe875b9fa3e",
+  "status": "RELEASE_READY",
+  "authorization": "Implementation and independent local acceptance; release not authorized. No push or deploy.",
+  "development": {
+    "role": "/root/pv_flow_dev",
+    "evidence": [
+      "pnpm exec tsx scripts/verify-comparison-flow.tsx PASS",
+      "pnpm typecheck PASS",
+      "NEXT_TELEMETRY_DISABLED=1 pnpm build PASS (147 static pages)",
+      "git diff --check PASS"
+    ],
+    "elapsed": "approximately 10 min; developer report",
+    "runtimeFiles": 11
+  },
+  "independentAcceptance": {
+    "reviewer": "/root/stage3_qa",
+    "result": "PASS",
+    "checks": [
+      {
+        "name": "static links and safe model context",
+        "status": "PASS"
+      },
+      {
+        "name": "sample and real-mode isolation",
+        "status": "PASS"
+      },
+      {
+        "name": "mobile and navigation",
+        "status": "PASS"
+      },
+      {
+        "name": "privacy and measurement boundaries",
+        "status": "PASS"
+      },
+      {
+        "name": "bounded regression and cleanup",
+        "status": "PASS"
+      }
+    ],
+    "original": "operations/evidence/PV-FLOW/local-review-original.json",
+    "sha256": "46783408a13827fdeeee16734c6bd19515a1fb4fca2fa1e9db57c51affbff1a8",
+    "originals": [
+      {
+        "path": "operations/evidence/PV-FLOW/local-review-initial-blocked.json",
+        "sha256": "c1b3a07acef1a5fbb513bc4678ea2f6dca2c61ee2be5764f0a97d9db4957fe69",
+        "scope": "first incomplete environment review"
+      },
+      {
+        "path": "operations/evidence/PV-FLOW/browser-initial-blocked.json",
+        "sha256": "a3cedd82b9824fa9c603c106e48a2c48fee63ffefbd6167d737bd3756f4c5ed7",
+        "scope": "first controller Chromium connection refused before navigation"
+      },
+      {
+        "path": "operations/evidence/PV-FLOW/browser-executed-initial.json",
+        "sha256": "f3907863e5b0abe358d93bd9b9aff0b6d19954583abfd6e8ccb2a1356bb72f26",
+        "scope": "actual original browser 7 PASS + locator diagnostic"
+      },
+      {
+        "path": "operations/evidence/PV-FLOW/browser-supplement.json",
+        "sha256": "313233e3dcdba9c4ce97e2a308a81ae9c4dfb55610ff91d9db9b04a7896fd0dd",
+        "scope": "focused supplement 3 PASS"
+      }
+    ],
+    "elapsed": "Approximately 28 minutes wall-clock through final browser supplement; initial unresolved launcher wait about 12 minutes and additional controller approval/runner waits excluded from diagnostic budget. Deterministic work and focused review stayed within bounded scope."
+  },
+  "featureEnablement": "Local candidate only; preselected links and fictional example, local-only bounded feedback without new network or storage. Existing v1/v2 telemetry and 33 models/75 canonical URLs retained.",
+  "deferred": "Separate public action measurement and true user funnel pending privacy notice/approval and real observations; no P1/P2 or provider calls.",
+  "production": "Existing 6a466ef; no deployment/production validation in this unit.",
+  "cleanup": "Owned Chromium and server stopped; 3496 verified unavailable. Existing unrelated dirty docs retained.",
+  "nextAction": "Await explicit release authorization; if authorized, verify pushed precise accepted runtime SHA and production-related clean checkout, then guarded deployment and independent production smoke. Original O1–O6, PV-07, GSC and schedules continue independently."
+}

@@ -1,0 +1,111 @@
+{
+  "checks": [
+    {
+      "name": "Existing 2–5 model editor interaction complete",
+      "status": "PASS",
+      "details": "Original runner already added from 2 to 5 and rendered exact result. Focused 390px recheck used actual aria-label Remove Model E, verified 5 → 4 selections and new four-column comparison."
+    },
+    {
+      "name": "DNT, GPC and existing tab opt-out",
+      "status": "PASS",
+      "details": "Each independent disposable context suppressed local indicators and intercepted legacy send attempts; sample remains usable."
+    },
+    {
+      "name": "Supplemental no-leak checks and existing transport",
+      "status": "PASS",
+      "details": "Only old v1/v2 exact boolean schemas, no marker, query or extra fields; no actual POST or external request."
+    }
+  ],
+  "events": [
+    {
+      "path": "/compare",
+      "purpose": "model_decision_v2",
+      "containsMarker": false,
+      "hasRawPath": false,
+      "propertyKeys": [
+        "candidate_selected",
+        "comparison_rendered",
+        "purpose",
+        "replacement_advice_viewed",
+        "source_availability",
+        "source_evaluation",
+        "source_pricing",
+        "source_specification",
+        "task_agents_interaction",
+        "task_coding_interaction",
+        "task_context_interaction",
+        "task_decisions_interaction",
+        "task_extraction_interaction",
+        "task_private_interaction"
+      ],
+      "keys": [
+        "anonymousSessionId",
+        "eventName",
+        "idempotencyKey",
+        "pagePath",
+        "properties"
+      ],
+      "booleanFlags": true
+    },
+    {
+      "path": "/compare",
+      "purpose": "model_decision_v1",
+      "containsMarker": false,
+      "hasRawPath": false,
+      "propertyKeys": [
+        "comparison_click",
+        "model_click",
+        "purpose",
+        "source_availability",
+        "source_evaluation",
+        "source_pricing",
+        "source_specification",
+        "task_batch",
+        "task_coding",
+        "task_context"
+      ],
+      "keys": [
+        "anonymousSessionId",
+        "eventName",
+        "idempotencyKey",
+        "pagePath",
+        "properties"
+      ],
+      "booleanFlags": true
+    },
+    {
+      "path": "/compare",
+      "purpose": "model_decision_v2",
+      "containsMarker": false,
+      "hasRawPath": false,
+      "propertyKeys": [
+        "candidate_selected",
+        "comparison_rendered",
+        "purpose",
+        "replacement_advice_viewed",
+        "source_availability",
+        "source_evaluation",
+        "source_pricing",
+        "source_specification",
+        "task_agents_interaction",
+        "task_coding_interaction",
+        "task_context_interaction",
+        "task_decisions_interaction",
+        "task_extraction_interaction",
+        "task_private_interaction"
+      ],
+      "keys": [
+        "anonymousSessionId",
+        "eventName",
+        "idempotencyKey",
+        "pagePath",
+        "properties"
+      ],
+      "booleanFlags": true
+    }
+  ],
+  "blocked": [],
+  "errors": [],
+  "consoleLeaks": [],
+  "cleanup": "Disposable contexts/browser closed. All events intercepted; external traffic denied."
+}
