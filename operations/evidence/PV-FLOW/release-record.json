@@ -1,0 +1,20 @@
+{
+  "unit": "PV-FLOW",
+  "releaseSha": "efc62da70e1b503478b6abd510bc2fe875b9fa3e",
+  "qaCandidateSha": "efc62da70e1b503478b6abd510bc2fe875b9fa3e",
+  "productionVersion": "8308ef70-fe1d-4c07-93d3-ca95f1773608",
+  "productionVerifiedAt": "2026-12-20T10:32:13.145Z",
+  "guardedDeployExit": 0,
+  "status": "CLOSED",
+  "releaseBranch": "codex/pv-flow-release",
+  "mainTipAtPublication": "e5add1fc8b144be9709d2a4514398f74cf61cb43",
+  "localAcceptance": "PASS 5/5 exact candidate",
+  "productionAcceptance": "PASS 5/5 HTTP; exact health SHA/version, active Qwen both anchors, retired replacement, dynamic preselection/default state and 75 URL sitemap raw bytes unchanged",
+  "productionReviewOriginal": "operations/evidence/PV-FLOW/production-review-original.json",
+  "productionReviewSha256": "0737c28a6595d4f09735d37d08eca0507f8dc338f75f87689524ff57b2e1f04e",
+  "proof": "operations/evidence/PV-FLOW/release-proof/manifest.json",
+  "deployEvents": "operations/evidence/PV-FLOW/release-proof/guarded-release-events.json",
+  "migrations": "None required; diff to previous production contains no migrations or binding/package changes.",
+  "deferred": "New server-side step telemetry not enabled, local feedback only. Pending O6 actual collection; P1/P2 await customer/evidence.",
+  "nextAction": "Original O6/PV-07 and GSC/usage observation continue. Measure the actual release boundary; no duplicate indexing submission or extra task."
+}

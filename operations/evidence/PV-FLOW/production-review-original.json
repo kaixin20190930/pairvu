@@ -1,0 +1,304 @@
+{
+  "unitId": "PV-FLOW",
+  "stage": "production",
+  "qaCandidateSha": "efc62da70e1b503478b6abd510bc2fe875b9fa3e",
+  "candidateSha": "efc62da70e1b503478b6abd510bc2fe875b9fa3e",
+  "releaseSha": "efc62da70e1b503478b6abd510bc2fe875b9fa3e",
+  "platformVersion": "8308ef70-fe1d-4c07-93d3-ca95f1773608",
+  "reviewerThreadId": "/root/stage3_qa",
+  "scope": "http",
+  "origin": "https://pairvu.com",
+  "windowUTC": [
+    "2026-12-20T10:32:04.472975+00:00",
+    "2026-12-20T10:32:13.145670+00:00"
+  ],
+  "checkedAt": "2026-12-20T10:32:13.145670+00:00",
+  "reviewedAt": "2026-12-20T10:32:13.145686+00:00",
+  "method": "Five public production HTTPS GETs only; curl redirects disabled; no retry or browser, no event POST. Parsed actual HTML elements and DOM text (React comments excluded), response digests and prior sitemap hash comparison.",
+  "limitations": "Public HTTP and release version verification only. No production sample execution, file imports/export, measurement interaction or event POST, actual model invocation, provider/quality or usage checks, GSC, scheduler writes, tests, code edits or push. Actual browser sample/own isolation, desktop/mobile navigation and privacy previously independently accepted on exact local candidate. Local-only feedback stays untransmitted; production HTML is evidence of disclosed default behavior, not actual adoption or user results.",
+  "requests": [
+    {
+      "url": "https://pairvu.com/api/health",
+      "startedAt": "2026-12-20T10:32:04.473138+00:00",
+      "result": "PASS",
+      "status": 200,
+      "exitCode": 0,
+      "sha256": "414942152c5549a97a57d2303170fd3fa8405ef64696d2a207ecee3fd8728481",
+      "body": {
+        "ok": true,
+        "service": "pairvu",
+        "release": "public-beta",
+        "buildSha": "efc62da70e1b503478b6abd510bc2fe875b9fa3e",
+        "platformVersion": "8308ef70-fe1d-4c07-93d3-ca95f1773608"
+      },
+      "finishedAt": "2026-12-20T10:32:07.310781+00:00"
+    },
+    {
+      "url": "https://pairvu.com/compare/qwen3-5-397b-a17b-vs-qwen3-8-27b",
+      "startedAt": "2026-12-20T10:32:07.310985+00:00",
+      "result": "PASS",
+      "status": 200,
+      "exitCode": 0,
+      "sha256": "4d70905fba5a9a1f5cedb7989be653b20d87d769122031cda2af31de42622212",
+      "robots": [
+        "index, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare/qwen3-5-397b-a17b-vs-qwen3-8-27b"
+      ],
+      "actionLinks": [
+        {
+          "href": "/compare?models=qwen3-5-397b-a17b,qwen3-8-27b#workload-cost",
+          "action": true,
+          "text": "Estimate cost for these models"
+        },
+        {
+          "href": "/compare?models=qwen3-5-397b-a17b,qwen3-8-27b#switch-check",
+          "action": true,
+          "text": "Try Switch Check"
+        }
+      ],
+      "planningBaselineNotice": true,
+      "finishedAt": "2026-12-20T10:32:08.277493+00:00"
+    },
+    {
+      "url": "https://pairvu.com/compare/qwen-4-max-preview-vs-gpt-5-2",
+      "startedAt": "2026-12-20T10:32:08.277565+00:00",
+      "result": "PASS",
+      "status": 200,
+      "exitCode": 0,
+      "sha256": "e3fefca40d4ac62603362fbdc524b1a3689c72b809694342f9a8438f9f42b2ed",
+      "robots": [
+        "index, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare/qwen-4-max-preview-vs-gpt-5-2"
+      ],
+      "actionLinks": [
+        {
+          "href": "/compare?replacement=qwen-4-max-preview#tasks",
+          "action": true,
+          "text": "Find a replacement for Qwen 4 Max Preview"
+        }
+      ],
+      "historicalReplacementOnly": true,
+      "noFakeCurrentPair": true,
+      "finishedAt": "2026-12-20T10:32:09.847021+00:00"
+    },
+    {
+      "url": "https://pairvu.com/compare?models=qwen3-5-397b-a17b%2Cqwen3-8-27b",
+      "startedAt": "2026-12-20T10:32:09.847093+00:00",
+      "result": "PASS",
+      "status": 200,
+      "exitCode": 0,
+      "sha256": "ff432452cb0a0cbf42ca8cfe8217a7fd25e57d021c965b43417323d16c81621a",
+      "robots": [
+        "noindex, follow"
+      ],
+      "canonical": [
+        "https://pairvu.com/compare"
+      ],
+      "validComparisonMarker": [
+        "qwen3-5-397b-a17b,qwen3-8-27b"
+      ],
+      "baselineSelected": [
+        "qwen3-5-397b-a17b"
+      ],
+      "candidateSelected": [
+        "qwen3-8-27b"
+      ],
+      "toolAnchors": [
+        "workload-cost",
+        "switch-check",
+        "tasks",
+        "migration-report",
+        "pair-heading"
+      ],
+      "sampleAction": true,
+      "ownAction": true,
+      "noAutomaticReport": true,
+      "localFeedbackChecks": [
+        "Selected catalog models for planning: Qwen3.5-397B-A17B · Qwen3.8-27B",
+        "Imported run identities come from the files. The fictional example uses invented identities.",
+        "Files stay in this browser's memory",
+        "Local-only feedback preview",
+        "These are boolean indicators for this page only. Nothing here is sent or saved.",
+        "Known fictional template imports are excluded",
+        "Opt-out, Do Not Track and Global Privacy Control pause new indicators",
+        "Fictional sample ready · Unknown / no explicit action",
+        "Explicit own-results intent · Unknown / no explicit action",
+        "Voluntarily marked own comparison complete · Unknown / no explicit action",
+        "Voluntary own summary export intent · Unknown / no explicit action",
+        "Load valid results for the selected evaluation mode to see a decision"
+      ],
+      "finishedAt": "2026-12-20T10:32:11.741813+00:00"
+    },
+    {
+      "url": "https://pairvu.com/sitemap.xml",
+      "startedAt": "2026-12-20T10:32:11.741898+00:00",
+      "result": "PASS",
+      "status": 200,
+      "exitCode": 0,
+      "sha256": "a5df814985e29614722fe308c0f12e7e0cfa1a9f24b4aa4a0e42c5b3f622eb2c",
+      "count": 75,
+      "unique": 75,
+      "models": 33,
+      "matchesPriorAcceptedSitemapHash": true,
+      "expectedSha256": "a5df814985e29614722fe308c0f12e7e0cfa1a9f24b4aa4a0e42c5b3f622eb2c",
+      "finishedAt": "2026-12-20T10:32:13.145594+00:00"
+    }
+  ],
+  "checks": [
+    {
+      "name": "exact production release and platform version",
+      "status": "PASS",
+      "evidence": {
+        "url": "https://pairvu.com/api/health",
+        "startedAt": "2026-12-20T10:32:04.473138+00:00",
+        "result": "PASS",
+        "status": 200,
+        "exitCode": 0,
+        "sha256": "414942152c5549a97a57d2303170fd3fa8405ef64696d2a207ecee3fd8728481",
+        "body": {
+          "ok": true,
+          "service": "pairvu",
+          "release": "public-beta",
+          "buildSha": "efc62da70e1b503478b6abd510bc2fe875b9fa3e",
+          "platformVersion": "8308ef70-fe1d-4c07-93d3-ca95f1773608"
+        },
+        "finishedAt": "2026-12-20T10:32:07.310781+00:00"
+      }
+    },
+    {
+      "name": "active Qwen static preselection and canonical",
+      "status": "PASS",
+      "evidence": {
+        "url": "https://pairvu.com/compare/qwen3-5-397b-a17b-vs-qwen3-8-27b",
+        "startedAt": "2026-12-20T10:32:07.310985+00:00",
+        "result": "PASS",
+        "status": 200,
+        "exitCode": 0,
+        "sha256": "4d70905fba5a9a1f5cedb7989be653b20d87d769122031cda2af31de42622212",
+        "robots": [
+          "index, follow"
+        ],
+        "canonical": [
+          "https://pairvu.com/compare/qwen3-5-397b-a17b-vs-qwen3-8-27b"
+        ],
+        "actionLinks": [
+          {
+            "href": "/compare?models=qwen3-5-397b-a17b,qwen3-8-27b#workload-cost",
+            "action": true,
+            "text": "Estimate cost for these models"
+          },
+          {
+            "href": "/compare?models=qwen3-5-397b-a17b,qwen3-8-27b#switch-check",
+            "action": true,
+            "text": "Try Switch Check"
+          }
+        ],
+        "planningBaselineNotice": true,
+        "finishedAt": "2026-12-20T10:32:08.277493+00:00"
+      }
+    },
+    {
+      "name": "retired Qwen replacement boundary",
+      "status": "PASS",
+      "evidence": {
+        "url": "https://pairvu.com/compare/qwen-4-max-preview-vs-gpt-5-2",
+        "startedAt": "2026-12-20T10:32:08.277565+00:00",
+        "result": "PASS",
+        "status": 200,
+        "exitCode": 0,
+        "sha256": "e3fefca40d4ac62603362fbdc524b1a3689c72b809694342f9a8438f9f42b2ed",
+        "robots": [
+          "index, follow"
+        ],
+        "canonical": [
+          "https://pairvu.com/compare/qwen-4-max-preview-vs-gpt-5-2"
+        ],
+        "actionLinks": [
+          {
+            "href": "/compare?replacement=qwen-4-max-preview#tasks",
+            "action": true,
+            "text": "Find a replacement for Qwen 4 Max Preview"
+          }
+        ],
+        "historicalReplacementOnly": true,
+        "noFakeCurrentPair": true,
+        "finishedAt": "2026-12-20T10:32:09.847021+00:00"
+      }
+    },
+    {
+      "name": "dynamic planning, sample and default-off local feedback",
+      "status": "PASS",
+      "evidence": {
+        "url": "https://pairvu.com/compare?models=qwen3-5-397b-a17b%2Cqwen3-8-27b",
+        "startedAt": "2026-12-20T10:32:09.847093+00:00",
+        "result": "PASS",
+        "status": 200,
+        "exitCode": 0,
+        "sha256": "ff432452cb0a0cbf42ca8cfe8217a7fd25e57d021c965b43417323d16c81621a",
+        "robots": [
+          "noindex, follow"
+        ],
+        "canonical": [
+          "https://pairvu.com/compare"
+        ],
+        "validComparisonMarker": [
+          "qwen3-5-397b-a17b,qwen3-8-27b"
+        ],
+        "baselineSelected": [
+          "qwen3-5-397b-a17b"
+        ],
+        "candidateSelected": [
+          "qwen3-8-27b"
+        ],
+        "toolAnchors": [
+          "workload-cost",
+          "switch-check",
+          "tasks",
+          "migration-report",
+          "pair-heading"
+        ],
+        "sampleAction": true,
+        "ownAction": true,
+        "noAutomaticReport": true,
+        "localFeedbackChecks": [
+          "Selected catalog models for planning: Qwen3.5-397B-A17B · Qwen3.8-27B",
+          "Imported run identities come from the files. The fictional example uses invented identities.",
+          "Files stay in this browser's memory",
+          "Local-only feedback preview",
+          "These are boolean indicators for this page only. Nothing here is sent or saved.",
+          "Known fictional template imports are excluded",
+          "Opt-out, Do Not Track and Global Privacy Control pause new indicators",
+          "Fictional sample ready · Unknown / no explicit action",
+          "Explicit own-results intent · Unknown / no explicit action",
+          "Voluntarily marked own comparison complete · Unknown / no explicit action",
+          "Voluntary own summary export intent · Unknown / no explicit action",
+          "Load valid results for the selected evaluation mode to see a decision"
+        ],
+        "finishedAt": "2026-12-20T10:32:11.741813+00:00"
+      }
+    },
+    {
+      "name": "sitemap exact accepted canonical inventory",
+      "status": "PASS",
+      "evidence": {
+        "url": "https://pairvu.com/sitemap.xml",
+        "startedAt": "2026-12-20T10:32:11.741898+00:00",
+        "result": "PASS",
+        "status": 200,
+        "exitCode": 0,
+        "sha256": "a5df814985e29614722fe308c0f12e7e0cfa1a9f24b4aa4a0e42c5b3f622eb2c",
+        "count": 75,
+        "unique": 75,
+        "models": 33,
+        "matchesPriorAcceptedSitemapHash": true,
+        "expectedSha256": "a5df814985e29614722fe308c0f12e7e0cfa1a9f24b4aa4a0e42c5b3f622eb2c",
+        "finishedAt": "2026-12-20T10:32:13.145594+00:00"
+      }
+    }
+  ],
+  "result": "PASS"
+}

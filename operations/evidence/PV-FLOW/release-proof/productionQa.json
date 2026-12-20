@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 2,
+  "unitId": "PV-FLOW",
+  "releaseSha": "efc62da70e1b503478b6abd510bc2fe875b9fa3e",
+  "platformVersion": "8308ef70-fe1d-4c07-93d3-ca95f1773608",
+  "scope": "http",
+  "result": "PASS",
+  "qaCandidateSha": "efc62da70e1b503478b6abd510bc2fe875b9fa3e",
+  "reviewerThreadId": "/root/stage3_qa",
+  "reviewedAt": "2026-12-20T10:32:13.145Z",
+  "checks": [
+    {
+      "name": "exact production release and platform version",
+      "status": "PASS"
+    },
+    {
+      "name": "active Qwen static preselection and canonical",
+      "status": "PASS"
+    },
+    {
+      "name": "retired Qwen replacement boundary",
+      "status": "PASS"
+    },
+    {
+      "name": "dynamic planning, sample and default-off local feedback",
+      "status": "PASS"
+    },
+    {
+      "name": "sitemap exact accepted canonical inventory",
+      "status": "PASS"
+    }
+  ]
+}
