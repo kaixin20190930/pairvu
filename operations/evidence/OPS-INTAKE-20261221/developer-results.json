@@ -1,0 +1,64 @@
+{
+  "result": "PASS",
+  "baseline": "2af6b3c91321159cd1c123b4c649d2342c09e41d",
+  "unchangedPreviousRecords": 33,
+  "canonicalRoutes": 78,
+  "addedRoutes": [
+    "/models/mistral-5-nano",
+    "/models/mistral-5-flash",
+    "/models/intellect-4"
+  ],
+  "priceDisplayNano": "USD 0.105 uncached input / 0.3 out · USD 0.0125 cached input · Global Mistral API · Standard public-preview base rates",
+  "intellectHostedLimits": {
+    "contextTokens": 1048576,
+    "maxOutputTokens": 131072
+  },
+  "sourceInventory": 77,
+  "previousSourceInventory": 65,
+  "baselineMonthly": 70,
+  "dynamicMeta": {
+    "title": "Compare AI models",
+    "description": "Evidence-linked AI model comparisons for pricing, context and benchmarks.",
+    "alternates": {
+      "canonical": "/compare"
+    },
+    "robots": {
+      "index": false,
+      "follow": true
+    }
+  },
+  "ssr": [
+    {
+      "key": "home",
+      "bytes": 14055
+    },
+    {
+      "key": "directory",
+      "bytes": 34633
+    },
+    {
+      "key": "nano",
+      "bytes": 10058
+    },
+    {
+      "key": "flash",
+      "bytes": 10091
+    },
+    {
+      "key": "intellect",
+      "bytes": 10858
+    },
+    {
+      "key": "pricing",
+      "bytes": 46590
+    },
+    {
+      "key": "compare",
+      "bytes": 102647
+    },
+    {
+      "key": "dynamic",
+      "bytes": 119685
+    }
+  ]
+}

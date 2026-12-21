@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 2,
+  "unitId": "OPS-INTAKE-20261221",
+  "releaseSha": "ca340f038054ecb5b33ff6c253ef2ea2a8dbc9a5",
+  "platformVersion": "a50bddab-78fb-4439-b26a-237ef7d65fb8",
+  "scope": "http",
+  "result": "PASS",
+  "checkedAt": "2026-12-21T07:01:10Z",
+  "checks": [
+    {
+      "kind": "health",
+      "url": "https://pairvu.com/api/health",
+      "status": 200,
+      "body": {
+        "ok": true,
+        "service": "pairvu",
+        "release": "public-beta",
+        "buildSha": "ca340f038054ecb5b33ff6c253ef2ea2a8dbc9a5",
+        "platformVersion": "a50bddab-78fb-4439-b26a-237ef7d65fb8"
+      }
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/models",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/models/mistral-5-nano",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/models/mistral-5-flash",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/models/intellect-4",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/llm-pricing",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/compare",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/sitemap.xml",
+      "status": 200
+    }
+  ]
+}

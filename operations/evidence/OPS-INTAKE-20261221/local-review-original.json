@@ -1,0 +1,300 @@
+{
+  "unitId": "OPS-INTAKE-20261221",
+  "candidateSha": "ca340f038054ecb5b33ff6c253ef2ea2a8dbc9a5",
+  "reviewerThreadId": "/root/ops_reviewer",
+  "result": "PASS",
+  "reviewedAt": "2026-12-21T06:47:19.060727Z",
+  "checks": [
+    {
+      "name": "exact identity dates source and inventory",
+      "status": "PASS",
+      "details": {
+        "historicalEvents": [
+          {
+            "id": "98639378804454edc044ca88450077acff2d9a6516b57d4cc768c9bf1b26a4b6",
+            "identifier": "mistralai/mistral-5-nano",
+            "kind": "historical_gap",
+            "firstSeen": "2026-12-20T17:59:15.490Z",
+            "channelCreated": "2026-12-17T15:51:29.000Z"
+          },
+          {
+            "id": "7b9a8ac796e1a2d073dddfc30a5bb148392a2845c3870313e36f93cc92fb3c37",
+            "identifier": "mistralai/mistral-5-flash",
+            "kind": "historical_gap",
+            "firstSeen": "2026-12-20T17:59:15.490Z",
+            "channelCreated": "2026-12-17T15:51:29.000Z"
+          },
+          {
+            "id": "294edde59c46b57b63ab6bac17c0dbc6fcb90956850f9816291f241a817d4515",
+            "identifier": "prime-intellect/intellect-4",
+            "kind": "historical_gap",
+            "firstSeen": "2026-12-20T17:59:15.490Z",
+            "channelCreated": "2026-12-19T02:07:52.000Z"
+          }
+        ],
+        "profiles": 36,
+        "previous": 33,
+        "sitemap": 78,
+        "previousCanonical": 75,
+        "watch": 77,
+        "previousWatch": 65,
+        "newUrls": [
+          "/models/mistral-5-nano",
+          "/models/mistral-5-flash",
+          "/models/intellect-4"
+        ],
+        "approvalAndSourceHashes": "match",
+        "registration": "exact scoped URLs, old scopes preserved",
+        "sourceReviewFresh": {
+          "command": "./node_modules/.bin/tsx scripts/review-model-sources.ts 2026-12-21",
+          "exitCode": 0,
+          "profileCount": 36,
+          "missingReviewOrDecision": 0,
+          "log": "/private/tmp/pairvu-priority-intake-qa.QUYxRpD2/source-review.log",
+          "scope": "Read-only inventory and review, no new internet requests; official source factual reconfirmation shared from controller"
+        }
+      }
+    },
+    {
+      "name": "Mistral license specs and tariff",
+      "status": "PASS",
+      "details": [
+        {
+          "id": "mistral-5-nano",
+          "rate": [
+            0.105,
+            0.0125,
+            0.3
+          ],
+          "mode": "Standard public preview Mistral API USD/1M tokens",
+          "license": "custom original linked",
+          "weight": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "context": "nominal 1M with 256K reported maximum and combined limit unconfirmed",
+          "sharedPrice": "USD 0.105 uncached input / 0.3 out · USD 0.0125 cached input · Global Mistral API · Standard public-preview base rates"
+        },
+        {
+          "id": "mistral-5-flash",
+          "rate": [
+            0.21,
+            0.025,
+            0.6
+          ],
+          "mode": "Standard public preview Mistral API USD/1M tokens",
+          "license": "custom original linked",
+          "weight": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+          "context": "nominal 1M with 256K reported maximum and combined limit unconfirmed",
+          "sharedPrice": "USD 0.21 uncached input / 0.6 out · USD 0.025 cached input · Global Mistral API · Standard public-preview base rates"
+        }
+      ]
+    },
+    {
+      "name": "INTELLECT scope",
+      "status": "PASS",
+      "details": {
+        "paid": [
+          0.1,
+          0.01,
+          0.4
+        ],
+        "limits": {
+          "contextTokens": 1048576,
+          "maxOutputTokens": 131072
+        },
+        "freeDirectLocal": "separate; no numeric prices",
+        "native": "PrimeIntellect/INTELLECT-4",
+        "request": "prime-intellect/intellect-4",
+        "vendorScores": [
+          58,
+          81,
+          74.5
+        ],
+        "benchmarkScope": "Prime Agent max, explicit vendor-only evidence with no cross-harness claim"
+      }
+    },
+    {
+      "name": "integration and regression",
+      "status": "PASS",
+      "details": {
+        "legacyRecordsUnchanged": 33,
+        "oldPriceAndTasksAndWorkloadSame": true,
+        "all6TasksAnd3Minima": "no new eligible",
+        "estimate": "4 excluded including Live, Astra $70 unchanged",
+        "ssr": [
+          {
+            "name": "home",
+            "bytes": 14055,
+            "sha256": "7962c4b2b069d40b133ac7819e6af2a33c2786d2de4ef127c6142f223ae730d0"
+          },
+          {
+            "name": "directory",
+            "bytes": 34633,
+            "sha256": "e8b05d69587d3a00e758f9b0c0dc339907abdcac29ac4be05aa1a74e8aa43118"
+          },
+          {
+            "name": "nano",
+            "bytes": 10058,
+            "sha256": "ca9a2992c8268c77bd4db1aed4e815f6a75f2566ec6fefaba0dacfcd7bc61880"
+          },
+          {
+            "name": "flash",
+            "bytes": 10091,
+            "sha256": "a94617ddab45277422fc5d07652c664a6b42fd4aac7c77ab4dfb5dfac7113d8b"
+          },
+          {
+            "name": "intel",
+            "bytes": 10858,
+            "sha256": "a2e65e1794922bcdec9e4d85e8a865bd2d07f5a9d27d80241b229f346fbfc457"
+          },
+          {
+            "name": "pricing",
+            "bytes": 46590,
+            "sha256": "c1037cb2e0b57c79b44a380fc3edc1b3fbd371584fdc11a437f1e64dfc4c0ac5"
+          },
+          {
+            "name": "compare",
+            "bytes": 102647,
+            "sha256": "396263eb21486a774e28ec7ee3a4b85e8a788b05e15cee1c67b53ffa40f5dede"
+          },
+          {
+            "name": "dynamic",
+            "bytes": 119685,
+            "sha256": "eb228e4975b8297a73313d6970f8985a2be4e7f36548395103dd54fbf9cd47bf"
+          }
+        ],
+        "noindex": {
+          "index": false,
+          "follow": true
+        },
+        "canonical": "/compare",
+        "reusedPVFLOW": [
+          {
+            "path": "operations/evidence/PV-FLOW/local-review-original.json",
+            "sha": "efc62da70e1b503478b6abd510bc2fe875b9fa3e",
+            "reviewer": "/root/stage3_qa"
+          },
+          {
+            "path": "operations/evidence/PV-FLOW/production-review-original.json",
+            "sha": "efc62da70e1b503478b6abd510bc2fe875b9fa3e",
+            "reviewer": "/root/stage3_qa"
+          }
+        ],
+        "limit": "Direct SSR only; no HTTP/browser/hydration or model calls",
+        "typecheck": {
+          "command": "./node_modules/.bin/tsc --noEmit --incremental false",
+          "exitCode": 0,
+          "log": "/private/tmp/pairvu-priority-intake-qa.QUYxRpD2/typecheck.log"
+        }
+      }
+    },
+    {
+      "name": "isolation and hygiene",
+      "status": "PASS",
+      "details": {
+        "head": "ca340f038054ecb5b33ff6c253ef2ea2a8dbc9a5",
+        "gitStatus": "clean",
+        "mainBeforeAfter": {
+          "head": "2af6b3c91321159cd1c123b4c649d2342c09e41d",
+          "status": "M docs/README.md\n?? docs/PAIRVU_MODEL_OPERATIONS_ROADMAP.md\n?? docs/product/PAIRVU_MODEL_OPERATIONS_PRD.md",
+          "hashes": [
+            "f0c321a6962255b0dab2dbd891f4230adb78bd6a3da6831c24f4f085ef1fb19e",
+            "15d6ca1d627044be3d27d6c520a5ba6414516b5a3af531d0ff2cc940c3fe6bac",
+            "b5f1939e8c1a3d635f12d8c55aba9b7aab4441f2f7180dea9de35590928e4598",
+            "cb276cf6187dfe5f82c27c1141754e3fdeb2b494c953cae6e21daa1c4b74133b",
+            "e4aab512d5fe82ae212516472a008596d349442b74187fe73d1269df0661ca4b"
+          ],
+          "pilotHead": "d0791c440c10fd284cc68d9321b6fd57e0038231",
+          "pilotHash": "dc1d2258baef5963bed2b0d9f4df163185eeee74685c067db29ac7cabd535e2d"
+        },
+        "mainDocs": [
+          "/Users/liukai/Documents/Product Visual QA Platform/docs/README.md",
+          "/Users/liukai/Documents/Product Visual QA Platform/docs/PAIRVU_MODEL_OPERATIONS_ROADMAP.md",
+          "/Users/liukai/Documents/Product Visual QA Platform/docs/product/PAIRVU_MODEL_OPERATIONS_PRD.md"
+        ],
+        "pilotTicks": 7,
+        "pilotManifest": "pilot-d86179171ffd33b7f97a7c9ecc32ae7b14c6a456006ba02b1bae7fc05bf4c2cf",
+        "pilotHash": "dc1d2258baef5963bed2b0d9f4df163185eeee74685c067db29ac7cabd535e2d",
+        "noNetworkOrRuntimeMutation": true,
+        "finalHead": "ca340f038054ecb5b33ff6c253ef2ea2a8dbc9a5",
+        "finalCleanStatus": true,
+        "finalDiffCheck": 0
+      }
+    }
+  ],
+  "evidenceDir": "/private/tmp/pairvu-priority-intake-qa.QUYxRpD2",
+  "fixtureCleanup": true,
+  "limitations": "Fresh direct route entry SSR and pure functional probes only; no browser, HTTP, hydration, actual model API or production writes.",
+  "exactBaseline": "2af6b3c91321159cd1c123b4c649d2342c09e41d",
+  "cleanup": {
+    "temporaryBaselineArchiveRemoved": true,
+    "noServerStarted": true,
+    "retainedOriginalEvidenceDir": "/private/tmp/pairvu-priority-intake-qa.QUYxRpD2",
+    "noAppCodeOrGitModification": true
+  },
+  "fixtureRefinement": "Initial probe matched a semicolon in rendered modality sentence, where the actual sentence used a comma. Machine record modality exactly matched the expected string; the visible prose conveyed identical semantics. Updated only the independent markup assertion, preserved initial fixture log, and reran all checks successfully.",
+  "originalArtifacts": {
+    "compare.html": {
+      "sha256": "396263eb21486a774e28ec7ee3a4b85e8a788b05e15cee1c67b53ffa40f5dede",
+      "bytes": 102647
+    },
+    "home.html": {
+      "sha256": "7962c4b2b069d40b133ac7819e6af2a33c2786d2de4ef127c6142f223ae730d0",
+      "bytes": 14055
+    },
+    "pricing.html": {
+      "sha256": "c1037cb2e0b57c79b44a380fc3edc1b3fbd371584fdc11a437f1e64dfc4c0ac5",
+      "bytes": 46590
+    },
+    "fixture-initial-independent-results.json": {
+      "sha256": "7446672f871df1cacd50a9ef97a7ea2c863ebb6f5530e3152c07bb8f3bf75d4a",
+      "bytes": 7307
+    },
+    "directory.html": {
+      "sha256": "e8b05d69587d3a00e758f9b0c0dc339907abdcac29ac4be05aa1a74e8aa43118",
+      "bytes": 34633
+    },
+    "fixture-initial-independent.ts": {
+      "sha256": "87725fc149440babf0d212c234ea0d974cac70c365295d955d4db53ea4dc4c09",
+      "bytes": 23416
+    },
+    "typecheck.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "independent-results.json": {
+      "sha256": "841f056fbeee8b5f38425f177462d779fdb93e87c161f2b94fe6001bd6b3d8e2",
+      "bytes": 7804
+    },
+    "intel.html": {
+      "sha256": "a2e65e1794922bcdec9e4d85e8a865bd2d07f5a9d27d80241b229f346fbfc457",
+      "bytes": 10858
+    },
+    "flash.html": {
+      "sha256": "a94617ddab45277422fc5d07652c664a6b42fd4aac7c77ab4dfb5dfac7113d8b",
+      "bytes": 10091
+    },
+    "independent.ts": {
+      "sha256": "1a32fadb8d0afee78f33728ed3a29862bb2eea67320c8d7ae4a91e117eae2aca",
+      "bytes": 23416
+    },
+    "dynamic.html": {
+      "sha256": "eb228e4975b8297a73313d6970f8985a2be4e7f36548395103dd54fbf9cd47bf",
+      "bytes": 119685
+    },
+    "nano.html": {
+      "sha256": "ca9a2992c8268c77bd4db1aed4e815f6a75f2566ec6fefaba0dacfcd7bc61880",
+      "bytes": 10058
+    },
+    "source-review.log": {
+      "sha256": "a168fe2003f2074f2b1ed7fe9c72a4b3f1a742254eafed142966c99e33a5f4ac",
+      "bytes": 12711
+    },
+    "independent.log": {
+      "sha256": "841f056fbeee8b5f38425f177462d779fdb93e87c161f2b94fe6001bd6b3d8e2",
+      "bytes": 7804
+    },
+    "fixture-initial-independent.log": {
+      "sha256": "86a9df9ca7b625ae86a7c3d30972a2772621c1897f46e0874b951efa236a0bac",
+      "bytes": 8011
+    }
+  }
+}

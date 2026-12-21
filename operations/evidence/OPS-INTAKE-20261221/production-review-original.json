@@ -1,0 +1,430 @@
+{
+  "schemaVersion": 2,
+  "unitId": "OPS-INTAKE-20261221",
+  "qaCandidateSha": "ca340f038054ecb5b33ff6c253ef2ea2a8dbc9a5",
+  "candidateSha": "ca340f038054ecb5b33ff6c253ef2ea2a8dbc9a5",
+  "releaseSha": "ca340f038054ecb5b33ff6c253ef2ea2a8dbc9a5",
+  "platformVersion": "a50bddab-78fb-4439-b26a-237ef7d65fb8",
+  "scope": "http",
+  "origin": "https://pairvu.com",
+  "reviewerThreadId": "/root/ops_reviewer",
+  "result": "PASS",
+  "deploymentCompletedAt": "2026-12-21T07:00:41Z",
+  "checkedAt": "2026-12-21T07:01:10Z",
+  "reviewedAt": "2026-12-21T07:03:08Z",
+  "httpTargets": [
+    {
+      "kind": "health",
+      "name": "health",
+      "url": "https://pairvu.com/api/health",
+      "status": 200,
+      "startedAt": "2026-12-21T07:01:05Z",
+      "finishedAt": "2026-12-21T07:01:07Z",
+      "seconds": 1.638681,
+      "artifact": "/private/tmp/pairvu-priority-intake-prod-qa.mSl9WA1e/health.body",
+      "sha256": "b9bd01948387045817cc620a443e1e32c6766c9ebe1c6549b6bb8086d0bd4cad",
+      "bytes": 165,
+      "body": {
+        "ok": true,
+        "service": "pairvu",
+        "release": "public-beta",
+        "buildSha": "ca340f038054ecb5b33ff6c253ef2ea2a8dbc9a5",
+        "platformVersion": "a50bddab-78fb-4439-b26a-237ef7d65fb8"
+      }
+    },
+    {
+      "kind": "http",
+      "name": "home",
+      "url": "https://pairvu.com/",
+      "status": 200,
+      "startedAt": "2026-12-21T07:01:05Z",
+      "finishedAt": "2026-12-21T07:01:08Z",
+      "seconds": 2.372222,
+      "artifact": "/private/tmp/pairvu-priority-intake-prod-qa.mSl9WA1e/home.body",
+      "sha256": "1d6efeb426a379cf689cfb3afb8c03622292393396b27d95f03107f0f1889f70",
+      "bytes": 78790
+    },
+    {
+      "kind": "http",
+      "name": "directory",
+      "url": "https://pairvu.com/models",
+      "status": 200,
+      "startedAt": "2026-12-21T07:01:05Z",
+      "finishedAt": "2026-12-21T07:01:08Z",
+      "seconds": 2.357836,
+      "artifact": "/private/tmp/pairvu-priority-intake-prod-qa.mSl9WA1e/directory.body",
+      "sha256": "987a63c34583c03ec8e300614ba8c05be4560b83561248777629b15ab3a4f31b",
+      "bytes": 108454
+    },
+    {
+      "kind": "http",
+      "name": "nano",
+      "url": "https://pairvu.com/models/mistral-5-nano",
+      "status": 200,
+      "startedAt": "2026-12-21T07:01:05Z",
+      "finishedAt": "2026-12-21T07:01:08Z",
+      "seconds": 2.571878,
+      "artifact": "/private/tmp/pairvu-priority-intake-prod-qa.mSl9WA1e/nano.body",
+      "sha256": "29fdb981de43d7672686a5a880106a473c55e7bbc5427ec7183699c828f8dae1",
+      "bytes": 62829
+    },
+    {
+      "kind": "http",
+      "name": "flash",
+      "url": "https://pairvu.com/models/mistral-5-flash",
+      "status": 200,
+      "startedAt": "2026-12-21T07:01:05Z",
+      "finishedAt": "2026-12-21T07:01:10Z",
+      "seconds": 4.975869,
+      "artifact": "/private/tmp/pairvu-priority-intake-prod-qa.mSl9WA1e/flash.body",
+      "sha256": "9f704f6c29a8690f3c57f7758b3d01a2e159107a769beb9f2212c364353e5aed",
+      "bytes": 62908
+    },
+    {
+      "kind": "http",
+      "name": "intel",
+      "url": "https://pairvu.com/models/intellect-4",
+      "status": 200,
+      "startedAt": "2026-12-21T07:01:05Z",
+      "finishedAt": "2026-12-21T07:01:07Z",
+      "seconds": 2.033149,
+      "artifact": "/private/tmp/pairvu-priority-intake-prod-qa.mSl9WA1e/intel.body",
+      "sha256": "f258d8b783e2e988ad4e18a4b218c01591036ecedff96b882053e597fbcd5d5d",
+      "bytes": 65077
+    },
+    {
+      "kind": "http",
+      "name": "pricing",
+      "url": "https://pairvu.com/llm-pricing",
+      "status": 200,
+      "startedAt": "2026-12-21T07:01:05Z",
+      "finishedAt": "2026-12-21T07:01:08Z",
+      "seconds": 2.392822,
+      "artifact": "/private/tmp/pairvu-priority-intake-prod-qa.mSl9WA1e/pricing.body",
+      "sha256": "3ca37dd884197c8cca7fa35ad1b62a844816a134673e04c48d2bf10498a8d078",
+      "bytes": 190010
+    },
+    {
+      "kind": "http",
+      "name": "compare",
+      "url": "https://pairvu.com/compare",
+      "status": 200,
+      "startedAt": "2026-12-21T07:01:05Z",
+      "finishedAt": "2026-12-21T07:01:08Z",
+      "seconds": 2.446398,
+      "artifact": "/private/tmp/pairvu-priority-intake-prod-qa.mSl9WA1e/compare.body",
+      "sha256": "af3727d374ef02f32df51a9f6944f5f0ad3a2c07aeb57fbaf2fc7f7a22093161",
+      "bytes": 293502
+    },
+    {
+      "kind": "http",
+      "name": "sitemap",
+      "url": "https://pairvu.com/sitemap.xml",
+      "status": 200,
+      "startedAt": "2026-12-21T07:01:05Z",
+      "finishedAt": "2026-12-21T07:01:07Z",
+      "seconds": 1.723468,
+      "artifact": "/private/tmp/pairvu-priority-intake-prod-qa.mSl9WA1e/sitemap.body",
+      "sha256": "7dd9047d28cd84df3cb3634a7d097270980926ac6b6304f9dbb003f8a1e3996b",
+      "bytes": 13402
+    }
+  ],
+  "checks": [
+    {
+      "name": "exact production release and platform version",
+      "status": "PASS",
+      "details": {
+        "ok": true,
+        "service": "pairvu",
+        "release": "public-beta",
+        "buildSha": "ca340f038054ecb5b33ff6c253ef2ea2a8dbc9a5",
+        "platformVersion": "a50bddab-78fb-4439-b26a-237ef7d65fb8"
+      }
+    },
+    {
+      "name": "canonical page metadata and pending model exclusion",
+      "status": "PASS",
+      "details": {
+        "home": "https://pairvu.com",
+        "directory": "https://pairvu.com/models",
+        "nano": "https://pairvu.com/models/mistral-5-nano",
+        "flash": "https://pairvu.com/models/mistral-5-flash",
+        "intel": "https://pairvu.com/models/intellect-4",
+        "pricing": "https://pairvu.com/llm-pricing",
+        "compare": "https://pairvu.com/compare"
+      }
+    },
+    {
+      "name": "home scoped pricing and profile links",
+      "status": "PASS",
+      "details": {
+        "canonical": "https://pairvu.com",
+        "newRows": {
+          "nano": "Mistral 5 Nano · Public preview Mistral AI · Mistral 5 Mistral API · Self-hosted 1M tokens (vendor nominal; exact shared capacity unconfirmed) USD 0.105 uncached input / 0.3 out · USD 0.0125 cached input · Global Mistral API · Standard public-preview base rates Downloadable weights · Mistral 5 Ecosystem Open-Weight License",
+          "flash": "Mistral 5 Flash · Public preview Mistral AI · Mistral 5 Mistral API · Self-hosted 1M tokens (vendor nominal; exact shared capacity unconfirmed) USD 0.21 uncached input / 0.6 out · USD 0.025 cached input · Global Mistral API · Standard public-preview base rates Downloadable weights · Mistral 5 Ecosystem Open-Weight License",
+          "intellect": "INTELLECT-4 Prime Intellect · INTELLECT OpenRouter · Prime Inference (rate unconfirmed) · Self-hosted 1M tokens (native vendor nominal; host limits are separate) USD 0.1 uncached input / 0.4 out · USD 0.01 cached input · Third-party hosted API · Paid model route · prime-intellect/intellect-4 Downloadable weights · MIT"
+        },
+        "liveRow": "GPT-Live-1.2 OpenAI · GPT OpenAI Live Sessions Not disclosed USD 0.05/min active audio · USD 0.07/min active audio + video (combined) · USD 0.02/min standby · billed per second Unconfirmed",
+        "museRow": "Muse Glimmer 1.5 Meta · Muse DeepInfra · Self-hosted 1.048576M USD 0.3 uncached input / 1.2 out · USD 0.04 cached input · Third-party hosted API · Published hosted token rates Open",
+        "newProfileLinks": true,
+        "directoryProfiles": null
+      }
+    },
+    {
+      "name": "directory scoped pricing and profile links",
+      "status": "PASS",
+      "details": {
+        "canonical": "https://pairvu.com/models",
+        "newRows": {
+          "nano": "Mistral 5 Nano mistral-5-nano Related IDs: mistral-5-0-nano Mistral AI · Mistral 5 Channels · Mistral API · Self-hosted 1M tokens (vendor nominal; exact shared capacity unconfirmed) Downloadable weights · Mistral 5 Ecosystem Open-Weight License Preview · Public preview; published specification and Standard price. Account access and actual calls unverified. Status source · checked 2026-12-21 USD 0.105 uncached input / 0.3 out · USD 0.0125 cached input · Global Mistral API · Standard public-preview base rates Standard base rates for the listed API model. Check regional, batch, priority and other processing-mode billing separately; actual account access is unverified. Price source · checked 2026-12-21",
+          "flash": "Mistral 5 Flash mistral-5-flash Related IDs: mistral-5-0-flash Mistral AI · Mistral 5 Channels · Mistral API · Self-hosted 1M tokens (vendor nominal; exact shared capacity unconfirmed) Downloadable weights · Mistral 5 Ecosystem Open-Weight License Preview · Public preview; published specification and Standard price. Account access and actual calls unverified. Status source · checked 2026-12-21 USD 0.21 uncached input / 0.6 out · USD 0.025 cached input · Global Mistral API · Standard public-preview base rates Standard base rates for the listed API model. Check regional, batch, priority and other processing-mode billing separately; actual account access is unverified. Price source · checked 2026-12-21",
+          "intellect": "INTELLECT-4 prime-intellect/intellect-4 Prime Intellect · INTELLECT Channels · OpenRouter · Prime Inference (rate unconfirmed) · Self-hosted 1M tokens (native vendor nominal; host limits are separate) Downloadable weights · MIT Current · Publisher release December 18; OpenRouter paid route listed December 19. Actual API access and calls unverified. Status source · checked 2026-12-21 USD 0.1 uncached input / 0.4 out · USD 0.01 cached input · Third-party hosted API · Paid model route · prime-intellect/intellect-4 OpenRouter lists 1,048,576 context tokens and 131,072 maximum completion tokens on this route. Provider/account conditions and request acceptance remain unverified. Price source · checked 2026-12-21"
+        },
+        "liveRow": "GPT-Live-1.2 gpt-live-1.2 OpenAI · GPT Channels · OpenAI Live Sessions Not disclosed Unconfirmed Current · Listed in public Live Sessions API documentation; account eligibility and actual calls unverified Status source · checked 2026-12-20 USD 0.05/min active audio · USD 0.07/min active audio + video (combined) · USD 0.02/min standby · billed per second Audio and video use the combined rate during that interval. Standby requires inference to be paused through the session configuration; silence and waiting for backend results can still be active. Backend models and paid tools are billed separately. Price source · checked 2026-12-20",
+        "museRow": "Muse Glimmer 1.5 meta-models/Muse-Glimmer-1.5-30B Meta · Muse Channels · DeepInfra · Self-hosted 1.048576M Downloadable Current · Official weight release and third-party DeepInfra listing documented; account access and API calls unverified Status source · checked 2026-12-20 USD 0.3 uncached input / 1.2 out · USD 0.04 cached input · Third-party hosted API · Published hosted token rates Model ID meta-models/Muse-Glimmer-1.5-30B. Confirm channel access and service limits. This is DeepInfra's quote; direct Meta API pricing remains unconfirmed. Price source · checked 2026-12-20",
+        "newProfileLinks": true,
+        "directoryProfiles": 36
+      }
+    },
+    {
+      "name": "pricing scoped pricing and profile links",
+      "status": "PASS",
+      "details": {
+        "canonical": "https://pairvu.com/llm-pricing",
+        "newRows": {
+          "nano": "Mistral 5 Nano · Public preview Mistral AI · Mistral 5 Mistral API · Self-hosted 1M tokens (vendor nominal; exact shared capacity unconfirmed) USD 0.105 uncached input / 0.3 out · USD 0.0125 cached input · Global Mistral API · Standard public-preview base rates · Mistral API inference pricing · Standard base rates · checked 2026-12-21 Downloadable weights · Mistral 5 Ecosystem Open-Weight License",
+          "flash": "Mistral 5 Flash · Public preview Mistral AI · Mistral 5 Mistral API · Self-hosted 1M tokens (vendor nominal; exact shared capacity unconfirmed) USD 0.21 uncached input / 0.6 out · USD 0.025 cached input · Global Mistral API · Standard public-preview base rates · Mistral API inference pricing · Standard base rates · checked 2026-12-21 Downloadable weights · Mistral 5 Ecosystem Open-Weight License",
+          "intellect": "INTELLECT-4 Prime Intellect · INTELLECT OpenRouter · Prime Inference (rate unconfirmed) · Self-hosted 1M tokens (native vendor nominal; host limits are separate) USD 0.1 uncached input / 0.4 out · USD 0.01 cached input · Third-party hosted API · Paid model route · prime-intellect/intellect-4 · OpenRouter INTELLECT-4 exact paid model route and rates · checked 2026-12-21 Downloadable weights · MIT"
+        },
+        "liveRow": "GPT-Live-1.2 OpenAI · GPT OpenAI Live Sessions Not disclosed USD 0.05/min active audio · USD 0.07/min active audio + video (combined) · USD 0.02/min standby · billed per second · OpenAI Live Sessions duration pricing · checked 2026-12-20 Unconfirmed",
+        "museRow": "Muse Glimmer 1.5 Meta · Muse DeepInfra · Self-hosted 1.048576M USD 0.3 uncached input / 1.2 out · USD 0.04 cached input · Third-party hosted API · Published hosted token rates · DeepInfra Muse Glimmer 1.5 30B hosted pricing · checked 2026-12-20 Open",
+        "newProfileLinks": true,
+        "directoryProfiles": null
+      }
+    },
+    {
+      "name": "mistral-5-nano source identity, custom license, specifications and tariff",
+      "status": "PASS",
+      "details": {
+        "canonical": "https://pairvu.com/models/mistral-5-nano",
+        "release": "2026-12-17",
+        "lifecycle": "public preview",
+        "rateUnit": "USD/1M tokens",
+        "standardRates": [
+          0.105,
+          0.0125,
+          0.3
+        ],
+        "apiId": "mistral-5-nano",
+        "alias": "mistral-5-0-nano",
+        "parameterScale": "95.2B total / 6.7B active",
+        "weightId": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+        "modality": "text/image input and text output",
+        "nominalContext": "1M, 256K vendor maximum output with combined capacity unknown",
+        "license": "Mistral 5 Ecosystem Open-Weight License, commercial/hosting/revenue conditions",
+        "selfHostedUnknown": true,
+        "sources": [
+          "https://docs.mistral.ai/models/mistral-5-nano",
+          "https://mistral.ai/news/mistral-5/",
+          "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview",
+          "https://docs.mistral.ai/inference/pricing",
+          "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md"
+        ]
+      }
+    },
+    {
+      "name": "mistral-5-flash source identity, custom license, specifications and tariff",
+      "status": "PASS",
+      "details": {
+        "canonical": "https://pairvu.com/models/mistral-5-flash",
+        "release": "2026-12-17",
+        "lifecycle": "public preview",
+        "rateUnit": "USD/1M tokens",
+        "standardRates": [
+          0.21,
+          0.025,
+          0.6
+        ],
+        "apiId": "mistral-5-flash",
+        "alias": "mistral-5-0-flash",
+        "parameterScale": "422.1B total / 24.1B active",
+        "weightId": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+        "modality": "text/image input and text output",
+        "nominalContext": "1M, 256K vendor maximum output with combined capacity unknown",
+        "license": "Mistral 5 Ecosystem Open-Weight License, commercial/hosting/revenue conditions",
+        "selfHostedUnknown": true,
+        "sources": [
+          "https://docs.mistral.ai/models/model-cards/mistral-5-flash",
+          "https://mistral.ai/news/mistral-5/",
+          "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview",
+          "https://docs.mistral.ai/inference/pricing",
+          "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+          "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/blob/main/LICENSE.md"
+        ]
+      }
+    },
+    {
+      "name": "INTELLECT-4 source identity, channel price and hosted limits",
+      "status": "PASS",
+      "details": {
+        "canonical": "https://pairvu.com/models/intellect-4",
+        "release": "2026-12-18",
+        "channelListed": "2026-12-19",
+        "weightId": "PrimeIntellect/INTELLECT-4",
+        "paidApiId": "prime-intellect/intellect-4",
+        "paidRates": [
+          0.1,
+          0.01,
+          0.4
+        ],
+        "nativeContext": "nominal 1M",
+        "openrouterLimits": [
+          1048576,
+          131072
+        ],
+        "freeDirectLocal": "separate, access or cost unknown",
+        "license": "MIT",
+        "evaluations": {
+          "DeepSWE 1.1": 58,
+          "Terminal-Bench 2.1": 81,
+          "AutomationBench v1.0.6": 74.5,
+          "scope": "vendor Prime Agent max"
+        },
+        "sources": [
+          "https://openrouter.ai/prime-intellect/intellect-4",
+          "https://www.primeintellect.ai/blog/intellect-4",
+          "https://huggingface.co/PrimeIntellect/INTELLECT-4",
+          "https://www.primeintellect.ai/papers/intellect-4.pdf",
+          "https://app.primeintellect.ai/dashboard/inference/serverless/PrimeIntellect/INTELLECT-4"
+        ]
+      }
+    },
+    {
+      "name": "compare selection, estimator exclusion and PV-FLOW local planning",
+      "status": "PASS",
+      "details": {
+        "canonical": "https://pairvu.com/compare",
+        "comparisonAndEstimatorOptions": {
+          "mistral-5-nano": [
+            "Mistral 5 Nano",
+            "Mistral 5 Nano",
+            "Mistral 5 Nano",
+            "Mistral 5 Nano · unavailable",
+            "Mistral 5 Nano · unavailable"
+          ],
+          "mistral-5-flash": [
+            "Mistral 5 Flash",
+            "Mistral 5 Flash",
+            "Mistral 5 Flash",
+            "Mistral 5 Flash · unavailable",
+            "Mistral 5 Flash · unavailable"
+          ],
+          "intellect-4": [
+            "INTELLECT-4",
+            "INTELLECT-4",
+            "INTELLECT-4",
+            "INTELLECT-4 · unavailable",
+            "INTELLECT-4 · unavailable"
+          ],
+          "gpt-live-1-2": [
+            "GPT-Live-1.2",
+            "GPT-Live-1.2",
+            "GPT-Live-1.2",
+            "GPT-Live-1.2 · unavailable",
+            "GPT-Live-1.2 · unavailable"
+          ],
+          "muse-glimmer-1-5": [
+            "Muse Glimmer 1.5",
+            "Muse Glimmer 1.5",
+            "Muse Glimmer 1.5",
+            "Muse Glimmer 1.5 · unavailable",
+            "Muse Glimmer 1.5 · unavailable"
+          ]
+        },
+        "currentSupportedEstimatorModels": 10,
+        "switchCheckLocalFictionalAndOwnResults": true,
+        "feedbackDefaultUnknownAndLocal": true,
+        "priorPVFLOW": "Fresh public base compare; local exact candidate dynamic SSR and unaffected original PV-FLOW browser evidence reused, no new query/hydration."
+      }
+    },
+    {
+      "name": "sitemap canonical route inventory",
+      "status": "PASS",
+      "details": {
+        "canonicalRoutes": 78,
+        "distinct": 78,
+        "profiles": 36,
+        "newPaths": [
+          "/models/mistral-5-nano",
+          "/models/mistral-5-flash",
+          "/models/intellect-4"
+        ],
+        "oldPaths": 75,
+        "pendingAbsent": [
+          "gemini-helium",
+          "nex-ic",
+          "juice-1",
+          "lyria-4"
+        ],
+        "exactCandidateSitemapMatch": true,
+        "expectedArtifact": "/private/tmp/pairvu-priority-intake-prod-qa.mSl9WA1e/expected-sitemap.json",
+        "expectedSha256": "a33fd0a87e432333f66686bea70cfdd3519739ef8e44f0cf9f7564d1d9e3cf49"
+      }
+    }
+  ],
+  "artifactDirectory": "/private/tmp/pairvu-priority-intake-prod-qa.mSl9WA1e",
+  "originalArtifacts": {
+    "http-results.json": {
+      "sha256": "74839e7a85857f5a7f8471c1ba91159467c5901051fce1e592f8fb1f38fd72a7",
+      "bytes": 2362
+    },
+    "home.body": {
+      "sha256": "1d6efeb426a379cf689cfb3afb8c03622292393396b27d95f03107f0f1889f70",
+      "bytes": 78790
+    },
+    "compare.body": {
+      "sha256": "af3727d374ef02f32df51a9f6944f5f0ad3a2c07aeb57fbaf2fc7f7a22093161",
+      "bytes": 293502
+    },
+    "intel.body": {
+      "sha256": "f258d8b783e2e988ad4e18a4b218c01591036ecedff96b882053e597fbcd5d5d",
+      "bytes": 65077
+    },
+    "flash.body": {
+      "sha256": "9f704f6c29a8690f3c57f7758b3d01a2e159107a769beb9f2212c364353e5aed",
+      "bytes": 62908
+    },
+    "independent-production.py": {
+      "sha256": "3b5cb6af964f87791a90c48c6e780bc0d15c1e8ff2384338a556f353c4d7e516",
+      "bytes": 16801
+    },
+    "expected-sitemap.json": {
+      "sha256": "a33fd0a87e432333f66686bea70cfdd3519739ef8e44f0cf9f7564d1d9e3cf49",
+      "bytes": 8930
+    },
+    "directory.body": {
+      "sha256": "987a63c34583c03ec8e300614ba8c05be4560b83561248777629b15ab3a4f31b",
+      "bytes": 108454
+    },
+    "pricing.body": {
+      "sha256": "3ca37dd884197c8cca7fa35ad1b62a844816a134673e04c48d2bf10498a8d078",
+      "bytes": 190010
+    },
+    "sitemap.body": {
+      "sha256": "7dd9047d28cd84df3cb3634a7d097270980926ac6b6304f9dbb003f8a1e3996b",
+      "bytes": 13402
+    },
+    "nano.body": {
+      "sha256": "29fdb981de43d7672686a5a880106a473c55e7bbc5427ec7183699c828f8dae1",
+      "bytes": 62829
+    },
+    "health.body": {
+      "sha256": "b9bd01948387045817cc620a443e1e32c6766c9ebe1c6549b6bb8086d0bd4cad",
+      "bytes": 165
+    }
+  },
+  "limitations": [
+    "Read-only HTTPS GETs to nine frozen targets only. Parsed body-visible text, model options, linked sources, canonical metadata and sitemap; no browser hydration, dynamic compare query, actual API calls, account/credential use, GSC, forms/uploads or production writes. Prior independent local SSR and functional checks verify exact dynamic comparison and numeric regression."
+  ]
+}

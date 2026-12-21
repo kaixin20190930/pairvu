@@ -1,0 +1,51 @@
+{
+  "unit": "OPS-INTAKE-20261221",
+  "baseline": "2af6b3c91321159cd1c123b4c649d2342c09e41d",
+  "approved": [
+    "pilot-20261221-m1-v1",
+    "pilot-20261221-m2-v1",
+    "pilot-20261221-m3-v1"
+  ],
+  "pending": [
+    "pilot-20261221-s1-v1",
+    "pilot-20261221-s2-v1",
+    "pilot-20261221-l1-v1",
+    "manual-carryover-gemini-helium-v1"
+  ],
+  "releaseSha": "ca340f038054ecb5b33ff6c253ef2ea2a8dbc9a5",
+  "productionVersion": "a50bddab-78fb-4439-b26a-237ef7d65fb8",
+  "productionVerifiedAt": "2026-12-21T07:03:08Z",
+  "formalStatus": "CLOSED",
+  "guardedDeployExit": 0,
+  "artifactSha256": "93bf846e8198c4fdcca6ae22450fe063a8cc00f0cf0b076b02f84f4257bc5428",
+  "firstDeployAttempt": "Fresh fetch/build passed, unauthenticated Wrangler stopped before production activation. Old health verified unchanged; exact candidate retried with configured deployment credential only; guarded retry and independent production smoke passed.",
+  "migrations": "None required; no migration or worker-binding diff.",
+  "activation": "Public Mistral 5 Nano, Mistral 5 Flash and INTELLECT-4 profiles. Distinct identities, custom/MIT licenses, scoped prices, nominal and hosted limits, six task judgments and existing compare. 36 model records, 78 canonical URLs; registered legacy source inventory 77 (all prior 65 scopes retained).",
+  "independentAcceptance": {
+    "local": {
+      "file": "local-review-original.json",
+      "sha256": "308012240dd6af300251caf00ed8bf4dea6197060b79250de1be755c626e866b",
+      "result": "PASS"
+    },
+    "production": {
+      "file": "production-review-original.json",
+      "sha256": "ce70ae98dd16435b996ff20c1b258cf1e26a2214ef99fb3130db3f5a58363fe5",
+      "result": "PASS"
+    },
+    "proof": "release-proof/manifest.json",
+    "productionHttp": "Nine GETs, all 200, exact SHA/version and ten body-derived check groups PASS."
+  },
+  "isolation": {
+    "pilotAtScope": {
+      "worktree": "/private/tmp/pairvu-model-operations",
+      "branchSha": "d0791c440c10fd284cc68d9321b6fd57e0038231",
+      "stateSha256": "dc1d2258baef5963bed2b0d9f4df163185eeee74685c067db29ac7cabd535e2d",
+      "ticks": 7,
+      "automationSha256": "cb276cf6187dfe5f82c27c1141754e3fdeb2b494c953cae6e21daa1c4b74133b",
+      "weeklySha256": "e4aab512d5fe82ae212516472a008596d349442b74187fe73d1269df0661ca4b"
+    },
+    "pilotStatus": "Active, 61 sources and 182 planned opportunities. Nine due slots completed on time, no new model release events; historical backfill approval independent of in-window new release denominator. State and schedules unchanged in release role. Main unrelated local docs preserved."
+  },
+  "limits": "Local direct route SSR/functional and previous unaffected PV-FLOW browser evidence; production HTTP-only; no actual browser hydration/model API invocation, customer/paid/GSC operations or live performance claim. Mistral preview, custom license, exact shared context unknown; INTELLECT hosted price and output cap specific to OpenRouter, direct/free and local costs subject to verification.",
+  "nextAction": "Continue scheduled read-only O6 and GPT-Live/Muse daily supplement. S1/S2/L1/Helium remain pending. Include newly published models in normal legacy source review as active catalog is synchronized; no frozen trial roster change. O7/O8 and PV-07/P1/P2 based on trial and external business dependencies."
+}
