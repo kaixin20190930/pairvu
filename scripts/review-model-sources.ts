@@ -1,6 +1,7 @@
 // Read-only maintenance list. Optional YYYY-MM-DD for the Shanghai review day.
 import { models } from "../lib/models/catalog";
 import { assessTask, taskRecord, tasks, type Task } from "../lib/models/task-choices";
+import { prioritySourceScopes } from "../lib/models/december-priority-intake";
 
 const day = process.argv[2] ?? new Intl.DateTimeFormat("sv-SE", {timeZone: "Asia/Shanghai"}).format(new Date());
 if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new Error("Use YYYY-MM-DD");
@@ -27,7 +28,7 @@ for (const provider of [...new Set(models.map(m => m.provider))].sort()) {
       console.log("  Policy", notice.effective, notice.scope, "checked", notice.source.accessed);
       links.add(notice.source.url);
     }
-    for (const source of [m.sources[0], m.statusSource, ...m.pricing.map(q => q.source), ...m.artifacts?.map(a => a.source) ?? []]) {
+    for (const source of [m.sources[0], m.statusSource, ...m.pricing.map(q => q.source), ...m.artifacts?.map(a => a.source) ?? [], ...(prioritySourceScopes[m.id]?.map(item => item.source) ?? [])]) {
       links.add(source.url);
     }
   }

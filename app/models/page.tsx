@@ -18,7 +18,7 @@ export default function Page() {
       slug: model.id, name: model.name, modelId: model.modelId, aliases: model.aliases,
       provider: model.developer.name, family: model.family.name, snapshot: model.version.snapshot,
       channels: channelText(model), open: model.openWeights, context: model.contextTokens,
-      contextLabel: formatTokens(model.contextTokens), price: input === undefined ? null
+      contextLabel: model.nominalContext ?? formatTokens(model.contextTokens), weightLabel: model.nativeWeightId ? model.licenseAndWeights : undefined, price: input === undefined ? null
         : quote.currency === "CNY" ? input / fxSnapshot.cnyPerUsd : input,
       priceLabel: priceText(quote), priceNote: quote.inputPerMillion !== undefined || quote.durationRates ? quote.note ?? "" : "",
       priceDate: quote.accessedAt, priceSource: quote.source.url, priceDetailsHref: quote.detailsHref,

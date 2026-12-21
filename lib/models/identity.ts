@@ -15,6 +15,8 @@ const families: Record<string, { developerId: string; family: string }> = {
   "Moonshot AI": { developerId: "moonshot-ai", family: "Kimi" },
   MiniMax: { developerId: "minimax", family: "MiniMax" },
   Meta: { developerId: "meta", family: "Muse" },
+  "Mistral AI": { developerId: "mistral-ai", family: "Mistral 5" },
+  "Prime Intellect": { developerId: "prime-intellect", family: "INTELLECT" },
 };
 
 export type Forwarding = {
@@ -37,7 +39,7 @@ export function withIdentity(record: ModelRecord) {
     ...quote,
     unit: quote.durationRates ? "minute" : quote.provider === "Self-hosted" ? "Infrastructure" : quote.decisionOnly ? "1M input tokens" : "1M tokens",
     channel: quote.provider === "Google" ? (quote.decisionOnly ? "Google Decisions API" : "Gemini Developer API")
-      : quote.provider === "Anthropic" ? "Claude API" : quote.provider === "OpenAI" ? (quote.durationRates ? "OpenAI Live Sessions" : "OpenAI API") : quote.provider,
+      : quote.provider === "Mistral AI" ? "Mistral API" : quote.provider === "Anthropic" ? "Claude API" : quote.provider === "OpenAI" ? (quote.durationRates ? "OpenAI Live Sessions" : "OpenAI API") : quote.provider,
   }));
   const channels = [...new Set(pricing.map(quote => quote.channel))];
   if (record.openWeights && !channels.includes("Self-hosted")) channels.push("Self-hosted");
@@ -76,6 +78,8 @@ export function versionText(entry: CatalogEntry) {
 }
 
 export function channelText(entry: CatalogEntry) {
-  const unconfirmed = !entry.historical && entry.inputQuote === undefined && !entry.pricing[0].durationRates;
-  return entry.channels.map(channel => unconfirmed && channel !== "Self-hosted" ? `${channel} (rate unconfirmed)` : channel).join(" · ");
+  return entry.channels.map(channel => {
+    const listedRate = entry.pricing.some(quote => quote.channel === channel && (quote.inputPerMillion !== undefined || quote.durationRates));
+    return !entry.historical && channel !== "Self-hosted" && !listedRate ? `${channel} (rate unconfirmed)` : channel;
+  }).join(" · ");
 }

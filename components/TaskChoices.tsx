@@ -17,7 +17,7 @@ function Evidence({ model: m, local }: { model: TaskRecord; local: boolean }) {
   const sources = [...m.sources, m.policy, ...(weights ? [weights.source] : []), ...(local ? [] : [m.priceSource])];
   const unique = [...new Map(sources.map(s => [s.url + s.accessed, s])).values()];
   return <div className="task-evidence">
-    <p>{local ? "Hosted status · " : ""}{m.status} · {m.context === null ? "Context undisclosed" : `${m.context.toLocaleString("en-US")} ${m.kind === "Decision" ? "input tokens" : "catalog tokens"}`} · {m.open === null ? "Public weights unconfirmed" : m.open ? "Downloadable weights" : "Closed weights"}</p>
+    <p>{local ? "Hosted status · " : ""}{m.status} · {m.nominalContext ?? (m.context === null ? "Context undisclosed" : `${m.context.toLocaleString("en-US")} ${m.kind === "Decision" ? "input tokens" : "catalog tokens"}`)} · {m.open === null ? "Public weights unconfirmed" : m.open ? "Downloadable weights" : "Closed weights"}</p>
     {!local && !m.historical && <p>{m.service} · {m.region} · {m.mode} · {m.durationPrice ?? (m.price === undefined ? "Input rate unknown" : `${m.currency} ${m.price} per 1M input tokens`)}
       {m.durationPrice ? " · Token rates N/A" : m.kind === "Decision" ? " · Generated text output N/A" : m.output === undefined ? " · Output rate unknown" : ` · ${m.currency} ${m.output} per 1M output tokens`}{m.tariff && <> · <Link href={m.tariff}>See peak rates</Link></>}</p>}
     {review && <p><a data-decision-source-role={local ? "specification" : "availability"} href={review.source.url}>{local ? "Weight release" : "Channel review"}</a> · checked {review.source.accessed}</p>}

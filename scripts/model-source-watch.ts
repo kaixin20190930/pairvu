@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { gemini4Sources, models, type Source } from "../lib/models/catalog";
 import { efficientChangelog } from "../lib/models/efficient-models";
+import { prioritySourceScopes } from "../lib/models/december-priority-intake";
 
 const hosts = new Set([
   "aistudio.google.com", "blog.google", "docs.cloud.google.com", "developer.nvidia.com",
@@ -8,6 +9,7 @@ const hosts = new Set([
   "api-docs.deepseek.com", "www.deepseek.com", "platform.claude.com", "www.anthropic.com",
   "microsoft.ai", "docs.github.com", "dev.meta.ai", "research.meta.ai", "docs.z.ai", "z.ai", "platform.kimi.ai",
   "platform.minimax.io", "www.minimax.io", "help.aliyun.com", "qwenlm.github.io",
+  "mistral.ai", "docs.mistral.ai", "www.primeintellect.ai", "openrouter.ai",
 ]);
 
 // Only checked-in sources can enter the network queue. Never discover links from a response.
@@ -30,8 +32,13 @@ export function inventory() {
     add(service?.source);
     add(weights?.source, "Weights");
     add(notice?.source);
-    add(model.sources[0]);
-    add(model.statusSource);
+    const explicit = prioritySourceScopes[model.id];
+    if (explicit) {
+      for (const { source, scope } of explicit) add(source, scope);
+    } else {
+      add(model.sources[0]);
+      add(model.statusSource);
+    }
     for (const quote of model.pricing) add(quote.source, quote.channel === "Self-hosted" ? "Weights" : quote.channel);
     for (const artifact of model.artifacts ?? []) add(artifact.source, "Weights");
     if (model.provider === "OpenAI") {

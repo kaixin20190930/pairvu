@@ -23,7 +23,7 @@ type Tariff =
 type Review = CatalogEntry["reviews"]["service"];
 export type WorkloadRecord = {
   id: string; name: string; status: string; historical: boolean; decision: boolean;
-  currency: PriceQuote["currency"]; provider: string; scope: string; context: number | null; duration?: true; quoteInput?: number; quoteOutput?: number;
+  currency: PriceQuote["currency"]; provider: string; scope: string; context: number | null; duration?: true; nominalContext?: string; quoteInput?: number; quoteOutput?: number;
   source: Source; priceDate: string; startsOn?: string; endsBefore?: string;
   review: Review; notice?: CatalogEntry["reviews"]["notice"];
   tariff?: Tariff; unsupportedReason: string;
@@ -65,6 +65,8 @@ function tariffFor(model: CatalogEntry): Tariff | undefined {
 export function workloadRecord(model: CatalogEntry): WorkloadRecord {
   const quote = model.pricing[0];
   const unsupportedReason = quote.durationRates ? "This model is priced by Live Sessions duration (USD/min, billed per second). A text-token workload cannot estimate this tariff."
+    : model.id === "mistral-5-nano" || model.id === "mistral-5-flash" ? "Standard public-preview rates are listed, but exact combined context, request caps and cache conditions are unverified. No text-token estimate is available."
+    : model.id === "intellect-4" ? "OpenRouter paid rates and channel limits are listed. Exact request acceptance and cache-write conditions for that route are unverified; Prime Inference and free-route prices are outside the estimator."
     : model.id === "muse-glimmer-1-5" ? "DeepInfra hosted token rates are published, but exact hosted request/output limits and cache-write conditions are unconfirmed in this estimator."
     : model.id === "claude-haiku-5-5" ? "Complete cache and request-limit conditions for both Haiku prompt-length tiers are unavailable in this estimator."
     : model.id === "amazon-ergo" ? "The Bedrock Global and US cross-Region profiles require separate channel, cache and mode conditions. No regional rate is assumed."
@@ -73,7 +75,7 @@ export function workloadRecord(model: CatalogEntry): WorkloadRecord {
     id: model.id, name: model.name, status: model.status, historical: model.historical,
     decision: model.task === "Decision", currency: quote.currency, provider: quote.provider, scope: `${quote.channel} · ${quote.region}`,
     quoteInput: quote.inputPerMillion, quoteOutput: quote.outputPerMillion,
-    context: model.contextTokens, ...(quote.durationRates ? { duration: true as const } : {}), source: quote.source, priceDate: quote.accessedAt, startsOn: quote.startsOn,
+    context: model.contextTokens, ...(quote.durationRates ? { duration: true as const } : {}), ...(model.nominalContext ? { nominalContext: model.nominalContext } : {}), source: quote.source, priceDate: quote.accessedAt, startsOn: quote.startsOn,
     endsBefore: quote.endsBefore, review: model.reviews.service, notice: model.reviews.notice,
     tariff: tariffFor(model), unsupportedReason,
   };
@@ -102,7 +104,7 @@ export type WorkloadEstimate = AvailableEstimate | { available: false; reason: s
 const unavailable = (reason: string): WorkloadEstimate => ({ available: false, reason });
 
 export function workloadUnavailableReason(record: WorkloadRecord, on = new Date().toISOString().slice(0, 10)): string | null {
-  if (record.duration) return record.unsupportedReason;
+  if (record.duration || record.nominalContext) return record.unsupportedReason;
   if (record.historical || record.status === "Retired" || record.status === "Deprecated") return "Historical, retired or forwarded ID. The old route is not a current standalone rate.";
   if (record.decision) return "Decision-only API. Its billed input and structured decisions do not use this text generation tariff.";
   if (record.currency !== "USD") return `The original quote is ${record.currency}. No currency conversion or USD estimate is applied.`;

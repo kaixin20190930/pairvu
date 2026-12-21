@@ -35,6 +35,9 @@ const beijing = { scope: "Alibaba Model Studio hosted pricing in Beijing. Verify
 
 // Explicit membership avoids inheriting a review just by matching a developer or family.
 const hosted: Record<string, ReviewPlan> = {
+  "mistral-5-nano": { state: "pending", source: "model", checked: "2026-12-21", due: "2026-12-28", scope: "Mistral API public preview and published Standard base quote. Verify account, region and request limits." },
+  "mistral-5-flash": { state: "pending", source: "model", checked: "2026-12-21", due: "2026-12-28", scope: "Mistral API public preview and published Standard base quote. Verify account, region and request limits." },
+  "intellect-4": { checked: "2026-12-21", due: "2026-12-28", scope: "OpenRouter exact paid INTELLECT-4 route and published tariff. Direct Prime Inference price, free-route conditions and actual access unverified." },
   "gpt-6-3-astra": openai, "gpt-6-2-astra": openai, "gpt-6-astra": openai, "gpt-6-2-sol": openai,
   "gpt-6-luna": openai, "gpt-6-1-terra": openai, "gpt-5-2": openai,
   "claude-opus-5-5": anthropic, "claude-sonnet-5-5": anthropic, "claude-haiku-5-5": anthropic, "fable-5-2": anthropic,
@@ -62,6 +65,9 @@ const hosted: Record<string, ReviewPlan> = {
 
 type WeightReview = { checked: string; due: string; path?: string; state?: ReviewState; endsBefore?: string };
 const downloads: Record<string, WeightReview> = {
+  "mistral-5-nano": { checked: "2026-12-21", due: "2026-12-28" },
+  "mistral-5-flash": { checked: "2026-12-21", due: "2026-12-28" },
+  "intellect-4": { checked: "2026-12-21", due: "2026-12-28" },
   "muse-glimmer-1-5": { checked: "2026-12-20", due: "2026-12-27" },
   "deepseek-v3-2": { ...review20261218, path: "deepseek-ai/DeepSeek-V3.2" },
   "minimax-m2-1": { ...review20261218, path: "MiniMaxAI/MiniMax-M2.1" },

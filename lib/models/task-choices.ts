@@ -1,11 +1,14 @@
 import type { CatalogEntry } from "./identity";
 import { durationPriceText, intakeTaskGuidance } from "./december-intake";
+import { priorityTaskGuidance } from "./december-priority-intake";
+const pendingTaskGuidance = { ...intakeTaskGuidance, ...priorityTaskGuidance };
 
 // Serialize only the facts used by the local selector. The catalog stays on the server.
 export function taskRecord(m: CatalogEntry) {
   const quote = m.pricing[0];
   return {
     id: m.id, name: m.name, kind: m.task, context: m.contextTokens, open: m.openWeights,
+    ...(m.nominalContext ? { nominalContext: m.nominalContext } : {}),
     status: m.status, historical: m.historical, access: m.availabilityStatus,
     family: m.family.id, snapshot: m.version.snapshot, release: m.releaseDate,
     channel: quote.channel, forwarding: m.forwarding, output: quote.outputPerMillion, priceNote: quote.note,
@@ -155,7 +158,7 @@ function blocked(review: Review, on: string) {
 
 // A first-tier comparison is conditional. The caller must still check the actual request tariff.
 function priceReady(m: TaskRecord, on: string) {
-  return !m.historical && m.status === "Current" && !blocked(m.reviews.service, on)
+  return !m.historical && !m.nominalContext && m.status === "Current" && !blocked(m.reviews.service, on)
     && m.price !== undefined && (m.kind === "Decision" || m.output !== undefined)
     && (!m.startsOn || m.startsOn <= on) && (!m.endsBefore || m.endsBefore > on);
 }
@@ -255,7 +258,7 @@ export function assessTask(records: TaskRecord[], task: Task, limits: Constraint
     if (m.historical || m.status === "Deprecated" || m.status === "Retired" || service?.state === "historical") {
       add("Excluded", m.access ?? "A historical or deprecated model cannot serve as a new live baseline.");
     } else if (m.kind !== kind) {
-      add("Excluded", intakeTaskGuidance[id]?.[task] ?? (kind === "Decision" ? "This workflow requires a dedicated decision model." : "This workflow requires generated output. Decision models return structured judgments."));
+      add("Excluded", pendingTaskGuidance[id]?.[task] ?? (kind === "Decision" ? "This workflow requires a dedicated decision model." : "This workflow requires generated output. Decision models return structured judgments."));
     } else if (!isBaseline && baseline?.route && m.route === baseline.route) {
       add("Excluded", "This is the same documented service route as the baseline, not an independent alternative.");
     } else if (scope !== "any" && !baseline) {
@@ -267,15 +270,17 @@ export function assessTask(records: TaskRecord[], task: Task, limits: Constraint
     } else if (scope === "exact" && !exactKnown) {
       add("Verify first", "The required fixed snapshot or owner weight release is unconfirmed.");
     } else if ((limits.weights || local) && !m.open) {
-      add("Excluded", intakeTaskGuidance[id]?.private ?? "Downloadable weights are required and none are listed.");
+      add("Excluded", pendingTaskGuidance[id]?.private ?? "Downloadable weights are required and none are listed.");
     } else if (m.context === null && limits.minimum > 0) {
-      add("Verify first", "The model has no published token context limit. " + (intakeTaskGuidance[id]?.[task] ?? "Verify the actual request allowance."));
+      add("Verify first", "The model has no published token context limit. " + (pendingTaskGuidance[id]?.[task] ?? "Verify the actual request allowance."));
+    } else if (m.nominalContext && limits.minimum > 0) {
+      add("Verify first", "The listed window is nominal; verify actual shared capacity. " + (pendingTaskGuidance[id]?.[task] ?? tasks[task].gap));
     } else if (m.context !== null && m.context < limits.minimum) {
       add("Excluded", "The listed window falls below your minimum.");
     } else if (cap !== null && m.currency === "USD" && m.price !== undefined && m.price > cap) {
       add("Excluded", "The listed first input tier exceeds your cap.");
-    } else if (intakeTaskGuidance[id]) {
-      add("Verify first", intakeTaskGuidance[id][task] + (m.durationPrice ? " The published tariff is session-duration billing; token-price comparisons do not apply." : ""));
+    } else if (pendingTaskGuidance[id]) {
+      add("Verify first", pendingTaskGuidance[id][task] + (m.durationPrice ? " The published tariff is session-duration billing; token-price comparisons do not apply." : ""));
     } else if ((limits.weights || local) && blocked(weights, on)) {
       add("Verify first", "Confirm a current download from the model owner for this exact version.");
     } else if (local && limits.minimum && ["deepseek-v3-2", "minimax-m2-1", "glm-5"].includes(id)) {

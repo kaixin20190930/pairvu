@@ -45,7 +45,7 @@ const facts: [string, (model: CatalogEntry) => string][] = [
   ["Service channels", channelText],
   ["Access and deployment", m => m.accessAndDeployment ?? m.pricing[0].region],
   ["Status", m => m.status + " · " + (m.availabilityStatus ?? "Verify access with the provider")],
-  ["Context / input limit", m => m.contextTokens === null ? "Not disclosed" : m.contextTokens.toLocaleString("en-US") + (m.task === "Decision" ? " input tokens" : " tokens") + (m.maxContextTokens ? " default · " + m.maxContextTokens.toLocaleString("en-US") + " Max Mode" : "")],
+  ["Context / input limit", m => m.nominalContext ?? (m.contextTokens === null ? "Not disclosed" : m.contextTokens.toLocaleString("en-US") + (m.task === "Decision" ? " input tokens" : " tokens") + (m.maxContextTokens ? " default · " + m.maxContextTokens.toLocaleString("en-US") + " Max Mode" : ""))],
   ["Inputs and outputs", m => m.modality ?? "Unconfirmed"],
   ["Weights", m => m.openWeights ? "Downloadable" + (m.artifacts ? " · " + m.artifacts.map(a => a.format).join(", ") : "") : m.openWeights === null ? "Unconfirmed" : "Closed"],
   ["Parameters", m => m.parameters ?? "Unknown"],
@@ -59,14 +59,16 @@ function Differences({ entries }: { entries: CatalogEntry[] }) {
   const duration = entries.filter(m => m.pricing[0].durationRates);
   const unknown = entries.filter(m => !m.historical && m.inputQuote === undefined && !m.pricing[0].durationRates);
   const unknownContext = entries.filter(m => m.contextTokens === null);
-  const limits = entries.flatMap(m => m.contextTokens === null ? [] : [m.contextTokens]);
+  const nominal = entries.filter(m => m.nominalContext);
+  const limits = entries.flatMap(m => m.contextTokens === null || m.nominalContext ? [] : [m.contextTokens]);
   const min = Math.min(...limits), max = Math.max(...limits);
   return <section className="difference-summary">
     <h3>What differs</h3>
     {mixed ? <p>Structured decisions · {names(decisions)}. Other selections generate text. Generated output prices and task costs cannot be compared across these groups.</p>
-      : limits.length > 0 && <p>{min === max ? `${unknownContext.length ? "Documented limit" : "All list"} ${min.toLocaleString("en-US")} tokens.`
-        : `Listed limits range from ${min.toLocaleString("en-US")} to ${max.toLocaleString("en-US")} tokens. Upper limit · ${names(entries.filter(m => m.contextTokens === max))}.`}
+      : limits.length > 0 && <p>{min === max ? `${unknownContext.length || nominal.length ? "Documented limit" : "All list"} ${min.toLocaleString("en-US")} tokens.`
+        : `Listed limits range from ${min.toLocaleString("en-US")} to ${max.toLocaleString("en-US")} tokens. Upper limit · ${names(entries.filter(m => !m.nominalContext && m.contextTokens === max))}.`}
         {decisions.length ? " These are input limits. Generated text output is not applicable." : " Check input and output allowances separately before sizing a request."}</p>}
+    {nominal.length > 0 && <p>Nominal context only · {names(nominal)}. Verify exact shared limits; separately documented hosted limits apply to their named route.</p>}
     {unknownContext.length > 0 && <p>Context limit unconfirmed · {names(unknownContext)}.</p>}
     {duration.length > 0 && <p>Session duration (USD/min, billed per second) · {names(duration)}. Token and session-duration prices have different billing units. An equal token workload cannot estimate session charges.</p>}
     <p>{downloadable.length ? `Downloadable weights · ${names(downloadable)}. Budget for infrastructure and check license terms.` : "No downloadable weights are listed for this selection. Check provider access."}</p>
@@ -93,6 +95,7 @@ function Comparison({ entries }: { entries: CatalogEntry[] }) {
                 <th scope="row">{label}</th>{entries.map((m, i) => <td key={m.id}>{values[i]}</td>)}
               </tr>;
             })}
+            {entries.some(m => m.nativeWeightId) && <><tr><th scope="row">Native weight ID and license</th>{entries.map(m => <td key={m.id}>{m.nativeWeightId ?? "See profile"} · {m.licenseAndWeights ?? "License conditions unconfirmed"}</td>)}</tr><tr><th scope="row">Reported maximum output / scoped hosted limits</th>{entries.map(m => <td key={m.id}>{m.reportedOutputLimit ?? (m.pricing[0].hostedLimits ? `${m.pricing[0].channel}: ${m.pricing[0].hostedLimits.contextTokens.toLocaleString("en-US")} context, ${m.pricing[0].hostedLimits.maxOutputTokens.toLocaleString("en-US")} maximum completion tokens` : "See profile")}</td>)}</tr></>}
             <tr><th scope="row">Dated quotes · per 1M tokens unless shown USD/min</th>{entries.map(m => <td key={m.id}>{m.pricing.map((q, index) =>
               <p key={index}><strong>{q.provider}</strong><br/>{priceText(q)}{(q.inputPerMillion !== undefined || q.durationRates) && q.note ? " · " + q.note : ""}
                 {q.detailsHref && <> · <Link href={q.detailsHref}>Full tariff</Link></>}<br/>
