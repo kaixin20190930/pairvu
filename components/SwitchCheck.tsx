@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { fictionalSwitchTemplate, parseSwitchRun, SWITCH_FILE_BYTES, SWITCH_CASE_LIMIT, SWITCH_ATTEMPT_LIMIT, type SwitchCase, type SwitchRun } from "@/lib/models/switch-check-input";
 import { applicationValid, buildSwitchReport, emptySwitchGates, endToEnd, fictionalSwitchNotice, sanitizedSwitchReport, switchEconomics, switchRecovery, switchScenarios, type EconomicsInput, type SwitchGates, type SwitchReport, type SwitchRow, type SwitchStats } from "@/lib/models/switch-check";
@@ -86,7 +86,7 @@ function StatsTable({ baseline, candidate, report }: { baseline?: SwitchRun; can
     {report.baseline && <p><strong>Comparable cost difference (candidate minus baseline, recorded totals):</strong> {report.costComparable ? amount(report.candidate.totalCost! - report.baseline.totalCost!, candidate.currency) : "Unavailable — confirm the same attempted population, currency, scope and basis."} <strong>Comparable P95 difference:</strong> {report.timingComparable ? `${number(report.candidate.p95! - report.baseline.p95!)} seconds` : "Unavailable — confirm boundary and complete timing."}</p>}
   </>;
 }
-function CaseDetails({ item, run, title }: { item: SwitchCase | undefined; run: SwitchRun | undefined; title: string }) {
+function CaseDetails({ item, run, title, example }: { item: SwitchCase | undefined; run: SwitchRun | undefined; title: string; example: boolean }) {
   if (!item || !run) return <div className="switch-card"><h4>{title}</h4><p>Case absent in this scope.</p></div>;
   return <div className="switch-card"><h4>{title}</h4><dl className="switch-facts">
     <dt>Local case ID</dt><dd>{item.id}</dd><dt>Split / scenario</dt><dd>{item.split} / {item.scenario ?? unknown}</dd>
@@ -94,7 +94,7 @@ function CaseDetails({ item, run, title }: { item: SwitchCase | undefined; run: 
     <dt>Final delivery</dt><dd>{item.attempts.length ? applicationValid(item) ? "Application valid" : "Incomplete, failed or unknown" : "Unexecuted"}</dd>
     <dt>Content qualification / critical check</dt><dd>{item.qualified} / {item.critical}</dd><dt>End-to-end</dt><dd>{endToEnd(item)}</dd>
   </dl><p><strong>Reason</strong> · {item.reason ?? unknown}</p>{item.evidence && <p><strong>Evidence</strong> · {item.evidence}</p>}{item.diagnostics && <p><strong>Diagnostics</strong> · {item.diagnostics}</p>}
-    {item.attempts.length > 0 && <ol className="switch-attempts">{item.attempts.map((attempt, index) => <li key={index}><strong>{index === item.attempts.length - 1 ? "Final attempt" : `Attempt ${index + 1}`}</strong> · {attempt.status} · local ID {attempt.id}<br/>Parsed {yesNo(attempt.parsed)} · delivered {yesNo(attempt.delivered)} · cost {amount(attempt.cost, run.currency)} · duration {number(attempt.seconds)} s
+    {item.attempts.length > 0 && <ol className="switch-attempts">{item.attempts.map((attempt, index) => <li key={index}><strong>{index === item.attempts.length - 1 ? "Final attempt" : `Attempt ${index + 1}`}</strong> · {attempt.status} · local ID {attempt.id}<br/>Parsed {yesNo(attempt.parsed)} · delivered {yesNo(attempt.delivered)} · {example ? "Example cost" : "Cost"} {amount(attempt.cost, run.currency)} · duration {number(attempt.seconds)} s
       {attempt.usage && <p>Declared token usage: {Object.entries(attempt.usage).map(([field, value]) => `${field}: ${number(value)}`).join(" · ")}. Display only.</p>}</li>)}</ol>}
   </div>;
 }
@@ -124,6 +124,53 @@ function Economics({ report, currency, values, setValues }: { report: SwitchRepo
   </section>;
 }
 
+const nextStep: Record<SwitchReport["decision"], string> = {
+  insufficient: "Resolve the missing evidence before deciding. Check the original files and confirm the applicable gates.",
+  retain: "Keep the verified baseline. Review the failures and retest the candidate against the same criteria.",
+  defer: "Pause the change. Review the failures, correct the candidate and retest on untouched cases.",
+  shadow: "Consider a limited shadow test only with separate authorization, monitoring and a tested recovery plan.",
+  "partial-shadow": "Limit any separately authorized shadow test to this scenario. Verify other scenarios independently.",
+};
+
+export function SwitchDecision({ report, sample, importedTemplate, onFilter }: {
+  report: SwitchReport; sample: boolean; importedTemplate: boolean; onFilter: (filter: "all" | "new") => void;
+}) {
+  const issues = report.rows.filter(row => row.newIssue);
+  const improvements = report.rows.filter(row => row.outcome === "improved");
+  const counts = report.baseline;
+  const costA = counts?.totalCost;
+  const costB = report.candidate.totalCost;
+  const example = sample || importedTemplate;
+  return <div className="switch-decision" aria-live="polite">
+    {example && <p className="example-label">{sample ? fictionalSwitchNotice : "Fictional template identifiers · Source unverified"}</p>}
+    <h3>{decisionText[report.decision]}</h3>
+    {!!report.knownFailures.length && <div className="switch-blockers">
+      <h4>Known blockers</h4>
+      <ul>{report.knownFailures.map(reason => <li key={reason}>{reason}</li>)}</ul>
+    </div>}
+    <p><strong>Next step</strong> · {report.decision === "insufficient" && report.knownFailures.length
+      ? "Address the recorded failures and resolve the missing evidence before retesting."
+      : nextStep[report.decision]}</p>
+    <div className="switch-actions">
+      {issues.length > 0 && <a href="#switch-cases" onClick={() => onFilter("new")}>Review new issues</a>}
+      {counts && <a href="#switch-gates">Check decision gates</a>}
+      <a href="#switch-cases" onClick={() => onFilter("all")}>All case details</a>
+    </div>
+    {counts && <div className="switch-summary">
+      <p><strong>{example ? "Example qualification" : "Qualified tasks"}</strong> · Baseline {counts.qualified}/{counts.attempted} · Candidate {report.candidate.qualified}/{report.candidate.attempted}</p>
+      <p>New failures: {report.rows.filter(row => row.outcome === "new-failure").map(row => `Case ${row.index}`).join(", ") || "None"} · Improvements: {improvements.map(row => `Case ${row.index}`).join(", ") || "None"}.</p>
+      {example && costA != null && costB != null && <p><strong>{sample ? "Invented recorded totals" : "Unverified template totals"}</strong> · {amount(costA, report.basis.baseline?.currency)} → {amount(costB, report.basis.candidate.currency)}
+        {sample && costA > 0 && <> ({((costA - costB) / costA * 100).toFixed(1)}% lower in this example)</>}. {report.costComparable ? "Compare only within the declared conditions." : "These totals cannot establish comparable savings."}</p>}
+    </div>}
+    {importedTemplate && <p className="note">This template import is excluded from own-results completion feedback.</p>}
+    {!!report.reasons.length && <details>
+      <summary>Missing evidence and unconfirmed conditions ({report.reasons.length})</summary>
+      <ul>{report.reasons.map(reason => <li key={reason}>{reason}</li>)}</ul>
+    </details>}
+    <p className="note">{report.change}. Scope: {report.scenario ?? "all declared cases"}.</p>
+  </div>;
+}
+
 export function SwitchCheck({ planningModels = [] }: { planningModels?: string[] }) {
   const [mode, setMode] = useState<"paired" | "single">("paired");
   const [sample, setSample] = useState(false);
@@ -138,6 +185,7 @@ export function SwitchCheck({ planningModels = [] }: { planningModels?: string[]
   const [feedback, setFeedback] = useState({ sample_ready: false, own_start: false, own_complete: false, own_export: false });
   const [feedbackConsent, setFeedbackConsent] = useState(false);
   const sequence = useRef({ baseline: 0, candidate: 0 });
+  const resultStart = useRef<HTMLDivElement>(null);
   function markFeedback(step: FeedbackStep) {
     // This bounded preview is component-local. It does not emit a signal or persist a record.
     if (measurementAllowed()) setFeedback(current => current[step] ? current : { ...current, [step]: true });
@@ -149,7 +197,7 @@ export function SwitchCheck({ planningModels = [] }: { planningModels?: string[]
     sequence.current.baseline++; sequence.current.candidate++; setMode(nextMode); setSlots(emptySlots()); setSample(false); setSampleError(false); invalidateReport();
   }
   function runSample() {
-    if (sample) return;
+    if (sample) { resultStart.current?.focus(); return; }
     if (Object.values(slots).some(value => value.status !== "empty") && !window.confirm("Replace your local results with the fictional example?")) return;
     const exampleBaseline = parseSwitchRun(JSON.stringify(fictionalSwitchTemplate("baseline")));
     const exampleCandidate = parseSwitchRun(JSON.stringify(fictionalSwitchTemplate("candidate")));
@@ -182,6 +230,11 @@ export function SwitchCheck({ planningModels = [] }: { planningModels?: string[]
   const baseline = mode === "paired" && slots.baseline.status === "ready" ? slots.baseline.run : undefined;
   const report = candidate && (mode === "single" || baseline) ? buildSwitchReport(baseline, candidate, { ...gate, ...Object.fromEntries(Object.entries(thresholds).map(([key, value]) => [key, decimal(value)])) }, scenario) : undefined;
   const importedTemplate = !sample && [baseline, candidate].some(run => run?.format === "native" && run.taskVersion === "fictional-task-v1" && ["fictional-baseline", "fictional-candidate"].includes(run.runId));
+  const reportReady = Boolean(report);
+  useEffect(() => {
+    if (reportReady) resultStart.current?.focus();
+  }, [reportReady, sample]);
+  const exampleLabel = sample ? "Fictional example · invented outcomes and costs" : importedTemplate ? "Template import · unverified outcomes and costs" : "";
   const ownPairedReport = Boolean(!sample && baseline && candidate && report && !report.comparisonError && !importedTemplate && report.rows.some(row => row.alignment === "matched" && ["both-pass", "improved", "new-failure", "both-fail"].includes(row.outcome)));
   function exportReport() {
     if (!report) return;
@@ -196,14 +249,16 @@ export function SwitchCheck({ planningModels = [] }: { planningModels?: string[]
       <p role={value.status === "error" ? "alert" : "status"}>{value.status === "ready" ? `${value.run.format === "native" ? "Native v1" : "Legacy provisional"} · ${value.run.cases.length} cases loaded locally.` : value.status === "error" ? value.error : value.status === "reading" ? "Reading locally…" : "No file selected."}</p>
       <button type="button" onClick={() => void load(side, null)}>Clear {side}</button></div>;
   }
-  return <section id="switch-check" className="switch-check" aria-labelledby="switch-check-heading">
+  return <section id="switch-check" tabIndex={-1} className="switch-check" aria-labelledby="switch-check-heading">
     <p className="eyebrow">Local result comparison</p><h2 id="switch-check-heading">Switch Check</h2>
-    <p>Compare one candidate with an optional current model, rules or manual baseline using your own pre-evaluated text-result JSON. Files stay in this browser's memory. This tool checks declared alignment, outcomes, costs and decision gates; semantic judgments come from your supplied evaluation.</p>
+    <p>Try a fictional comparison or import your evaluated text results. Files stay in this browser’s memory. Switch Check compares your judgments and costs without calling a model.</p>
+    <nav className="report-links" aria-label="Comparison tools"><a href="#pair-heading">Pick models</a><a href="#tasks">Check task fit</a><a href="#workload-cost">Estimate cost</a></nav>
     <div className="switch-actions"><button className="switch-sample-action" type="button" onClick={runSample}>Run a sample comparison</button><button type="button" onClick={useOwnResults}>Use my own results</button></div>
     {planningModels.length > 0 && <p className="note">Selected catalog models for planning: {planningModels.join(" · ")}. Imported run identities come from the files. The fictional example uses invented identities.</p>}
     {sampleError && <p role="alert">The fictional example could not be loaded.</p>}
-    {sample ? <p role="status"><strong>{fictionalSwitchNotice}.</strong> Choose “Use my own results” to clear the sample and start a local import.</p> : <>
+    {sample ? <p role="status">Choose “Use my own results” to clear the sample and start a local import.</p> : <>
     <div className="switch-import">
+      <p>Use a model, rules or manual baseline and a candidate, or review one candidate on its own.</p>
       <label>Evaluation mode<select value={mode} onChange={event => reset(event.target.value as typeof mode)}><option value="paired">Compare baseline and candidate</option><option value="single">Single candidate only</option></select></label>
       <div className="switch-grid">{mode === "paired" && slot("baseline")}{slot("candidate")}</div>
       <div className="switch-actions"><button type="button" onClick={() => reset()}>Clear all and reset</button><button type="button" onClick={() => downloadJson(fictionalSwitchTemplate("baseline"), "switch-check-fictional-baseline.json")}>Download fictional baseline template</button><button type="button" onClick={() => downloadJson(fictionalSwitchTemplate("candidate"), "switch-check-fictional-candidate.json")}>Download fictional candidate template</button></div>
@@ -215,15 +270,9 @@ export function SwitchCheck({ planningModels = [] }: { planningModels?: string[]
       </details>
     </div>
     </>}
-    {!report || !candidate ? <p role="status">Load valid results for the selected evaluation mode to see a decision. A new or invalid file clears the previous report.</p> : <div key={revision} className="switch-report">
-      <div className="switch-decision" aria-live="polite"><h3>{decisionText[report.decision]}</h3><p>{report.change}. Scope: {scenario ?? "all declared cases"}.</p>
-        {sample && <><p><strong>{fictionalSwitchNotice}.</strong> The invented outcomes do not represent any catalog model.</p>{report.baseline && report.baseline.totalCost != null && report.baseline.totalCost > 0 && report.candidate.totalCost != null && <p>Baseline qualifies {report.baseline.qualified}/{report.baseline.attempted} and candidate qualifies {report.candidate.qualified}/{report.candidate.attempted} tasks. Invented recorded totals: {amount(report.baseline.totalCost, "USD")} → {amount(report.candidate.totalCost, "USD")} ({((report.baseline.totalCost - report.candidate.totalCost) / report.baseline.totalCost * 100).toFixed(1)}% lower in this example). New failures: {report.rows.filter(row => row.outcome === "new-failure").map(row => `Case ${row.index}`).join(", ") || "None"}. Improvements: {report.rows.filter(row => row.outcome === "improved").map(row => `Case ${row.index}`).join(", ") || "None"}.</p>}</>}
-        {importedTemplate && <p className="note">At least one imported file uses fictional template identifiers. Its source is unverified and is excluded from own-results completion feedback.</p>}
-        {report.decision === "shadow" || report.decision === "partial-shadow" ? <p>Declared gates pass for this scope. A limited shadow test may be considered under separate authorization and monitoring. Keep recovery ready; this result grants no deployment authority.</p> : <p>Resolve the evidence or failures below before relying on any migration recommendation. Preserve the existing setup only if its current route is verified healthy, or use a tested fallback.</p>}
-        {!!report.knownFailures.length && <ul>{report.knownFailures.map(reason => <li key={reason}><strong>{reason}</strong></li>)}</ul>}
-        {!!report.reasons.length && <ul>{report.reasons.map(reason => <li key={reason}>{reason}</li>)}</ul>}
-      </div>
-      {baseline && <section><h3>Declare the decision gates</h3><div className="task-controls">
+    {!report || !candidate ? <p role="status">Load valid results for the selected evaluation mode to see a decision. A new or invalid file clears the previous report.</p> : <div key={revision} className="switch-report" tabIndex={-1} ref={resultStart}>
+      <SwitchDecision report={report} sample={sample} importedTemplate={importedTemplate} onFilter={setFilter}/>
+      {baseline && <section id="switch-gates" tabIndex={-1}><h3>Declare the decision gates</h3><div className="task-controls">
         <label>Evaluation scope<select value={scenario ?? ""} onChange={event => {setScenario(event.target.value || null); setGate(emptySwitchGates); setEconomics(emptyEconomics); setFilter("all"); setFeedbackConsent(false); setRevision(value => value + 1);}}><option value="">All declared cases</option>{switchScenarios(baseline, candidate).map(value => <option key={value} value={value}>{value}</option>)}</select></label>
         <label>Minimum end-to-end qualification (%)<input inputMode="decimal" value={thresholds.minQualifiedPercent} onChange={event => {setThresholds({...thresholds,minQualifiedPercent:event.target.value});setGate({...gate,thresholdsFrozen:false});}}/></label>
         <label>Maximum P95 per recorded attempt (seconds)<input inputMode="decimal" value={thresholds.maxP95Seconds} onChange={event => {setThresholds({...thresholds,maxP95Seconds:event.target.value});setGate({...gate,thresholdsFrozen:false});}}/></label>
@@ -231,14 +280,15 @@ export function SwitchCheck({ planningModels = [] }: { planningModels?: string[]
       </div><p>Any new material failure or critical candidate failure stops the recommendation. A declared scenario is considered only with aligned, independently held-out evidence in that exact group.</p>
       <div className="switch-confirmations">{Object.entries(gateLabels).map(([key,label]) => <label key={key}><input type="checkbox" checked={gate[key as keyof typeof gateLabels]} onChange={event => setGate({...gate,[key]:event.target.checked})}/>{label}</label>)}</div></section>}
       <div className="switch-grid">{baseline && <Identity run={baseline} title="Baseline"/>}<Identity run={candidate} title="Candidate"/></div>
-      <h3>Delivery, qualification and cost</h3><StatsTable baseline={baseline} candidate={candidate} report={report}/>
+      <h3>Delivery, qualification and cost</h3>{exampleLabel && <p className="example-label">{exampleLabel}</p>}<StatsTable baseline={baseline} candidate={candidate} report={report}/>
       {baseline && <><h3>Paired content outcomes</h3><p>Exact declared matches: {report.alignment.exact} · Provisional metadata matches: {report.alignment.provisional} · Content-judged pairs: {report.alignment.contentPairs}.</p><p>Both passed: {report.grid.bothPass} · Improved: {report.grid.improved} · New failures: {report.grid.newFailure} · Both failed: {report.grid.bothFail}. Operational or delivery differences: {report.grid.operational} · Unresolved or unexecuted: {report.grid.unresolved} · Unaligned: {report.grid.unaligned}. Four-grid outcomes include only known content judgments after matched delivery. Legacy matches are provisional.</p>
-        <Economics report={report} currency={candidate.currency} values={economics} setValues={setEconomics}/></>}
-      <h3>Case details</h3><label>Filter cases<select value={filter} onChange={event => setFilter(event.target.value)}><option value="all">All cases</option><option value="new">New issues</option><option value="changed">Changed cases</option><option value="candidate-not-passed">Candidate not passed</option></select></label>
+        {exampleLabel && <p className="example-label">{exampleLabel} · projection only</p>}<Economics report={report} currency={candidate.currency} values={economics} setValues={setEconomics}/></>}
+      <h3 id="switch-cases" tabIndex={-1}>Case details</h3>{exampleLabel && <p className="example-label">{exampleLabel}</p>}<label>Filter cases<select value={filter} onChange={event => setFilter(event.target.value)}><option value="all">All cases</option><option value="new">New issues</option><option value="changed">Changed cases</option><option value="candidate-not-passed">Candidate not passed</option></select></label>
       {report.rows.filter(row => isVisible(row, filter)).length === 0 && <p>No cases match this filter.</p>}
-      <div className="switch-cases">{report.rows.filter(row => isVisible(row, filter)).map(row => <details key={row.index}><summary>Case {row.index} · {outcomeText[row.outcome]} · {alignmentText[row.alignment]}{row.newIssue ? " · New issue" : ""}</summary><div className="switch-grid">{baseline && <CaseDetails item={row.baseline} run={baseline} title="Baseline"/>}<CaseDetails item={row.candidate} run={candidate} title="Candidate"/></div></details>)}</div>
+      <div className="switch-cases">{report.rows.filter(row => isVisible(row, filter)).map(row => <details key={row.index}><summary>Case {row.index} · {outcomeText[row.outcome]} · {alignmentText[row.alignment]}{row.newIssue ? " · New issue" : ""}</summary><div className="switch-grid">{baseline && <CaseDetails item={row.baseline} run={baseline} title="Baseline" example={!!exampleLabel}/>}<CaseDetails item={row.candidate} run={candidate} title="Candidate" example={!!exampleLabel}/></div></details>)}</div>
       <h3>Retest and recovery</h3><ol>{switchRecovery.map(step => <li key={step}>{step}</li>)}</ol>
       {ownPairedReport && <div className="switch-confirmations"><label><input type="checkbox" checked={feedbackConsent} onChange={event => setFeedbackConsent(event.target.checked)}/> I want to record my own completion or export intent in this tab's local-only feedback preview.</label><div><button type="button" disabled={!feedbackConsent} onClick={() => markFeedback("own_complete")}>Mark my own comparison complete locally</button></div></div>}
+      {exampleLabel && <p className="example-label">{exampleLabel} · the export identifies this source.</p>}
       <button type="button" onClick={exportReport}>Download anonymized summary (JSON)</button><p className="note">Export contains aggregate counts, amounts, classifications, gate conditions, generated decision limitations, recovery steps and anonymous case indexes. Local evidence, user text, identities, filenames and input fingerprints stay on this device. Refresh or clear to discard local state.</p>
     </div>}
     <details className="switch-feedback"><summary>Local-only feedback preview</summary><p>These are boolean indicators for this page only. Nothing here is sent or saved. Own completion and export require an explicit choice and at least one exactly aligned, content-judged pair. Known fictional template imports are excluded. Opt-out, Do Not Track and Global Privacy Control pause new indicators.</p><ul>{Object.entries(feedbackLabels).map(([step, label]) => <li key={step}>{label} · {feedback[step as FeedbackStep] ? "Recorded locally" : "Unknown / no explicit action"}</li>)}</ul><p className="note">A voluntary self-report or download intent does not verify the source, external adoption or successful saving of a file.</p></details>

@@ -81,6 +81,9 @@ function Differences({ entries }: { entries: CatalogEntry[] }) {
 function Comparison({ entries }: { entries: CatalogEntry[] }) {
   const researched = entries.length === 2 && comparisons.find(c => entries.some(m => m.slug === c.a) && entries.some(m => m.slug === c.b));
   return <>
+    <nav className="report-links" aria-label="Next steps for this selection">
+      <a href="#tasks">Check task fit</a><a href="#workload-cost">Estimate text costs</a><a href="#switch-check">Verify local results</a>
+    </nav>
     <Differences entries={entries}/>
     <div className="comparison-results">
       <label className="differences-toggle"><input type="checkbox"/> Only show differences</label>
@@ -119,7 +122,7 @@ export function PairSelector({ query }: { query: PairQuery }) {
     slug: m.slug, label: m.name + (m.restrictedAccess ? " (invitation-only)" : m.historical ? " (historical)" : m.lifecycle === "Deprecated" ? " (deprecated)" : ""),
   }));
   return <section aria-labelledby="pair-heading">
-    <h2 id="pair-heading">Choose two to five models</h2>
+    <h2 id="pair-heading" tabIndex={-1}>Choose two to five models</h2>
     <CompareEditor key={ids.join(",")} initial={ids} options={options}/>
     {error && <p role="alert">{error} {conflict && <Link href="/compare/gemini-4-argon-vs-gemini-4-carbon">Review historical prices and migration guidance</Link>} <Link href="/compare">Start over</Link></p>}
     {!error && ids.every(Boolean) && <div data-comparison-result={ids.join(",")}><Comparison entries={ids.map(id => modelMap.get(id)!)}/></div>}

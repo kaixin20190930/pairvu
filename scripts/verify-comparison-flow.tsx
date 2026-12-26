@@ -2,6 +2,10 @@ import assert from "node:assert/strict";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { ReactNode } from "react";
 import { AppRouterContext, type AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
+import { PathnameContext } from "next/dist/shared/lib/hooks-client-context.shared-runtime";
+import { SiteHeader } from "../components/SiteHeader";
+import HomePage from "../app/page";
+import { SwitchDecision } from "../components/SwitchCheck";
 import ComparePage, { generateMetadata } from "../app/compare/page";
 import StaticComparison, { generateMetadata as staticMetadata } from "../app/compare/[slug]/page";
 import FixedComparison from "../app/compare/chatgpt-vs-claude-vs-gemini/page";
@@ -16,6 +20,14 @@ const staticHtml = async (slug: string) => render(await StaticComparison({ param
 const dynamicHtml = async (query: PairQuery) => render(await ComparePage({ searchParams: Promise.resolve(query) }));
 
 async function main() {
+  const home = render(HomePage());
+  for (const href of ["/models", "/compare", "/compare#switch-check", "/compare#tasks"]) assert.ok(home.includes(`href="${href}"`));
+  for (const path of ["/", "/compare"]) {
+    const header = render(<PathnameContext.Provider value={path}><SiteHeader/></PathnameContext.Provider>);
+    for (const href of ["/compare", "/models", "/benchmarks", "/leaderboard", "/llm-pricing", path === "/compare" ? "#switch-check" : "/compare#switch-check"]) {
+      assert.ok(header.includes(`href="${href}"`), href);
+    }
+  }
   const active = [
     ["qwen3-5-397b-a17b-vs-qwen3-8-27b", "qwen3-5-397b-a17b,qwen3-8-27b"],
     ["gpt-6-3-astra-vs-gpt-6-2-sol", "gpt-6-3-astra,gpt-6-2-sol"],
@@ -28,6 +40,9 @@ async function main() {
     const dynamic = await dynamicHtml({ models: ids });
     assert.ok(dynamic.includes(`data-comparison-result="${ids}"`));
     assert.ok(dynamic.includes('id="workload-cost"') && dynamic.includes('id="switch-check"'));
+    for (const anchor of ["pair-heading", "tasks", "workload-cost", "switch-check", "migration-report"]) {
+      assert.ok(dynamic.includes(`href="#${anchor}"`) && dynamic.includes(`id="${anchor}"`));
+    }
     assert.ok(dynamic.includes("Selected catalog models for planning"));
     assert.ok(dynamic.includes("Run a sample comparison"));
     assert.ok(!dynamic.includes("Fictional example · No models were called"));
@@ -56,10 +71,11 @@ async function main() {
   assert.equal((await generateMetadata({ searchParams: Promise.resolve({ models: active[0][1] }) })).alternates?.canonical, "/compare");
   assert.deepEqual((await generateMetadata({ searchParams: Promise.resolve({ models: active[0][1] }) })).robots, { index: false, follow: true });
   const urls = sitemap().map(route => route.url);
-  assert.equal(urls.length, 75);
-  assert.equal(new Set(urls).size, 75);
+  assert.equal(urls.length, 83);
+  assert.equal(new Set(urls).size, 83);
   assert.ok(urls.every(url => !url.includes("?") && !url.includes("#")));
 
+  assert.ok("error" in parseSwitchRun("{"));
   const baseline = parseSwitchRun(JSON.stringify(fictionalSwitchTemplate("baseline")));
   const candidate = parseSwitchRun(JSON.stringify(fictionalSwitchTemplate("candidate")));
   assert.ok("run" in baseline && "run" in candidate);
@@ -75,6 +91,14 @@ async function main() {
   assert.equal(report.decision, "defer");
   assert.equal(report.costComparable, false);
   assert.deepEqual(report.gates, emptySwitchGates);
+  const reportHtml = render(<SwitchDecision report={report} sample importedTemplate={false} onFilter={() => {}}/>);
+  for (const text of [fictionalSwitchNotice, "Defer change and retest", "Known blockers", "Next step", "Review new issues",
+    "Baseline 2/3", "Candidate 2/3", "Case 2", "Case 3", "USD 0.024", "USD 0.009", "62.5% lower in this example", "cannot establish comparable savings"]) {
+    assert.ok(reportHtml.includes(text), text);
+  }
+  assert.ok(reportHtml.indexOf("Known blockers") < reportHtml.indexOf("Missing evidence"));
+  const imported = render(<SwitchDecision report={report} sample={false} importedTemplate onFilter={() => {}}/>);
+  assert.ok(imported.includes("Unverified template totals") && !imported.includes("62.5% lower"));
   const output = sanitizedSwitchReport(report, null, "fictional-example");
   assert.ok("fictionalExample" in output);
   assert.equal(output.fictionalExample, true);
@@ -84,6 +108,6 @@ async function main() {
   assert.equal(templateOutput.templateSourceUnverified, true);
   assert.ok(!("fictionalExample" in sanitizedSwitchReport(report)));
   for (const term of ["fictional-model-", "fictional-case-", "fictional-input-", "fictional-config-", "fictional-scenario", "fictional-attempt-"]) assert.ok(!JSON.stringify(output).includes(term));
-  console.log("PASS: comparison carryover, retirement and missing tariffs, selection guards, 75 canonical routes, and fictional report/export.");
+  console.log("PASS: comparison carryover, retirement and missing tariffs, selection guards, 83 canonical routes, and fictional report/export.");
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

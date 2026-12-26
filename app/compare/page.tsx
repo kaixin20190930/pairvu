@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import Link from "next/link";
 import { SwitchCheck } from "@/components/SwitchCheck";
 import { MigrationReportExample } from "@/components/MigrationReportExample";
 import { WorkloadCostEstimator } from "@/components/WorkloadCostEstimator";
@@ -5,7 +7,59 @@ import { workloadRecord } from "@/lib/models/workload-billing";
 import { taskRecord } from "@/lib/models/task-choices";
 import { PairSelector, selectionFor, type PairQuery } from "@/components/PairSelector";
 import { TaskChoices } from "@/components/TaskChoices";
-import type { Metadata } from "next"; import Link from "next/link"; import { comparisons,modelMap,models } from "@/lib/models/catalog";
-const baseMetadata:Metadata={title:"Compare AI models",description:"Evidence-linked AI model comparisons for pricing, context and benchmarks.",alternates:{canonical:"/compare"}};
-export async function generateMetadata({searchParams}:{searchParams:Promise<PairQuery>}):Promise<Metadata>{const query=await searchParams;return {...baseMetadata,robots:{index:Object.keys(query).length===0,follow:true}};}
-export default async function Page({searchParams}:{searchParams:Promise<PairQuery>}){const query=await searchParams;const selection=selectionFor(query);const selected=selection.error?[]:selection.ids.filter(Boolean);const initialCurrent=!selection.error && typeof query.replacement==="string" ? query.replacement : "";return <main className="model-shell"><p className="eyebrow">Comparison index</p><h1>Compare AI models</h1><p className="lede">Start with sourced facts, then test model quality in your own workload. <a href="#tasks">Choose by task</a> · <a href="#workload-cost">Estimate monthly cost</a> · <a href="#migration-report">Read a migration report</a> · <a href="#switch-check">Try a fictional Switch Check sample</a></p><PairSelector query={query}/><TaskChoices records={models.map(taskRecord)} selected={selected} initialCurrent={initialCurrent}/><WorkloadCostEstimator records={models.map(workloadRecord)} initialBaseline={initialCurrent} initialModels={selected.filter(id=>!modelMap.get(id)?.restrictedAccess)} reportHref="#migration-report"/><MigrationReportExample/><SwitchCheck planningModels={selected.map(id=>modelMap.get(id)!.name)}/><div className="card-grid">{comparisons.map(c=>{const a=modelMap.get(c.a)!,b=modelMap.get(c.b)!;return <Link className="model-card" href={`/compare/${c.slug}`} key={c.slug}><span>{a.provider} vs {b.provider}</span><strong>{a.name} vs {b.name}</strong><p>{a.pricing[0].decisionOnly?"Decision Index, hosted costs and GPU requirements.":c.slug==="gemini-4-argon-vs-gemini-4-carbon"?"Historical Argon comparison · Carbon routing and billing.":c.slug==="qwen-4-max-preview-vs-gpt-5-2"?"Retired preview · historical comparison and dated quotes.":"Context, token pricing, release facts, and a scoped choice guide."}</p></Link>})}<Link className="model-card" href="/compare/chatgpt-vs-claude-vs-gemini"><span>Fixed three-model view</span><strong>ChatGPT vs Claude vs Gemini</strong><p>GPT-5.2, Claude Opus 4.5, and Gemini 3.1 Pro Preview.</p></Link></div><h2>Other decision views</h2><div className="pill-links"><Link href="/leaderboard">Model matrix</Link><Link href="/llm-pricing">Pricing</Link><Link href="/best/open-source-models">Open models</Link></div></main>}
+import { comparisons, modelMap, models } from "@/lib/models/catalog";
+
+const baseMetadata: Metadata = {
+  title: "Compare AI models",
+  description: "Evidence-linked AI model comparisons for pricing, context and benchmarks.",
+  alternates: { canonical: "/compare" },
+};
+export async function generateMetadata({ searchParams }: { searchParams: Promise<PairQuery> }): Promise<Metadata> {
+  const query = await searchParams;
+  return { ...baseMetadata, robots: { index: Object.keys(query).length === 0, follow: true } };
+}
+
+export default async function Page({ searchParams }: { searchParams: Promise<PairQuery> }) {
+  const query = await searchParams;
+  const selection = selectionFor(query);
+  const selected = selection.error ? [] : selection.ids.filter(Boolean);
+  const initialCurrent = !selection.error && typeof query.replacement === "string" ? query.replacement : "";
+  const planningModels = selected.map(id => modelMap.get(id)!.name);
+  return <main className="model-shell compare-page">
+    <h1>Compare AI models</h1>
+    <p className="lede">{planningModels.length ? planningModels.join(" · ") : "Choose models by their published facts or start with your own results."}</p>
+    <nav className="compare-paths" aria-label="Comparison tools">
+      <a href="#pair-heading">Pick models</a>
+      <a href="#tasks">Choose by task</a>
+      <a href="#workload-cost">Estimate cost</a>
+      <a href="#switch-check">Verify with Switch Check</a>
+      <a href="#migration-report">Example report</a>
+      <a href="#comparisons">Published comparisons</a>
+    </nav>
+    <PairSelector query={query}/>
+    <TaskChoices records={models.map(taskRecord)} selected={selected} initialCurrent={initialCurrent}/>
+    {selected.some(id => modelMap.get(id)?.restrictedAccess) && <p className="note">Invitation-only previews are excluded from cost estimates. Their public rates are unconfirmed.</p>}
+    <WorkloadCostEstimator records={models.map(workloadRecord)} initialBaseline={initialCurrent}
+      initialModels={selected.filter(id => !modelMap.get(id)?.restrictedAccess)} reportHref="#migration-report"/>
+    <SwitchCheck planningModels={planningModels}/>
+    <MigrationReportExample/>
+    <h2 id="comparisons">Published comparisons</h2>
+    <div className="card-grid">
+      {comparisons.map(c => {
+        const a = modelMap.get(c.a)!, b = modelMap.get(c.b)!;
+        return <Link className="model-card" href={`/compare/${c.slug}`} key={c.slug}>
+          <span>{a.provider} vs {b.provider}</span><strong>{a.name} vs {b.name}</strong>
+          <p>{a.pricing[0].decisionOnly ? "Decision Index, hosted costs and GPU requirements."
+            : c.slug === "gemini-4-argon-vs-gemini-4-carbon" ? "Historical Argon comparison · Carbon routing and billing."
+            : c.slug === "qwen-4-max-preview-vs-gpt-5-2" ? "Retired preview · historical comparison and dated quotes."
+            : "Context, token pricing, release facts, and a scoped choice guide."}</p>
+        </Link>;
+      })}
+      <Link className="model-card" href="/compare/chatgpt-vs-claude-vs-gemini"><span>Fixed three-model view</span>
+        <strong>ChatGPT vs Claude vs Gemini</strong><p>GPT-5.2, Claude Opus 4.5, and Gemini 3.1 Pro Preview.</p>
+      </Link>
+    </div>
+    <h2>Other decision views</h2>
+    <div className="pill-links"><Link href="/leaderboard">Model matrix</Link><Link href="/llm-pricing">Pricing</Link><Link href="/best/open-source-models">Open models</Link></div>
+  </main>;
+}

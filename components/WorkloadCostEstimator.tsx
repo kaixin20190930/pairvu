@@ -89,9 +89,9 @@ export function WorkloadCostEstimator({ records, initialBaseline = "", initialMo
     {records.map(record => <option key={record.id} value={record.id} disabled={record.currency === null || (!allowSwap && current !== record.id && chosen.includes(record.id))}>{record.name}{availability.get(record.id) ? " · unavailable" : ""}</option>)}
   </>;
 
-  return <section id="workload-cost" className="workload-cost" aria-labelledby="workload-heading">
+  return <section id="workload-cost" tabIndex={-1} className="workload-cost" aria-labelledby="workload-heading">
     <h2 id="workload-heading">Estimate monthly text API cost</h2>
-    <p>Compare one repeated billable text-request pattern at current published rates. {count} of {records.length} catalog models have supported tariffs; the other models remain selectable with an explanation. <Link href={reportHref}>See a migration report using measured qualification and observed token usage.</Link> · <Link href={reportHref.startsWith("#") ? "#switch-check" : "/compare#switch-check"}>Compare your local results</Link></p>
+    <p>Estimate one repeated text workload for {count} of {records.length} models. Unsupported tariffs have no estimate. <Link href={reportHref.startsWith("#") ? "#switch-check" : "/compare#switch-check"}>Check your own results</Link> · <Link href={reportHref}>View an example report</Link></p>
     <div className="task-controls workload-controls">
       <label>Baseline model (optional)<select value={selection.baseline} onChange={event => changeBaseline(event.target.value)}>{modelOptions(selection.baseline, true)}</select></label>
       {selection.candidates.map((id, index) => <div key={index} className="workload-model-slot">
@@ -99,6 +99,10 @@ export function WorkloadCostEstimator({ records, initialBaseline = "", initialMo
         {selection.candidates.length > 1 && <button type="button" aria-label={`Remove candidate ${index + 1}`} onClick={() => update({ ...selection, candidates: selection.candidates.filter((_, i) => i !== index) })}>Remove</button>}
       </div>)}
       {selection.candidates.length < 4 && <button type="button" onClick={() => update({ ...selection, candidates: [...selection.candidates, ""] })}>+ Add candidate</button>}
+    </div>
+    <div aria-live="polite" className="workload-results">
+      {results.filter(item => !item.result.available).map(({ record, result }) =>
+        <EstimateRow key={record.id} record={record} result={result} first={record.id === selection.baseline}/>)}
     </div>
     <p className="note">When models are carried over from a comparison, the first is suggested as the planning baseline. Select another model or leave the baseline empty for stand-alone subtotals.</p>
     <div className="task-controls workload-controls">
@@ -109,9 +113,9 @@ export function WorkloadCostEstimator({ records, initialBaseline = "", initialMo
     <p>Count each input token once across uncached input, cache reads and the two write-retention categories. Their sum determines the request tier. Use 0 only for categories with no billed usage. Workloads with other billed cache-write retention, such as Fable's 5-minute or 1-hour writes, cannot be estimated here. For mixed request sizes, modes, retention periods or DeepSeek billing times, estimate each workload separately and sum the subtotals.</p>
     <p className="note">Each monthly figure applies the current rate snapshot to the entered volume. It excludes standalone DeepSeek Search requests, other tool calls, separate media charges, storage, subscriptions, regional premiums, taxes, and other processing modes (including Ultrafast and Priority). Actual tokens, tokenization, retries, acceptance and provider access may differ. This is a local subtotal estimate, and no work or payment is submitted.</p>
     {error && <p role="status">{error}</p>}
-    {results.length > 0 && <div aria-live="polite" className="workload-results">
+    {results.some(item => item.result.available) && <div aria-live="polite" className="workload-results">
       {!error && <p>Difference = candidate subtotal minus a comparable baseline at identical usage and mode. Percentage is available only for a positive baseline. A negative value represents lower listed token charges for this workload; actual cost per successful task requires measured outcomes.</p>}
-      {results.map(({ record, result }) => <EstimateRow key={record.id} record={record} result={result} baseline={baseline} first={record.id === selection.baseline}/>)}
+      {results.filter(item => item.result.available).map(({ record, result }) => <EstimateRow key={record.id} record={record} result={result} baseline={baseline} first={record.id === selection.baseline}/>)}
     </div>}
   </section>;
 }

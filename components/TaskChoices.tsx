@@ -102,7 +102,7 @@ export function TaskChoices({ records, selected, initialCurrent = "" }: { record
     <Evidence model={model} local={local}/>
   </li>;
 
-  return <section id="tasks" className="task-choices" aria-labelledby="task-heading" data-replacement-entry={initialCurrent || undefined}>
+  return <section id="tasks" tabIndex={-1} className="task-choices" aria-labelledby="task-heading" data-replacement-entry={initialCurrent || undefined}>
     <h2 id="task-heading">Find a model or replacement</h2>
     <p>Screen {records.length} models against your task, goal and hard limits. Start with a short evaluation list and verify the evidence on your own workload.</p>
     <div className="task-controls" onChange={event => { if (!(event.target instanceof HTMLSelectElement && event.target.name === "task")) interact(); }}>

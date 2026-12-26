@@ -24,7 +24,7 @@ function ConfigurationTable({ label, rows }: { label: string; rows: [string, (ru
 
 export function MigrationReportExample() {
   const costs = runs.map(run => reportUnitCosts(run.estimatedCost, run.requests, run.originalTasks, run.qualified));
-  return <section id="migration-report" className="migration-report" aria-labelledby="migration-report-heading">
+  return <section id="migration-report" tabIndex={-1} className="migration-report" aria-labelledby="migration-report-heading">
     <p className="eyebrow">Public example · anonymized aggregate · {report.date}</p>
     <h2 id="migration-report-heading">Migration decision report: document feedback</h2>
     <div className="report-decision">
