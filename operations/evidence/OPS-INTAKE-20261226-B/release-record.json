@@ -1,0 +1,43 @@
+{
+  "unit": "OPS-INTAKE-20261226-B",
+  "baseline": "417b92f3aa38c860add07c66ca716c164ffa0293",
+  "approved": [
+    "A1 v1",
+    "A2 v1",
+    "U1 v1",
+    "G1 v1"
+  ],
+  "pending": [
+    "H3"
+  ],
+  "releaseSha": "14c205de88aa2601f3b45e234b4d8cbde224d14f",
+  "productionVersion": "c4c498df-3895-4388-a790-d5a896d6fe12",
+  "productionVerifiedAt": "2026-12-26T02:42:01.753Z",
+  "formalStatus": "CLOSED",
+  "guardedDeployExit": 0,
+  "artifactSha256": "194972576b07abdccacb4eab4fca1d04f9fc22b678ac9bdb7f138adf7ce67763",
+  "migrations": "None required",
+  "activation": "41 public model profiles, 83 canonical URLs, 92 source URLs. Claude Opus 5.6, Sonnet 5.6, GPT-Ada preview, Opus 4.5 migration guidance.",
+  "independentAcceptance": {
+    "local": "PASS, five groups after rework",
+    "production": "PASS, ten public HTTP responses, eleven body checks",
+    "proof": "release-proof/manifest.json",
+    "review": "local-review-final.json",
+    "productionDetails": "production-details.json",
+    "priorFailure": "local-review-original.json",
+    "rework": "Hard input price and context limits now take precedence over conditional migration guidance; excluded routes have no recommendation links."
+  },
+  "limits": "HTTP production checks only. Browser interaction and real API calls were outside scope. Claude 5.6 monthly estimator unavailable, public GPT-Ada rates and account access unknown.",
+  "monitoring": {
+    "daily": "93b2496a-4fc2-4356-b6bd-a73e2378a70f",
+    "weekly": "pairvu-2",
+    "confirmed": true,
+    "firstDaily": "2026-12-27 09:00 Asia/Shanghai",
+    "additionalSources": 11,
+    "totalSupplemental": 36,
+    "baseline": "claude-ada-monitor-baseline.json",
+    "originalPilot": "61 sources, 182 opportunities, original window and readonly controls"
+  },
+  "rollback": "Prior verified SHA 81097c2b67e67c50e8ddc44d6e67590c018b8652, platform version 846e142d-7bac-4756-8fd2-b5bc2e3b66b8. If required, use a separately authorized GitHub-first release of a revert candidate.",
+  "nextAction": "Existing daily and weekly monitoring continues automatically. H3 remains pending."
+}

@@ -1,0 +1,60 @@
+{
+  "unitId": "OPS-INTAKE-20261226-B",
+  "candidateSha": "25c466ee7c45dc28d81a5a1022e656869bb4f027",
+  "reviewerThreadId": "/root/ops_reviewer",
+  "result": "FAIL",
+  "checks": [
+    {
+      "name": "catalog identities and source inventory",
+      "status": "PASS",
+      "details": "PASS. Read-only compared the approved Claude three-item subset with the full pilot evidence (original SHA256 b89dea3c2d47aa4f58725ec311ad2370867473f4f47bf0615a8dd00860f5c4ef), and matched G1 approved draft SHA256 40a4f2dda0fc07286ecf42bc2fe7d60d4fb9166b5b2e586937a802ebd61762b2. 41 unique records and profile metadata canonicals, 83 unique sitemap URLs include all 80 old and only 3 new slugs. 37 unchanged legacy models, Opus 4.5 targeted guidance update. No H3, Voxtral or other pending entries, no static pair additions. Legacy 84 source URLs/scopes preserved, now 92 URLs, all 11 approved sources included and linked. Claude API migration scope, GPT-Ada Voyager access, System card and API catalog/pricing scopes checked. Source review 41 profiles and six tasks, zero missing reviews or decisions."
+    },
+    {
+      "name": "Claude 5.6 rates and eligibility",
+      "status": "PASS",
+      "details": "PASS. A1/A2 released 2026-12-21, Active Claude API, exact request IDs claude-opus-5-6 and claude-sonnet-5-6. Text/image input and text output, 1M nominal and 128K vendor output, shared budget unconfirmed, parameters and public weights unconfirmed, always-on adaptive thinking, selective high-risk redirection with no universal routing. Earliest retirement not sooner than 2027-12-21, no shutdown date. USD Standard per million input/cache read/output/5-minute write/1-hour write 4/0.20/20/5/8 and 2/0.10/10/2.5/4. Batch input/output only 50%, no assumed cloud discounts. Opus only 30-day retention or approved enterprise ZDR, HTTP 400, Microsoft Foundry Anthropic hosting. Checked 2026-12-26, review due 2027-01-02. Both excluded from unsupported estimates, correct profile, home, directory, pricing and comparison displays."
+    },
+    {
+      "name": "Opus 4.5 conditional migration",
+      "status": "FAIL",
+      "details": "FAIL. U1 unconstrained behavior correct across Opus 4.5 profile, replacement entry, dynamic comparison, Claude vs Gemini, fixed triple and historical GPT comparison. Preserved ID claude-opus-4-5-20251101, alias, 2026-11-23 deprecation, tentative 2027-01-22 retirement, USD 5/25, conditional preference for 5.6 and 5.5 fallback without automatic routing. Blocking regression lib/models/task-choices.ts:279: new migration branch precedes input cap and minimum window tests. Run assessTask(models.map(taskRecord), \"coding\", {current:\"claude-opus-4-5\", minimum:0, ceiling:1, weights:false, goal:\"upgrade\"}, [], \"2026-12-26\"). Both Opus 5.5 and 5.6 have USD 4 per million first-tier input but yield Verify first with migration recommendation, instead of Excluded for exceeding USD 1. Baseline 417b92f returned Excluded for 5.5 with \"The listed first input tier exceeds your cap.\" With minimum:1000001, ceiling:null, the candidate also incorrectly gives 5.5 Verify first while baseline returned Excluded for the documented 1000000 context. Without cap and at cap 4 both correctly Verify first with eligibility/fallback text. Neither appears in eligible; failure concerns overridden hard-limit exclusions and misleading verification advice. TaskChoices.tsx:122 renders migration links regardless of these constraints."
+    },
+    {
+      "name": "GPT-Ada restricted preview",
+      "status": "PASS",
+      "details": "PASS. G1 GPT-Ada restricted Voyager preview, enterprise invitation, vetting by region, eligibility and approved use, Codex/API/partner paths, text/image/audio in and text out. Distinct from Astra, no benchmark or general availability claim. Public ID, route, release date, context, output cap, rate/currency and weights/license unknown. Restricted filter and all price/context/weight bands exclude it, default directory displays it. No eligible task recommendations, no public migration entry, direct replacement query rejected. Factual comparison allowed, disabled baseline and estimator options, no selected estimator default. Four exact official links. All six task categories across seven goals, three minima and three baselines, including explicit selection and Ada baseline, consistently Excluded."
+    },
+    {
+      "name": "integration and isolation",
+      "status": "PASS",
+      "details": "PASS. Exact clean SHA, both git diff checks and tsc exit 0. Existing verifier 11 route SSRs plus four independent direct renders for static triple, historical GPT, Opus dynamic pairing and blocked Ada replacement. 378 task/goal/minimum/baseline probes and 36 unsupported estimate probes across 4 modes and 3 dates. Unaffected old tariffs, historical comparisons, ranking and calculations retained, Astra $70, DeepSeek peak/off-peak unchanged. Compare noindex/follow with /compare canonical, duplicate/forwarding guards, Switch Check planning names, fictional sample and local feedback verified. Reused unaffected OPS-INTAKE-20261226 and PV-FLOW original local/production evidence for unchanged SwitchCheck and MigrationReportExample, fresh SSR for changed compare wiring. No HTTP, browser, client hydration, model call, external access, release or account activity. Only synthetic temp artifacts cleaned; no changes to application, main, pilot or schedules. U1 hard-constraint regression recorded separately."
+    }
+  ],
+  "reviewedAt": "2026-12-26T02:28:11.971270+00:00",
+  "baseline": "417b92f3aa38c860add07c66ca716c164ffa0293",
+  "renderedHTMLsha256": {
+    "gpt.html": "c240f559b54280f712a631814c605ee146f8386d789bd32b4c72c2a4df8cfdaa",
+    "compare.html": "320dd5140672522dcca886429ccaf32e3ce23939cf20a2f5a1d336e3fddf4bc1",
+    "home.html": "190311f1f3470aa9da9ef604563c75bcf4284564658f397bcc12899b23872e1b",
+    "pair.html": "f541cb41954397f672f50face6a7ba34f85f8ce523fc33385ea6decc1c0cb788",
+    "legacy.html": "10f4a99357b98e11716ae2a2e6b48a25b153df0070d0aa71821385f1d121bbe2",
+    "pricing.html": "454b5aabbc9ffb57201e1ffa2b0edbee2579cb5456426f2449486b32f18cf612",
+    "directory.html": "a47a7e2dac1770ac0b8ab627fbd36ff2045cb350adcd76f5718e6d62d9163e2f",
+    "historical.html": "c64af9eb09821c707836fe963e082d2ad3e6074f65bdd2ad456b17fbed3056dd",
+    "sonnet.html": "947603e6ad7bd8713294bd93a9c42e9657e45bf845333ec60c414b535a87b6c5",
+    "dynamic.html": "55585834214fdd24ecd5862db08e53c1bf2e5ad18737e87e58b0eeffed733e1a",
+    "migration.html": "b741c8aa31351d09414b16bd222d3a6389970528b36db523d7a91f48c584b0e4",
+    "triple.html": "175fb99217c7263e8539ce71492710b6b15b30fa9d0b4f57215d4165aa95ae19",
+    "opus.html": "99e7c8aed425ef893d43045eaded431976d519d417518819f1536ac6731ead12",
+    "blocked.html": "05386fefe2a2143e529b18b7d04511d2178d539f7ff42f0bf1ac842bcf5599f7",
+    "ada.html": "599a1c47b04568a4b1e485836eaa6a77aed692789006421e2084fd881aeed25a"
+  },
+  "commands": [
+    "./node_modules/.bin/tsx scripts/verify-model-intake-20261226-b.tsx <isolated-directory>",
+    "./node_modules/.bin/tsx scripts/review-model-sources.ts 2026-12-26",
+    "./node_modules/.bin/tsc --noEmit --incremental false",
+    "git diff HEAD^ HEAD --check",
+    "git diff <baseline> HEAD --check",
+    "inline tsx data, baseline and functional probes; Python direct SSR markup assertions"
+  ]
+}

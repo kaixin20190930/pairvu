@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 2,
+  "unitId": "OPS-INTAKE-20261226-B",
+  "releaseSha": "14c205de88aa2601f3b45e234b4d8cbde224d14f",
+  "platformVersion": "c4c498df-3895-4388-a790-d5a896d6fe12",
+  "scope": "http",
+  "result": "PASS",
+  "checkedAt": "2026-12-26T02:40:08Z",
+  "checks": [
+    {
+      "kind": "health",
+      "url": "https://pairvu.com/api/health",
+      "status": 200,
+      "body": {
+        "ok": true,
+        "service": "pairvu",
+        "release": "public-beta",
+        "buildSha": "14c205de88aa2601f3b45e234b4d8cbde224d14f",
+        "platformVersion": "c4c498df-3895-4388-a790-d5a896d6fe12"
+      }
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/models",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/models/claude-opus-5-6",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/models/claude-sonnet-5-6",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/models/gpt-ada",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/models/claude-opus-4-5",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/llm-pricing",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/compare",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/sitemap.xml",
+      "status": 200
+    }
+  ]
+}

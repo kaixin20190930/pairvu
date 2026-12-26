@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "baselineDayShanghai": "2026-12-26",
+  "firstScheduledSupplementDayShanghai": "2026-12-27",
+  "releaseSha": "14c205de88aa2601f3b45e234b4d8cbde224d14f",
+  "platformVersion": "c4c498df-3895-4388-a790-d5a896d6fe12",
+  "productionVerifiedAt": "2026-12-26T02:42:01.753Z",
+  "releaseRecord": "https://github.com/kaixin20190930/pairvu/blob/main/operations/evidence/OPS-INTAKE-20261226-B/release-record.json",
+  "approvedDraftIds": [
+    "pilot-20261222-a1-v1",
+    "pilot-20261222-a2-v1",
+    "pilot-20261222-u1-v1",
+    "manual-20261226-gpt-ada-v1"
+  ],
+  "pending": [
+    "H3"
+  ],
+  "origin": "Approved production facts, not a scheduled reading. GPT-Ada is a restricted preview. Claude API standard rates only.",
+  "models": [
+    {
+      "slug": "claude-opus-5-6",
+      "name": "Claude Opus 5.6",
+      "modelId": "claude-opus-5-6",
+      "developer": "Anthropic",
+      "releaseDate": "2026-12-21",
+      "status": "Active",
+      "primarySources": [
+        "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+        "https://platform.claude.com/docs/en/about-claude/pricing",
+        "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+        "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention",
+        "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide"
+      ],
+      "modalities": "Text and images to text",
+      "context": "1M tokens",
+      "outputLimit": "128K tokens",
+      "pricing": {
+        "provider": "Claude API",
+        "mode": "Standard",
+        "currency": "USD",
+        "unit": "1M tokens",
+        "input": 4,
+        "cachedInput": 0.2,
+        "output": 20,
+        "cacheWrite5m": 5,
+        "cacheWrite1h": 8
+      },
+      "conditions": "30-day retention or eligible ZDR. Opus 4.5 retirement Jan 22, 2027, prefer Opus 5.6 if eligible; otherwise 5.5.",
+      "unknowns": [
+        "Exact account rights, shared limits and other cloud pricing"
+      ]
+    },
+    {
+      "slug": "claude-sonnet-5-6",
+      "name": "Claude Sonnet 5.6",
+      "modelId": "claude-sonnet-5-6",
+      "developer": "Anthropic",
+      "releaseDate": "2026-12-21",
+      "status": "Active",
+      "primarySources": [
+        "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+        "https://platform.claude.com/docs/en/about-claude/pricing",
+        "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+      ],
+      "modalities": "Text and images to text",
+      "context": "1M tokens",
+      "outputLimit": "128K tokens",
+      "pricing": {
+        "provider": "Claude API",
+        "mode": "Standard",
+        "currency": "USD",
+        "unit": "1M tokens",
+        "input": 2,
+        "cachedInput": 0.1,
+        "output": 10,
+        "cacheWrite5m": 2.5,
+        "cacheWrite1h": 4
+      },
+      "unknowns": [
+        "Exact account rights, shared limits and other cloud pricing"
+      ]
+    },
+    {
+      "slug": "gpt-ada",
+      "name": "GPT-Ada",
+      "developer": "OpenAI",
+      "modelId": null,
+      "primarySources": [
+        "https://openai.com/index/voyager/",
+        "https://deploymentsafety.openai.com/gpt-ada/adherence-to-model-spec",
+        "https://developers.openai.com/api/docs/models",
+        "https://developers.openai.com/api/docs/pricing"
+      ],
+      "status": "Voyager invitation-only preview",
+      "modalities": "Text, images and audio to text",
+      "access": "Codex, OpenAI API and partner platforms for approved use cases; eligibility, geographic requirements and preview terms apply.",
+      "pricing": null,
+      "unknowns": [
+        "Public API ID, rates, context, output, weights and general release date"
+      ]
+    }
+  ],
+  "dailyUniquePrimarySources": [
+    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+    "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+    "https://platform.claude.com/docs/en/about-claude/pricing",
+    "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+    "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention",
+    "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+    "https://openai.com/index/voyager/",
+    "https://deploymentsafety.openai.com/gpt-ada/adherence-to-model-spec",
+    "https://developers.openai.com/api/docs/models",
+    "https://developers.openai.com/api/docs/pricing"
+  ],
+  "counts": {
+    "newUniqueSources": 11,
+    "allSupplementalSources": 36,
+    "models": 10
+  },
+  "schedule": "Every existing trial 09:00 Asia/Shanghai from Dec27 through Jan3. Weekly existing scope after trial; no new triggers.",
+  "migration": {
+    "id": "U1 v1",
+    "model": "claude-opus-4-5-20251101",
+    "retirement": "2027-01-22",
+    "preferred": "claude-opus-5-6",
+    "fallback": "claude-opus-5-5",
+    "condition": "Use fallback if the retention requirement cannot be met."
+  }
+}

@@ -1,0 +1,876 @@
+{
+  "unitId": "OPS-INTAKE-20261226-B",
+  "releaseSha": "14c205de88aa2601f3b45e234b4d8cbde224d14f",
+  "platformVersion": "c4c498df-3895-4388-a790-d5a896d6fe12",
+  "reviewerThreadId": "/root/ops_reviewer",
+  "deploymentCompletedAt": "2026-12-26T02:39:38.789Z",
+  "checkedAt": "2026-12-26T02:40:08Z",
+  "reviewedAt": "2026-12-26T02:42:01.753Z",
+  "result": "PASS",
+  "httpTargets": [
+    {
+      "name": "health",
+      "url": "https://pairvu.com/api/health",
+      "startedAt": "2026-12-26T02:40:06Z",
+      "finishedAt": "2026-12-26T02:40:07Z",
+      "status": 200,
+      "seconds": 1.422416,
+      "bytes": 165,
+      "sha256": "eb17f594ee1b6940d922ddce3f2269c759a4b4dd809fc9113164a449ae21232b"
+    },
+    {
+      "name": "home",
+      "url": "https://pairvu.com/",
+      "startedAt": "2026-12-26T02:40:06Z",
+      "finishedAt": "2026-12-26T02:40:08Z",
+      "status": 200,
+      "seconds": 1.512349,
+      "bytes": 87649,
+      "sha256": "da39b5e11e4b8c448676505a4d081bcef1cbfed6a305510e09cb043d37ac1393"
+    },
+    {
+      "name": "directory",
+      "url": "https://pairvu.com/models",
+      "startedAt": "2026-12-26T02:40:06Z",
+      "finishedAt": "2026-12-26T02:40:08Z",
+      "status": 200,
+      "seconds": 2.166991,
+      "bytes": 124482,
+      "sha256": "3861ec353f8cabeb64edb79815e50742490f4186723d21ebc369012636017a4c"
+    },
+    {
+      "name": "opus",
+      "url": "https://pairvu.com/models/claude-opus-5-6",
+      "startedAt": "2026-12-26T02:40:06Z",
+      "finishedAt": "2026-12-26T02:40:08Z",
+      "status": 200,
+      "seconds": 1.858632,
+      "bytes": 53292,
+      "sha256": "1274b30e23a735329e2abd0e805fe4b532bfee6a827238ca09208538986469c5"
+    },
+    {
+      "name": "sonnet",
+      "url": "https://pairvu.com/models/claude-sonnet-5-6",
+      "startedAt": "2026-12-26T02:40:06Z",
+      "finishedAt": "2026-12-26T02:40:08Z",
+      "status": 200,
+      "seconds": 1.683453,
+      "bytes": 50693,
+      "sha256": "a0c964284acfa4a302117763f66c538e9665e55081a49cfb2ab16bc3d4c2b04c"
+    },
+    {
+      "name": "ada",
+      "url": "https://pairvu.com/models/gpt-ada",
+      "startedAt": "2026-12-26T02:40:06Z",
+      "finishedAt": "2026-12-26T02:40:08Z",
+      "status": 200,
+      "seconds": 1.533972,
+      "bytes": 48978,
+      "sha256": "d5b241ed1af35a1956a6143f16ace6846c61d4257c12fe81df387db0fbddf95d"
+    },
+    {
+      "name": "legacy",
+      "url": "https://pairvu.com/models/claude-opus-4-5",
+      "startedAt": "2026-12-26T02:40:06Z",
+      "finishedAt": "2026-12-26T02:40:08Z",
+      "status": 200,
+      "seconds": 2.170569,
+      "bytes": 52783,
+      "sha256": "e8b441d1884d37dad362f64048e5101f08c5217c5cfd1cd190b32a682a5626b0"
+    },
+    {
+      "name": "pricing",
+      "url": "https://pairvu.com/llm-pricing",
+      "startedAt": "2026-12-26T02:40:06Z",
+      "finishedAt": "2026-12-26T02:40:08Z",
+      "status": 200,
+      "seconds": 2.378161,
+      "bytes": 216529,
+      "sha256": "adf082c5263b7194ff5d807382351dad03268d70c2173a309b42a1854ebf359c"
+    },
+    {
+      "name": "compare",
+      "url": "https://pairvu.com/compare",
+      "startedAt": "2026-12-26T02:40:06Z",
+      "finishedAt": "2026-12-26T02:40:08Z",
+      "status": 200,
+      "seconds": 2.182206,
+      "bytes": 323491,
+      "sha256": "a23de165c91591b84b45505a2d509e93f32e36b3ff9d54d87c395453587b013f"
+    },
+    {
+      "name": "sitemap",
+      "url": "https://pairvu.com/sitemap.xml",
+      "startedAt": "2026-12-26T02:40:06Z",
+      "finishedAt": "2026-12-26T02:40:07Z",
+      "status": 200,
+      "seconds": 1.208923,
+      "bytes": 14232,
+      "sha256": "69faeca2e8e8e3bdfb0d6def8e8c9b56f081076676cd3c5a569047dce212cb94"
+    }
+  ],
+  "checks": [
+    {
+      "name": "exact deployment health and Worker version",
+      "status": "PASS",
+      "details": {
+        "ok": true,
+        "service": "pairvu",
+        "release": "public-beta",
+        "buildSha": "14c205de88aa2601f3b45e234b4d8cbde224d14f",
+        "platformVersion": "c4c498df-3895-4388-a790-d5a896d6fe12"
+      }
+    },
+    {
+      "name": "page canonicals and H3 exclusion",
+      "status": "PASS",
+      "details": {
+        "home": "https://pairvu.com",
+        "directory": "https://pairvu.com/models",
+        "opus": "https://pairvu.com/models/claude-opus-5-6",
+        "sonnet": "https://pairvu.com/models/claude-sonnet-5-6",
+        "ada": "https://pairvu.com/models/gpt-ada",
+        "legacy": "https://pairvu.com/models/claude-opus-4-5",
+        "pricing": "https://pairvu.com/llm-pricing",
+        "compare": "https://pairvu.com/compare"
+      }
+    },
+    {
+      "name": "41 profile links and 83 canonical routes including all previous 80",
+      "status": "PASS",
+      "details": {
+        "profileCount": 41,
+        "sitemapCount": 83,
+        "previousCount": 80,
+        "added": [
+          "/models/claude-opus-5-6",
+          "/models/claude-sonnet-5-6",
+          "/models/gpt-ada"
+        ],
+        "allPreviousRoutesRetained": true,
+        "allCanonicalLocationsAndDatesMatchCandidate": true,
+        "profileRows": {
+          "directory": 41,
+          "pricing": 41,
+          "home": 40,
+          "omittedHomeByExistingRule": "qwen-4-max-preview"
+        },
+        "compareModelOptions": 41,
+        "allRoutes": [
+          {
+            "url": "https://pairvu.com/",
+            "lastModified": "2026-12-26T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models",
+            "lastModified": "2026-12-26T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/compare",
+            "lastModified": "2026-12-26T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/compare/chatgpt-vs-claude-vs-gemini",
+            "lastModified": "2026-12-26T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/llm-pricing",
+            "lastModified": "2026-12-26T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/best/chinese-models",
+            "lastModified": "2026-11-19T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/best/open-source-models",
+            "lastModified": "2026-11-19T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/benchmarks",
+            "lastModified": "2026-12-17T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/benchmarks/cursorbench",
+            "lastModified": "2026-11-24T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/benchmarks/browsecomp",
+            "lastModified": "2026-11-16T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/leaderboard",
+            "lastModified": "2026-12-26T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/privacy",
+            "lastModified": "2026-11-26T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/legacy",
+            "lastModified": "2026-11-12T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/gemini-decision-2",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/nemotron-3-5-decision",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/gpt-6-luna",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/gpt-6-1-terra",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/gpt-6-3-astra",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/amazon-ergo",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/deepseek-v4-1-flash",
+            "lastModified": "2026-12-26T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/gemini-4-argon",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/gemini-4-carbon",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/gpt-6-2-astra",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/gpt-6-2-sol",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/gpt-6-astra",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/gemini-4-neon",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/mai-code-2-flash",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/gpt-live-1-2",
+            "lastModified": "2026-12-20T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/muse-glimmer-1-5",
+            "lastModified": "2026-12-20T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/mistral-5-nano",
+            "lastModified": "2026-12-21T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/mistral-5-flash",
+            "lastModified": "2026-12-21T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/intellect-4",
+            "lastModified": "2026-12-21T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/kimi-k3-2-flash",
+            "lastModified": "2026-12-26T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/hy4-1-flash",
+            "lastModified": "2026-12-26T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/claude-opus-5-6",
+            "lastModified": "2026-12-26T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/claude-sonnet-5-6",
+            "lastModified": "2026-12-26T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/gpt-ada",
+            "lastModified": "2026-12-26T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/gpt-5-2",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/claude-opus-4-5",
+            "lastModified": "2026-12-26T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/gemini-3-1-pro-preview",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/qwen3-8b",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/glm-5",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/fable-5-2",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/claude-opus-5-5",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/qwen3-8-27b",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/deepseek-v3-2",
+            "lastModified": "2026-12-26T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/kimi-k2-5",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/minimax-m2-1",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/qwen3-8-2-4t-a95b",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/qwen3-5-397b-a17b",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/qwen-4-max-preview",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/claude-sonnet-5-5",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/muse-wonder",
+            "lastModified": "2026-12-20T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/models/claude-haiku-5-5",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/compare/gemini-decision-2-vs-nemotron-3-5-decision",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/compare/gpt-6-luna-vs-gpt-6-2-sol",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/compare/gpt-6-1-terra-vs-gpt-6-2-sol",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/compare/gpt-6-3-astra-vs-gpt-6-2-astra",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/compare/gpt-6-3-astra-vs-gpt-6-2-sol",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/compare/fable-5-2-vs-gpt-6-3-astra",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/compare/ergo-vs-opus",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/compare/deepseek-v4-1-flash-vs-deepseek-v3-2",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/compare/gemini-4-argon-vs-gemini-4-carbon",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/compare/gpt-6-2-astra-vs-gemini-4-carbon",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/compare/gemini-4-neon-vs-claude-opus-5-5",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/compare/gpt-6-2-astra-vs-gpt-6-2-sol",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/compare/gpt-6-2-astra-vs-gpt-5-2",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/compare/gpt-6-2-astra-vs-gpt-6-astra",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/compare/claude-vs-gpt",
+            "lastModified": "2026-12-26T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/compare/gpt-vs-gemini",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/compare/claude-vs-gemini",
+            "lastModified": "2026-12-26T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/compare/fable-5-2-vs-opus",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/compare/qwen3-8-27b-vs-glm-5",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/compare/qwen3-8-27b-vs-qwen3-8b",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/compare/qwen-4-max-preview-vs-gpt-5-2",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/compare/deepseek-vs-chatgpt",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/compare/kimi-k2-5-vs-deepseek-v3-2",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/compare/minimax-m2-1-vs-glm-5",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/compare/qwen3-8-2-4t-a95b-vs-qwen3-8-27b",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/compare/qwen3-5-397b-a17b-vs-qwen3-8-27b",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/compare/claude-sonnet-5-5-vs-claude-opus-5-5",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/compare/muse-wonder-vs-gpt-5-2",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          },
+          {
+            "url": "https://pairvu.com/compare/claude-haiku-5-5-vs-claude-opus-5-5",
+            "lastModified": "2026-12-18T00:00:00.000Z"
+          }
+        ]
+      }
+    },
+    {
+      "name": "home native prices, restricted preview and old billing entries",
+      "status": "PASS",
+      "details": {
+        "claude-opus-5-6": "Claude Opus 5.6 Anthropic · Claude Claude API 1M tokens (vendor nominal; exact shared capacity unconfirmed) USD 4 uncached input / 0.20 cache read / 20 output · 5 five-minute cache write / 8 one-hour cache write · Claude API Standard per 1M tokens Unconfirmed",
+        "claude-sonnet-5-6": "Claude Sonnet 5.6 Anthropic · Claude Claude API 1M tokens (vendor nominal; exact shared capacity unconfirmed) USD 2 uncached input / 0.10 cache read / 10 output · 2.5 five-minute cache write / 4 one-hour cache write · Claude API Standard per 1M tokens Unconfirmed",
+        "gpt-ada": "GPT-Ada · Invitation-only preview OpenAI · Voyager OpenAI API (rate unconfirmed) Not disclosed Invitation-only preview. Public rates and billing currency unconfirmed. Unconfirmed",
+        "claude-opus-4-5": "Claude Opus 4.5 · Claude API: deprecated 2026-11-23, tentative retirement 2027-01-22. This also applies to the claude-opus-4-5 alias. Anthropic recommends Claude Opus 5.6 when eligible under its data retention rules. Use Claude Opus 5.5 as the fallback if your organization cannot meet the 5.6 retention requirements. Migration requires an explicit model change, not automatic routing. Policy · checked 2026-12-26 Anthropic · Claude Claude API 200K USD 5 in / 25 out · Global API · Standard Claude API · deprecated, scheduled retirement 2027-01-22 Closed",
+        "gpt-live-1-2": "GPT-Live-1.2 OpenAI · GPT OpenAI Live Sessions Not disclosed USD 0.05/min active audio · USD 0.07/min active audio + video (combined) · USD 0.02/min standby · billed per second Unconfirmed",
+        "muse-glimmer-1-5": "Muse Glimmer 1.5 Meta · Muse DeepInfra · Self-hosted 1.048576M USD 0.3 uncached input / 1.2 out · USD 0.04 cached input · Third-party hosted API · Published hosted token rates Open",
+        "mistral-5-nano": "Mistral 5 Nano · Public preview Mistral AI · Mistral 5 Mistral API · Self-hosted 1M tokens (vendor nominal; exact shared capacity unconfirmed) USD 0.105 uncached input / 0.3 out · USD 0.0125 cached input · Global Mistral API · Standard public-preview base rates Downloadable weights · Mistral 5 Ecosystem Open-Weight License",
+        "mistral-5-flash": "Mistral 5 Flash · Public preview Mistral AI · Mistral 5 Mistral API · Self-hosted 1M tokens (vendor nominal; exact shared capacity unconfirmed) USD 0.21 uncached input / 0.6 out · USD 0.025 cached input · Global Mistral API · Standard public-preview base rates Downloadable weights · Mistral 5 Ecosystem Open-Weight License",
+        "intellect-4": "INTELLECT-4 Prime Intellect · INTELLECT OpenRouter · Prime Inference (rate unconfirmed) · Self-hosted 1M tokens (native vendor nominal; host limits are separate) USD 0.1 uncached input / 0.4 out · USD 0.01 cached input · Third-party hosted API · Paid model route · prime-intellect/intellect-4 Downloadable weights · MIT",
+        "deepseek-v4-1-flash": "DeepSeek V4.1 Flash-1214 DeepSeek · DeepSeek DeepSeek · Self-hosted 1M USD 0.15 uncached input / 0.6 out · USD 0.003 cached input · DeepSeek API · Off-peak · Full tariff Open",
+        "kimi-k3-2-flash": "Kimi K3.2 Flash Moonshot AI · Kimi OpenRouter · Kimi API (rate unconfirmed) 1.048576M USD 0.3 uncached input / 1.2 out · USD 0.006 cached input · Third-party hosted API · OpenRouter · moonshotai/kimi-k3.2-flash Weights planned; license and availability unconfirmed",
+        "hy4-1-flash": "Hy4.1 flash Tencent · Hy OpenRouter · Self-hosted 1.048576M USD 0.07 uncached input / 0.281 out · USD 0.003 cached input · Third-party hosted API · OpenRouter list price · tencent/hy4.1-flash Tencent Hy License · terms and deployment restrictions unverified"
+      }
+    },
+    {
+      "name": "directory native prices, restricted preview and old billing entries",
+      "status": "PASS",
+      "details": {
+        "claude-opus-5-6": "Claude Opus 5.6 claude-opus-5-6 Anthropic · Claude Channels · Claude API 1M tokens (vendor nominal; exact shared capacity unconfirmed) Unconfirmed Current · Active on the Claude API. Retirement not sooner than 2027-12-21, a lower bound rather than a shutdown date. Claude API Opus 5.6 requires 30-day data retention or approved enterprise zero data retention (ZDR). Requests that fail this requirement return HTTP 400. Status source · checked 2026-12-26 USD 4 uncached input / 0.20 cache read / 20 output · 5 five-minute cache write / 8 one-hour cache write · Claude API Standard per 1M tokens Batch base input and output are 50% of Standard. Verify cache billing and other modes separately. Price source · checked 2026-12-26",
+        "claude-sonnet-5-6": "Claude Sonnet 5.6 claude-sonnet-5-6 Anthropic · Claude Channels · Claude API 1M tokens (vendor nominal; exact shared capacity unconfirmed) Unconfirmed Current · Active on the Claude API. Retirement not sooner than 2027-12-21, a lower bound rather than a shutdown date. Verify account eligibility and data handling before use. Status source · checked 2026-12-26 USD 2 uncached input / 0.10 cache read / 10 output · 2.5 five-minute cache write / 4 one-hour cache write · Claude API Standard per 1M tokens Batch base input and output are 50% of Standard. Verify cache billing and other modes separately. Price source · checked 2026-12-26",
+        "gpt-ada": "GPT-Ada OpenAI · Voyager Channels · OpenAI API (rate unconfirmed) Not disclosed Unconfirmed Preview · Invitation-only preview for enterprise partners vetted by eligibility, region and approved use case. Ordinary account access is unknown. Status source · checked 2026-12-26 Invitation-only preview. Public rates and billing currency unconfirmed. Price source · checked 2026-12-26",
+        "claude-opus-4-5": "Claude Opus 4.5 claude-opus-4-5-20251101 Related IDs: claude-opus-4-5 Anthropic · Claude Channels · Claude API 200K Closed Deprecated · Claude API: deprecated 2026-11-23, tentative retirement 2027-01-22. This also applies to the claude-opus-4-5 alias. Anthropic recommends Claude Opus 5.6 when eligible under its data retention rules. Use Claude Opus 5.5 as the fallback if your organization cannot meet the 5.6 retention requirements. Migration requires an explicit model change, not automatic routing. Status source · checked 2026-12-26 USD 5 in / 25 out · Global API · Standard Claude API · deprecated, scheduled retirement 2027-01-22 Price source · checked 2026-12-18",
+        "gpt-live-1-2": "GPT-Live-1.2 gpt-live-1.2 OpenAI · GPT Channels · OpenAI Live Sessions Not disclosed Unconfirmed Current · Listed in public Live Sessions API documentation; account eligibility and actual calls unverified Status source · checked 2026-12-20 USD 0.05/min active audio · USD 0.07/min active audio + video (combined) · USD 0.02/min standby · billed per second Audio and video use the combined rate during that interval. Standby requires inference to be paused through the session configuration; silence and waiting for backend results can still be active. Backend models and paid tools are billed separately. Price source · checked 2026-12-20",
+        "muse-glimmer-1-5": "Muse Glimmer 1.5 meta-models/Muse-Glimmer-1.5-30B Meta · Muse Channels · DeepInfra · Self-hosted 1.048576M Downloadable Current · Official weight release and third-party DeepInfra listing documented; account access and API calls unverified Status source · checked 2026-12-20 USD 0.3 uncached input / 1.2 out · USD 0.04 cached input · Third-party hosted API · Published hosted token rates Model ID meta-models/Muse-Glimmer-1.5-30B. Confirm channel access and service limits. This is DeepInfra's quote; direct Meta API pricing remains unconfirmed. Price source · checked 2026-12-20",
+        "mistral-5-nano": "Mistral 5 Nano mistral-5-nano Related IDs: mistral-5-0-nano Mistral AI · Mistral 5 Channels · Mistral API · Self-hosted 1M tokens (vendor nominal; exact shared capacity unconfirmed) Downloadable weights · Mistral 5 Ecosystem Open-Weight License Preview · Public preview; published specification and Standard price. Account access and actual calls unverified. Status source · checked 2026-12-21 USD 0.105 uncached input / 0.3 out · USD 0.0125 cached input · Global Mistral API · Standard public-preview base rates Standard base rates for the listed API model. Check regional, batch, priority and other processing-mode billing separately; actual account access is unverified. Price source · checked 2026-12-21",
+        "mistral-5-flash": "Mistral 5 Flash mistral-5-flash Related IDs: mistral-5-0-flash Mistral AI · Mistral 5 Channels · Mistral API · Self-hosted 1M tokens (vendor nominal; exact shared capacity unconfirmed) Downloadable weights · Mistral 5 Ecosystem Open-Weight License Preview · Public preview; published specification and Standard price. Account access and actual calls unverified. Status source · checked 2026-12-21 USD 0.21 uncached input / 0.6 out · USD 0.025 cached input · Global Mistral API · Standard public-preview base rates Standard base rates for the listed API model. Check regional, batch, priority and other processing-mode billing separately; actual account access is unverified. Price source · checked 2026-12-21",
+        "intellect-4": "INTELLECT-4 prime-intellect/intellect-4 Prime Intellect · INTELLECT Channels · OpenRouter · Prime Inference (rate unconfirmed) · Self-hosted 1M tokens (native vendor nominal; host limits are separate) Downloadable weights · MIT Current · Publisher release December 18; OpenRouter paid route listed December 19. Actual API access and calls unverified. Status source · checked 2026-12-21 USD 0.1 uncached input / 0.4 out · USD 0.01 cached input · Third-party hosted API · Paid model route · prime-intellect/intellect-4 OpenRouter lists 1,048,576 context tokens and 131,072 maximum completion tokens on this route. Provider/account conditions and request acceptance remain unverified. Price source · checked 2026-12-21",
+        "deepseek-v4-1-flash": "DeepSeek V4.1 Flash-1214 deepseek-flash Related IDs: deepseek-v4-flash, deepseek-v4-flash-vision-exp DeepSeek · DeepSeek Channels · DeepSeek · Self-hosted 1M Downloadable Current · Current DeepSeek API version since the 2026-12-14 update Status source · checked 2026-12-15 USD 0.15 uncached input / 0.6 out · USD 0.003 cached input · DeepSeek API · Off-peak · Full tariff Price source · checked 2026-12-15",
+        "kimi-k3-2-flash": "Kimi K3.2 Flash moonshotai/kimi-k3.2-flash Direct API pending · kimi-k3.2-flash Moonshot AI · Kimi Channels · OpenRouter · Kimi API (rate unconfirmed) 1.048576M Weights planned; license and availability unconfirmed Current · Kimi Work, Kimi Code, Kimi.com and the app are rolling out in stages. Public Kimi API access is pending. Status source · checked 2026-12-26 USD 0.3 uncached input / 1.2 out · USD 0.006 cached input · Third-party hosted API · OpenRouter · moonshotai/kimi-k3.2-flash OpenRouter only. Video input requires base64; reasoning is on by default. No one-hour cache tier is listed. Account access untested. Price source · checked 2026-12-26",
+        "hy4-1-flash": "Hy4.1 flash tencent/hy4.1-flash Tencent · Hy Channels · OpenRouter · Self-hosted 1.048576M Tencent Hy License · terms and deployment restrictions unverified Current · Official weights and OpenRouter listing. Direct Tencent API ID and native-currency pricing unconfirmed. Status source · checked 2026-12-26 USD 0.07 uncached input / 0.281 out · USD 0.003 cached input · Third-party hosted API · OpenRouter list price · tencent/hy4.1-flash OpenRouter lists 1,048,576 context tokens and 65,536 maximum output tokens. Provider discounts are separate observations. Price source · checked 2026-12-26"
+      }
+    },
+    {
+      "name": "pricing native prices, restricted preview and old billing entries",
+      "status": "PASS",
+      "details": {
+        "claude-opus-5-6": "Claude Opus 5.6 Anthropic · Claude Claude API 1M tokens (vendor nominal; exact shared capacity unconfirmed) USD 4 uncached input / 0.20 cache read / 20 output · 5 five-minute cache write / 8 one-hour cache write · Claude API Standard per 1M tokens · Claude API pricing · checked 2026-12-26 Unconfirmed",
+        "claude-sonnet-5-6": "Claude Sonnet 5.6 Anthropic · Claude Claude API 1M tokens (vendor nominal; exact shared capacity unconfirmed) USD 2 uncached input / 0.10 cache read / 10 output · 2.5 five-minute cache write / 4 one-hour cache write · Claude API Standard per 1M tokens · Claude API pricing · checked 2026-12-26 Unconfirmed",
+        "gpt-ada": "GPT-Ada · Invitation-only preview OpenAI · Voyager OpenAI API (rate unconfirmed) Not disclosed Invitation-only preview. Public rates and billing currency unconfirmed. · OpenAI public API pricing · checked 2026-12-26 Unconfirmed",
+        "claude-opus-4-5": "Claude Opus 4.5 · Claude API: deprecated 2026-11-23, tentative retirement 2027-01-22. This also applies to the claude-opus-4-5 alias. Anthropic recommends Claude Opus 5.6 when eligible under its data retention rules. Use Claude Opus 5.5 as the fallback if your organization cannot meet the 5.6 retention requirements. Migration requires an explicit model change, not automatic routing. Policy · checked 2026-12-26 Anthropic · Claude Claude API 200K USD 5 in / 25 out · Global API · Standard Claude API · deprecated, scheduled retirement 2027-01-22 · Anthropic Claude API pricing · checked 2026-12-18 Closed",
+        "gpt-live-1-2": "GPT-Live-1.2 OpenAI · GPT OpenAI Live Sessions Not disclosed USD 0.05/min active audio · USD 0.07/min active audio + video (combined) · USD 0.02/min standby · billed per second · OpenAI Live Sessions duration pricing · checked 2026-12-20 Unconfirmed",
+        "muse-glimmer-1-5": "Muse Glimmer 1.5 Meta · Muse DeepInfra · Self-hosted 1.048576M USD 0.3 uncached input / 1.2 out · USD 0.04 cached input · Third-party hosted API · Published hosted token rates · DeepInfra Muse Glimmer 1.5 30B hosted pricing · checked 2026-12-20 Open",
+        "mistral-5-nano": "Mistral 5 Nano · Public preview Mistral AI · Mistral 5 Mistral API · Self-hosted 1M tokens (vendor nominal; exact shared capacity unconfirmed) USD 0.105 uncached input / 0.3 out · USD 0.0125 cached input · Global Mistral API · Standard public-preview base rates · Mistral API inference pricing · Standard base rates · checked 2026-12-21 Downloadable weights · Mistral 5 Ecosystem Open-Weight License",
+        "mistral-5-flash": "Mistral 5 Flash · Public preview Mistral AI · Mistral 5 Mistral API · Self-hosted 1M tokens (vendor nominal; exact shared capacity unconfirmed) USD 0.21 uncached input / 0.6 out · USD 0.025 cached input · Global Mistral API · Standard public-preview base rates · Mistral API inference pricing · Standard base rates · checked 2026-12-21 Downloadable weights · Mistral 5 Ecosystem Open-Weight License",
+        "intellect-4": "INTELLECT-4 Prime Intellect · INTELLECT OpenRouter · Prime Inference (rate unconfirmed) · Self-hosted 1M tokens (native vendor nominal; host limits are separate) USD 0.1 uncached input / 0.4 out · USD 0.01 cached input · Third-party hosted API · Paid model route · prime-intellect/intellect-4 · OpenRouter INTELLECT-4 exact paid model route and rates · checked 2026-12-21 Downloadable weights · MIT",
+        "deepseek-v4-1-flash": "DeepSeek V4.1 Flash-1214 DeepSeek · DeepSeek DeepSeek · Self-hosted 1M USD 0.15 uncached input / 0.6 out · USD 0.003 cached input · DeepSeek API · Off-peak · Full tariff · DeepSeek official API pricing and specifications · checked 2026-12-15 Open",
+        "kimi-k3-2-flash": "Kimi K3.2 Flash Moonshot AI · Kimi OpenRouter · Kimi API (rate unconfirmed) 1.048576M USD 0.3 uncached input / 1.2 out · USD 0.006 cached input · Third-party hosted API · OpenRouter · moonshotai/kimi-k3.2-flash · OpenRouter Kimi K3.2 Flash · checked 2026-12-26 Weights planned; license and availability unconfirmed",
+        "hy4-1-flash": "Hy4.1 flash Tencent · Hy OpenRouter · Self-hosted 1.048576M USD 0.07 uncached input / 0.281 out · USD 0.003 cached input · Third-party hosted API · OpenRouter list price · tencent/hy4.1-flash · OpenRouter Hy4.1 flash rates and provider routes · checked 2026-12-26 Tencent Hy License · terms and deployment restrictions unverified"
+      }
+    },
+    {
+      "name": "A1 opus scoped rates, lifecycle, evidence and eligibility",
+      "status": "PASS",
+      "details": {
+        "verifiedText": [
+          "Anthropic · Claude",
+          "Release 2026-12-21",
+          "checked 2026-12-26",
+          "Model ID claude-opus-5-6",
+          "Status Current · Active on the Claude API",
+          "Retirement not sooner than 2027-12-21, a lower bound rather than a shutdown date",
+          "1M tokens (vendor nominal; exact shared capacity unconfirmed)",
+          "128K tokens (vendor maximum; combined input/output budget unconfirmed)",
+          "Released December 21, 2026. Text and image inputs, text output",
+          "Verify the shared budget before sizing a request",
+          "Parameter count and public weights are unconfirmed",
+          "Adaptive thinking is always enabled; effort controls depth",
+          "Anthropic · Claude API · Standard",
+          "USD 4 uncached input / 0.20 cache read / 20 output · 5 five-minute cache write / 8 one-hour cache write · Claude API Standard per 1M tokens",
+          "Batch base input and output are 50% of Standard. Verify cache billing and other modes separately",
+          "selective redirection to earlier models for some high-risk requests",
+          "This does not establish a universal route change or retirement",
+          "Other cloud access and rates require separate verification",
+          "not sooner than December 21, 2027, with no shutdown date established",
+          "Claude API Opus 5.6 requires 30-day data retention or approved enterprise zero data retention (ZDR). Requests that fail this requirement return HTTP 400.",
+          "Microsoft Foundry requires Anthropic hosting"
+        ],
+        "sources": [
+          "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+          "https://platform.claude.com/docs/en/about-claude/pricing",
+          "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+          "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention",
+          "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide"
+        ],
+        "actions": [
+          "/compare?replacement=claude-opus-5-6#tasks",
+          "/compare?models=claude-opus-5-6,claude-sonnet-5-6",
+          "/models/claude-opus-4-5#opus-migration"
+        ]
+      }
+    },
+    {
+      "name": "A2 sonnet scoped rates, lifecycle, evidence and eligibility",
+      "status": "PASS",
+      "details": {
+        "verifiedText": [
+          "Anthropic · Claude",
+          "Release 2026-12-21",
+          "checked 2026-12-26",
+          "Model ID claude-sonnet-5-6",
+          "Status Current · Active on the Claude API",
+          "Retirement not sooner than 2027-12-21, a lower bound rather than a shutdown date",
+          "1M tokens (vendor nominal; exact shared capacity unconfirmed)",
+          "128K tokens (vendor maximum; combined input/output budget unconfirmed)",
+          "Released December 21, 2026. Text and image inputs, text output",
+          "Verify the shared budget before sizing a request",
+          "Parameter count and public weights are unconfirmed",
+          "Adaptive thinking is always enabled; effort controls depth",
+          "Anthropic · Claude API · Standard",
+          "USD 2 uncached input / 0.10 cache read / 10 output · 2.5 five-minute cache write / 4 one-hour cache write · Claude API Standard per 1M tokens",
+          "Batch base input and output are 50% of Standard. Verify cache billing and other modes separately",
+          "selective redirection to earlier models for some high-risk requests",
+          "This does not establish a universal route change or retirement",
+          "Other cloud access and rates require separate verification",
+          "not sooner than December 21, 2027, with no shutdown date established"
+        ],
+        "sources": [
+          "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+          "https://platform.claude.com/docs/en/about-claude/pricing",
+          "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+        ],
+        "actions": [
+          "/compare?replacement=claude-sonnet-5-6#tasks",
+          "/compare?models=claude-sonnet-5-6,claude-opus-5-6"
+        ]
+      }
+    },
+    {
+      "name": "U1 preserved Opus 4.5 historical identity and conditional migration",
+      "status": "PASS",
+      "details": {
+        "verifiedText": [
+          "Model ID claude-opus-4-5-20251101",
+          "claude-opus-4-5 alias",
+          "Status Deprecated",
+          "2026-11-23",
+          "tentative retirement 2027-01-22",
+          "Opus 4.5 and its alias were deprecated on November 23, 2026",
+          "The tentative retirement date is January 22, 2027",
+          "Verify cloud-specific schedules separately",
+          "USD 5 in / 25 out",
+          "Standard Claude API",
+          "Context 200K",
+          "Anthropic recommends Claude Opus 5.6 when eligible under its data retention rules. Use Claude Opus 5.5 as the fallback if your organization cannot meet the 5.6 retention requirements. Migration requires an explicit model change, not automatic routing.",
+          "Claude API Opus 5.6 requires 30-day data retention or approved enterprise zero data retention (ZDR). Requests that fail this requirement return HTTP 400.",
+          "Check request features, tool behavior, thinking settings and output acceptance before changing the model ID",
+          "Opus 5.5 fallback"
+        ],
+        "links": [
+          "/compare?replacement=claude-opus-4-5#tasks",
+          "/models/claude-opus-5-6",
+          "/models/claude-opus-5-5",
+          "/compare/claude-vs-gemini",
+          "/compare/chatgpt-vs-claude-vs-gemini",
+          "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+          "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention",
+          "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide"
+        ]
+      }
+    },
+    {
+      "name": "G1 GPT-Ada invitation scope, unknown public API ID, pricing and weights",
+      "status": "PASS",
+      "details": {
+        "verifiedText": [
+          "GPT-Ada is the first model offered through OpenAI Voyager",
+          "Invitation-only preview for enterprise partners vetted by eligibility, region and approved use case",
+          "Ordinary account access is unknown",
+          "OpenAI API (rate unconfirmed)",
+          "Public release date unconfirmed",
+          "Context Not disclosed",
+          "Parameters Not disclosed by provider",
+          "Status Preview",
+          "Public pricing unconfirmed",
+          "Public rates and billing currency unconfirmed",
+          "OpenAI lists Codex, the OpenAI API and partner platforms for vetted enterprise partners",
+          "Access is invitation-only, subject to eligibility, regional review and approval for a specific use case",
+          "General availability and ordinary account access remain unconfirmed",
+          "GPT-Ada accepts text, images and audio and returns text",
+          "system card addendum describes its relationship to GPT-6.3 Astra",
+          "GPT-Ada has its own name and access conditions",
+          "does not establish a general benchmark ranking",
+          "Public API ID, context, maximum output, prices, billing currency, weight license and general release date are unconfirmed",
+          "Pairvu excludes this restricted preview from ordinary recommendations, migration candidates and cost estimates",
+          "checked 2026-12-26"
+        ],
+        "sources": [
+          "https://openai.com/index/voyager/",
+          "https://deploymentsafety.openai.com/gpt-ada/adherence-to-model-spec",
+          "https://developers.openai.com/api/docs/models",
+          "https://developers.openai.com/api/docs/pricing"
+        ],
+        "noMigrationLink": true
+      }
+    },
+    {
+      "name": "compare task options, unsupported estimates and local Switch Check entry",
+      "status": "PASS",
+      "details": {
+        "options": {
+          "claude-opus-5-6": [
+            {
+              "value": "claude-opus-5-6",
+              "text": "Claude Opus 5.6",
+              "disabled": false,
+              "selected": false
+            },
+            {
+              "value": "claude-opus-5-6",
+              "text": "Claude Opus 5.6",
+              "disabled": false,
+              "selected": false
+            },
+            {
+              "value": "claude-opus-5-6",
+              "text": "Claude Opus 5.6",
+              "disabled": false,
+              "selected": false
+            },
+            {
+              "value": "claude-opus-5-6",
+              "text": "Claude Opus 5.6 · unavailable",
+              "disabled": false,
+              "selected": false
+            },
+            {
+              "value": "claude-opus-5-6",
+              "text": "Claude Opus 5.6 · unavailable",
+              "disabled": false,
+              "selected": false
+            }
+          ],
+          "claude-sonnet-5-6": [
+            {
+              "value": "claude-sonnet-5-6",
+              "text": "Claude Sonnet 5.6",
+              "disabled": false,
+              "selected": false
+            },
+            {
+              "value": "claude-sonnet-5-6",
+              "text": "Claude Sonnet 5.6",
+              "disabled": false,
+              "selected": false
+            },
+            {
+              "value": "claude-sonnet-5-6",
+              "text": "Claude Sonnet 5.6",
+              "disabled": false,
+              "selected": false
+            },
+            {
+              "value": "claude-sonnet-5-6",
+              "text": "Claude Sonnet 5.6 · unavailable",
+              "disabled": false,
+              "selected": false
+            },
+            {
+              "value": "claude-sonnet-5-6",
+              "text": "Claude Sonnet 5.6 · unavailable",
+              "disabled": false,
+              "selected": false
+            }
+          ],
+          "gpt-ada": [
+            {
+              "value": "gpt-ada",
+              "text": "GPT-Ada (invitation-only)",
+              "disabled": false,
+              "selected": false
+            },
+            {
+              "value": "gpt-ada",
+              "text": "GPT-Ada (invitation-only)",
+              "disabled": false,
+              "selected": false
+            },
+            {
+              "value": "gpt-ada",
+              "text": "GPT-Ada · invitation-only",
+              "disabled": true,
+              "selected": false
+            },
+            {
+              "value": "gpt-ada",
+              "text": "GPT-Ada · unavailable",
+              "disabled": true,
+              "selected": false
+            },
+            {
+              "value": "gpt-ada",
+              "text": "GPT-Ada · unavailable",
+              "disabled": true,
+              "selected": false
+            }
+          ],
+          "gpt-live-1-2": [
+            {
+              "value": "gpt-live-1-2",
+              "text": "GPT-Live-1.2",
+              "disabled": false,
+              "selected": false
+            },
+            {
+              "value": "gpt-live-1-2",
+              "text": "GPT-Live-1.2",
+              "disabled": false,
+              "selected": false
+            },
+            {
+              "value": "gpt-live-1-2",
+              "text": "GPT-Live-1.2",
+              "disabled": false,
+              "selected": false
+            },
+            {
+              "value": "gpt-live-1-2",
+              "text": "GPT-Live-1.2 · unavailable",
+              "disabled": false,
+              "selected": false
+            },
+            {
+              "value": "gpt-live-1-2",
+              "text": "GPT-Live-1.2 · unavailable",
+              "disabled": false,
+              "selected": false
+            }
+          ],
+          "muse-glimmer-1-5": [
+            {
+              "value": "muse-glimmer-1-5",
+              "text": "Muse Glimmer 1.5",
+              "disabled": false,
+              "selected": false
+            },
+            {
+              "value": "muse-glimmer-1-5",
+              "text": "Muse Glimmer 1.5",
+              "disabled": false,
+              "selected": false
+            },
+            {
+              "value": "muse-glimmer-1-5",
+              "text": "Muse Glimmer 1.5",
+              "disabled": false,
+              "selected": false
+            },
+            {
+              "value": "muse-glimmer-1-5",
+              "text": "Muse Glimmer 1.5 · unavailable",
+              "disabled": false,
+              "selected": false
+            },
+            {
+              "value": "muse-glimmer-1-5",
+              "text": "Muse Glimmer 1.5 · unavailable",
+              "disabled": false,
+              "selected": false
+            }
+          ]
+        },
+        "taskChoices": 6,
+        "supportedEstimatorTariffs": 10,
+        "anchors": [
+          "#tasks",
+          "#workload-cost",
+          "#migration-report",
+          "#switch-check"
+        ],
+        "localOnlySampleAndFeedback": true
+      }
+    }
+  ],
+  "limitations": "Exactly ten read-only HTTPS GETs. Body-visible HTML, links, option labels, health JSON and XML checked. No browser, hydration, dynamic comparison requests, additional external source fetches, actual model calls, accounts, payments, production writes or schedule changes. Prior 80 routes extracted from OPS-INTAKE-20261226 archived production-details.json. Candidate sitemap checked including lastModified values. Task guidance and dynamic selection behavior previously checked in local QA only.",
+  "checkerRefinement": "First negative assertion matched closed inside Not disclosed. Refined the match to whole-word closed; repeated checks on the original bodies only, no duplicate requests."
+}

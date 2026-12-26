@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 2,
+  "unitId": "OPS-INTAKE-20261226-B",
+  "qaCandidateSha": "14c205de88aa2601f3b45e234b4d8cbde224d14f",
+  "releaseSha": "14c205de88aa2601f3b45e234b4d8cbde224d14f",
+  "platformVersion": "c4c498df-3895-4388-a790-d5a896d6fe12",
+  "scope": "http",
+  "result": "PASS",
+  "reviewerThreadId": "/root/ops_reviewer",
+  "reviewedAt": "2026-12-26T02:42:01.753Z",
+  "checks": [
+    {
+      "name": "exact deployment health and Worker version",
+      "status": "PASS"
+    },
+    {
+      "name": "page canonicals and H3 exclusion",
+      "status": "PASS"
+    },
+    {
+      "name": "41 profile links and 83 canonical routes including all previous 80",
+      "status": "PASS"
+    },
+    {
+      "name": "home native prices, restricted preview and old billing entries",
+      "status": "PASS"
+    },
+    {
+      "name": "directory native prices, restricted preview and old billing entries",
+      "status": "PASS"
+    },
+    {
+      "name": "pricing native prices, restricted preview and old billing entries",
+      "status": "PASS"
+    },
+    {
+      "name": "A1 opus scoped rates, lifecycle, evidence and eligibility",
+      "status": "PASS"
+    },
+    {
+      "name": "A2 sonnet scoped rates, lifecycle, evidence and eligibility",
+      "status": "PASS"
+    },
+    {
+      "name": "U1 preserved Opus 4.5 historical identity and conditional migration",
+      "status": "PASS"
+    },
+    {
+      "name": "G1 GPT-Ada invitation scope, unknown public API ID, pricing and weights",
+      "status": "PASS"
+    },
+    {
+      "name": "compare task options, unsupported estimates and local Switch Check entry",
+      "status": "PASS"
+    }
+  ]
+}

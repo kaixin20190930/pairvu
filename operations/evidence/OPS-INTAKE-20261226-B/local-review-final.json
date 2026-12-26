@@ -1,0 +1,60 @@
+{
+  "unitId": "OPS-INTAKE-20261226-B",
+  "candidateSha": "14c205de88aa2601f3b45e234b4d8cbde224d14f",
+  "reviewerThreadId": "/root/ops_reviewer",
+  "result": "PASS",
+  "checks": [
+    {
+      "name": "catalog identities and source inventory",
+      "status": "PASS",
+      "details": "Prior PASS reused for catalog, source links, identities, 41 profiles and 83 URLs and 92 source entries. No data, registration, configuration, sitemap or route changes in the three-file delta. Existing targeted verifier confirmed all counts, 37 unchanged legacy records and U1 update."
+    },
+    {
+      "name": "Claude 5.6 rates and eligibility",
+      "status": "PASS",
+      "details": "Prior PASS reused for A1/A2 Standard USD rates, unknown shared budget, lifecycle, weight and retention scopes. No changes to pricing or profile logic. Verifier confirmed 4/0.20/20/5/8 and 2/0.10/10/2.5/4 per million. New boundary tests retained the nominal context verification for non-Opus 4.5 baselines."
+    },
+    {
+      "name": "Opus 4.5 conditional migration",
+      "status": "PASS",
+      "details": "Prior U1 FAIL fixed. Independent assessTask with coding, goal upgrade, current claude-opus-4-5, explicit candidate selections and 2026-12-26. 13 constraints checked through actual results and renderToStaticMarkup(OpusMigrationTargets). USD 1 and 3.999 cap, minimum 1000001, minimum 1000000 plus cap USD 1, exact identity, required weights and private deployment excluded both Opus targets, no target links or recommendation in result reasons. Neither target entered eligible. Unconstrained, USD 4, minimum 1000000, both equality, family and outage preserved Verify first, preferred 5.6 subject to 30-day retention or approved enterprise ZDR, HTTP 400, 5.5 fallback only if retention cannot be met, explicit change and no automatic routing. Guide retained for all cases. With either target individually absent only the other link displayed. Actual replacement SSR confirms preferred and fallback text. Legacy ID/alias, USD 5/25, Nov 23 deprecation, Jan 22 tentative retirement, unchanged historical and fixed comparisons reused from first review."
+    },
+    {
+      "name": "GPT-Ada restricted preview",
+      "status": "PASS",
+      "details": "Prior PASS reused for G1 access, unconfirmed ID, price, context, weights, modality, selector/estimate exclusion. 126 current checks across six tasks, seven goals and three baseline choices with 1M minimum, including explicit GPT-Ada selection. Every GPT-Ada outcome Excluded and none eligible, including when named as baseline. Replacement SSR retains disabled options and no GPT-Ada migration link."
+    },
+    {
+      "name": "integration and isolation",
+      "status": "PASS",
+      "details": "Prior PASS reused for old data, estimator, comparison and PV-FLOW outside the changed selector branch. Fresh targeted verifier, 11 direct SSR, tsc --noEmit --incremental false, diff checks against prior candidate and baseline all exit 0. Only migration.html bytes changed of the 11 prior matching renderings. Clean exact HEAD. Own temp fixtures removed; no browser, HTTP, external calls, account or model use, product, pilot, schedule or Git edits."
+    }
+  ],
+  "reviewedAt": "2026-12-26T02:30:55.018337+00:00",
+  "baseline": "417b92f3aa38c860add07c66ca716c164ffa0293",
+  "renderedHTMLsha256": {
+    "compare.html": "320dd5140672522dcca886429ccaf32e3ce23939cf20a2f5a1d336e3fddf4bc1",
+    "home.html": "190311f1f3470aa9da9ef604563c75bcf4284564658f397bcc12899b23872e1b",
+    "legacy.html": "10f4a99357b98e11716ae2a2e6b48a25b153df0070d0aa71821385f1d121bbe2",
+    "pricing.html": "454b5aabbc9ffb57201e1ffa2b0edbee2579cb5456426f2449486b32f18cf612",
+    "directory.html": "a47a7e2dac1770ac0b8ab627fbd36ff2045cb350adcd76f5718e6d62d9163e2f",
+    "historical.html": "c64af9eb09821c707836fe963e082d2ad3e6074f65bdd2ad456b17fbed3056dd",
+    "sonnet.html": "947603e6ad7bd8713294bd93a9c42e9657e45bf845333ec60c414b535a87b6c5",
+    "dynamic.html": "55585834214fdd24ecd5862db08e53c1bf2e5ad18737e87e58b0eeffed733e1a",
+    "migration.html": "3c81da7607bf6fe685309a4e51fc759491a9a1d4fe47ee5400836335bd14c9ef",
+    "opus.html": "99e7c8aed425ef893d43045eaded431976d519d417518819f1536ac6731ead12",
+    "ada.html": "599a1c47b04568a4b1e485836eaa6a77aed692789006421e2084fd881aeed25a"
+  },
+  "priorReview": {
+    "candidateSha": "25c466ee7c45dc28d81a5a1022e656869bb4f027",
+    "sha256": "a1f80f94b71b220408df727cfbbb35f456fea43125fc3dc384354f1c43ae44be",
+    "path": "/private/tmp/pairvu-model-claude-ada-20261226/.pairvu-control/intake-20261226-b/local-review-original.json",
+    "result": "FAIL",
+    "reuse": "Four prior PASS groups and unaffected U1 evidence only. Failed migration filter cases independently rerun."
+  },
+  "delta": [
+    "components/TaskChoices.tsx",
+    "lib/models/task-choices.ts",
+    "scripts/verify-model-intake-20261226-b.tsx"
+  ]
+}
