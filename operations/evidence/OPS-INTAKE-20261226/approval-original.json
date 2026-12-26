@@ -1,0 +1,92 @@
+{
+  "recordedAt": "2026-12-26T01:23:48.897948+00:00",
+  "authorization": "确认 N3、N4、U3 v1，H3 继续待审。请在独立 Worktree 中完成开发、独立验收和发布，把两款新上线模型纳入后续专项监测，继续14天只读试运行，不要影响主产品开发线。",
+  "approved": [
+    "N3 v1",
+    "N4 v1",
+    "U3 v1"
+  ],
+  "pending": [
+    "H3"
+  ],
+  "draft": "pilot-20261226-flash-search-v1",
+  "draftSha256": "007e648c9349f54742b4b34e9399caf246982d67b805ff4dfb9be850e7fcf8ff",
+  "sourceEvents": [
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "candidateId": "candidate-12c9a493686386ea26014aee4f4b53bc3407add6c2c846e5fbc3b6a6c1c2545d",
+      "evidenceVersion": "evidence-7395709fc2b8a0c9d66d4a6e05e326c6364e702784a9fa19f9f5750b82c53520",
+      "sourceEventId": "d8d5499426fd9c3a56e2b2c6b265571b5674dc896d325f2eeb583e018769caa9",
+      "sourceSnapshotVersion": 5,
+      "sourceSnapshotHash": "f8ffe8d42b1cf8d36c45be520f6b67631c4280bbf7f860e39b2b28406870f4d2",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "sourceDate": "2026-12-25T13:57:46.000Z",
+      "dateKind": "channel_created",
+      "firstSeen": "2026-12-26T00:47:09.988Z",
+      "sourceEventIds": [
+        "d8d5499426fd9c3a56e2b2c6b265571b5674dc896d325f2eeb583e018769caa9"
+      ],
+      "label": "N3",
+      "kind": "new"
+    },
+    {
+      "model": "tencent/hy4.1-flash",
+      "candidateId": "candidate-5ec2a291c55055ac817220ed44a1ba0805e72a332b43a52738ee5a910ebe99a2",
+      "evidenceVersion": "evidence-17e04662e8105ed87dbf8ab21447ba6d5778185f51bc30921f09d89e0052a022",
+      "sourceEventId": "3110bc1fb9711554534bfe581d5fa156d309b625817c860de9742a4c95dfce7a",
+      "sourceSnapshotVersion": 5,
+      "sourceSnapshotHash": "f8ffe8d42b1cf8d36c45be520f6b67631c4280bbf7f860e39b2b28406870f4d2",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "sourceDate": "2026-12-24T04:01:42.000Z",
+      "dateKind": "channel_created",
+      "firstSeen": "2026-12-26T00:47:09.988Z",
+      "sourceEventIds": [
+        "3110bc1fb9711554534bfe581d5fa156d309b625817c860de9742a4c95dfce7a"
+      ],
+      "label": "N4",
+      "kind": "new"
+    },
+    {
+      "model": "2026-12-25:search-api-now-supports-image-search",
+      "candidateId": "candidate-9e05e3c42410a69b1d52e3b156d92156e7e16cfde3f15200239cb7562b7b1cb4",
+      "evidenceVersion": "evidence-8508d3ed1230aa126dbfdf574b345f64a8694a13d09d15e052f3b57b2166cbd4",
+      "sourceEventId": "7d4455bd9a91e5ea94986ca6b7f2e68411fbb5e58fe9e647bb4c549a91a6cdd8",
+      "sourceSnapshotVersion": 2,
+      "sourceSnapshotHash": "5e672ecd843d3800de153825f963c8b8c916eade02541aa40814e2a41bafaa16",
+      "sourceUrl": "https://api-docs.deepseek.com/updates",
+      "sourceDate": "2026-12-25",
+      "dateKind": "vendor_release",
+      "firstSeen": "2026-12-26T00:47:14.009Z",
+      "sourceEventIds": [
+        "7d4455bd9a91e5ea94986ca6b7f2e68411fbb5e58fe9e647bb4c549a91a6cdd8"
+      ],
+      "label": "U3",
+      "kind": "tool_update"
+    }
+  ],
+  "fieldEvents": [
+    {
+      "id": "698f572d379a4824345846c6f856d17c64e449a6e1c5a1fb911da491580504c7",
+      "version": "f2d2922e5cabf342bb838c33230977e5f8237d7e54f31fd71558d7d226a86930",
+      "url": "https://api-docs.deepseek.com/updates/"
+    },
+    {
+      "id": "4ad0601aa655c92f86445d525a6f854286c15e4515313072d7422abada0d8329",
+      "version": "a9ecf888de4c94bb7bd9705d7a1ab039f9a58fd6257c1435969a9d77776205ea",
+      "url": "https://api-docs.deepseek.com/quick_start/pricing/"
+    }
+  ],
+  "verifiedAt": "2026-12-26T01:23:48.897948+00:00",
+  "sources": [
+    "https://www.kimi.com/news/kimi-k3-2-flash",
+    "https://platform.kimi.com/docs/pricing/chat",
+    "https://openrouter.ai/moonshotai/kimi-k3.2-flash",
+    "https://hunyuan.tencent.com/model/hy-model/update-log",
+    "https://huggingface.co/tencent/Hy4.1-flash",
+    "https://openrouter.ai/tencent/hy4.1-flash",
+    "https://api-docs.deepseek.com/updates/",
+    "https://api-docs.deepseek.com/guides/search/",
+    "https://api-docs.deepseek.com/quick_start/pricing/"
+  ],
+  "verification": "Kimi official release, platform pricing and OpenRouter confirmed. Tencent dated release via official indexed update log, weights and OpenRouter confirmed. DeepSeek changelog, guide and pricing confirmed. No new terms assumed."
+}
