@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 2,
+  "unitId": "OPS-INTAKE-20261226",
+  "releaseSha": "81097c2b67e67c50e8ddc44d6e67590c018b8652",
+  "platformVersion": "846e142d-7bac-4756-8fd2-b5bc2e3b66b8",
+  "scope": "http",
+  "result": "PASS",
+  "checkedAt": "2026-12-26T01:40:25Z",
+  "checks": [
+    {
+      "kind": "health",
+      "url": "https://pairvu.com/api/health",
+      "status": 200,
+      "body": {
+        "ok": true,
+        "service": "pairvu",
+        "release": "public-beta",
+        "buildSha": "81097c2b67e67c50e8ddc44d6e67590c018b8652",
+        "platformVersion": "846e142d-7bac-4756-8fd2-b5bc2e3b66b8"
+      }
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/models",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/models/kimi-k3-2-flash",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/models/hy4-1-flash",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/models/deepseek-v4-1-flash",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/llm-pricing",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/compare",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/sitemap.xml",
+      "status": 200
+    }
+  ]
+}

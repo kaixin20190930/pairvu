@@ -1,0 +1,54 @@
+{
+  "unitId": "OPS-INTAKE-20261226",
+  "candidateSha": "81097c2b67e67c50e8ddc44d6e67590c018b8652",
+  "reviewerThreadId": "/root/ops_reviewer",
+  "result": "PASS",
+  "checks": [
+    {
+      "name": "identities catalog and source scope",
+      "status": "PASS",
+      "details": "Approved N3/N4/U3 only. Full pilot draft SHA256 007e648c9349f54742b4b34e9399caf246982d67b805ff4dfb9be850e7fcf8ff matches approval; committed approved excerpt is byte-equivalent after omitting H3, its ID and trailing evidence/rollback note, adding terminal newline. Three candidate/source event/evidence IDs and two field event/document digests agree. 36 previous records deep equal, 38 unique profiles, 38 static params and profile canonicals, 80 unique sitemap URLs with old 78 intact plus exactly /models/kimi-k3-2-flash and /models/hy4-1-flash. No Inkling-Small or other pending models, no new static comparisons. 77 legacy watcher URLs and scopes preserved, 84 URLs now, all 9 approved URLs normalized and scoped to named channels, standalone search on both DeepSeek records. Read-only source review 38 profiles, 6 tasks, 0 missing reviews/decisions. Links checked against approved evidence locally."
+    },
+    {
+      "name": "Kimi availability and pricing",
+      "status": "PASS",
+      "details": "Kimi K3.2 Flash, Moonshot AI, 2026-12-25. Separate OpenRouter moonshotai/kimi-k3.2-flash USD per million 0.30/0.006/1.20 input/cache/output, pending native kimi-k3.2-flash CNY 2/0.04/8 and writes 2 for 5 min, 4 for 1 hour, no numeric current direct quote. Staged products, video base64, default reasoning, one-hour cache unavailable on hosted route, text/image/video in and text out, context 1,048,576, parameter and output caps unknown, weights planned/license unconfirmed. Reviewed 2026-12-26, due 2027-01-02. Profile three exact source links and cross-comparison. No weight eligibility or estimate."
+    },
+    {
+      "name": "Tencent weights and channel discounts",
+      "status": "PASS",
+      "details": "Hy4.1 flash, Tencent, 2026-12-24. tencent/Hy4.1-flash weights distinct from OpenRouter tencent/hy4.1-flash; Tencent Hy License exact conditions unverified, direct API and original price unknown. Text/images in, text out, 220B/12B, 1,048,576 context, OpenRouter 65,536 completion cap. USD per million input/cache/output base 0.07/0.003/0.281, Tencent Cloud via OpenRouter 50% 0.035/0.0015/0.1405 and DeepInfra via OpenRouter 20% 0.056/0.0024/0.2248. Recomputed all six discounts, observed 2026-12-26, expiry undisclosed, no dates fabricated. Base price alone in shared rows; both discounts visible in profile/pricing/dynamic comparison. No self-host quote or unsupported estimate. Exact 3 source links."
+    },
+    {
+      "name": "DeepSeek standalone search pricing",
+      "status": "PASS",
+      "details": "2026-12-25 standalone /v1/tools/search adds text_to_image and image_to_image to text web search; image/text results, USD 0.75 per 1,000 successful text or image requests. One section and exact 3 source links each on DeepSeek V3.2, V4.1 Flash-1214 and pricing. Extraction/agents guidance and estimator exclusion. Old token tariffs and model versions unchanged, equal old Peak and Off-peak estimates. Independent 100k input + 100k cache read + 10k output case USD 0.0426/0.0213 respectively with or without 1,000 extra search requests. Built-in tool charges separate."
+    },
+    {
+      "name": "integration and isolation",
+      "status": "PASS",
+      "details": "Fresh direct SSR on 9 pages and per-row HTML/option assertions. New models selectable for factual comparison, unavailable in estimator. 162 task/goal/context/current combinations (6 tasks × 3 goals × 3 minima × 3 baseline choices), no new automatic eligibility, private Kimi excluded and over-limit context excluded. 24 new-model estimator probes across 4 modes and 3 dates unavailable. Duplicate, unknown, forwarded-route guards, reversed order, /compare noindex/follow and canonical, PV-FLOW planning names, fictional example and local feedback verified. Previous 36 records, quote text, workloads, static pairs and rankings preserved, Astra $70 and Live/Muse/Mistral/INTELLECT pricing retained. Reused unaffected prior OPS-INTAKE-20261221 and PV-FLOW local/production originals, unchanged SwitchCheck and compare route. Typecheck, git diff --check and final clean HEAD passed. All synthetic assets cleaned. No external calls, production, payments, Git writes, main product or O6 changes. Local SSR only, no browser/HTTP/hydration."
+    }
+  ],
+  "reviewedAt": "2026-12-26T01:30:45.555732+00:00",
+  "baseline": "76915be18f6aab7013a4538e1fe92b8bc9ac4e5b",
+  "renderedHTMLsha256": {
+    "compare.html": "f30dfd419602b26f97073c768f191d23aea76c5610018e8bd8b0cdb8395e6c01",
+    "home.html": "09fab13cb3dd211f561ea7b89294f05f7e9f1a832612b420ec45246e322304e3",
+    "kimi.html": "ca2007bc6931b4ea5bf0f5138dd842c6869d1cca83224e00f01e37b8d7df1191",
+    "legacy.html": "038c610ba027ad0cc0f876871121ac145c77b1c4e595fbb7621016f201c51dc9",
+    "pricing.html": "72504e5deb027532c4529a9e5f74d1eac8f836a79907ed6bf8272dda7856d291",
+    "deepseek.html": "91a429bd729a15b42a337310bc74e8cc79d77c0deaf58c647cc22e92b64c3bd1",
+    "directory.html": "c4ed83b4d07a3d60b001342e81b0eac0514146188613e960677ff5ba6186b1dc",
+    "dynamic.html": "6365fa91b2a094d9b9d8f731c3ca2cdeea21934e702087cf062660abd67937ed",
+    "hy.html": "f66e050ada06efb9ac71bdada2a8f3aeee4be0b335b87696b68138696824725a"
+  },
+  "commands": [
+    "./node_modules/.bin/tsx scripts/verify-model-intake-20261226.tsx <isolated-directory>",
+    "./node_modules/.bin/tsx scripts/review-model-sources.ts 2026-12-26",
+    "./node_modules/.bin/tsc --noEmit --incremental false",
+    "git diff HEAD^ HEAD --check",
+    "git diff <baseline> HEAD --check",
+    "inline tsx data and functional probes; Python direct SSR markup assertions"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 2,
+  "unitId": "OPS-INTAKE-20261226",
+  "qaCandidateSha": "81097c2b67e67c50e8ddc44d6e67590c018b8652",
+  "releaseSha": "81097c2b67e67c50e8ddc44d6e67590c018b8652",
+  "platformVersion": "846e142d-7bac-4756-8fd2-b5bc2e3b66b8",
+  "scope": "http",
+  "result": "PASS",
+  "reviewerThreadId": "/root/ops_reviewer",
+  "reviewedAt": "2026-12-26T01:43:09.393Z",
+  "checks": [
+    {
+      "name": "exact deployment health and Worker version",
+      "status": "PASS"
+    },
+    {
+      "name": "page canonicals and H3 exclusion",
+      "status": "PASS"
+    },
+    {
+      "name": "38 profile links and 80 canonical routes including all previous 78",
+      "status": "PASS"
+    },
+    {
+      "name": "home primary quotes, units and legacy rows",
+      "status": "PASS"
+    },
+    {
+      "name": "directory primary quotes, units and legacy rows",
+      "status": "PASS"
+    },
+    {
+      "name": "pricing primary quotes, units and legacy rows",
+      "status": "PASS"
+    },
+    {
+      "name": "N3 Kimi staged access, hosted USD, future direct CNY and weights",
+      "status": "PASS"
+    },
+    {
+      "name": "N4 Tencent weights, license uncertainty, channel-specific discounts and hosted limits",
+      "status": "PASS"
+    },
+    {
+      "name": "U3 standalone Search modes, date and success-request billing separate from tokens",
+      "status": "PASS"
+    },
+    {
+      "name": "compare task options, unsupported estimates and local Switch Check entry",
+      "status": "PASS"
+    }
+  ]
+}

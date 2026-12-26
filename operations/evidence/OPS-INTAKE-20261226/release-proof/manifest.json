@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 2,
+  "unitId": "OPS-INTAKE-20261226",
+  "releaseSha": "81097c2b67e67c50e8ddc44d6e67590c018b8652",
+  "platformVersion": "846e142d-7bac-4756-8fd2-b5bc2e3b66b8",
+  "qaCandidateSha": "81097c2b67e67c50e8ddc44d6e67590c018b8652",
+  "environment": "production",
+  "origin": "https://pairvu.com",
+  "recordedAt": "2026-12-26T01:43:41.702Z",
+  "authorization": {
+    "path": "authorization.json",
+    "sha256": "6aea24b00704649b896296b8b533f9a402f99ab3a2b9cf0391e83402bad052bc"
+  },
+  "migration": {
+    "path": "migration.json",
+    "sha256": "2fa4c7f022493de05c889c6a62c2f37ef911b8b99a1b45b74bb53ab082c92a92"
+  },
+  "build": {
+    "path": "build.json",
+    "sha256": "74ddff85358e78272bd876000b96be5468b4e01487e85767cef42d0e96b8963f"
+  },
+  "deployment": {
+    "path": "deployment.json",
+    "sha256": "12eaeb0404e8a79d4b2eb41cb69edb60f496571fcbac83458d21ba2a6cd8e530"
+  },
+  "smoke": {
+    "path": "smoke.json",
+    "sha256": "92afa298c5d32ad556211b35bcbe6ba95bd5664f0ba1fbe11b9cd2e24736c073"
+  },
+  "productionQa": {
+    "path": "productionQa.json",
+    "sha256": "b153c88c00507250a9145a6996542f37e21c6c025ca99b39f35d50314b4e607f"
+  },
+  "releaseQa": null
+}

@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "baselineDayShanghai": "2026-12-26",
+  "firstScheduledSupplementDayShanghai": "2026-12-27",
+  "releaseSha": "81097c2b67e67c50e8ddc44d6e67590c018b8652",
+  "platformVersion": "846e142d-7bac-4756-8fd2-b5bc2e3b66b8",
+  "productionVerifiedAt": "2026-12-26T01:43:09.393Z",
+  "releaseRecord": "https://github.com/kaixin20190930/pairvu/blob/main/operations/evidence/OPS-INTAKE-20261226/release-record.json",
+  "approvedDraftIds": [
+    "N3 v1",
+    "N4 v1"
+  ],
+  "pending": [
+    "H3"
+  ],
+  "origin": "Approved production facts, not a scheduled reading. Kimi future direct rates and Tencent observed discounts are time- and channel-specific.",
+  "models": [
+    {
+      "slug": "kimi-k3-2-flash",
+      "name": "Kimi K3.2 Flash",
+      "developer": "Moonshot AI",
+      "releaseDate": "2026-12-25",
+      "modelId": "kimi-k3.2-flash",
+      "channelId": "moonshotai/kimi-k3.2-flash",
+      "primarySources": [
+        "https://www.kimi.com/news/kimi-k3-2-flash",
+        "https://platform.kimi.com/docs/pricing/chat",
+        "https://openrouter.ai/moonshotai/kimi-k3.2-flash"
+      ],
+      "status": "Kimi apps rolling out; public direct API pending; open weights planned",
+      "modalities": "Text/image/video to text",
+      "contextTokens": 1048576,
+      "pricing": {
+        "provider": "OpenRouter",
+        "currency": "USD",
+        "unit": "1M tokens",
+        "input": 0.3,
+        "cachedInput": 0.006,
+        "output": 1.2
+      },
+      "announcedPricing": {
+        "provider": "Kimi API",
+        "currency": "CNY",
+        "unit": "1M tokens",
+        "input": 2,
+        "cachedInput": 0.04,
+        "output": 8,
+        "cacheWrite5m": 2,
+        "cacheWrite1h": 4,
+        "availability": "announced, not yet available through public platform"
+      },
+      "unknowns": [
+        "Exact public API launch, weight availability and license, model parameters, output limit and account access"
+      ]
+    },
+    {
+      "slug": "hy4-1-flash",
+      "name": "Hy4.1 flash",
+      "developer": "Tencent",
+      "releaseDate": "2026-12-24",
+      "modelId": "tencent/hy4.1-flash",
+      "nativeWeightId": "tencent/Hy4.1-flash",
+      "primarySources": [
+        "https://hunyuan.tencent.com/model/hy-model/update-log",
+        "https://huggingface.co/tencent/Hy4.1-flash",
+        "https://openrouter.ai/tencent/hy4.1-flash"
+      ],
+      "status": "Released, downloadable weights",
+      "parameters": "220B total / 12B active",
+      "modalities": "Text and image to text",
+      "license": "Tencent Hy License",
+      "contextTokens": 1048576,
+      "hostedLimits": {
+        "contextTokens": 1048576,
+        "maxOutputTokens": 65536
+      },
+      "pricing": {
+        "provider": "OpenRouter",
+        "currency": "USD",
+        "unit": "1M tokens",
+        "input": 0.07,
+        "cachedInput": 0.003,
+        "output": 0.281
+      },
+      "observedOffers": [
+        {
+          "provider": "Tencent Cloud via OpenRouter",
+          "discountPercent": 50,
+          "input": 0.035,
+          "cachedInput": 0.0015,
+          "output": 0.1405
+        },
+        {
+          "provider": "DeepInfra via OpenRouter",
+          "discountPercent": 20,
+          "input": 0.056,
+          "cachedInput": 0.0024,
+          "output": 0.2248
+        }
+      ],
+      "unknowns": [
+        "Exact direct API ID and tariff, deployment restrictions, expiry of discounts and account access"
+      ]
+    }
+  ],
+  "dailyUniquePrimarySources": [
+    "https://www.kimi.com/news/kimi-k3-2-flash",
+    "https://platform.kimi.com/docs/pricing/chat",
+    "https://openrouter.ai/moonshotai/kimi-k3.2-flash",
+    "https://hunyuan.tencent.com/model/hy-model/update-log",
+    "https://huggingface.co/tencent/Hy4.1-flash",
+    "https://openrouter.ai/tencent/hy4.1-flash"
+  ],
+  "supportingSources": [
+    "https://api-docs.deepseek.com/updates/",
+    "https://api-docs.deepseek.com/guides/search/",
+    "https://api-docs.deepseek.com/quick_start/pricing/"
+  ],
+  "counts": {
+    "newUniqueSources": 6,
+    "allSupplementalSources": 25,
+    "models": 7
+  },
+  "schedule": "Every existing trial 09:00 Asia/Shanghai from Dec27 through Jan3. Weekly existing scope after trial; no new triggers.",
+  "toolUpdate": {
+    "id": "U3 v1",
+    "date": "2026-12-25",
+    "endpoint": "/v1/tools/search",
+    "modes": [
+      "text",
+      "text_to_image",
+      "image_to_image"
+    ],
+    "fee": "USD 0.75 per 1000 successful requests, separate from model tokens"
+  }
+}

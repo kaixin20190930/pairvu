@@ -1,0 +1,40 @@
+{
+  "unit": "OPS-INTAKE-20261226",
+  "baseline": "76915be18f6aab7013a4538e1fe92b8bc9ac4e5b",
+  "approved": [
+    "N3 v1",
+    "N4 v1",
+    "U3 v1"
+  ],
+  "pending": [
+    "H3"
+  ],
+  "releaseSha": "81097c2b67e67c50e8ddc44d6e67590c018b8652",
+  "productionVersion": "846e142d-7bac-4756-8fd2-b5bc2e3b66b8",
+  "productionVerifiedAt": "2026-12-26T01:43:09.393Z",
+  "formalStatus": "CLOSED",
+  "guardedDeployExit": 0,
+  "artifactSha256": "e6384924eda39c7c79437af53396dde53a11c81f445c4e143329e0615a661dd7",
+  "migrations": "None required",
+  "activation": "38 public model profiles, 80 canonical URLs, 84 source URLs. N3/N4 profiles and U3 standalone search on DeepSeek profiles, pricing and task guidance.",
+  "independentAcceptance": {
+    "local": "PASS, five groups",
+    "production": "PASS, nine public HTTP responses, ten body checks",
+    "proof": "release-proof/manifest.json",
+    "review": "local-review-original.json",
+    "productionDetails": "production-details.json"
+  },
+  "limits": "HTTP production checks only. Browser interaction and real API calls were outside scope. Kimi direct API pending. Tencent discount expiry and license terms unverified.",
+  "monitoring": {
+    "daily": "93b2496a-4fc2-4356-b6bd-a73e2378a70f",
+    "weekly": "pairvu-2",
+    "confirmed": true,
+    "firstDaily": "2026-12-27 09:00 Asia/Shanghai",
+    "additionalSources": 6,
+    "totalSupplemental": 25,
+    "baseline": "flash-monitor-baseline.json",
+    "originalPilot": "61 sources, 182 opportunities, original window and readonly controls"
+  },
+  "rollback": "Prior verified SHA ca340f038054ecb5b33ff6c253ef2ea2a8dbc9a5, platform version a50bddab-78fb-4439-b26a-237ef7d65fb8. If required, use a separately authorized GitHub-first release of a revert candidate.",
+  "nextAction": "Existing daily and weekly monitoring continues automatically. H3 remains pending."
+}
