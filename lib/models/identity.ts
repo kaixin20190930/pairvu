@@ -3,6 +3,7 @@ import type { ModelRecord, Source } from "./catalog";
 
 // Editorial groups for browsing. Family membership does not imply a common API or checkpoint.
 const families: Record<string, { developerId: string; family: string }> = {
+  Tencent: { developerId: "tencent", family: "Hy" },
   Google: { developerId: "google", family: "Gemini" },
   NVIDIA: { developerId: "nvidia", family: "Nemotron" },
   OpenAI: { developerId: "openai", family: "GPT" },

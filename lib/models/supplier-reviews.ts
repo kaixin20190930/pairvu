@@ -35,6 +35,8 @@ const beijing = { scope: "Alibaba Model Studio hosted pricing in Beijing. Verify
 
 // Explicit membership avoids inheriting a review just by matching a developer or family.
 const hosted: Record<string, ReviewPlan> = {
+  "kimi-k3-2-flash": { checked: "2026-12-26", due: "2027-01-02", scope: "OpenRouter listed rates only. Direct Kimi API launch and weights pending. Verify account access." },
+  "hy4-1-flash": { checked: "2026-12-26", due: "2027-01-02", scope: "OpenRouter list price and provider discounts observed December 26. Expiry, direct API access and rates unconfirmed." },
   "mistral-5-nano": { state: "pending", source: "model", checked: "2026-12-21", due: "2026-12-28", scope: "Mistral API public preview and published Standard base quote. Verify account, region and request limits." },
   "mistral-5-flash": { state: "pending", source: "model", checked: "2026-12-21", due: "2026-12-28", scope: "Mistral API public preview and published Standard base quote. Verify account, region and request limits." },
   "intellect-4": { checked: "2026-12-21", due: "2026-12-28", scope: "OpenRouter exact paid INTELLECT-4 route and published tariff. Direct Prime Inference price, free-route conditions and actual access unverified." },
@@ -65,6 +67,7 @@ const hosted: Record<string, ReviewPlan> = {
 
 type WeightReview = { checked: string; due: string; path?: string; state?: ReviewState; endsBefore?: string };
 const downloads: Record<string, WeightReview> = {
+  "hy4-1-flash": { checked: "2026-12-26", due: "2027-01-02" },
   "mistral-5-nano": { checked: "2026-12-21", due: "2026-12-28" },
   "mistral-5-flash": { checked: "2026-12-21", due: "2026-12-28" },
   "intellect-4": { checked: "2026-12-21", due: "2026-12-28" },

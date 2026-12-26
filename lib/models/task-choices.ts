@@ -1,7 +1,8 @@
 import type { CatalogEntry } from "./identity";
 import { durationPriceText, intakeTaskGuidance } from "./december-intake";
 import { priorityTaskGuidance } from "./december-priority-intake";
-const pendingTaskGuidance = { ...intakeTaskGuidance, ...priorityTaskGuidance };
+import { flashTaskGuidance, searchSources } from "./december-flash-intake";
+const pendingTaskGuidance = { ...flashTaskGuidance, ...intakeTaskGuidance, ...priorityTaskGuidance };
 
 // Serialize only the facts used by the local selector. The catalog stays on the server.
 export function taskRecord(m: CatalogEntry) {
@@ -13,7 +14,7 @@ export function taskRecord(m: CatalogEntry) {
     family: m.family.id, snapshot: m.version.snapshot, release: m.releaseDate,
     channel: quote.channel, forwarding: m.forwarding, output: quote.outputPerMillion, priceNote: quote.note,
     route: m.route ? m.routeChannel + "/" + m.route : null,
-    sources: m.sources, policy: m.statusSource, reviews: m.reviews,
+    sources: m.developer.id === "deepseek" ? [...m.sources, ...Object.values(searchSources)] : m.sources, policy: m.statusSource, reviews: m.reviews,
     startsOn: quote.startsOn, endsBefore: quote.endsBefore,
     price: m.inputQuote, currency: quote.currency, mode: quote.mode, region: quote.region,
     durationPrice: quote.durationRates ? durationPriceText(quote.durationRates) : undefined,
@@ -75,7 +76,7 @@ export const tasks = {
     title: "Data extraction",
     check: "Compare extracted values with labeled records, including missing fields and ambiguous units. Inspect the quoted evidence.",
     options: {
-      "deepseek-v4-1-flash": "For images and JSON output, verify the extracted fields and check the peak rate for your schedule.",
+      "deepseek-v4-1-flash": "For images and JSON output, verify the extracted fields and check the peak rate for your schedule. Standalone DeepSeek Search supports text-to-image and image-to-image retrieval at USD 0.75 per 1,000 successful requests, separate from inference.",
       "gemini-4-carbon": "Use native PDF input to check whether table values remain tied to the correct rows.",
       "claude-haiku-5-5": "Check the input-length tier for high-volume extraction and classification.",
       "gpt-6-luna": "For repeated text and image extraction, check the interface restrictions on function calls.",
@@ -92,7 +93,7 @@ export const tasks = {
     title: "Agent workflows",
     check: "Replay a multi-step task with the same permissions and tool budget. Count failed actions, retries and billed tokens.",
     options: {
-      "deepseek-v4-1-flash": "Tool calls and image input support a trial with visual feedback. Check the API version behind old IDs.",
+      "deepseek-v4-1-flash": "Tool calls and image input support a trial with visual feedback. Check the API version behind old IDs. Standalone DeepSeek Search costs USD 0.75 per 1,000 successful text or image search requests, separate from inference and built-in tools.",
       "claude-opus-5-5": "Evaluate long-running coding tasks that need several tool calls and review steps.",
       "amazon-ergo": "Consider text-only agents where fixed reasoning and cross-region inference are acceptable.",
       "gemini-4-carbon": "For multi-step debugging, monitor the shared budget for input, thinking and output.",
@@ -158,7 +159,7 @@ function blocked(review: Review, on: string) {
 
 // A first-tier comparison is conditional. The caller must still check the actual request tariff.
 function priceReady(m: TaskRecord, on: string) {
-  return !m.historical && !m.nominalContext && m.status === "Current" && !blocked(m.reviews.service, on)
+  return !m.historical && !m.nominalContext && !flashTaskGuidance[m.id] && m.status === "Current" && !blocked(m.reviews.service, on)
     && m.price !== undefined && (m.kind === "Decision" || m.output !== undefined)
     && (!m.startsOn || m.startsOn <= on) && (!m.endsBefore || m.endsBefore > on);
 }

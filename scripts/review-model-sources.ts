@@ -1,6 +1,7 @@
 // Read-only maintenance list. Optional YYYY-MM-DD for the Shanghai review day.
 import { models } from "../lib/models/catalog";
 import { assessTask, taskRecord, tasks, type Task } from "../lib/models/task-choices";
+import { flashSourceScopes, searchSources } from "../lib/models/december-flash-intake";
 import { prioritySourceScopes } from "../lib/models/december-priority-intake";
 
 const day = process.argv[2] ?? new Intl.DateTimeFormat("sv-SE", {timeZone: "Asia/Shanghai"}).format(new Date());
@@ -24,11 +25,12 @@ for (const provider of [...new Set(models.map(m => m.provider))].sort()) {
       console.log(" ", m.id, channel, review.state, review.source.accessed, when, review.due + end, review.scope);
       links.add(review.source.url);
     }
+    if (m.developer.id === "deepseek") for (const source of Object.values(searchSources)) links.add(source.url);
     if (notice) {
       console.log("  Policy", notice.effective, notice.scope, "checked", notice.source.accessed);
       links.add(notice.source.url);
     }
-    for (const source of [m.sources[0], m.statusSource, ...m.pricing.map(q => q.source), ...m.artifacts?.map(a => a.source) ?? [], ...(prioritySourceScopes[m.id]?.map(item => item.source) ?? [])]) {
+    for (const source of [m.sources[0], m.statusSource, ...m.pricing.map(q => q.source), ...m.artifacts?.map(a => a.source) ?? [], ...((flashSourceScopes[m.id] ?? prioritySourceScopes[m.id])?.map(item => item.source) ?? [])]) {
       links.add(source.url);
     }
   }

@@ -65,6 +65,8 @@ function tariffFor(model: CatalogEntry): Tariff | undefined {
 export function workloadRecord(model: CatalogEntry): WorkloadRecord {
   const quote = model.pricing[0];
   const unsupportedReason = quote.durationRates ? "This model is priced by Live Sessions duration (USD/min, billed per second). A text-token workload cannot estimate this tariff."
+    : model.id === "kimi-k3-2-flash" ? "OpenRouter token rates are listed, but request limits and cache-write conditions are unverified. The future Kimi API tariff is ineligible for estimates."
+    : model.id === "hy4-1-flash" ? "OpenRouter provider discounts have undisclosed expiry. Request and cache-write conditions are unverified; no channel estimate is available."
     : model.id === "mistral-5-nano" || model.id === "mistral-5-flash" ? "Standard public-preview rates are listed, but exact combined context, request caps and cache conditions are unverified. No text-token estimate is available."
     : model.id === "intellect-4" ? "OpenRouter paid rates and channel limits are listed. Exact request acceptance and cache-write conditions for that route are unverified; Prime Inference and free-route prices are outside the estimator."
     : model.id === "muse-glimmer-1-5" ? "DeepInfra hosted token rates are published, but exact hosted request/output limits and cache-write conditions are unconfirmed in this estimator."

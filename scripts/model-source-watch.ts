@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { gemini4Sources, models, type Source } from "../lib/models/catalog";
 import { efficientChangelog } from "../lib/models/efficient-models";
+import { flashSourceScopes, searchSources } from "../lib/models/december-flash-intake";
 import { prioritySourceScopes } from "../lib/models/december-priority-intake";
 
 const hosts = new Set([
@@ -9,6 +10,7 @@ const hosts = new Set([
   "api-docs.deepseek.com", "www.deepseek.com", "platform.claude.com", "www.anthropic.com",
   "microsoft.ai", "docs.github.com", "dev.meta.ai", "research.meta.ai", "docs.z.ai", "z.ai", "platform.kimi.ai",
   "platform.minimax.io", "www.minimax.io", "help.aliyun.com", "qwenlm.github.io",
+  "www.kimi.com", "platform.kimi.com", "hunyuan.tencent.com",
   "mistral.ai", "docs.mistral.ai", "www.primeintellect.ai", "openrouter.ai",
 ]);
 
@@ -32,7 +34,8 @@ export function inventory() {
     add(service?.source);
     add(weights?.source, "Weights");
     add(notice?.source);
-    const explicit = prioritySourceScopes[model.id];
+    if (model.developer.id === "deepseek") for (const source of Object.values(searchSources)) add(source, "Standalone Search API");
+    const explicit = flashSourceScopes[model.id] ?? prioritySourceScopes[model.id];
     if (explicit) {
       for (const { source, scope } of explicit) add(source, scope);
     } else {

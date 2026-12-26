@@ -95,6 +95,7 @@ function Comparison({ entries }: { entries: CatalogEntry[] }) {
                 <th scope="row">{label}</th>{entries.map((m, i) => <td key={m.id}>{values[i]}</td>)}
               </tr>;
             })}
+            {entries.some(m => m.nativeApiId) && <tr><th scope="row">Announced direct API</th>{entries.map(m => <td key={m.id}>{m.nativeApiId ? m.nativeApiId + " · pending launch" : "See profile"}</td>)}</tr>}
             {entries.some(m => m.nativeWeightId) && <><tr><th scope="row">Native weight ID and license</th>{entries.map(m => <td key={m.id}>{m.nativeWeightId ?? "See profile"} · {m.licenseAndWeights ?? "License conditions unconfirmed"}</td>)}</tr><tr><th scope="row">Reported maximum output / scoped hosted limits</th>{entries.map(m => <td key={m.id}>{m.reportedOutputLimit ?? (m.pricing[0].hostedLimits ? `${m.pricing[0].channel}: ${m.pricing[0].hostedLimits.contextTokens.toLocaleString("en-US")} context, ${m.pricing[0].hostedLimits.maxOutputTokens.toLocaleString("en-US")} maximum completion tokens` : "See profile")}</td>)}</tr></>}
             <tr><th scope="row">Dated quotes · per 1M tokens unless shown USD/min</th>{entries.map(m => <td key={m.id}>{m.pricing.map((q, index) =>
               <p key={index}><strong>{q.provider}</strong><br/>{priceText(q)}{(q.inputPerMillion !== undefined || q.durationRates) && q.note ? " · " + q.note : ""}

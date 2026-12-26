@@ -4,13 +4,13 @@ import Link from "next/link";
 import { markDecisionSignal } from "./DecisionAnalytics";
 import { useState } from "react";
 export type DirectoryRow = {
-  slug: string; name: string; family: string; channels: string; snapshot: string | null; modelId?: string; aliases?: string[]; provider: string; open: boolean | null; context: number | null; contextLabel: string; weightLabel?: string;
+  slug: string; name: string; family: string; channels: string; snapshot: string | null; modelId?: string; nativeApiId?: string; aliases?: string[]; provider: string; open: boolean | null; context: number | null; contextLabel: string; weightLabel?: string;
   price: number | null; priceLabel: string; priceNote: string; priceDate: string; priceSource: string; priceDetailsHref?: string;
   lifecycle: string; status: string; statusSource: string; statusDate: string;
 };
 export function filterDirectory(rows: DirectoryRow[], filters: {query?: string; family?: string; provider: string; weights: string; context: string; price: string; latest?:boolean}, sort: string) {
   const search = filters.query?.trim().toLowerCase();
-  const filtered = rows.filter(row => (!search || [row.name, row.slug, row.modelId, row.snapshot, row.family, row.provider, row.channels, ...(row.aliases ?? [])].some(value => value?.toLowerCase().includes(search)))
+  const filtered = rows.filter(row => (!search || [row.name, row.slug, row.modelId, row.nativeApiId, row.snapshot, row.family, row.provider, row.channels, ...(row.aliases ?? [])].some(value => value?.toLowerCase().includes(search)))
     && (!filters.family || filters.family === row.family)
     && (!filters.latest || (row.lifecycle !== "Deprecated" && row.lifecycle !== "Retired" && (!astraVersions[row.slug] || astraVersions[row.slug].label === "Latest"))) && (!filters.provider || row.provider === filters.provider)
     && (!filters.weights || row.open === (filters.weights === "open"))
@@ -68,7 +68,7 @@ export function ModelDirectory({rows}: {rows: DirectoryRow[]}) {
     </div>}
     <div className="table-wrap model-browser" tabIndex={0} role="region" aria-label="Model directory"><table className="model-table"><thead><tr><th>Pick</th><th>Model</th><th>Developer and family</th><th>Context</th><th>Weights</th><th>Lifecycle and access</th><th>Listed price · per 1M tokens unless shown USD/min</th></tr></thead><tbody>{visible.map(row => <tr key={row.slug} aria-selected={picked.includes(row.slug)}>
       <td><input type="checkbox" aria-label={`Select ${row.name}`} checked={picked.includes(row.slug)} onChange={() => toggle(row.slug)} disabled={picked.length === 5 && !picked.includes(row.slug)}/></td>
-      <th><Link href={`/models/${row.slug}`}>{row.name}</Link>{row.modelId && <p>{row.modelId}</p>}{row.snapshot && row.snapshot !== row.modelId && <p>Snapshot: {row.snapshot}</p>}{row.aliases?.length && <p>Related IDs: {row.aliases.join(", ")}</p>}{astraVersions[row.slug]&&<> · {astraVersions[row.slug].label}</>}</th><td>{row.provider} · {row.family}<p>Channels · {row.channels}</p></td><td>{row.contextLabel}</td><td>{row.weightLabel ?? (row.open === null ? "Unconfirmed" : row.open ? "Downloadable" : "Closed")}</td>
+      <th><Link href={`/models/${row.slug}`}>{row.name}</Link>{row.modelId && <p>{row.modelId}</p>}{row.nativeApiId && <p>Direct API pending · {row.nativeApiId}</p>}{row.snapshot && row.snapshot !== row.modelId && <p>Snapshot: {row.snapshot}</p>}{row.aliases?.length && <p>Related IDs: {row.aliases.join(", ")}</p>}{astraVersions[row.slug]&&<> · {astraVersions[row.slug].label}</>}</th><td>{row.provider} · {row.family}<p>Channels · {row.channels}</p></td><td>{row.contextLabel}</td><td>{row.weightLabel ?? (row.open === null ? "Unconfirmed" : row.open ? "Downloadable" : "Closed")}</td>
       <td>{row.lifecycle} · {row.status}<p><a href={row.statusSource}>Status source</a> · checked {row.statusDate}</p></td>
       <td>{row.priceLabel}{row.priceDetailsHref&&<> · <Link href={row.priceDetailsHref}>Full tariff</Link></>}<p>{row.priceNote}</p><a href={row.priceSource}>Price source</a> · checked {row.priceDate}</td>
     </tr>)}</tbody></table></div>
