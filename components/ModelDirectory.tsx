@@ -4,13 +4,14 @@ import Link from "next/link";
 import { markDecisionSignal } from "./DecisionAnalytics";
 import { useState } from "react";
 export type DirectoryRow = {
-  slug: string; name: string; family: string; channels: string; snapshot: string | null; modelId?: string; nativeApiId?: string; aliases?: string[]; provider: string; open: boolean | null; context: number | null; contextLabel: string; weightLabel?: string;
+  restrictedAccess?: true; slug: string; name: string; family: string; channels: string; snapshot: string | null; modelId?: string; nativeApiId?: string; aliases?: string[]; provider: string; open: boolean | null; context: number | null; contextLabel: string; weightLabel?: string;
   price: number | null; priceLabel: string; priceNote: string; priceDate: string; priceSource: string; priceDetailsHref?: string;
   lifecycle: string; status: string; statusSource: string; statusDate: string;
 };
-export function filterDirectory(rows: DirectoryRow[], filters: {query?: string; family?: string; provider: string; weights: string; context: string; price: string; latest?:boolean}, sort: string) {
+export function filterDirectory(rows: DirectoryRow[], filters: {query?: string; family?: string; provider: string; weights: string; context: string; price: string; latest?:boolean; hideRestricted?:boolean}, sort: string) {
   const search = filters.query?.trim().toLowerCase();
   const filtered = rows.filter(row => (!search || [row.name, row.slug, row.modelId, row.nativeApiId, row.snapshot, row.family, row.provider, row.channels, ...(row.aliases ?? [])].some(value => value?.toLowerCase().includes(search)))
+    && (!filters.hideRestricted || !row.restrictedAccess)
     && (!filters.family || filters.family === row.family)
     && (!filters.latest || (row.lifecycle !== "Deprecated" && row.lifecycle !== "Retired" && (!astraVersions[row.slug] || astraVersions[row.slug].label === "Latest"))) && (!filters.provider || row.provider === filters.provider)
     && (!filters.weights || row.open === (filters.weights === "open"))
@@ -27,7 +28,7 @@ export function filterDirectory(rows: DirectoryRow[], filters: {query?: string; 
   });
 }
 export function ModelDirectory({rows}: {rows: DirectoryRow[]}) {
-  const [filters, setFilters] = useState({family: "", query: "", provider: "", weights: "", context: "", price: "", latest: false});
+  const [filters, setFilters] = useState({family: "", query: "", provider: "", weights: "", context: "", price: "", latest: false, hideRestricted: false});
   const [sort, setSort] = useState("name");
   const [picked, setPicked] = useState<string[]>([]);
   function toggle(slug: string) {
@@ -47,8 +48,9 @@ export function ModelDirectory({rows}: {rows: DirectoryRow[]}) {
       <label>Name, ID or alias<input type="search" maxLength={100} value={filters.query} onChange={event => setFilters({...filters, query: event.target.value})}/></label>
       {controls.map(control => <label key={control.key}>{control.label}<select value={String(filters[control.key as keyof typeof filters])} onChange={event => setFilters({...filters, [control.key]: event.target.value})}><option value="">All</option>{control.options.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>)}
       <label>Order<select value={sort} onChange={event => setSort(event.target.value)}>{[["name", "Name"], ["price-asc", "Input price: low to high"], ["price-desc", "Input price: high to low"], ["context-asc", "Context: low to high"], ["context-desc", "Context: high to low"]].map(([value,label]) => <option key={value} value={value}>{label}</option>)}</select></label>
+      <label><input type="checkbox" checked={filters.hideRestricted} onChange={event => setFilters({...filters,hideRestricted:event.target.checked})}/>Hide invitation-only previews</label>
       <label><input type="checkbox" checked={filters.latest} onChange={event=>setFilters({...filters,latest:event.target.checked})}/>Latest version only</label>
-      <button type="button" onClick={() => {setFilters({family:"",query:"",provider:"",weights:"",context:"",price:"",latest:false});setSort("name");}}>Reset filters</button>
+      <button type="button" onClick={() => {setFilters({family:"",query:"",provider:"",weights:"",context:"",price:"",latest:false,hideRestricted:false});setSort("name");}}>Reset filters</button>
     </div>
     <div className="compare-tray">
       <strong aria-live="polite">{picked.length} of 5 selected</strong>

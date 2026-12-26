@@ -2,17 +2,19 @@ import type { CatalogEntry } from "./identity";
 import { durationPriceText, intakeTaskGuidance } from "./december-intake";
 import { priorityTaskGuidance } from "./december-priority-intake";
 import { flashTaskGuidance, searchSources } from "./december-flash-intake";
-const pendingTaskGuidance = { ...flashTaskGuidance, ...intakeTaskGuidance, ...priorityTaskGuidance };
+import { claudeTaskGuidance, opusMigration, opusRetention } from "./claude-ada";
+const pendingTaskGuidance = { ...claudeTaskGuidance, ...flashTaskGuidance, ...intakeTaskGuidance, ...priorityTaskGuidance };
 
 // Serialize only the facts used by the local selector. The catalog stays on the server.
 export function taskRecord(m: CatalogEntry) {
   const quote = m.pricing[0];
   return {
     id: m.id, name: m.name, kind: m.task, context: m.contextTokens, open: m.openWeights,
+    ...(m.restrictedAccess ? { restrictedAccess: true as const } : {}),
     ...(m.nominalContext ? { nominalContext: m.nominalContext } : {}),
     status: m.status, historical: m.historical, access: m.availabilityStatus,
     family: m.family.id, snapshot: m.version.snapshot, release: m.releaseDate,
-    channel: quote.channel, forwarding: m.forwarding, output: quote.outputPerMillion, priceNote: quote.note,
+    channel: quote.channel, forwarding: m.forwarding, output: quote.outputPerMillion, priceNote: "cacheWrite5mPerMillion" in quote ? `USD ${quote.cachedInputPerMillion?.toFixed(2)} cache read, ${quote.cacheWrite5mPerMillion} five-minute write, ${quote.cacheWrite1hPerMillion} one-hour write per 1M tokens. ${quote.note}` : quote.note,
     route: m.route ? m.routeChannel + "/" + m.route : null,
     sources: m.developer.id === "deepseek" ? [...m.sources, ...Object.values(searchSources)] : m.sources, policy: m.statusSource, reviews: m.reviews,
     startsOn: quote.startsOn, endsBefore: quote.endsBefore,
@@ -180,7 +182,7 @@ const latencyEvidence: Record<string, string> = {
   "qwen3-8b": "The smaller 8B checkpoint offers a local serving trial.",
 };
 const explicitUpgrade: Record<string, string> = {
-  "claude-opus-4-5": "claude-opus-5-5", "gpt-6-astra": "gpt-6-2-astra",
+  "gpt-6-astra": "gpt-6-2-astra",
   "gpt-6-2-astra": "gpt-6-3-astra", "deepseek-v3-2": "deepseek-v4-1-flash",
 };
 function isLaterRelease(a: TaskRecord, b: TaskRecord) {
@@ -218,7 +220,7 @@ function goalCheck(m: TaskRecord, baseline: TaskRecord | undefined, task: Task, 
   }
   if (goal === "upgrade") {
     if (!baseline) return {outcome: "Verify first", reason: "Choose a named current model to assess possible upgrade routes."};
-    if (explicitUpgrade[baseline.id] === m.id) return {reason: baseline.id === "claude-opus-4-5" ? "Anthropic documents Opus 5.5 as the migration target. Recheck the request ID, tool support and accepted output." : "Related version documented in the catalog. Check the request ID, lifecycle, tool support and accepted output before changing traffic."};
+    if (explicitUpgrade[baseline.id] === m.id) return {reason: "Related version documented in the catalog. Check the request ID, lifecycle, tool support and accepted output before changing traffic."};
     if (m.family === baseline.family && isLaterRelease(m, baseline)) return {reason: "A later documented release within this family. Confirm that it supports the workload and revalidate the integration."};
     if (baseline.historical || baseline.status === "Deprecated" || baseline.status === "Retired") return {reason: "Current catalog alternative for a historical or retiring baseline. Confirm the request route and migration compatibility."};
     return {outcome: "Verify first", reason: "There is no documented upgrade relationship or later release within this family."};
@@ -256,7 +258,9 @@ export function assessTask(records: TaskRecord[], task: Task, limits: Constraint
     const isBaseline = id === limits.current;
     const exactWeight = local || limits.weights;
     const exactKnown = !exactWeight && !!m.snapshot; // The catalog has no pinned weight revision hashes.
-    if (m.historical || m.status === "Deprecated" || m.status === "Retired" || service?.state === "historical") {
+    if (m.restrictedAccess) {
+      add("Excluded", m.access ?? "Invitation-only preview; approved use required.");
+    } else if (m.historical || m.status === "Deprecated" || m.status === "Retired" || service?.state === "historical") {
       add("Excluded", m.access ?? "A historical or deprecated model cannot serve as a new live baseline.");
     } else if (m.kind !== kind) {
       add("Excluded", pendingTaskGuidance[id]?.[task] ?? (kind === "Decision" ? "This workflow requires a dedicated decision model." : "This workflow requires generated output. Decision models return structured judgments."));
@@ -272,6 +276,8 @@ export function assessTask(records: TaskRecord[], task: Task, limits: Constraint
       add("Verify first", "The required fixed snapshot or owner weight release is unconfirmed.");
     } else if ((limits.weights || local) && !m.open) {
       add("Excluded", pendingTaskGuidance[id]?.private ?? "Downloadable weights are required and none are listed.");
+    } else if (baseline?.id === "claude-opus-4-5" && (id === "claude-opus-5-6" || id === "claude-opus-5-5")) {
+      add("Verify first", opusMigration + " " + opusRetention + " Verify the target ID, request features and accepted output.");
     } else if (m.context === null && limits.minimum > 0) {
       add("Verify first", "The model has no published token context limit. " + (pendingTaskGuidance[id]?.[task] ?? "Verify the actual request allowance."));
     } else if (m.nominalContext && limits.minimum > 0) {

@@ -10,7 +10,7 @@ const blank = ["", ""];
 export function selectionFor(query: PairQuery): Selection {
   const keys = Object.keys(query);
   if (!keys.length) return { ids: blank };
-  if (keys.length === 1 && typeof query.replacement === "string" && modelMap.has(query.replacement)) return { ids: blank };
+  if (keys.length === 1 && typeof query.replacement === "string" && modelMap.has(query.replacement) && !modelMap.get(query.replacement)?.restrictedAccess) return { ids: blank };
   if (keys.some(key => !["models", "a", "b"].includes(key))) return { ids: blank, error: "Unknown comparison parameter. Use the model picker to rebuild the link." };
   if (keys.some(key => typeof query[key] !== "string")) return { ids: blank, error: "Each parameter must appear only once." };
   if ("models" in query && keys.length > 1) return { ids: blank, error: "Use either models or the earlier a and b format in one link." };
@@ -96,7 +96,8 @@ function Comparison({ entries }: { entries: CatalogEntry[] }) {
               </tr>;
             })}
             {entries.some(m => m.nativeApiId) && <tr><th scope="row">Announced direct API</th>{entries.map(m => <td key={m.id}>{m.nativeApiId ? m.nativeApiId + " · pending launch" : "See profile"}</td>)}</tr>}
-            {entries.some(m => m.nativeWeightId) && <><tr><th scope="row">Native weight ID and license</th>{entries.map(m => <td key={m.id}>{m.nativeWeightId ?? "See profile"} · {m.licenseAndWeights ?? "License conditions unconfirmed"}</td>)}</tr><tr><th scope="row">Reported maximum output / scoped hosted limits</th>{entries.map(m => <td key={m.id}>{m.reportedOutputLimit ?? (m.pricing[0].hostedLimits ? `${m.pricing[0].channel}: ${m.pricing[0].hostedLimits.contextTokens.toLocaleString("en-US")} context, ${m.pricing[0].hostedLimits.maxOutputTokens.toLocaleString("en-US")} maximum completion tokens` : "See profile")}</td>)}</tr></>}
+            {entries.some(m => m.nativeWeightId) && <tr><th scope="row">Native weight ID and license</th>{entries.map(m => <td key={m.id}>{m.nativeWeightId ?? "See profile"} · {m.licenseAndWeights ?? "License conditions unconfirmed"}</td>)}</tr>}
+            {entries.some(m => m.reportedOutputLimit || m.pricing[0].hostedLimits) && <tr><th scope="row">Reported maximum output / scoped hosted limits</th>{entries.map(m => <td key={m.id}>{m.reportedOutputLimit ?? (m.pricing[0].hostedLimits ? `${m.pricing[0].channel}: ${m.pricing[0].hostedLimits.contextTokens.toLocaleString("en-US")} context, ${m.pricing[0].hostedLimits.maxOutputTokens.toLocaleString("en-US")} maximum completion tokens` : m.restrictedAccess ? "Unconfirmed" : "See profile")}</td>)}</tr>}
             <tr><th scope="row">Dated quotes · per 1M tokens unless shown USD/min</th>{entries.map(m => <td key={m.id}>{m.pricing.map((q, index) =>
               <p key={index}><strong>{q.provider}</strong><br/>{priceText(q)}{(q.inputPerMillion !== undefined || q.durationRates) && q.note ? " · " + q.note : ""}
                 {q.detailsHref && <> · <Link href={q.detailsHref}>Full tariff</Link></>}<br/>
@@ -115,7 +116,7 @@ function Comparison({ entries }: { entries: CatalogEntry[] }) {
 export function PairSelector({ query }: { query: PairQuery }) {
   const { ids, error, conflict } = selectionFor(query);
   const options = models.map(m => ({
-    slug: m.slug, label: m.name + (m.historical ? " (historical)" : m.lifecycle === "Deprecated" ? " (deprecated)" : ""),
+    slug: m.slug, label: m.name + (m.restrictedAccess ? " (invitation-only)" : m.historical ? " (historical)" : m.lifecycle === "Deprecated" ? " (deprecated)" : ""),
   }));
   return <section aria-labelledby="pair-heading">
     <h2 id="pair-heading">Choose two to five models</h2>

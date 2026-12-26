@@ -2,6 +2,7 @@
 import { models } from "../lib/models/catalog";
 import { assessTask, taskRecord, tasks, type Task } from "../lib/models/task-choices";
 import { flashSourceScopes, searchSources } from "../lib/models/december-flash-intake";
+import { claudeAdaScopes } from "../lib/models/claude-ada";
 import { prioritySourceScopes } from "../lib/models/december-priority-intake";
 
 const day = process.argv[2] ?? new Intl.DateTimeFormat("sv-SE", {timeZone: "Asia/Shanghai"}).format(new Date());
@@ -26,6 +27,7 @@ for (const provider of [...new Set(models.map(m => m.provider))].sort()) {
       links.add(review.source.url);
     }
     if (m.developer.id === "deepseek") for (const source of Object.values(searchSources)) links.add(source.url);
+    for (const { source } of claudeAdaScopes[m.id] ?? []) links.add(source.url);
     if (notice) {
       console.log("  Policy", notice.effective, notice.scope, "checked", notice.source.accessed);
       links.add(notice.source.url);

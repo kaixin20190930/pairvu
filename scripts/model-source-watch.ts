@@ -2,6 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { gemini4Sources, models, type Source } from "../lib/models/catalog";
 import { efficientChangelog } from "../lib/models/efficient-models";
 import { flashSourceScopes, searchSources } from "../lib/models/december-flash-intake";
+import { claudeAdaScopes } from "../lib/models/claude-ada";
 import { prioritySourceScopes } from "../lib/models/december-priority-intake";
 
 const hosts = new Set([
@@ -11,6 +12,7 @@ const hosts = new Set([
   "microsoft.ai", "docs.github.com", "dev.meta.ai", "research.meta.ai", "docs.z.ai", "z.ai", "platform.kimi.ai",
   "platform.minimax.io", "www.minimax.io", "help.aliyun.com", "qwenlm.github.io",
   "www.kimi.com", "platform.kimi.com", "hunyuan.tencent.com",
+  "openai.com", "deploymentsafety.openai.com",
   "mistral.ai", "docs.mistral.ai", "www.primeintellect.ai", "openrouter.ai",
 ]);
 
@@ -31,20 +33,21 @@ export function inventory() {
       if (!sources.has(key)) sources.set(key, new Set());
       sources.get(key)!.add(model.id + " · " + scope);
     }
-    add(service?.source);
+    add(service?.source, model.restrictedAccess ? "Voyager partner access" : channel);
     add(weights?.source, "Weights");
     add(notice?.source);
     if (model.developer.id === "deepseek") for (const source of Object.values(searchSources)) add(source, "Standalone Search API");
     const explicit = flashSourceScopes[model.id] ?? prioritySourceScopes[model.id];
+    for (const { source, scope } of claudeAdaScopes[model.id] ?? []) add(source, scope);
     if (explicit) {
       for (const { source, scope } of explicit) add(source, scope);
-    } else {
+    } else if (!model.restrictedAccess) {
       add(model.sources[0]);
       add(model.statusSource);
     }
     for (const quote of model.pricing) add(quote.source, quote.channel === "Self-hosted" ? "Weights" : quote.channel);
     for (const artifact of model.artifacts ?? []) add(artifact.source, "Weights");
-    if (model.provider === "OpenAI") {
+    if (model.provider === "OpenAI" && !model.restrictedAccess) {
       add(efficientChangelog);
       add(models.find(m => m.id === "gpt-5-2")?.statusSource);
     }

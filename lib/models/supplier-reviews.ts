@@ -35,6 +35,9 @@ const beijing = { scope: "Alibaba Model Studio hosted pricing in Beijing. Verify
 
 // Explicit membership avoids inheriting a review just by matching a developer or family.
 const hosted: Record<string, ReviewPlan> = {
+  "claude-opus-5-6": { checked: "2026-12-26", due: "2027-01-02", scope: "Claude API Standard. Verify 30-day retention or approved enterprise ZDR before use." },
+  "claude-sonnet-5-6": { checked: "2026-12-26", due: "2027-01-02", scope: "Claude API Standard. Check account access and data handling." },
+  "gpt-ada": { checked: "2026-12-26", due: "2027-01-02", source: "policy", state: "pending", scope: "Invitation-only Voyager preview. Vetted partner, region and use-case approval required." },
   "kimi-k3-2-flash": { checked: "2026-12-26", due: "2027-01-02", scope: "OpenRouter listed rates only. Direct Kimi API launch and weights pending. Verify account access." },
   "hy4-1-flash": { checked: "2026-12-26", due: "2027-01-02", scope: "OpenRouter list price and provider discounts observed December 26. Expiry, direct API access and rates unconfirmed." },
   "mistral-5-nano": { state: "pending", source: "model", checked: "2026-12-21", due: "2026-12-28", scope: "Mistral API public preview and published Standard base quote. Verify account, region and request limits." },
@@ -43,7 +46,7 @@ const hosted: Record<string, ReviewPlan> = {
   "gpt-6-3-astra": openai, "gpt-6-2-astra": openai, "gpt-6-astra": openai, "gpt-6-2-sol": openai,
   "gpt-6-luna": openai, "gpt-6-1-terra": openai, "gpt-5-2": openai,
   "claude-opus-5-5": anthropic, "claude-sonnet-5-5": anthropic, "claude-haiku-5-5": anthropic, "fable-5-2": anthropic,
-  "claude-opus-4-5": { state: "historical", source: "policy", scope: "Deprecated on the Claude API. Retirement scheduled for 2027-01-22." },
+  "claude-opus-4-5": { state: "historical", source: "policy", checked: "2026-12-26", due: "2027-01-02", scope: "Deprecated on the Claude API. Tentative retirement 2027-01-22. Prefer Opus 5.6 if retention-eligible; otherwise review Opus 5.5." },
   "gemini-4-argon": { state: "historical", source: "policy", scope: "Gemini Developer API forwards existing projects to Carbon and blocks new projects." },
   "gemini-4-carbon": { scope: "Paid Gemini Developer API Standard rate and migration target." },
   "gemini-4-neon": { scope: "Gemini API paid tier, Standard rates and window." },

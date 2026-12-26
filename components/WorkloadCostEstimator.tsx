@@ -86,7 +86,7 @@ export function WorkloadCostEstimator({ records, initialBaseline = "", initialMo
   const count = records.filter(record => !availability.get(record.id)).length;
   const modelOptions = (current: string, allowSwap = false) => <>
     <option value="">Choose a model</option>
-    {records.map(record => <option key={record.id} value={record.id} disabled={!allowSwap && current !== record.id && chosen.includes(record.id)}>{record.name}{availability.get(record.id) ? " · unavailable" : ""}</option>)}
+    {records.map(record => <option key={record.id} value={record.id} disabled={record.currency === null || (!allowSwap && current !== record.id && chosen.includes(record.id))}>{record.name}{availability.get(record.id) ? " · unavailable" : ""}</option>)}
   </>;
 
   return <section id="workload-cost" className="workload-cost" aria-labelledby="workload-heading">

@@ -1,11 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { opusRetention, claudeSources } from "@/lib/models/claude-ada";
 import { useEffect, useState } from "react";
 import { markDecisionSignal } from "./DecisionAnalytics";
 import { assessTask, goals, manualBaseline, tasks, type Goal, type Scope, type Task, type TaskRecord } from "@/lib/models/task-choices";
 
 const batch = [
+  ["claude-opus-5-6", "USD $2 input / $10 output per million. Check cache rates separately and confirm retention eligibility."],
+  ["claude-sonnet-5-6", "USD $1 input / $5 output per million. Check cache rates separately."],
   ["claude-haiku-5-5", "USD $0.05 input / $0.25 output per million up to 100K prompt tokens, then $0.25 / $1.25."],
   ["claude-opus-5-5", "USD $2 input / $10 output per million."],
   ["claude-sonnet-5-5", "USD $1 input / $5 output per million."],
@@ -97,7 +100,7 @@ export function TaskChoices({ records, selected, initialCurrent = "" }: { record
       <label>Current solution<select value={current} onChange={event => { setCurrent(event.target.value); setOutage(false); }}>
         <option value="">First model / no baseline</option>
         <option value={manualBaseline}>Manual work or rules</option>
-        {records.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}
+        {records.map(m => <option key={m.id} value={m.id} disabled={m.restrictedAccess}>{m.name}{m.restrictedAccess ? " · invitation-only" : ""}</option>)}
       </select></label>
       <label>Goal<select value={goal} onChange={event => setGoal(event.target.value as Goal)}>{Object.entries(goals).map(([id, title]) => <option key={id} value={id}>{title}</option>)}</select></label>
       <label>Model identity<select value={scope} onChange={event => setScope(event.target.value as Scope)}>
@@ -115,7 +118,8 @@ export function TaskChoices({ records, selected, initialCurrent = "" }: { record
     {error ? <p role="alert">{error}</p> : <section data-decision-task={task} data-replacement-advice={interacted && current ? "true" : undefined}>
       <div className="task-next">
         <strong>Baseline</strong> · {baseline ? <Link href={`/models/${baseline.id}`}>{baseline.name}</Link> : current === manualBaseline ? "Manual or rule-based workflow" : "First model selection"}
-        {baseline && <p>{retired ? <>{baseline.access} <a data-decision-source-role="availability" href={baseline.policy.url}>Official lifecycle guidance</a>{baseline.forwarding && <> · Documented target ID: <code>{baseline.forwarding.replacement}</code>. Verify the request and actual response version. Do not compare two names for the same route.</>}</> : outage ? "Preserve the failing baseline and confirm the incident; the public catalog does not establish operational availability." : "Retain current settings if they meet your acceptance criteria. First test one configuration change at a time (reasoning, caching or request size when supported)."}</p>}
+        {baseline && <p>{baseline.restrictedAccess ? baseline.access : retired ? <>{baseline.access} <a data-decision-source-role="availability" href={baseline.policy.url}>Official lifecycle guidance</a>{baseline.forwarding && <> · Documented target ID: <code>{baseline.forwarding.replacement}</code>. Verify the request and actual response version. Do not compare two names for the same route.</>}</> : outage ? "Preserve the failing baseline and confirm the incident; the public catalog does not establish operational availability." : "Retain current settings if they meet your acceptance criteria. First test one configuration change at a time (reasoning, caching or request size when supported)."}</p>}
+        {baseline?.id === "claude-opus-4-5" && <p>{opusRetention} <Link href="/models/claude-opus-5-6">Preferred Opus 5.6</Link> · <Link href="/models/claude-opus-5-5">Opus 5.5 fallback only if retention requirements cannot be met</Link> · <a href={claudeSources.migration.url}>Migration guide</a></p>}
         {scope === "exact" && <p>Keep exact identity. Verify the actual response snapshot or artifact revision and format before changing channel or deployment. The catalog does not pin weight revision hashes.</p>}
         {local && goal === "channel" && <p>Changing hosted providers requires an API workflow. The private deployment task keeps its local weight constraint.</p>}
         {goal === "channel" && !local && baseline && <p>Check {baseline.channel} and the profile's published service details for an alternate channel serving the same version. Confirm the account, region and version rather than assuming equivalent hosting.</p>}
@@ -135,7 +139,7 @@ export function TaskChoices({ records, selected, initialCurrent = "" }: { record
           </div>
           {chosen.length >= 2 && <Link className="primary-link-button" href={`/compare?models=${chosen.join(",")}#pair-heading`} onClick={() => {interact(); markDecisionSignal("candidate_selected");}}>Compare {chosen.length} candidates</Link>}
         </>}
-        <p><Link href={costHref}>Estimate monthly cost for {costSelection.length >= 2 ? "these picks" : baseline ? baseline.name : "a model"}</Link>{baseline && costSelection.length >= 2 && !costSelection.includes(baseline.id) && <> · <Link href={`/compare?replacement=${baseline.id}#workload-cost`}>Use current model as cost baseline</Link></>} · <a href="#migration-report">Read a migration report</a> · <a href="#switch-check">Compare your local results</a></p>
+        {!baseline?.restrictedAccess && <p><Link href={costHref}>Estimate monthly cost for {costSelection.length >= 2 ? "these picks" : baseline ? baseline.name : "a model"}</Link>{baseline && costSelection.length >= 2 && !costSelection.includes(baseline.id) && <> · <Link href={`/compare?replacement=${baseline.id}#workload-cost`}>Use current model as cost baseline</Link></>} · <a href="#migration-report">Read a migration report</a> · <a href="#switch-check">Compare your local results</a></p>}
         {task === "decisions" && <Link href="/compare/gemini-decision-2-vs-nemotron-3-5-decision">Check hosted and local decision evidence</Link>}
       </div>
       <ul className="task-results">{shortlist.map(renderResult)}</ul>
@@ -150,6 +154,7 @@ export function TaskChoices({ records, selected, initialCurrent = "" }: { record
       <summary>Asynchronous batch processing · separate billing reference</summary>
       <p>Claude API Message Batches at <code>POST /v1/messages/batches</code> discount standard input and output rates by 50%. Batches expire after 24 hours. Inspect per-request results and handle expiration. The interactive filters above exclude this discount.</p>
       <ul>{batch.map(([id, quote]) => <li key={id}><Link href={`/models/${id}`}>{records.find(m => m.id === id)!.name}</Link> · {quote}</li>)}</ul>
+      <p><a href={claudeSources.pricing.url}>Claude 5.6 rates</a> · checked {claudeSources.pricing.accessed}.</p>
       <p><a href="https://platform.claude.com/docs/en/build-with-claude/batch-processing">Official prices, eligibility and expiry</a> · checked November 26, 2026. Tools, cache terms and other channels can change the bill.</p>
     </details>
   </section>;
