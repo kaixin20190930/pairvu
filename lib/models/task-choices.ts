@@ -256,6 +256,7 @@ export function assessTask(records: TaskRecord[], task: Task, limits: Constraint
     const add = (outcome: Outcome, reason: string) => results.push({ model: m, outcome, reason });
     const { service, weights } = m.reviews;
     const isBaseline = id === limits.current;
+    const opusMigrationTarget = baseline?.id === "claude-opus-4-5" && (id === "claude-opus-5-6" || id === "claude-opus-5-5");
     const exactWeight = local || limits.weights;
     const exactKnown = !exactWeight && !!m.snapshot; // The catalog has no pinned weight revision hashes.
     if (m.restrictedAccess) {
@@ -276,16 +277,16 @@ export function assessTask(records: TaskRecord[], task: Task, limits: Constraint
       add("Verify first", "The required fixed snapshot or owner weight release is unconfirmed.");
     } else if ((limits.weights || local) && !m.open) {
       add("Excluded", pendingTaskGuidance[id]?.private ?? "Downloadable weights are required and none are listed.");
-    } else if (baseline?.id === "claude-opus-4-5" && (id === "claude-opus-5-6" || id === "claude-opus-5-5")) {
-      add("Verify first", opusMigration + " " + opusRetention + " Verify the target ID, request features and accepted output.");
     } else if (m.context === null && limits.minimum > 0) {
       add("Verify first", "The model has no published token context limit. " + (pendingTaskGuidance[id]?.[task] ?? "Verify the actual request allowance."));
-    } else if (m.nominalContext && limits.minimum > 0) {
+    } else if (!opusMigrationTarget && m.nominalContext && limits.minimum > 0) {
       add("Verify first", "The listed window is nominal; verify actual shared capacity. " + (pendingTaskGuidance[id]?.[task] ?? tasks[task].gap));
     } else if (m.context !== null && m.context < limits.minimum) {
       add("Excluded", "The listed window falls below your minimum.");
     } else if (cap !== null && m.currency === "USD" && m.price !== undefined && m.price > cap) {
       add("Excluded", "The listed first input tier exceeds your cap.");
+    } else if (opusMigrationTarget) {
+      add("Verify first", opusMigration + " " + opusRetention + " Verify the target ID, request features and accepted output.");
     } else if (pendingTaskGuidance[id]) {
       add("Verify first", pendingTaskGuidance[id][task] + (m.durationPrice ? " The published tariff is session-duration billing; token-price comparisons do not apply." : ""));
     } else if ((limits.weights || local) && blocked(weights, on)) {

@@ -15,6 +15,7 @@ import StaticComparison from "../app/compare/[slug]/page";
 import ComparePage, { generateMetadata } from "../app/compare/page";
 import sitemap from "../app/sitemap";
 import { filterDirectory, type DirectoryRow } from "../components/ModelDirectory";
+import { OpusMigrationTargets } from "../components/TaskChoices";
 import { selectionFor } from "../components/PairSelector";
 import { models, modelMap, comparisons, fxSnapshot, formatTokens, priceText, cursorBench, browseComp, bestOpen, bestChinese } from "../lib/models/catalog";
 import { channelText } from "../lib/models/identity";
@@ -168,6 +169,36 @@ async function main() {
       assert.ok(!result.eligible.includes(id));
     }
     assert.ok(!result.eligible.includes(ada.id));
+  }
+  const targets = ["claude-opus-5-6", "claude-opus-5-5"];
+  const constraints = { current: migrated.id, minimum: 0, ceiling: null, weights: false, goal: "upgrade" } as const;
+  const checks = [
+    { limits: { ceiling: 1 }, reason: /exceeds your cap/ },
+    { limits: { minimum: 1_000_001 }, reason: /below your minimum/ },
+    { limits: { minimum: 1_000_000, ceiling: 1 }, reason: /exceeds your cap/ },
+    { limits: { weights: true }, reason: /weights/i },
+    { limits: { scope: "exact" as const }, reason: /exact baseline/ },
+    { limits: { ceiling: 4, minimum: 1_000_000 }, reason: null },
+    { limits: {}, reason: null },
+  ];
+  for (const { limits, reason } of checks) {
+    const { results } = assessTask(records, "coding", { ...constraints, ...limits }, [], checked);
+    const html = render(<OpusMigrationTargets results={results}/>);
+    assert.ok(html.includes(claudeSources.migration.url));
+    for (const id of targets) {
+      const match = results.find(item => item.model.id === id)!;
+      assert.equal(match.outcome, reason ? "Excluded" : "Verify first");
+      if (reason) assert.match(match.reason, reason);
+      else assert.ok(match.reason.includes(opusMigration) && match.reason.includes(opusRetention));
+      assert.equal(html.includes(`href="/models/${id}"`), !reason);
+    }
+  }
+  const { results } = assessTask(records, "coding", constraints, [], checked);
+  for (const id of targets) {
+    const partial = results.map(result => result.model.id === id ? { ...result, outcome: "Excluded" as const } : result);
+    const html = render(<OpusMigrationTargets results={partial}/>);
+    assert.ok(!html.includes(`href="/models/${id}"`));
+    assert.ok(html.includes(`href="/models/${targets.find(other => other !== id)}"`));
   }
   const usage = { requests: 10, uncachedInput: 400_000, cacheRead: 0, cacheWrite30m: 0, cacheWrite12h: 0, output: 10_000 };
   for (const id of newSlugs) {

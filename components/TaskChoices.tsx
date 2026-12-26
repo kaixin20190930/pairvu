@@ -35,6 +35,18 @@ function Evidence({ model: m, local }: { model: TaskRecord; local: boolean }) {
   </div>;
 }
 
+export function OpusMigrationTargets({ results }: { results: ReturnType<typeof assessTask>["results"] }) {
+  const available = (id: string) => results.some(result => result.model.id === id && result.outcome !== "Excluded");
+  const preferred = available("claude-opus-5-6");
+  const fallback = available("claude-opus-5-5");
+  return <>
+    <p>Published retention policy · {opusRetention} <a href={claudeSources.migration.url}>Migration guide</a></p>
+    {preferred || fallback ? <p>Check against your current filters · {preferred && <Link href="/models/claude-opus-5-6">Preferred Opus 5.6 if eligible</Link>}
+      {preferred && fallback && " · "}{fallback && <Link href="/models/claude-opus-5-5">Opus 5.5 fallback only if retention requirements cannot be met</Link>}</p>
+      : <p>Both Opus migration targets are excluded by your current filters.</p>}
+  </>;
+}
+
 export function TaskChoices({ records, selected, initialCurrent = "" }: { records: TaskRecord[]; selected: string[]; initialCurrent?: string }) {
   const defaultTask = (id: string): Task => records.find(m => m.id === id)?.kind === "Decision" ? "decisions" : "coding";
   const [task, setTask] = useState<Task>(() => defaultTask(initialCurrent));
@@ -119,7 +131,7 @@ export function TaskChoices({ records, selected, initialCurrent = "" }: { record
       <div className="task-next">
         <strong>Baseline</strong> · {baseline ? <Link href={`/models/${baseline.id}`}>{baseline.name}</Link> : current === manualBaseline ? "Manual or rule-based workflow" : "First model selection"}
         {baseline && <p>{baseline.restrictedAccess ? baseline.access : retired ? <>{baseline.access} <a data-decision-source-role="availability" href={baseline.policy.url}>Official lifecycle guidance</a>{baseline.forwarding && <> · Documented target ID: <code>{baseline.forwarding.replacement}</code>. Verify the request and actual response version. Do not compare two names for the same route.</>}</> : outage ? "Preserve the failing baseline and confirm the incident; the public catalog does not establish operational availability." : "Retain current settings if they meet your acceptance criteria. First test one configuration change at a time (reasoning, caching or request size when supported)."}</p>}
-        {baseline?.id === "claude-opus-4-5" && <p>{opusRetention} <Link href="/models/claude-opus-5-6">Preferred Opus 5.6</Link> · <Link href="/models/claude-opus-5-5">Opus 5.5 fallback only if retention requirements cannot be met</Link> · <a href={claudeSources.migration.url}>Migration guide</a></p>}
+        {baseline?.id === "claude-opus-4-5" && <OpusMigrationTargets results={results}/>}
         {scope === "exact" && <p>Keep exact identity. Verify the actual response snapshot or artifact revision and format before changing channel or deployment. The catalog does not pin weight revision hashes.</p>}
         {local && goal === "channel" && <p>Changing hosted providers requires an API workflow. The private deployment task keeps its local weight constraint.</p>}
         {goal === "channel" && !local && baseline && <p>Check {baseline.channel} and the profile's published service details for an alternate channel serving the same version. Confirm the account, region and version rather than assuming equivalent hosting.</p>}
