@@ -1,0 +1,243 @@
+{
+  "checkedAt": "2026-12-26T06:13:21Z",
+  "reviewedAt": "2026-12-26T06:14:37.787Z",
+  "checks": [
+    {
+      "name": "exact deployment health and Worker version",
+      "status": "PASS",
+      "details": {
+        "ok": true,
+        "service": "pairvu",
+        "release": "public-beta",
+        "buildSha": "1486d7bb552a79e3d5f463e1a884153384166e89",
+        "platformVersion": "b0c6fad9-5a9d-4181-ad8b-9fd815224bbf"
+      }
+    },
+    {
+      "name": "navigation and canonical metadata including pair noindex",
+      "status": "PASS",
+      "details": {
+        "home": {
+          "canonical": "https://pairvu.com",
+          "robots": "index, follow",
+          "headerCTA": "/compare#switch-check"
+        },
+        "directory": {
+          "canonical": "https://pairvu.com/models",
+          "robots": "index, follow",
+          "headerCTA": "/compare#switch-check"
+        },
+        "pair": {
+          "canonical": "https://pairvu.com/compare",
+          "robots": "noindex, follow",
+          "headerCTA": "#switch-check"
+        },
+        "pricing": {
+          "canonical": "https://pairvu.com/llm-pricing",
+          "robots": "index, follow",
+          "headerCTA": "/compare#switch-check"
+        },
+        "compare": {
+          "canonical": "https://pairvu.com/compare",
+          "robots": "index, follow",
+          "headerCTA": "#switch-check"
+        }
+      }
+    },
+    {
+      "name": "home explore, compare, and local verification links",
+      "status": "PASS",
+      "details": {
+        "routes": [
+          "/models",
+          "/compare",
+          "/compare#switch-check"
+        ],
+        "heading": "Choose a model. Test the switch.",
+        "publishedPair": "/compare/gpt-6-luna-vs-gpt-6-2-sol"
+      }
+    },
+    {
+      "name": "model directory and task entry",
+      "status": "PASS",
+      "details": {
+        "profiles": 41,
+        "links": [
+          "/models/amazon-ergo",
+          "/models/fable-5-2",
+          "/models/claude-haiku-5-5",
+          "/models/claude-opus-4-5",
+          "/models/claude-opus-5-5",
+          "/models/claude-opus-5-6",
+          "/models/claude-sonnet-5-5",
+          "/models/claude-sonnet-5-6",
+          "/models/deepseek-v4-1-flash",
+          "/models/deepseek-v3-2",
+          "/models/gemini-3-1-pro-preview",
+          "/models/gemini-4-argon",
+          "/models/gemini-4-carbon",
+          "/models/gemini-4-neon",
+          "/models/gemini-decision-2",
+          "/models/glm-5",
+          "/models/gpt-5-2",
+          "/models/gpt-6-astra",
+          "/models/gpt-6-luna",
+          "/models/gpt-6-1-terra",
+          "/models/gpt-6-3-astra",
+          "/models/gpt-6-2-astra",
+          "/models/gpt-6-2-sol",
+          "/models/gpt-ada",
+          "/models/gpt-live-1-2",
+          "/models/hy4-1-flash",
+          "/models/intellect-4",
+          "/models/kimi-k2-5",
+          "/models/kimi-k3-2-flash",
+          "/models/mai-code-2-flash",
+          "/models/minimax-m2-1",
+          "/models/mistral-5-flash",
+          "/models/mistral-5-nano",
+          "/models/muse-glimmer-1-5",
+          "/models/muse-wonder",
+          "/models/nemotron-3-5-decision",
+          "/models/qwen-4-max-preview",
+          "/models/qwen3-8b",
+          "/models/qwen3-5-397b-a17b",
+          "/models/qwen3-8-2-4t-a95b",
+          "/models/qwen3-8-27b"
+        ]
+      }
+    },
+    {
+      "name": "compare tools, local Switch Check and fictional sample CTA",
+      "status": "PASS",
+      "details": {
+        "anchors": [
+          "#pair-heading",
+          "#tasks",
+          "#workload-cost",
+          "#switch-check",
+          "#migration-report",
+          "#comparisons"
+        ],
+        "sampleCTA": "Run a sample comparison",
+        "fileInputs": 2,
+        "initialDecision": "not rendered"
+      }
+    },
+    {
+      "name": "Luna and Sol factual comparison, planning separation and cost carryover",
+      "status": "PASS",
+      "details": {
+        "models": [
+          "gpt-6-luna",
+          "gpt-6-2-sol"
+        ],
+        "selectedInPickerAndEstimator": [
+          "gpt-6-luna",
+          "gpt-6-2-sol",
+          "gpt-6-luna",
+          "gpt-6-2-sol"
+        ],
+        "context": "1,050,000 tokens",
+        "prices": [
+          "USD 0.1 in / 0.5 out",
+          "USD 2 in / 10 out"
+        ]
+      }
+    },
+    {
+      "name": "pricing links, unsupported tariff boundaries and unit consistency",
+      "status": "PASS",
+      "details": {
+        "supported": 10,
+        "catalog": 41,
+        "unsupported": [
+          "gpt-live-1-2",
+          "gpt-ada",
+          "muse-glimmer-1-5"
+        ],
+        "pricingLinks": [
+          "/compare#switch-check",
+          "/compare#migration-report"
+        ]
+      }
+    }
+  ],
+  "targets": {
+    "health": {
+      "name": "health",
+      "path": "/api/health",
+      "before": "2026-12-26 06:13:18 UTC",
+      "after": "2026-12-26 06:13:20 UTC",
+      "chunk_id": "9131b7",
+      "wall_time_seconds": 0.677020584,
+      "exit_code": 0,
+      "original_token_count": 4,
+      "output": "200 1.782063 165"
+    },
+    "home": {
+      "name": "home",
+      "path": "/",
+      "before": "2026-12-26 06:13:18 UTC",
+      "after": "2026-12-26 06:13:20 UTC",
+      "chunk_id": "232ab1",
+      "wall_time_seconds": 0.400652417,
+      "exit_code": 0,
+      "original_token_count": 5,
+      "output": "200 1.503694 87742"
+    },
+    "directory": {
+      "name": "directory",
+      "path": "/models",
+      "before": "2026-12-26 06:13:18 UTC",
+      "after": "2026-12-26 06:13:21 UTC",
+      "chunk_id": "f87d87",
+      "wall_time_seconds": 1.854700583,
+      "exit_code": 0,
+      "original_token_count": 5,
+      "output": "200 2.958787 124493"
+    },
+    "compare": {
+      "name": "compare",
+      "path": "/compare",
+      "before": "2026-12-26 06:13:18 UTC",
+      "after": "2026-12-26 06:13:21 UTC",
+      "chunk_id": "7329c4",
+      "wall_time_seconds": 1.555558708,
+      "exit_code": 0,
+      "original_token_count": 5,
+      "output": "200 2.661199 324047"
+    },
+    "pair": {
+      "name": "pair",
+      "path": "/compare?models=gpt-6-luna,gpt-6-2-sol",
+      "before": "2026-12-26 06:13:18 UTC",
+      "after": "2026-12-26 06:13:21 UTC",
+      "chunk_id": "081973",
+      "wall_time_seconds": 2.089282792,
+      "exit_code": 0,
+      "original_token_count": 5,
+      "output": "200 3.192869 336055"
+    },
+    "pricing": {
+      "name": "pricing",
+      "path": "/llm-pricing",
+      "before": "2026-12-26 06:13:18 UTC",
+      "after": "2026-12-26 06:13:21 UTC",
+      "chunk_id": "3df5d2",
+      "wall_time_seconds": 1.560615417,
+      "exit_code": 0,
+      "original_token_count": 5,
+      "output": "200 2.667895 216462"
+    }
+  },
+  "digests": {
+    "pair.body": "3e0204b565781b7cb175251a85f99f31d1ce6f106a1245cb5363b2aee3beff76",
+    "home.body": "c57658e6e657a4bfe02906501d4ebfdbcd7b396ebb2cf20db3c0a33542d11960",
+    "compare.body": "07602820143ab06b9e8f4f87b0c25e763300b33806f812e4f8a43aeaa4e02452",
+    "directory.body": "09462ab2e54599c55c3d91d10ba471bf75fc892c33ca20e1aab48f76520253b5",
+    "pricing.body": "bd9bd03077407d27cac7e9d55825d1600809e4bd7f17f0e31e1259967fbce280",
+    "health.body": "d5e849215a7b6f953703a3ea2d141371f62f6e24cb0b7ec91d3c0851a817e03b"
+  },
+  "diagnostic": "Two separate nav elements share the Comparison tools label. Refined selector to compare-paths and report-links separately, same six bodies. HTTP only, no browser action."
+}

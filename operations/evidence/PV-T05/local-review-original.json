@@ -1,0 +1,514 @@
+{
+  "unitId": "PV-T05",
+  "candidateSha": "1486d7bb552a79e3d5f463e1a884153384166e89",
+  "reviewerThreadId": "/root/ops_reviewer",
+  "result": "PASS",
+  "checks": [
+    {
+      "name": "home and navigation",
+      "status": "PASS",
+      "details": {
+        "browser": {
+          "nav": [
+            "/compare",
+            "/models",
+            "/benchmarks",
+            "/leaderboard",
+            "/llm-pricing"
+          ],
+          "homeLinks": [
+            "/models",
+            "/compare",
+            "/compare#switch-check"
+          ],
+          "landed": "http://127.0.0.1:43175/compare#switch-check"
+        },
+        "steps": "Local / desktop and 375px. Inspect header and home paths. Open /models then header Switch Check and independently use Verify your results. Land /compare#switch-check. All five existing header links intact. Desktop keyboard Tab and Enter on Switch Check with 3px visible outline."
+      }
+    },
+    {
+      "name": "compare context and links",
+      "status": "PASS",
+      "details": {
+        "browser": {
+          "ada": [
+            {
+              "text": "GPT-Ada (invitation-only)",
+              "disabled": false,
+              "selected": false,
+              "section": ""
+            },
+            {
+              "text": "GPT-Ada (invitation-only)",
+              "disabled": false,
+              "selected": true,
+              "section": ""
+            },
+            {
+              "text": "GPT-Ada (invitation-only)",
+              "disabled": false,
+              "selected": false,
+              "section": ""
+            },
+            {
+              "text": "GPT-Ada · invitation-only",
+              "disabled": true,
+              "selected": false,
+              "section": "tasks"
+            },
+            {
+              "text": "GPT-Ada · unavailable",
+              "disabled": true,
+              "selected": false,
+              "section": "workload-cost"
+            },
+            {
+              "text": "GPT-Ada · unavailable",
+              "disabled": true,
+              "selected": false,
+              "section": "workload-cost"
+            }
+          ],
+          "ids": [
+            "pair-heading",
+            "tasks",
+            "workload-cost",
+            "switch-check",
+            "migration-report",
+            "comparisons"
+          ],
+          "carry": [
+            "/compare?models=gpt-6-3-astra,gpt-6-2-sol#workload-cost",
+            "/compare?models=gpt-6-3-astra,gpt-6-2-sol#switch-check"
+          ],
+          "selected": "gpt-6-3-astra,gpt-6-2-sol",
+          "unsupported": [
+            "gpt-live-1-2",
+            "gpt-ada",
+            "muse-glimmer-1-5"
+          ],
+          "baseRobots": "index, follow",
+          "queryRobots": "noindex, follow"
+        },
+        "steps": "/compare base index, follow canonical /compare. Six anchors with matching targets. Pick Astra and Sol, query remains across task, cost and results links, plans and estimator carry selected pair. /compare?models=gpt-live-1-2,gpt-ada,muse-glimmer-1-5#workload-cost shows unsupported rate reasons, planning includes all three. GPT-Ada is selected in second of three enabled factual pickers, disabled and unselected in task baseline and both estimator selectors. Known pair /compare/gpt-6-3-astra-vs-gpt-6-2-sol has both scoped links; Switch Check follow-through retains pair, query noindex, follow, canonical /compare. First local browser confirmed picker, anchors, planning and canonical. Controller executed my focused supplement with corrected option assertion. I independently checked exact script delta, raw evidence, selection sequence and navigation, including the three disabled options."
+      }
+    },
+    {
+      "name": "report clarity and fictional boundaries",
+      "status": "PASS",
+      "details": {
+        "browser": {
+          "summary": "Fictional example · No models were called\n\nDefer change and retest\nKnown blockers\nA new candidate failure or critical regression is present, even if aggregate pass counts are unchanged.\n\nNext step · Pause the change. Review the failures, correct the candidate and retest on untouched cases.\n\nReview new issues\nCheck decision gates\nAll case details\n\nExample qualification · Baseline 2/3 · Candidate 2/3\n\nNew failures: Case 2 · Improvements: Case 3.\n\nInvented recorded totals · USD 0.024 → USD 0.009 (62.5% lower in this example). These totals cannot establish comparable savings.\n\nMissing evidence and unconfirmed conditions (8)\n\nDeclared route and configuration change. Scope: all declared cases.",
+          "grid": {
+            "bothPass": 1,
+            "improved": 1,
+            "newFailure": 1,
+            "bothFail": 0,
+            "operational": 0,
+            "unresolved": 0,
+            "unaligned": 0
+          },
+          "decision": "defer",
+          "caseFilter": "case 2 only, restored 3",
+          "gates": 6
+        },
+        "steps": "/compare?models=gpt-6-3-astra,gpt-6-2-sol#switch-check. Run sample. Focused first view shows fictional notice, defer, known blocker, actionable next step before missing evidence. Equal 2/3 with case 2 new failure and case 3 improvement. Invented USD 0.024 to USD 0.009 and 62.5% labeled illustrative and non-comparable. New-issue filter shows one case, details show local fictional case ID and example costs. All cases restores three. Six gates, expandable missing conditions, anonymous fictional download with no source identifiers or savings projection."
+      }
+    },
+    {
+      "name": "local import and anonymous export",
+      "status": "PASS",
+      "details": {
+        "browser": {
+          "templateHashes": [
+            "38c43e8b3d3692c6f58d718c4084a8ecb61f64706a56906ae536e6741ee78781",
+            "1a2a318bbdcebb8ec0462279206d701ae9fcc550983c6ff8ce1b9c3f52b90271"
+          ],
+          "summary": {
+            "schemaVersion": 1,
+            "templateSourceUnverified": true,
+            "decision": "defer",
+            "scope": "all",
+            "change": "Declared route and configuration change",
+            "reasons": [
+              "Confirm the actual route, returned identity and frozen configuration (including a dated snapshot for model runs). Importer-declared verification alone is insufficient.",
+              "Use an independently held-out, predeclared sample and confirm that it was excluded from tuning.",
+              "Confirm matched workload, criteria, conditions and cost/timing boundaries.",
+              "Verify a recoverable original configuration or tested fallback and an owner who can pause and reconcile.",
+              "Confirm that the quality, latency and budget thresholds were fixed before this evaluation.",
+              "Enter all applicable quality, P95 and candidate cost limits.",
+              "Comparable complete costs require all original tasks attempted and the same currency, cost scope and basis.",
+              "Comparable P95 requires the same timing boundary and a duration for every recorded attempt."
+            ],
+            "knownFailures": [
+              "A new candidate failure or critical regression is present, even if aggregate pass counts are unchanged."
+            ],
+            "recovery": [
+              "Preflight one authorized case for access, returned identity and configuration.",
+              "Stop on authentication or critical failure, latency or budget breach; reconcile incomplete, failed and retried work.",
+              "Repeat with untouched held-out evidence before a limited shadow test.",
+              "Restore only a confirmed, available and tested original configuration or fallback. Otherwise pause affected traffic and reconcile before resuming.",
+              "Operational release requires separate authorization."
+            ],
+            "gates": {
+              "sameConditions": false,
+              "identityConfirmed": false,
+              "holdoutConfirmed": false,
+              "rollbackConfirmed": false,
+              "baselineCurrentConfirmed": false,
+              "thresholdsFrozen": false,
+              "minQualifiedPercent": null,
+              "maxP95Seconds": null,
+              "maxCost": null
+            },
+            "basis": {
+              "baseline": {
+                "kind": "model",
+                "currency": "USD",
+                "costScope": "full",
+                "costBasis": "estimate",
+                "timing": "end-to-end"
+              },
+              "candidate": {
+                "kind": "model",
+                "currency": "USD",
+                "costScope": "full",
+                "costBasis": "estimate",
+                "timing": "end-to-end"
+              }
+            },
+            "baseline": {
+              "planned": 3,
+              "attempted": 3,
+              "unexecuted": 0,
+              "attempts": 3,
+              "retries": 0,
+              "successes": 3,
+              "parsed": 3,
+              "delivered": 3,
+              "judged": 3,
+              "qualified": 2,
+              "uncertain": 0,
+              "applicationUnjudged": 0,
+              "contentFailed": 1,
+              "e2eNonqualified": 1,
+              "criticalFailed": 0,
+              "criticalUnknown": 0,
+              "statuses": {
+                "ok": 3,
+                "incomplete": 0,
+                "auth": 0,
+                "network": 0,
+                "quota": 0,
+                "access": 0,
+                "timeout": 0,
+                "protocol": 0,
+                "failed": 0
+              },
+              "knownCosts": 3,
+              "knownCost": 0.024,
+              "totalCost": 0.024,
+              "units": {
+                "perAttempt": 0.008,
+                "perThousandAttempts": 8,
+                "perThousandTasks": 8,
+                "perThousandQualified": 12
+              },
+              "durationCount": 3,
+              "p50": 1,
+              "p95": 1,
+              "successfulDurationCount": 3,
+              "successfulAttempts": 3,
+              "successfulP50": 1,
+              "successfulP95": 1
+            },
+            "candidate": {
+              "planned": 3,
+              "attempted": 3,
+              "unexecuted": 0,
+              "attempts": 3,
+              "retries": 0,
+              "successes": 3,
+              "parsed": 3,
+              "delivered": 3,
+              "judged": 3,
+              "qualified": 2,
+              "uncertain": 0,
+              "applicationUnjudged": 0,
+              "contentFailed": 1,
+              "e2eNonqualified": 1,
+              "criticalFailed": 0,
+              "criticalUnknown": 0,
+              "statuses": {
+                "ok": 3,
+                "incomplete": 0,
+                "auth": 0,
+                "network": 0,
+                "quota": 0,
+                "access": 0,
+                "timeout": 0,
+                "protocol": 0,
+                "failed": 0
+              },
+              "knownCosts": 3,
+              "knownCost": 0.009000000000000001,
+              "totalCost": 0.009000000000000001,
+              "units": {
+                "perAttempt": 0.0030000000000000005,
+                "perThousandAttempts": 3.0000000000000004,
+                "perThousandTasks": 3.0000000000000004,
+                "perThousandQualified": 4.500000000000001
+              },
+              "durationCount": 3,
+              "p50": 1,
+              "p95": 1,
+              "successfulDurationCount": 3,
+              "successfulAttempts": 3,
+              "successfulP50": 1,
+              "successfulP95": 1
+            },
+            "grid": {
+              "bothPass": 1,
+              "improved": 1,
+              "newFailure": 1,
+              "bothFail": 0,
+              "operational": 0,
+              "unresolved": 0,
+              "unaligned": 0
+            },
+            "alignment": {
+              "exact": 3,
+              "provisional": 0,
+              "unaligned": 0,
+              "contentPairs": 3
+            },
+            "costComparable": false,
+            "timingComparable": false,
+            "fullCostComparable": false,
+            "economics": null,
+            "cases": [
+              {
+                "case": 1,
+                "alignment": "matched",
+                "outcome": "both-pass",
+                "newIssue": false,
+                "baseline": "pass",
+                "candidate": "pass"
+              },
+              {
+                "case": 2,
+                "alignment": "matched",
+                "outcome": "new-failure",
+                "newIssue": true,
+                "baseline": "pass",
+                "candidate": "fail"
+              },
+              {
+                "case": 3,
+                "alignment": "matched",
+                "outcome": "improved",
+                "newIssue": false,
+                "baseline": "fail",
+                "candidate": "pass"
+              }
+            ]
+          },
+          "requestsAfterImport": [],
+          "telemetry": [
+            {
+              "keys": [
+                "eventName",
+                "idempotencyKey",
+                "anonymousSessionId",
+                "pagePath",
+                "properties"
+              ],
+              "eventName": "landing_view",
+              "path": "/",
+              "props": {
+                "purpose": "model_decision_v1",
+                "model_click": false,
+                "comparison_click": false,
+                "task_coding": false,
+                "task_context": false,
+                "task_batch": false,
+                "source_specification": false,
+                "source_pricing": false,
+                "source_evaluation": false,
+                "source_availability": false
+              },
+              "anonymous": true,
+              "key": true
+            },
+            {
+              "keys": [
+                "eventName",
+                "idempotencyKey",
+                "anonymousSessionId",
+                "pagePath",
+                "properties"
+              ],
+              "eventName": "landing_view",
+              "path": "/",
+              "props": {
+                "purpose": "model_decision_v2",
+                "task_coding_interaction": false,
+                "task_context_interaction": false,
+                "task_extraction_interaction": false,
+                "task_agents_interaction": false,
+                "task_decisions_interaction": false,
+                "task_private_interaction": false,
+                "candidate_selected": false,
+                "comparison_rendered": false,
+                "replacement_advice_viewed": false,
+                "source_specification": false,
+                "source_pricing": false,
+                "source_evaluation": false,
+                "source_availability": false
+              },
+              "anonymous": true,
+              "key": true
+            }
+          ],
+          "invalid": "cleared",
+          "clearBaseline": "cleared",
+          "reset": "cleared",
+          "leaks": []
+        },
+        "steps": "/compare#switch-check. Sample to Use my own results clears old decision. Download and import both existing v1 fictional templates, one at a time under synthetic filenames. No decision after first file. After second, unverified template markers and defer; no implied percentage or own completion. Anonymous JSON has no raw IDs, evidence, fingerprints, names or user text. Invalid JSON, clear baseline and reset each withdraw old decision. No file markers in browser storage, console, request or export. No requests during sample, import, export and reset sequence. Existing pagehide landing_view analytics intercepted and blocked before transfer. Inspected anonymous v1/v2 flags and path-only fields, no sources, file metadata or identifiers from the imported runs."
+      }
+    },
+    {
+      "name": "mobile keyboard and regression",
+      "status": "PASS",
+      "details": {
+        "browser": {
+          "first": {
+            "text": "Switch Check",
+            "outline": "solid",
+            "width": "3px",
+            "visible": true,
+            "href": "/compare#switch-check"
+          },
+          "sample": {
+            "text": "Run a sample comparison",
+            "outline": "solid",
+            "width": "3px",
+            "visible": true,
+            "href": null
+          },
+          "issue": {
+            "text": "Review new issues",
+            "outline": "solid",
+            "width": "3px",
+            "visible": true,
+            "href": "#switch-cases"
+          },
+          "geometry": [
+            {
+              "name": "desktop-home",
+              "width": 1440,
+              "scrollWidth": 1440,
+              "bodyWidth": 1440,
+              "overflow": []
+            },
+            {
+              "name": "desktop-compare",
+              "width": 1440,
+              "scrollWidth": 1440,
+              "bodyWidth": 1440,
+              "overflow": []
+            },
+            {
+              "name": "desktop-selected",
+              "width": 1440,
+              "scrollWidth": 1440,
+              "bodyWidth": 1440,
+              "overflow": []
+            },
+            {
+              "name": "desktop-sample",
+              "width": 1440,
+              "scrollWidth": 1440,
+              "bodyWidth": 1440,
+              "overflow": []
+            },
+            {
+              "name": "mobile-home",
+              "width": 375,
+              "scrollWidth": 375,
+              "bodyWidth": 375,
+              "overflow": []
+            },
+            {
+              "name": "mobile-compare",
+              "width": 375,
+              "scrollWidth": 375,
+              "bodyWidth": 375,
+              "overflow": []
+            },
+            {
+              "name": "mobile-sample",
+              "width": 375,
+              "scrollWidth": 375,
+              "bodyWidth": 375,
+              "overflow": []
+            },
+            {
+              "name": "mobile-case",
+              "width": 375,
+              "scrollWidth": 375,
+              "bodyWidth": 375,
+              "overflow": []
+            },
+            {
+              "name": "mobile-pair",
+              "width": 375,
+              "scrollWidth": 375,
+              "bodyWidth": 375,
+              "overflow": []
+            },
+            {
+              "name": "mobile-pricing",
+              "width": 375,
+              "scrollWidth": 375,
+              "bodyWidth": 375,
+              "overflow": []
+            },
+            {
+              "name": "mobile-directory",
+              "width": 375,
+              "scrollWidth": 375,
+              "bodyWidth": 375,
+              "overflow": []
+            }
+          ],
+          "errors": []
+        },
+        "desktopFocus": {
+          "text": "Switch Check",
+          "outline": "solid",
+          "width": "3px",
+          "visible": true,
+          "href": "/compare#switch-check"
+        },
+        "steps": "Actual Chromium headless, desktop 1440 × 900 and mobile 375 × 812. Tab/Enter via header, sample and new-issues link; case summary opened by keyboard. Visible 3px focus. Document/body widths equal viewport on 11 measured views including mobile home, compare, report, case, pair, pricing and directory. No page errors. Existing comparison-flow script, tsc --noEmit --incremental false, git diff baseline HEAD --check, git diff HEAD^ HEAD --check and local pnpm run build exit 0. Build SHA equals HEAD."
+      }
+    }
+  ],
+  "reviewedAt": "2026-12-26T05:56:32.993459+00:00",
+  "baseline": "5ef0b59c2987eee2f2bfd2ac80a4fcc00275ac28",
+  "artifacts": {
+    "/private/tmp/pairvu-t05-20261226/.pairvu-control/t05/reviewer-evidence/browser.json": "fb2ff3d8b6fcb06bb9602ed3023637f2f2e24995d0d6eda8fa4364d1ce90c1de",
+    "/private/tmp/pairvu-t05-20261226/.pairvu-control/t05/reviewer-evidence/browser.mjs": "56fcd0056f86d340ff744b1c486b09ee1242a5f184857867751cb3e84d885a39",
+    "/private/tmp/pairvu-t05-20261226/.pairvu-control/t05/reviewer-evidence/supplement.json": "0465ce60784baf9b32e4668e8742d636570fa41dc0ecbbd7335cfa101519f751",
+    "/private/tmp/pairvu-t05-20261226/.pairvu-control/t05/reviewer-evidence/supplement.mjs": "1e79f0b67cf9826f4467d9f185ca635cd1fec1b345df77710e1bc3362de4151d",
+    "/private/tmp/pairvu-t05-20261226/.pairvu-control/t05/reviewer-evidence/desktop-home.png": "d4872ff6003975e38c3df4f0f9a0740576aaebe54bba570e87fefde3c695c841",
+    "/private/tmp/pairvu-t05-20261226/.pairvu-control/t05/reviewer-evidence/mobile-sample.png": "d1fe5eb20f6beb86151b2c78bfa1bb35fa28817406e392e99d5a4f614b2076b7",
+    "/private/tmp/pairvu-t05-20261226/.pairvu-control/t05/review-run-2/supplement.json": "7a424c1a12f763ea446f8a4b56f3a947d9da09a199d63ebffb81a79da1396a67",
+    "/private/tmp/pairvu-t05-20261226/.pairvu-control/t05/review-run-2/supplement.mjs": "25d0f488ee2b64ee80ea3c3aa46919ceedef9ce9b5d07d44d153ee35ad4843f8"
+  },
+  "diagnostics": "First own probe asserted Playwright option isDisabled rather than native option.disabled, and disallowed all navigation POST attempts. Original observations preserved. Focused supplemental used native disabled/selected properties and separated blocked fixed navigation analytics from file actions. My supplemental wrongly required all three comparison options selected. Controller executed corrected assertion (one selected, all enabled), same candidate and probe except artifact path. Verified both diagnostics and corrected raw results. No app errors or data leak. Initial browser authorization delay excluded from diagnostic clock.",
+  "reuse": "PV-FLOW static inventory and OPS-INTAKE-20261226-B unchanged catalog. Current browser checks for affected UI, current verifier for 83 canonical URLs. No real API, production, customer or pilot activity.",
+  "cleanup": "Browser contexts closed, synthetic downloads deleted, temporary directory removed, localhost port 43175 stopped. Original raw records and screenshots preserved. Worktree clean."
+}

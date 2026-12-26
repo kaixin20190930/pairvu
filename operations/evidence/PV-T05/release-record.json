@@ -1,0 +1,28 @@
+{
+  "unit": "PV-T05",
+  "baseline": "5ef0b59c2987eee2f2bfd2ac80a4fcc00275ac28",
+  "releaseSha": "1486d7bb552a79e3d5f463e1a884153384166e89",
+  "productionVersion": "b0c6fad9-5a9d-4181-ad8b-9fd815224bbf",
+  "productionVerifiedAt": "2026-12-26T06:14:55.021Z",
+  "formalStatus": "CLOSED",
+  "guardedDeployExit": 0,
+  "artifactSha256": "5fa662cdbc270ea4bc987ae6cfa913fef6a53412b46c9373d980c00978fd8775",
+  "migrations": "None required",
+  "activation": "Public home, navigation, comparison shortcuts, tariff explanations and local Switch Check report. No model execution, new data storage or pilot changes.",
+  "independentAcceptance": {
+    "local": "PASS, five groups. Reviewer examined raw results including controller-assisted targeted browser check.",
+    "production": "PASS, six public HTTP responses, content and identity checks",
+    "proof": "release-proof/manifest.json",
+    "localReview": "local-review-original.json"
+  },
+  "productionSample": {
+    "actor": "controller",
+    "url": "https://pairvu.com/compare#switch-check",
+    "checkedAt": "2026-12-26T06:13:30.950Z",
+    "decision": "Fictional example · No models were called\n\nDefer change and retest\nKnown blockers\nA new candidate failure or critical regression is present, even if aggregate pass counts are unchanged.\n\nNext step · Pause the change. Review the failures, correct the candidate and retest on untouched cases.\n\nReview new issues\nCheck decision gates\nAll case details\n\nExample qualification · Baseline 2/3 · Candidate 2/3\n\nNew failures: Case 2 · Improvements: Case 3.\n\nInvented recorded totals · USD 0.024 → USD 0.009 (62.5% lower in this example). These totals cannot establish comparable savings.\n\nMissing evidence and unconfirmed conditions (8)\n\nDeclared route and configuration change. Scope: all declared cases.",
+    "caseFilter": "Case 2",
+    "blocked": [],
+    "errors": []
+  },
+  "next": "T1-T3 design only. Await product owner decision on scope and T1 effort before development."
+}
