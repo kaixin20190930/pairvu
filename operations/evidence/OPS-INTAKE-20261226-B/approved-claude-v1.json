@@ -1,0 +1,183 @@
+{
+  "id": "pilot-20261222-claude56-voxtral31-v1",
+  "operationTick": "6dfeea3d-7bc9-4e95-b602-261c568ad650",
+  "items": [
+    {
+      "id": "pilot-20261222-a1-v1",
+      "label": "A1",
+      "action": "include",
+      "priority": "A priority",
+      "model": "Claude Opus 5.6",
+      "modelId": "claude-opus-5-6",
+      "releaseDate": "2026-12-21 (official date; exact time and timezone not established)",
+      "lifecycle": "Active; earliest stated retirement not sooner than 2027-12-21, not a shutdown date",
+      "scope": "Claude API Standard; other clouds listed, their tariffs and specific access unresolved",
+      "facts": {
+        "modalities": "text and images input; text output",
+        "context": "1M vendor tokens",
+        "maxOutput": "128K vendor tokens",
+        "parameters": "undisclosed",
+        "weights": "no public weights confirmed",
+        "useCases": "长周期 Agent 编程、复杂工程、知识工作及视觉分析",
+        "adaptiveThinking": "always enabled; effort controls depth",
+        "retention": "Claude API 默认要求 30 天数据保留，获准零保留的企业例外；不符合要求返回 400。Microsoft Foundry 须选择 Anthropic 托管。",
+        "safeguards": "Publisher describes selective request redirection to earlier models in high-risk areas; no unconditional route or old-model retirement inferred."
+      },
+      "price": {
+        "USD_per_million_tokens": {
+          "input": 4,
+          "cacheRead": 0.2,
+          "output": 20,
+          "cacheWrite5m": 5,
+          "cacheWrite1h": 8
+        },
+        "batch": "50% for base input/output per model card; verify cache and other modes separately"
+      },
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "locator": "December 21 announcement / Availability and features",
+          "verified": "2026-12-22T06:10:25.968037+00:00"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+          "locator": "Specs, pricing, availability and retirement",
+          "verified": "2026-12-22T06:10:25.968037+00:00"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "locator": "Model pricing table, exact model row",
+          "verified": "2026-12-22T06:10:25.968037+00:00"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+          "locator": "Current model status table",
+          "verified": "2026-12-22T06:10:25.968037+00:00"
+        }
+      ],
+      "sourceEventId": "0e1e43356f96bd21c2fcd2b7e3c64e0d009f63c0e6f29275a60fe4bbe3360f4a",
+      "sourceEventRelationship": "Evidence-only document change; independent official model identification; no matching frozen discovery added event as of this tick. Exact occurrence time and discovery interval maturity pending.",
+      "impact": [
+        "directory/detail/pricing/cost",
+        "provider review and dynamic comparison",
+        "task and replacement candidate review; no automatic ranking"
+      ],
+      "unknowns": [
+        "actual API entitlement and request behavior",
+        "vendor benchmark comparisons need scope",
+        "third-party region/price modes; no charges incurred"
+      ],
+      "decision": "recommend inclusion after explicit approval and independent release acceptance",
+      "evidenceVersion": "sha256:31f3c4a92aa5e09f0c1df6cd609b5db692139e8e2b667b0e1f7e8fabd7bee351"
+    },
+    {
+      "id": "pilot-20261222-a2-v1",
+      "label": "A2",
+      "action": "include",
+      "priority": "A priority",
+      "model": "Claude Sonnet 5.6",
+      "modelId": "claude-sonnet-5-6",
+      "releaseDate": "2026-12-21 (official date; exact time and timezone not established)",
+      "lifecycle": "Active; earliest stated retirement not sooner than 2027-12-21, not a shutdown date",
+      "scope": "Claude API Standard; other clouds listed, their tariffs and specific access unresolved",
+      "facts": {
+        "modalities": "text and images input; text output",
+        "context": "1M vendor tokens",
+        "maxOutput": "128K vendor tokens",
+        "parameters": "undisclosed",
+        "weights": "no public weights confirmed",
+        "useCases": "日常编程、数据分析、内容与企业工作流",
+        "adaptiveThinking": "always enabled; effort controls depth",
+        "retention": "具体渠道权限、数据处理条件和调用未实测。",
+        "safeguards": "Publisher describes selective request redirection to earlier models in high-risk areas; no unconditional route or old-model retirement inferred."
+      },
+      "price": {
+        "USD_per_million_tokens": {
+          "input": 2,
+          "cacheRead": 0.1,
+          "output": 10,
+          "cacheWrite5m": 2.5,
+          "cacheWrite1h": 4
+        },
+        "batch": "50% for base input/output per model card; verify cache and other modes separately"
+      },
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "locator": "December 21 announcement / Availability and features",
+          "verified": "2026-12-22T06:10:25.968037+00:00"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+          "locator": "Specs, pricing, availability and retirement",
+          "verified": "2026-12-22T06:10:25.968037+00:00"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "locator": "Model pricing table, exact model row",
+          "verified": "2026-12-22T06:10:25.968037+00:00"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+          "locator": "Current model status table",
+          "verified": "2026-12-22T06:10:25.968037+00:00"
+        }
+      ],
+      "sourceEventId": "0e1e43356f96bd21c2fcd2b7e3c64e0d009f63c0e6f29275a60fe4bbe3360f4a",
+      "sourceEventRelationship": "Evidence-only document change; independent official model identification; no matching frozen discovery added event as of this tick. Exact occurrence time and discovery interval maturity pending.",
+      "impact": [
+        "directory/detail/pricing/cost",
+        "provider review and dynamic comparison",
+        "task and replacement candidate review; no automatic ranking"
+      ],
+      "unknowns": [
+        "actual API entitlement and request behavior",
+        "vendor benchmark comparisons need scope",
+        "third-party region/price modes; no charges incurred"
+      ],
+      "decision": "recommend inclusion after explicit approval and independent release acceptance",
+      "evidenceVersion": "sha256:839d5e44078155fbca5100e405c37d5112ae264896e59c1009fbc28bc77a6e62"
+    },
+    {
+      "id": "pilot-20261222-u1-v1",
+      "label": "U1",
+      "action": "update",
+      "priority": "high migration relevance",
+      "model": "Claude Opus 4.5",
+      "modelId": "claude-opus-4-5-20251101",
+      "aliases": [
+        "claude-opus-4-5"
+      ],
+      "scope": "Claude API; hosted service recommendation, other cloud lifecycle dates separate",
+      "field": "migration recommendation",
+      "old": "Claude Opus 5.5 recommended",
+      "proposed": "Claude Opus 5.6 recommended if eligible under its data retention rules; Claude Opus 5.5 remains the fallback if organization cannot meet 5.6 retention requirements. Current deprecated state, Nov 23 2026 notice and Jan 22 2027 tentative retirement date preserved.",
+      "effective": "official updated guidance observed 2026-12-22; exact publication time unspecified",
+      "evidence": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+          "locator": "2026-11-23 Opus 4.5 retirement section; replacement table and migration guidance",
+          "verified": "2026-12-22T06:10:25.968037+00:00"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+          "locator": "Migration requirements for Opus 4.5 and 5.6",
+          "verified": "2026-12-22T06:10:25.968037+00:00"
+        }
+      ],
+      "sourceEventId": "0e1e43356f96bd21c2fcd2b7e3c64e0d009f63c0e6f29275a60fe4bbe3360f4a",
+      "sourceEventRelationship": "Independent specific recommendation found from fresh official document after the document_changed signal; no structured proposal for this field or evidence of a new retirement/forced routing.",
+      "impact": [
+        "Opus 4.5 model detail, comparison text and replacement entry",
+        "5.6 onboarding needs data-retention eligibility and request feature migration notes"
+      ],
+      "unknowns": [
+        "exact original publication time of updated recommendation",
+        "actual eligibility; historical tasks not rerun"
+      ],
+      "decision": "recommend update together with or after A1 approved inclusion; preserve 5.5 fallback",
+      "evidenceVersion": "sha256:5f04c77c8d42e609a6f5ffd5195ee68c2b5f149f7f48bc42cd5b636bca377bb2"
+    }
+  ],
+  "sourceSHA256": "b89dea3c2d47aa4f58725ec311ad2370867473f4f47bf0615a8dd00860f5c4ef"
+}

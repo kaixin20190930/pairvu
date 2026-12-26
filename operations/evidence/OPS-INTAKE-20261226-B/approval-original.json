@@ -1,0 +1,28 @@
+{
+  "recordedAt": "2026-12-26T02:18:57.799145+00:00",
+  "authorization": "确认 A1、A2、U1、G1 v1，请在独立 Worktree 中完成开发、独立验收和发布，三款模型上线后纳入专项监测，H3 继续待审，不要影响主产品开发线和14天只读试运行。",
+  "approved": [
+    "A1 v1",
+    "A2 v1",
+    "U1 v1",
+    "G1 v1"
+  ],
+  "pending": [
+    "H3"
+  ],
+  "sources": [
+    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+    "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+    "https://platform.claude.com/docs/en/about-claude/pricing",
+    "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+    "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention",
+    "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+    "https://openai.com/index/voyager/",
+    "https://deploymentsafety.openai.com/gpt-ada/adherence-to-model-spec",
+    "https://developers.openai.com/api/docs/models",
+    "https://developers.openai.com/api/docs/pricing"
+  ],
+  "verification": "Rechecked exact Claude API model IDs, modalities, publication date, 1M/128K, five standard tariffs, status, data retention and migration. GPT-Ada Voyager invitation-only preview, channel and modalities confirmed; public IDs, tariffs and context unknown.",
+  "gptAdaDraftSHA256": "40a4f2dda0fc07286ecf42bc2fe7d60d4fb9166b5b2e586937a802ebd61762b2"
+}
