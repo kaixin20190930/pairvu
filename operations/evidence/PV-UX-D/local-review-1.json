@@ -1,0 +1,109 @@
+{
+  "unitId": "PV-UX-D",
+  "candidateSha": "7ea3f7efc56ccae0b399ab8793a0cf47ae1fa709",
+  "reviewerThreadId": "/root/uxa_qa",
+  "result": "PASS",
+  "checks": [
+    {
+      "name": "fictional business counterexample",
+      "status": "PASS",
+      "details": {
+        "observed": "Reviewed desktop-decision.png at 1400×900 and mobile-story.png at 390×844. Keyboard sample action moved focus to report. Both sides 2/3 with shared reschedule success, a noncritical late refund regression requiring an extra exchange for the order number, and an improved e-ticket lookup. Explicit defer. Lower fictional totals do not establish savings. The proposed correction, held-out retest and rollback are clearly hypothetical. No desktop or mobile horizontal overflow.",
+        "sample": [
+          "Case 1 · Both passed · Exact declared alignment",
+          "Case 2 · New failure · Exact declared alignment · New issue",
+          "Case 3 · Improved · Exact declared alignment"
+        ],
+        "retest": "Proposed retest · No second run has occurred\n\nRequire both the order number and reason before exception review. Replay case 2 and check that the reply makes no refund promise. Recheck the other two cases, then test new held-out requests against the same frozen quality, risk, latency and budget limits. Confirm a tested fallback before any pilot."
+      }
+    },
+    {
+      "name": "preparation and local import",
+      "status": "PASS",
+      "details": {
+        "observed": "Opened preparation guide by keyboard. Covers frozen criteria, identities and matching fields, failures and retries, delivery, cost, timing, unknowns and provisional legacy matches. JSON schema help and two slots present. Used only temporary in-memory v1 buffers. Sample to own mode cleared the report. Imported template marked unverified without the business story. Synthetic paired and single reports omit the story. Single evidence insufficient and no migration decision. Invalid replacement, mode switch and reset removed report and copy controls.",
+        "invalid": {
+          "reports": 0,
+          "story": 0,
+          "fallback": 0,
+          "copy": 0,
+          "alerts": [
+            "Invalid JSON. Select a valid JSON results file. Check the source export against the format guide below, then select the corrected file again."
+          ]
+        },
+        "cleared": {
+          "reports": 0,
+          "story": 0,
+          "fallback": 0,
+          "copy": 0,
+          "alerts": []
+        }
+      }
+    },
+    {
+      "name": "blockers and recovery",
+      "status": "PASS",
+      "details": {
+        "observed": "Explicit blocker separated from eight unconfirmed conditions. New content failure link moved keyboard focus to Case details and filtered to case 2. Original Review new issues reached the same case. Synthetic candidate timeout instead yielded one delivery issue and zero content regressions. Guidance checks delivery, retry accounting and unresolved risk before judgment. A missed budget appears only by category in copy. Unaligned and auth handling checked against unchanged report logic.",
+        "located": {
+          "focus": "H3",
+          "focusText": "Case details",
+          "filtered": [
+            "Case 2 · New failure · Exact declared alignment · New issue"
+          ],
+          "open": []
+        },
+        "newIssues": [
+          [
+            "Case 2 · New failure · Exact declared alignment · New issue"
+          ],
+          "#switch-cases"
+        ],
+        "delivery": "What to check\n\nRun or delivery issue (1) · Check each side’s final status, parsing and delivery. Reconcile failed attempts and retries before judging content.\n\nSome critical checks are unknown. Verify delivery before applying the original risk criteria.\n\nEvidence still needed · 9 unconfirmed conditions. Review the list below before deciding.\n\nThese checks describe recorded outcomes. Investigate the cause separately. After a fix, replay the original exception, then test fresh held-out cases against frozen criteria and verify rollback."
+      }
+    },
+    {
+      "name": "anonymous decision summary",
+      "status": "PASS",
+      "details": {
+        "observed": "Five explicit mocked copies include the correct built-in, imported template, synthetic own all-cases, scoped and single labels. Scoped counts changed from 3/3 vs 2/3 to 2/2 vs 1/2 without the scenario name. Reviewed actual strings, no raw identifiers, hashes, amounts, thresholds, notes, filenames or sentinel. Both blocked copies yielded read-only fully selected text matching the relevant copy. Gate and scope changes cleared previous text and status. No actual clipboard writes or downloads.",
+        "privacy": {
+          "copies": 5,
+          "leak": false,
+          "stored": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "gateReset": [
+          0,
+          ""
+        ],
+        "scopeReset": [
+          0,
+          ""
+        ]
+      }
+    },
+    {
+      "name": "scope and release boundaries",
+      "status": "PASS",
+      "details": {
+        "method": "Reviewer inspected diff 765470334c7ed31f9a1443bafca105bc1b7f83c4 to candidate, wrote browser-qa.cjs, independently reviewed controller execution log and both screenshots. Isolated Chrome, DNT/GPC, same-origin GET only, API/analytics blocked. Cleared all temporary inputs. Controller confirmed browser/server cleanup. Verified clean exact candidate. Local only. D05 human observation pending separate participant arrangements and excluded from automated acceptance.",
+        "developerChecks": "Reused candidate developer PASS for typecheck, diff check and verify-comparison-flow.tsx after reviewing added checks for business story, template exclusions, mismatched and operational cases, single mode and redaction.",
+        "reuse": [
+          "operations/evidence/PV-UX-C/local-review-1.json 1fd830da6b292e5934f36a49d89d38b5debf4241 PASS for unchanged comparison, sharing and costs.",
+          "operations/evidence/PV-T05/local-review-original.json 1486d7bb552a79e3d5f463e1a884153384166e89 PASS only for unchanged Switch Check parser, decision and export logic. Presentation separately reviewed."
+        ],
+        "scope": "No new routes, model or tariff changes, dependencies, migrations, telemetry, stored user data, T1, scheduling or GSC changes.",
+        "evidenceSha256": {
+          "controller-browser.log": "fe517f60edcee38940e15a61c92a7560c399c4a90cb2277a77f15f290c8b4090",
+          "desktop-decision.png": "a0844a7fad2b6af46abd1312cf4a4c8d3ae74c7feb8a41c82a03960c5a6fc1cf",
+          "mobile-story.png": "54d063205e8278a37d0ce77e70eceda12ca7362e28068fee98c61e6ba21d72f1"
+        }
+      }
+    }
+  ]
+}

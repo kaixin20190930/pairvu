@@ -1,0 +1,57 @@
+{
+  "unitId": "PV-UX-D",
+  "qaCandidateSha": "7ea3f7efc56ccae0b399ab8793a0cf47ae1fa709",
+  "releaseSha": "7ea3f7efc56ccae0b399ab8793a0cf47ae1fa709",
+  "platformVersion": "a3736eb0-8b5b-4530-9b0b-289b6c5f129b",
+  "reviewerThreadId": "/root/uxa_qa",
+  "scope": "http",
+  "result": "PASS",
+  "reviewedAt": "2026-12-27T07:42:58.302Z",
+  "checks": [
+    {
+      "name": "production identity and HTTP status",
+      "status": "PASS",
+      "details": "Independent curl GET requests with DNT/GPC, four unique endpoints returned 200. Health identified pairvu public-beta, ok true and the exact expected build SHA and Worker version. Raw health and status observations in production-smoke-original.json."
+    },
+    {
+      "name": "Switch Check controls and indexing",
+      "status": "PASS",
+      "details": "Both comparison routes contain all six anchors, sample and local result actions, preparation and JSON format help, evaluation mode and no initial story, decision or copy control. /compare is index, follow. Parameterized comparison keeps Astra then Sol and is noindex, follow. Both use canonical https://pairvu.com/compare."
+    },
+    {
+      "name": "sitemap",
+      "status": "PASS",
+      "details": "83 distinct https://pairvu.com/ locations. No query or fragment."
+    },
+    {
+      "name": "mobile fictional counterexample",
+      "status": "PASS",
+      "details": {
+        "method": "Reviewer-authored browser-qa.cjs live executed by controller. Independently reviewed live-browser.log from isolated Chrome 390x844, same-origin GET only with DNT/GPC and analytics blocked. Only built-in sample and mock copy were activated. No imports, downloads, confirmations, actual clipboard writes or user observation. D05 remains separate.",
+        "observed": "Report received keyboard focus. Both sides qualify 2/3. Shared reschedule pass, missed order number for late refund and improved e-ticket lookup. Noncritical failure prevents change despite lower fictional totals. Retest explicitly hypothetical. No horizontal overflow.",
+        "sample": {
+          "title": "Defer change and retest",
+          "labels": "Fictional example · No models were called",
+          "story": 1,
+          "summary": "Example qualification · Baseline 2/3 · Candidate 2/3\n\nNew content failures: Case 2 · Improvements: Case 3.\n\nInvented recorded totals · USD 0.024 → USD 0.009 (62.5% lower in this example). These totals cannot establish comparable savings.",
+          "guidance": "What to check\n\nNew content failure (1) · Both sides delivered. Compare the candidate with the requirement the baseline met. Keep the original judgment.\n\nEvidence still needed · 8 unconfirmed conditions. Review the list below before deciding.\n\nThese checks describe recorded outcomes. Investigate the cause separately. After a fix, replay the original exception, then test fresh held-out cases against frozen criteria and verify rollback.",
+          "cases": [
+            "Case 1 · Both passed · Exact declared alignment",
+            "Case 2 · New failure · Exact declared alignment · New issue",
+            "Case 3 · Improved · Exact declared alignment"
+          ],
+          "overflow": 0
+        },
+        "logSha256": "3008a7e3f5301a87537ae3ddea1a325ae95e29651de7fba9c27aa0b05773f950"
+      }
+    },
+    {
+      "name": "anonymous decision copy",
+      "status": "PASS",
+      "details": {
+        "observed": "Mock copy distinguishes fictional sample, equal counts, new issue, improvement, evidence gaps and next action without identifiers, private text, amounts or rollout approval.",
+        "copy": "Switch Check · Built-in fictional example. No models were called. Paired · all declared cases.\nDefer change and retest\nQualified / attempted tasks · Baseline 2/3 · Candidate 2/3.\nNew issues 1 · New content failures 1 · Improved 1 · Run or delivery issues 0 · Unresolved 0.\nComparable savings unconfirmed.\nKnown blockers 1 · Unconfirmed conditions 8. No rollout authorization.\nNext · Pause the change. Correct the failure, replay the affected cases and retest on untouched cases."
+      }
+    }
+  ]
+}
