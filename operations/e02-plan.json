@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "units": [
+    {
+      "id": "PV-E02",
+      "title": "Apply the December 27 review to 30 named hosted channels only",
+      "priority": 0,
+      "dependsOn": [],
+      "mode": "runtime",
+      "autoEligible": true,
+      "requiredEvidence": [
+        "30 hosted targets with dated sources",
+        "8 pending and 2 historical limits preserved",
+        "untouched weights and all other channels",
+        "bounded data-only change and clean handoff"
+      ]
+    }
+  ]
+}

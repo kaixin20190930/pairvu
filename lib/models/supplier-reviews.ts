@@ -33,6 +33,10 @@ const openai = { scope: "OpenAI API model listing, window and Standard rates. Co
 const anthropic = { scope: "Active on the Claude API. Check the selected billing tier.", source: claude };
 const beijing = { scope: "Alibaba Model Studio hosted pricing in Beijing. Verify regional access and input tier." };
 
+const verified20261227 = { checked: "2026-12-27", due: "2027-01-03" };
+const pending20261227 = { checked: "2026-12-27", due: "2026-12-28" };
+const routing20261227 = { checked: "2026-12-27", due: "2026-12-31" };
+
 // Explicit membership avoids inheriting a review just by matching a developer or family.
 const hosted: Record<string, ReviewPlan> = {
   "claude-opus-5-6": { checked: "2026-12-26", due: "2027-01-02", scope: "Claude API Standard. Verify 30-day retention or approved enterprise ZDR before use." },
@@ -43,29 +47,39 @@ const hosted: Record<string, ReviewPlan> = {
   "mistral-5-nano": { state: "pending", source: "model", checked: "2026-12-21", due: "2026-12-28", scope: "Mistral API public preview and published Standard base quote. Verify account, region and request limits." },
   "mistral-5-flash": { state: "pending", source: "model", checked: "2026-12-21", due: "2026-12-28", scope: "Mistral API public preview and published Standard base quote. Verify account, region and request limits." },
   "intellect-4": { checked: "2026-12-21", due: "2026-12-28", scope: "OpenRouter exact paid INTELLECT-4 route and published tariff. Direct Prime Inference price, free-route conditions and actual access unverified." },
-  "gpt-6-3-astra": openai, "gpt-6-2-astra": openai, "gpt-6-astra": openai, "gpt-6-2-sol": openai,
-  "gpt-6-luna": openai, "gpt-6-1-terra": openai, "gpt-5-2": openai,
-  "claude-opus-5-5": anthropic, "claude-sonnet-5-5": anthropic, "claude-haiku-5-5": anthropic, "fable-5-2": anthropic,
+  "gpt-6-3-astra": { ...verified20261227, ...openai },
+  "gpt-6-2-astra": { ...verified20261227, ...openai },
+  "gpt-6-astra": { ...verified20261227, ...openai },
+  "gpt-6-2-sol": { ...verified20261227, ...openai },
+  "gpt-6-luna": { ...verified20261227, ...openai },
+  "gpt-6-1-terra": { ...verified20261227, ...openai },
+  "gpt-5-2": { ...verified20261227, ...openai },
+  "claude-opus-5-5": { ...verified20261227, ...anthropic },
+  "claude-sonnet-5-5": { ...verified20261227, ...anthropic },
+  "claude-haiku-5-5": { ...verified20261227, ...anthropic },
+  "fable-5-2": { ...verified20261227, ...anthropic },
   "claude-opus-4-5": { state: "historical", source: "policy", checked: "2026-12-26", due: "2027-01-02", scope: "Deprecated on the Claude API. Tentative retirement 2027-01-22. Prefer Opus 5.6 if retention-eligible; otherwise review Opus 5.5." },
-  "gemini-4-argon": { state: "historical", source: "policy", scope: "Gemini Developer API forwards existing projects to Carbon and blocks new projects." },
-  "gemini-4-carbon": { scope: "Paid Gemini Developer API Standard rate and migration target." },
-  "gemini-4-neon": { scope: "Gemini API paid tier, Standard rates and window." },
-  "gemini-3-1-pro-preview": { state: "pending", source: "model", scope: "Gemini API Preview. Confirm endpoint continuity before use." },
-  "gemini-decision-2": { state: "pending", source: "policy", scope: "Google Decisions API Preview. Check eligibility and data residency." },
-  "nemotron-3-5-decision": { scope: "DeepInfra third-party NVFP4 decision inference. Input-only billing." },
-  "amazon-ergo": { scope: "Active on Amazon Bedrock. Global is the first quote. US cross-Region has separate rates." },
-  "deepseek-v4-1-flash": { scope: "DeepSeek Flash-1214 pricing. Check peak hours and cache status." },
-  "deepseek-v3-2": { state: "pending", scope: "DeepSeek lists newer API versions. Verify a V3.2 endpoint and exact rate." },
-  "kimi-k2-5": { state: "pending", scope: "Kimi K2 is restricted to existing users with retirement planned by end of December 2026. Exact rate unconfirmed." },
-  "minimax-m2-1": { state: "pending", scope: "MiniMax lists newer rates. Confirm M2.1 access and its own price." },
-  "qwen3-8-27b": beijing, "qwen3-8-2-4t-a95b": beijing, "qwen3-5-397b-a17b": beijing,
-  "qwen3-8b": { state: "pending", scope: "Beijing LoRA custom deployment only. No ordinary base-model API rate confirmed." },
-  "qwen-4-max-preview": { state: "historical", source: "policy", scope: "Alibaba Model Studio retired the Preview ID and forwards it to Qwen4-Max." },
-  "glm-5": { scope: "Z.ai international API listing and published window.", source: glm },
-  "mai-code-2-flash": { state: "pending", endsBefore: "2027-05-17", scope: "GitHub Copilot promotional credits only. Verify Foundry preview access and pricing separately." },
+  "gemini-4-argon": { ...routing20261227, state: "historical", source: "policy", scope: "Gemini Developer API forwards existing projects to Carbon and blocks new projects." },
+  "gemini-4-carbon": { ...verified20261227, scope: "Paid Gemini Developer API Standard rate and migration target." },
+  "gemini-4-neon": { ...verified20261227, scope: "Gemini API paid tier, Standard rates and window." },
+  "gemini-3-1-pro-preview": { ...pending20261227, state: "pending", source: "model", scope: "Gemini API Preview. Confirm endpoint continuity before use." },
+  "gemini-decision-2": { ...pending20261227, state: "pending", source: "policy", scope: "Google Decisions API Preview. Check eligibility and data residency." },
+  "nemotron-3-5-decision": { ...verified20261227, scope: "DeepInfra third-party NVFP4 decision inference. Input-only billing." },
+  "amazon-ergo": { ...verified20261227, scope: "Active on Amazon Bedrock. Global is the first quote. US cross-Region has separate rates." },
+  "deepseek-v4-1-flash": { ...verified20261227, scope: "DeepSeek Flash-1214 pricing. Check peak hours and cache status." },
+  "deepseek-v3-2": { ...pending20261227, state: "pending", scope: "DeepSeek lists newer API versions. Verify a V3.2 endpoint and exact rate." },
+  "kimi-k2-5": { ...pending20261227, state: "pending", scope: "Kimi K2 is restricted to existing users with retirement planned by end of December 2026. Exact rate unconfirmed." },
+  "minimax-m2-1": { ...pending20261227, state: "pending", scope: "MiniMax lists newer rates. Confirm M2.1 access and its own price." },
+  "qwen3-8-27b": { ...verified20261227, ...beijing },
+  "qwen3-8-2-4t-a95b": { ...verified20261227, ...beijing },
+  "qwen3-5-397b-a17b": { ...verified20261227, ...beijing },
+  "qwen3-8b": { ...pending20261227, state: "pending", scope: "Beijing LoRA custom deployment only. No ordinary base-model API rate confirmed." },
+  "qwen-4-max-preview": { ...routing20261227, state: "historical", source: "policy", scope: "Alibaba Model Studio retired the Preview ID and forwards it to Qwen4-Max." },
+  "glm-5": { ...verified20261227, scope: "Z.ai international API listing and published window.", source: glm },
+  "mai-code-2-flash": { ...pending20261227, state: "pending", endsBefore: "2027-05-17", scope: "GitHub Copilot promotional credits only. Verify Foundry preview access and pricing separately." },
   "gpt-live-1-2": { checked: "2026-12-20", due: "2026-12-27", scope: "OpenAI Live Sessions published duration tariff; account eligibility and calls unverified." },
   "muse-glimmer-1-5": { checked: "2026-12-20", due: "2026-12-27", scope: "DeepInfra third-party hosted token rates; verify service limits and access." },
-  "muse-wonder": { state: "pending", scope: "Meta Model API Preview, Standard only. Check location restrictions." },
+  "muse-wonder": { ...pending20261227, state: "pending", scope: "Meta Model API Preview, Standard only. Check location restrictions." },
 };
 
 type WeightReview = { checked: string; due: string; path?: string; state?: ReviewState; endsBefore?: string };

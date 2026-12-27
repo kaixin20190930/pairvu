@@ -1,6 +1,105 @@
 ## 当前计划 · 2026-12-27
 
-**Pairvu 的规划目标为 AI 模型选型与迁移决策平台。** 维持英文、免费、可追溯的公开模型证据库，新增独立迁移验证试点，以具体业务的失败证据、合格成本、延迟和回退条件支持上线决策。[完整 PRD v1.14](product/PAIRVU_PRD_2026-12-18.md)记录客户、竞品、数据要求、交互、商业假设及 PV-01 至 PV-10 的验收约定。本段为当前计划入口，下文历次计划及边界按原日期保留。
+**Pairvu 的规划目标为 AI 模型选型与迁移决策平台。** 维持英文、免费、可追溯的公开模型证据库，新增独立迁移验证试点，以具体业务的失败证据、合格成本、延迟和回退条件支持上线决策。[完整 PRD v1.15](product/PAIRVU_PRD_2026-12-18.md)记录客户、竞品、数据要求、交互、商业假设及 PV-01 至 PV-10 的验收约定。本段为当前计划入口，下文历次计划及边界按原日期保留。
+
+### 阶段 E 执行记录
+
+**2026-12-27，北京时间，进行中。** [PRD v1.15](product/PAIRVU_PRD_2026-12-18.md#v115-阶段-e-与后续决策) · [D 生产依据](../operations/evidence/PV-UX-D/release-record.json)。基线为 `7ea3f7e`，41 个型号、83 条规范网址、30 张专题对比、10 款文本估算。E 先完成资料复核、采集诊断和整合设计。本轮运行变更只含 E02 的托管复核日期。D05、PV-07、O6 与原测量节点继续，各用自己的分母。本段的编号是检查项，未另行派工。
+
+#### E02 托管渠道复核
+
+按[托管记录](../lib/models/supplier-reviews.ts)、[任务初筛](../lib/models/task-choices.ts)、[公开价格表](https://pairvu.com/llm-pricing)与下表原文逐项复核。41 个托管目标中，12 月 21 日到期的 30 项已于 **12 月 27 日**完成资料核对。其余为 12 月 27 日 2 项、28 日 3 项、1 月 2 日 6 项。另有 11 个权重渠道沿用同一旧日期，不能从托管复核推定其许可证、制品或自建条件已更新。
+
+**本批已获站长授权，按[PV-E02 契约](../operations/contracts/PV-E02.md)回填。** “核符”20 项表示所列范围内有相符依据。“受限”8 项有预览、准入、渠道或缺价限制，保持待核。“历史”2 项继续排除独立推荐。所核范围内未识别需直接改写的相反报价，未验证任何账户、账单或真实调用。复核目标仅提醒维护人，不等同于价格失效日。[公开初筛](https://pairvu.com/compare)使用托管复核记录，原始报价及来源采集日仍各自保留。
+
+下表型号链接指向供应商或实际渠道的资料。除注明外依次为未缓存输入和输出的美元价，每百万 token。01–06 按 [OpenAI Standard 短输入档](https://developers.openai.com/api/docs/pricing)，适用长短档的请求按含缓存输入 ≤272,000 核准。08–11 共用 [Claude 生命周期](https://platform.claude.com/docs/en/about-claude/model-deprecations)和 [Standard 价目](https://platform.claude.com/docs/en/about-claude/pricing)。人民币仅核北京原价，未重算汇率。
+
+| 编号 | 记录键及来源 | 处置 | 12 月 27 日核对依据与保留条件 |
+|---|---|---|---|
+| 01 | [gpt-6-luna](https://developers.openai.com/api/docs/models/gpt-6-luna) | 核符 | GPT-6 Luna，1,050,000，0.10 / 0.50。 |
+| 02 | [gpt-6-1-terra](https://developers.openai.com/api/docs/models/gpt-6.1-terra) | 核符 | GPT-6.1 Terra，1,050,000，1 / 5。 |
+| 03 | [gpt-6-3-astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) | 核符 | GPT-6.3 Astra，1,050,000，8 / 40。 |
+| 04 | [gpt-6-2-astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra) | 核符 | GPT-6.2 Astra，1,050,000，8 / 40。价格相同不合并版本。 |
+| 05 | [gpt-6-2-sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol) | 核符 | GPT-6.2 Sol，1,050,000，2 / 10。 |
+| 06 | [gpt-6-astra](https://developers.openai.com/api/docs/models/gpt-6-astra) | 核符 | GPT-6 Astra，1,050,000，10 / 50。 |
+| 07 | [gpt-5-2](https://developers.openai.com/api/docs/models/gpt-5.2) | 核符 | GPT-5.2，400,000，1.75 / 14。不套用上六行的长输入规则。 |
+| 08 | [fable-5-2](https://platform.claude.com/docs/en/models/fable-5-2/overview) | 核符 | Claude Fable 5.2，Active，8 / 40。 |
+| 09 | [claude-opus-5-5](https://platform.claude.com/docs/en/models/opus-5-5/overview) | 核符 | Claude Opus 5.5，Active，4 / 20。与 5.6 分开。 |
+| 10 | [claude-sonnet-5-5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview) | 核符 | Claude Sonnet 5.5，Active，2 / 10。旧差异按型号和档位对照，勿套用 Batch。 |
+| 11 | [claude-haiku-5-5](https://platform.claude.com/docs/en/models/haiku-5-5/overview) | 核符 | Claude Haiku 5.5，Active。输入 ≤100,000 为 0.10 / 0.50，超过为 0.50 / 2.50。 |
+| 12 | [gemini-4-argon](https://aistudio.google.com/docs/deprecations) | 历史 | Developer API 自 12 月 15 日转发老项目到 Carbon 并按其计费，新项目禁用。[旧 ID](https://aistudio.google.com/docs/models/gemini-4-argon)不能充当独立候选。 |
+| 13 | [gemini-4-carbon](https://aistudio.google.com/docs/models/gemini-4-carbon) | 核符 | Developer API Standard，1,048,576，4 / 20，缓存读 0.20。[计费](https://aistudio.google.com/docs/pricing)按迁移目标记录。 |
+| 14 | [gemini-4-neon](https://aistudio.google.com/docs/models/gemini-4-neon) | 核符 | Gemini API Standard，1,048,576，3 / 15，缓存读 0.15。[计费](https://aistudio.google.com/docs/pricing)不混用其他档位。 |
+| 15 | [gemini-3-1-pro-preview](https://aistudio.google.com/docs/models/gemini-3.1-pro-preview) | 受限 | [费率](https://aistudio.google.com/docs/pricing)按输入 ≤200K 为 2 / 12，超过为 4 / 18。[尚未公布关闭日](https://aistudio.google.com/docs/deprecations)，仍需确认所用 Preview 端点。 |
+| 16 | [gemini-decision-2](https://docs.cloud.google.com/gemini/platform/models/gemini/decision) | 受限 | Decisions API 预览。[AI Studio](https://aistudio.google.com/docs/pricing)按每百万输入 token 0.10 美元计。云平台 us/eu 预览端点无数据驻留承诺，须核准入和部署要求。 |
+| 17 | [nemotron-3-5-decision](https://deepinfra.com/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4) | 核符 | DeepInfra 的 NVFP4 命名渠道，[按输入计价](https://deepinfra.com/pricing) 0.042。只确认路由名与报价，不能据页面精度标签断言底层部署或自托管成本。 |
+| 18 | [amazon-ergo](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html) | 核符 | Bedrock Ergo 1.0 Active。Global 1 / 3，US 跨区 1.10 / 3.30。 |
+| 19 | [deepseek-v4-1-flash](https://api-docs.deepseek.com/quick_start/pricing/) | 核符 | Flash-1214 未命中 / 命中 / 输出，低峰 0.15 / 0.003 / 0.60，高峰 0.30 / 0.006 / 1.20。高峰为周一至五 UTC 01–04、06–10，排除中国法定节假日。 |
+| 20 | [deepseek-v3-2](https://api-docs.deepseek.com/quick_start/pricing/) | 受限 | 当前表未证实 V3.2 精确端点和托管价格。保留未知，不能套用 Flash。 |
+| 21 | [kimi-k2-5](https://platform.kimi.ai/docs/pricing/chat) | 受限 | K2 系列自 10 月 31 日限制新注册用户，计划 12 月底前退役。旧用户当下实际可用性和精确价格待核，不提前宣告关闭。 |
+| 22 | [minimax-m2-1](https://platform.minimax.io/docs/pricing/overview) | 受限 | 当前价目未证实 M2.1 端点和对应价，较新系列的价格不替代。 |
+| 23 | [qwen3-8-27b](https://help.aliyun.com/en/model-studio/model-pricing) | 核符 | Model Studio 北京，输入 0–1M 计费档 CNY 3 / 12。计费档不扩大模型窗口。 |
+| 24 | [qwen3-8-2-4t-a95b](https://help.aliyun.com/en/model-studio/model-pricing) | 核符 | Model Studio 北京，输入 0–1M 计费档 CNY 12 / 36。新加坡价格另计。 |
+| 25 | [qwen3-5-397b-a17b](https://help.aliyun.com/en/model-studio/model-pricing) | 核符 | Model Studio 北京，输入 ≤128K 为 CNY 1.2 / 7.2，超过至 256K 为 3 / 18。 |
+| 26 | [qwen3-8b](https://help.aliyun.com/zh/model-studio/model-deployment-token) | 受限 | 北京 LoRA 定制部署非思考 CNY 0.5 / 2，思考 0.5 / 5。基础模型通用 API 报价未确认。 |
+| 27 | [qwen-4-max-preview](https://help.aliyun.com/en/model-studio/qwen4-max-preview) | 历史 | 原 ID 已退役，转入[正式版](https://help.aliyun.com/en/model-studio/qwen4-max)并按正式版标准价收费。保留历史资料，禁用预览优惠。 |
+| 28 | [glm-5](https://docs.z.ai/guides/llm/glm-5) | 核符 | Z.ai 国际端点，200K，[价格表](https://docs.z.ai/guides/overview/pricing) 1 / 3.20，缓存读 0.20。保留原博客浏览器人工复核。 |
+| 29 | [mai-code-2-flash](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing) | 受限 | Copilot 促销 0.05 / 0.25，缓存读 0.005。2027-05-17 起换档。Foundry 准入与价格另核。 |
+| 30 | [muse-wonder](https://dev.meta.ai/docs/muse-wonder) | 受限 | Meta [Preview](https://dev.meta.ai/docs/overview)，[Model API Standard](https://dev.meta.ai/docs/pricing-rate-limits) 4 / 20，缓存读 0.20。韩国不可用，资格另核。 |
+
+**原周检如何接手**
+
+1. 12 月 28 日 09:30 优先复看 15、16、20–22、26、29、30 的缺口，以及当日及此前到期的其他批次。Kimi 在月底前查是否有正式生效通知，元旦复盘仍无证据时保留计划态。两条历史记录仅跟踪实际路由变更。GLM-5 博文仍走原浏览器复核。
+2. 20 条核符项下次目标为 2027 年 1 月 3 日，8 条待核项为 12 月 28 日，2 条历史 ID 的路由复查为 12 月 31 日。遇变更即时提前，目标日不新设调度。12 月 31 日两条采集检查按下节进行。Carbon 与 Neon 的 [1 月 12 日缓存政策](https://aistudio.google.com/docs/caching)另核生效日，写入为对应档输入价 1.25 倍，读取为 0.05 倍，可关闭写入，Batch 暂不变。不得提前改现行账单。MAI 的 5 月 17 日促销切档另计。
+3. 回填前重读变化来源并按记录键逐项确认状态、范围、来源、核对日和下次日期。仅在原事实确有变动时更正对应字段。不得修改共享的 `review20261218`、顺延权重或覆盖旧字段的原始采集日。本批回填仅限复核日和下次目标，不采纳 O5 待审变更。按 12 月 27 日口径，托管过期目标应从 30 降至 0，当日到期的 2 条托管与原 11 条逾期权重仍在各自队列。
+
+#### E03 O6 采集可靠性
+
+按冻结清单及逐时点记录对账。每日 3 个发现、2 个结构化来源、8 个轮转来源共 13 项。同一来源用原时点 ID 计一次，在 6 小时窗口截止前完整完成才准时。专项读取、人工网页阅读和日报生成独立计量。
+
+| 北京时间 | 计划时点 | 准时 | 晚恢复 | 阻断 | 未恢复漏跑 | 窗口内待定 |
+|---|---:|---:|---:|---:|---:|---:|
+| 12 月 21 日 | 13 | 9 | 4 | 0 | 0 | 0 |
+| 12 月 22 日 | 13 | 13 | 0 | 0 | 0 | 0 |
+| 12 月 23 日 | 13 | 10 | 3 | 0 | 0 | 0 |
+| 12 月 24 日 | 13 | 2 | 9 | 2 | 0 | 0 |
+| 12 月 25 日 | 13 | 0 | 8 | 0 | 5 | 0 |
+| 12 月 26 日 | 13 | 6 | 7 | 0 | 0 | 0 |
+| 12 月 27 日 18:19 快照 | 13 | 4 | 5 | 0 | 0 | 4 |
+
+前六个完整自然日准时 40/78（51.3%），含晚恢复 71/78（91.0%）。截至 12 月 27 日 18:19，窗口已结束 87 项，准时 44/87（50.6%），含晚恢复 80/87（92.0%）。18 点批次 4 项仍在窗口内。即使剩下 95 项全部准时，最高也只有 **139/182（76.4%）**，无法达到原定 95%。本项已确定不达标，其他质量指标待终期核对。
+
+| 核查对象 | 证据 | 原流程内的处置 |
+|---|---|---|
+| 晚恢复 36 项 | 31 项在原窗口未见执行记录。另 5 项遇成功后 24 小时间隔，24 日 3 项可读时间已过截止，27 日 2 项在 08:18 尚不可读，08:47 后到 12 点前未见再执行，14:04 才完成 | 将计划时刻、实际启动、最早可读、截止和完成分列。未见执行记录不能直接归因于平台故障。原触发只补仍合规且未被新时点取代的项，保留晚标 |
+| 25 日断档 | 24 日 09:19 到 26 日 08:47 未见执行。25 日日报记录工作目录失效。26 日持久目录已恢复，补回 8 个周采，5 个日采已被下一时点取代 | 复用已恢复的持久目录，原任务先核工作区、冻结清单与上次完成时间。5 项保持漏跑，不能用次日页面倒填 |
+| 24 日两项地址阻断 | 两项各 3 次尝试，均为 `address_outside_pilot_scope`，当期重试额度耗尽。访问规则限制原站点、路径、查询及访问条件 | 保留旧快照和未确认状态。不得重置预算、放宽许可、跟随未核准的跳转或把人工访问算为机器恢复 |
+
+- **Google Decision 2**　12 月 27 日直接读取原登记地址返回 HTTP 200，采集请求头对应 Markdown 可读。历史错误未保存能定因的目标地址。12 月 31 日 12:00 按原许可复查实际结果，若再阻断只核对首跳状态、目标域和路径，敏感查询参数不入日志。
+- **Qwen4-Max-Preview**　12 月 27 日原地址返回 HTTP 301，目标从 `/en/model-studio/qwen4-max-preview` 变为 `/en/model-studio/qwen4-max`。新路径超出原注册范围，与历史阻断一致。12 月 31 日 18:00 仍按原时点记录。上表 27 的正式页可供人工佐证。结束本轮后按来源变更程序审核精确目标、历史映射及去重，再决定是否替换，禁止放开全域。
+- **退出与修正**　每天按原 09:00 日报区分前日缺口与今日风险，保留原 00/06/12/18 触发。1 月 4 日 09:00 汇总 14 天，1 月 5 日 00:00 核对末批 24 小时指标并按约停止。另报候选去重、独立对照漏报、误报、重大事件首核及人工分钟。下一轮如获准，先用原时间记录核对触发覆盖、间隔与补偿机会，确保最早可读后仍有窗口内触发。当前维持人工审核，不扩 O7、O8，不自动续期。
+
+#### E04 T1 与生产 D 的整合方案
+
+只读对照共同基线 `b2f8f5e`、独立候选 `8d9811e` 和生产 `7ea3f7e`。主分支 `0b96719` 相对生产仅有文档及归档。T1 在原分支独立验收通过，停在 RELEASE_READY，未合并、未推送或部署。只读三方差异核对确认，T1 的 10 个变更文件中有 3 个存在内容冲突。以下是解法，尚未生成整合版本。
+
+1. **入口与状态。** 在最新主线的 `components/SwitchCheck.tsx` 保留 D 的 PreparationGuide、样例、基线与候选、评估模式、失败解释、SwitchReview 和匿名摘要。复用 T1 的 SwitchPlan、switch-plan、switch-exercise 和 switch-check-input。任务准备作为可退出的本地分支，保留直接导入、旧 JSON v1 和单侧报告。只有预先冻结的清单可验证两侧同时漏样。未提供清单时明确局限，事后补清单仅供诊断。
+2. **切换与隐私。** 冲突处保留 D 的 PreparationGuide，并在唯一的模式选择器切换前调用 T1 的 confirmDiscard，取消时保留原模式及两侧数据。进入准备或替换材料前同样允许取消。清空时一并作废过时读取和派生结果。带原文的本地计划须主动另存，标明敏感性，与匿名报告分离。禁止将原文、文件、费用或指纹写入网址、统计及自动存储。
+3. **样式与登记。** `app/globals.css` 两侧均在旧文件末尾追加内容。保留现行目录与移动端规则，另加 T1 的 .switch-plan 作用域样式。`operations/task-registry.json` 保留主线 pvUxA–D 及历史记录，只关联原 pvT1 契约与证据，不覆盖主登记或重开平行计划。
+4. **触发与最小验收。** 若 D05 多人卡在材料准备，或有双侧漏样造成误判的实证，再按新候选 SHA 做独立验收。复用原 1–100 任务边界、版本指纹、隐私与原虚构材料。只针对受影响路径核查两侧都缺第 2 条时必须提示，取消和清空不串数据，旧版与单侧可用，D 样例同为 2/3 仍因新增失败暂缓，匿名导出无原文，375px 与键盘能返回。首页和目录等未变范围沿用原证据。失败保留生产 D，发布另需授权及原发布门禁。若上线后需撤回，按发布规则回退到上一验证版本。不得合并观察批次或顺带启动 T2–T4。
+
+#### E01、E05–07 观察与反馈
+
+**12 月 27 日 18:37 匿名复查。** 分别核对原会话、独立来信与退信。没有发出新邮件。未见退信不能确认送达。
+
+| 沿用工作 | 实际结果 | 下一步（北京时间） |
+|---|---|---|
+| E01 · D05 / T0 | 5 封首邀均留在原会话，0 人工回复、0 相关退信、0 预约、0 开始。尚无完成率。另有 5 人候补未接触 | 原流程 12 月 28 日 13:13 起逐一满 48 小时，仅提醒未回复者一次。实际提醒后再满 24 小时按缺额补邀。拒绝、最终退信、不合格按原规则处理。两轮无回应暂停 |
+| E05 · 行为与内容 | [原行为汇总](../scripts/sql/decision-engagement.sql)的 28 天窗口自 2026-11-27 21:17:32.804 起，至 12 月 25 日同一时刻止，左闭右开。早于 27 日 A–D。上次 D1 授权读取失败，本轮无可确认数值 | 12 月 28 日 09:30 原周检保留全部来源、观察项和到期核查。先确认权限，分开报告有资格导航、有效对比与本地可见事件。读取失败或未上报记未知 |
+| E06 · 搜索与月度复盘 | 12 月 23 日旧表与当时 78 条网址匹配到 71 条有证据，不外推为当前 83 页实时收录 | 12 月 30 日 10:00 原 GSC 按实际规范集匹配，保留原分批、Ergo、近期更新后抓取、曝光点击与查询归属，重点核对新 5 页。1 月 1 日 10:30 月度复盘，检查真实组合需求与未覆盖费率。无重复提交 |
+| E07 · PV-07 人工试点 | 初筛 13 家，已邀 5 家，既往跟进 1 次。原会话仅见自动客服往来，人工回复、相关退信、合格团队、正式报价、实付、交付、改变决策、复购均为 0。暂无付费客户反馈，报价转化率未知 | 1 月 3 日原节点只读回访。分开记送达未知、未回复、无需求、无样本和明确拒绝。真实回复按授权逐一处理。无自动邀约、发票、付款或 P1 开发 |
+
+**下一阶段选择。** 15–30 天只选一项，依证据在 T1 整合、匿名示例后的单次人工复核入口、2–3 个高需求组合的费率补齐之间取舍。没有有效观察时只继续访谈和维护。31–90 天验证 199 美元服务的合格报价、实付、决策变化和工时。3–6 个月先证实复购，6–12 个月才按重复需求评估团队、回归或扩品类。沿用 [PRD 商业与交付条件](product/PAIRVU_PRD_2026-12-18.md#后续只按证据推进)。
 
 ### 2026-12-27 · 体验升级 PV-UX-D
 
@@ -48,6 +147,7 @@
 | B · 2–3 开发日 | 目录精简、手机卡片、名称容错、筛选折叠、已选栏、详情加入、首页任务入口及工具分区 | 已上线并启用，独立验收通过，正式状态 CLOSED |
 | C · 2–3 开发日 | 差异与推荐摘要、快速和高级估算、月费方向、复制分享和缺证提示 | 已上线并启用，独立验收通过，正式状态 CLOSED |
 | D · 2–3 开发日 | 虚构反例、结果准备、失败解释、匿名摘要、用户独立完成观察 | D01–04 已上线启用，独立验收通过，技术单元 CLOSED。D05 招募中，已邀 5 人，待回复 |
+| E · 复用原流程 | 30 个复核目标、O6 可靠性、T1 整合方案、D05、PV-07 与原测量节点 | [执行中](#阶段-e-执行记录)。托管复核已获授权，按 E02 记录跟踪发布，O6 准时率未达标，外部反馈待收集 |
 
 **阶段 A 上线记录（北京时间）**　2026-12-27 12:52:25 观测部署完成，2026-12-27 12:55:35 完成独立生产复核。运行提交 `d653ca619b8e641482e5d7390e594f1b49bdde2a`，Worker `0f481f9c-03a8-439c-a878-f14f8d84097e`。构建前后核对 origin/main，验收、部署和线上健康接口的提交一致。无数据库迁移，原 URL 和 83 条规范网址保留。[发布记录](../operations/evidence/PV-UX-A/release-record.json) · [本地独立验收](../operations/evidence/PV-UX-A/local-review-1.json) · [生产复核](../operations/evidence/PV-UX-A/production-review-original.json)。
 
