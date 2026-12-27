@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { argonStatus, comparisons, fxSnapshot, modelMap, models, priceText } from "@/lib/models/catalog";
 import { type CatalogEntry, channelText, versionText } from "@/lib/models/identity";
+import { money } from "@/lib/models/text-billing";
 import { workloadRecord, workloadUnavailableReason } from "@/lib/models/workload-billing";
+import { assessTask, taskRecord, tasks, type Task } from "@/lib/models/task-choices";
+import { ComparisonShare } from "./ComparisonShare";
 import { CompareEditor } from "./CompareEditor";
 
 export type PairQuery = Record<string, string | string[] | undefined>;
@@ -52,31 +55,109 @@ const facts: [string, (model: CatalogEntry) => string][] = [
   ["Parameters", m => m.parameters ?? "Unknown"],
 ];
 
+function publicFacts(model: CatalogEntry) {
+  const quote = model.pricing[0];
+  const context = model.nominalContext ?? (model.contextTokens === null ? "Context limit unconfirmed"
+    : `${model.contextTokens.toLocaleString("en-US")} ${model.task === "Decision" ? "input tokens" : "context tokens"}`);
+  const pricing = quote.durationRates ? `Session duration (USD/min, billed per second) · ${priceText(quote)}`
+    : quote.inputPerMillion === undefined ? model.historical ? "No current quote." : "Hosted price unknown. Verify the exact route."
+    : quote.decisionOnly ? priceText(quote) : `Per 1M tokens · ${priceText(quote)}`;
+  return {
+    name: model.name, id: model.slug,
+    scope: `${model.restrictedAccess ? "Invitation-only" : model.status} · ${context} · ${model.modality ?? "Modalities unconfirmed"}`,
+    pricing: model.historical ? `Historical reference only · ${pricing}` : pricing,
+    checked: quote.accessedAt, source: quote.source.url,
+  };
+}
+
+function contextContrast(entries: CatalogEntry[]) {
+  const known = entries.filter(m => !m.nominalContext && m.contextTokens !== null);
+  if (known.length < 2) return "";
+  const limits = known.map(m => m.contextTokens!);
+  const low = Math.min(...limits), high = Math.max(...limits);
+  const names = (limit: number) => known.filter(m => m.contextTokens === limit).map(m => m.name).join(", ");
+  const unit = known[0].task === "Decision" ? "input tokens" : "context tokens";
+  if (low === high) return `${known.length === entries.length ? "All selected models" : names(high)} list ${high.toLocaleString("en-US")} ${unit}. Equal limits do not establish equal capabilities.`;
+  return `Listed limits range from ${low.toLocaleString("en-US")} to ${high.toLocaleString("en-US")} ${unit}. Upper limit · ${names(high)}.`;
+}
+
+// Compare only like-for-like published base tiers. No workload or cached usage is assumed.
+function rateContrast(entries: CatalogEntry[]) {
+  if (entries.length !== 2 || entries.some(m => {
+    const record = workloadRecord(m);
+    return record.tariff?.kind !== "openai" || workloadUnavailableReason(record);
+  })) return "";
+  const [a, b] = entries.map(m => m.pricing[0]);
+  if (a.channel !== b.channel || a.mode !== b.mode || a.unit !== b.unit || a.currency !== b.currency) return "";
+  const input = a.inputPerMillion! - b.inputPerMillion!, output = a.outputPerMillion! - b.outputPerMillion!;
+  if (input === 0 && output === 0) return `${a.mode} · Both list the same uncached input and output rates.`;
+  if (input * output <= 0) return "";
+  const [higher, lower] = input > 0 ? entries : [entries[1], entries[0]];
+  return `${a.mode} · ${lower.name} lists USD ${money(Math.abs(input))} less per 1M uncached input tokens and USD ${money(Math.abs(output))} less per 1M output tokens than ${higher.name}. Longer requests use a separate tier.`;
+}
+
+// Show conditional starting points, using the existing task order only within the displayed set.
+function taskExamples(entries: CatalogEntry[]) {
+  const records = entries.map(taskRecord);
+  const ids = records.map(m => m.id);
+  const examples = new Map<string, string>();
+  for (const task of Object.keys(tasks) as Task[]) {
+    const { eligible, results } = assessTask(records, task, { current: "", minimum: 0, ceiling: null, weights: false }, ids);
+    const first = results.find(r => r.model.id === eligible[0]);
+    if (first && !examples.has(first.model.id)) {
+      examples.set(first.model.id, `${tasks[task].title} · Test ${first.model.name} first. ${first.reason}`);
+    }
+    if (examples.size === 2) break;
+  }
+  return [...examples.values()];
+}
+
 function Differences({ entries }: { entries: CatalogEntry[] }) {
-  const decisions = entries.filter(m => m.task === "Decision");
-  const mixed = decisions.length > 0 && decisions.length < entries.length;
-  const names = (items: CatalogEntry[]) => items.map(m => m.name).join(", ");
+  const facts = entries.map(publicFacts);
+  const unknownContext = entries.filter(m => !m.nominalContext && m.contextTokens === null);
   const downloadable = entries.filter(m => m.openWeights);
-  const duration = entries.filter(m => m.pricing[0].durationRates);
-  const unknown = entries.filter(m => !m.historical && m.inputQuote === undefined && !m.pricing[0].durationRates);
-  const unknownContext = entries.filter(m => m.contextTokens === null);
-  const nominal = entries.filter(m => m.nominalContext);
-  const limits = entries.flatMap(m => m.contextTokens === null || m.nominalContext ? [] : [m.contextTokens]);
-  const min = Math.min(...limits), max = Math.max(...limits);
-  return <section className="difference-summary">
-    <h3>What differs</h3>
-    {mixed ? <p>Structured decisions · {names(decisions)}. Other selections generate text. Generated output prices and task costs cannot be compared across these groups.</p>
-      : limits.length > 0 && <p>{min === max ? `${unknownContext.length || nominal.length ? "Documented limit" : "All list"} ${min.toLocaleString("en-US")} tokens.`
-        : `Listed limits range from ${min.toLocaleString("en-US")} to ${max.toLocaleString("en-US")} tokens. Upper limit · ${names(entries.filter(m => !m.nominalContext && m.contextTokens === max))}.`}
-        {decisions.length ? " These are input limits. Generated text output is not applicable." : " Check input and output allowances separately before sizing a request."}</p>}
-    {nominal.length > 0 && <p>Nominal context only · {names(nominal)}. Verify exact shared limits; separately documented hosted limits apply to their named route.</p>}
-    {unknownContext.length > 0 && <p>Context limit unconfirmed · {names(unknownContext)}.</p>}
-    {duration.length > 0 && <p>Session duration (USD/min, billed per second) · {names(duration)}. Token and session-duration prices have different billing units. An equal token workload cannot estimate session charges.</p>}
-    <p>{downloadable.length ? `Downloadable weights · ${names(downloadable)}. Budget for infrastructure and check license terms.` : "No downloadable weights are listed for this selection. Check provider access."}</p>
-    {unknown.length > 0 && <p>Hosted price unknown · {names(unknown)}. Do not treat missing rates as free.</p>}
-    {entries.filter(m => m.historical || m.lifecycle === "Deprecated").map(m => <p key={m.id}><strong>{m.name} · {m.historical ? "Historical reference only" : "Deprecated"}.</strong> {m.availabilityStatus}</p>)}
-    <p>Next, confirm service eligibility and billing tiers in the sources below. Compare measured results under matched conditions. No shared quality or cost ranking is implied.</p>
-  </section>;
+  const mixed = new Set(entries.map(m => m.task)).size > 1;
+  const duration = entries.some(m => m.pricing[0].durationRates);
+  const currencies = new Set(entries.map(m => m.pricing[0].currency).filter(Boolean));
+  const caution = mixed ? "Structured decisions and generated text serve different tasks. Compare models within one task before assessing cost."
+    : duration ? "Live sessions are billed by duration. Token workloads cannot establish session cost."
+    : currencies.size > 1 ? "Original currencies differ. Check the original quotes before comparing charges."
+    : entries.some(m => m.restrictedAccess || m.historical || m.lifecycle === "Deprecated") ? "Check access, retirement and routing before planning a new deployment."
+    : null;
+  const examples = caution || entries.some(m => m.inputQuote === undefined) ? [] : taskExamples(entries);
+  const contrasts = [
+    !mixed && !duration ? contextContrast(entries) : "",
+    caution ?? rateContrast(entries),
+    currencies.has("CNY") ? `USD conversions of CNY rates use the ${fxSnapshot.date} snapshot. Verify the original CNY tariff for billing.` : "",
+    unknownContext.length ? `Context limit unconfirmed · ${unknownContext.map(m => m.name).join(", ")}.` : "",
+    downloadable.length ? `Downloadable weights · ${downloadable.map(m => m.name).join(", ")}. Verify license and infrastructure costs.` : "",
+  ].filter(Boolean);
+  const link = `https://pairvu.com/compare?models=${facts.map(m => m.id).join(",")}`;
+  const summary = ["Pairvu · Public model comparison",
+    ...facts.map(m => `${m.name} · ${m.scope}\n${m.pricing} · checked ${m.checked}`),
+    ...contrasts, "Published facts only. No measured quality or cost ranking.", link,
+  ].join("\n\n");
+  return <>
+    <section className="difference-summary">
+      <h3>What differs</h3>
+      <div className="model-differences">
+        {facts.map(m => <article key={m.id}>
+          <h4><Link href={`/models/${m.id}`}>{m.name}</Link></h4>
+          <p>{m.scope}</p><p>{m.pricing}</p>
+          <a href={m.source}>Pricing source</a> · checked {m.checked}
+        </article>)}
+      </div>
+      {contrasts.map(line => <p key={line}>{line}</p>)}
+      {entries.filter(m => m.historical || m.lifecycle === "Deprecated").map(m => <p key={m.id}><strong>{m.name} · {m.historical ? "Historical reference only" : "Deprecated"}.</strong> {m.availabilityStatus}</p>)}
+      {examples.length > 0 && <>
+        <h4>Where to start with these models</h4>
+        <p className="note">Examples use the catalog’s task order before your filters. Check your own constraints below.</p>
+        {examples.map(example => <p key={example}>{example}</p>)}
+      </>}
+      <p className="note"><a href="#tasks">Check your task and limits</a>. These public facts do not establish a quality or cost ranking. Response versions have not been independently observed.</p>
+    </section>
+    <ComparisonShare key={link} link={link} summary={summary}/>
+  </>;
 }
 
 export function comparisonCost(entries: CatalogEntry[]) {
@@ -112,7 +193,6 @@ function Comparison({ entries }: { entries: CatalogEntry[] }) {
     <Differences entries={entries}/>
     <div className="comparison-results">
       <label className="differences-toggle"><input type="checkbox"/> Only show differences</label>
-      <p className="note">Share the URL in your address bar. It always opens the latest public records. Response versions have not been independently observed.</p>
       <div className="table-wrap model-browser" tabIndex={0} role="region" aria-label="Model comparison">
         <table className="model-table comparison-table" style={{ minWidth: `calc(var(--fact-width) + ${entries.length} * var(--model-width))` }}>
           <thead><tr><th scope="col">Fact</th>{entries.map(m => <th scope="col" key={m.id}><Link href={`/models/${m.slug}`}>{m.name}</Link></th>)}</tr></thead>

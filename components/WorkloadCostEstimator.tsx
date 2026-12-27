@@ -18,23 +18,28 @@ const labels: Record<typeof workloadFields[number], string> = {
 };
 const emptyCounts = Object.fromEntries(workloadFields.map(field => [field, ""])) as WorkloadInput;
 
-function sign(value: number) { return value < 0 ? "−" : value > 0 ? "+" : ""; }
-function signedCost(value: number) { return `${sign(value)}$${money(Math.abs(value))}`; }
-function signedPercent(value: number) {
-  const magnitude = Math.abs(value);
-  const digits = magnitude > 0 && magnitude < 0.01 ? magnitude.toPrecision(3) : magnitude.toLocaleString("en-US", { maximumFractionDigits: 2 });
-  return `${sign(value)}${digits}%`;
+const quickFields = ["requests", "uncachedInput", "output"] as const;
+
+function monthlyChange({ amount, percent }: NonNullable<ReturnType<typeof monthlyDifference>>) {
+  const dollars = money(Math.abs(amount));
+  if (dollars === "0") return percent === null ? "Same monthly cost · $0 change" : "Same monthly cost · $0 change (0%)";
+  const direction = amount < 0 ? `Save $${dollars} per month` : `Pay $${dollars} more per month`;
+  if (percent === null) return direction;
+  const magnitude = Math.abs(percent);
+  const digits = magnitude < 0.01 ? magnitude.toPrecision(3) : magnitude.toLocaleString("en-US", { maximumFractionDigits: 2 });
+  return `${direction} (${digits}%)`;
 }
 
-function EstimateRow({ record, result, baseline, first }: { record: WorkloadRecord; result: WorkloadEstimate; baseline?: WorkloadEstimate; first: boolean }) {
-  const delta = first ? null : monthlyDifference(baseline, result);
-  return <article className="workload-result">
+type Estimate = { record: WorkloadRecord; result: WorkloadEstimate };
+function EstimateRow({ record, result, baseline, first }: Estimate & { baseline?: Estimate; first: boolean }) {
+  const delta = first ? null : monthlyDifference(baseline?.result, result);
+  return <article className="workload-result" data-model={record.id}>
     <h3><Link href={`/models/${record.id}`}>{record.name}</Link>{first && " · Baseline"}</h3>
     {!result.available ? <p><strong>Estimate unavailable.</strong> {result.reason}</p> : <>
       <dl className="workload-totals">
-        <div><dt>Per request</dt><dd>${money(result.perRequest)}</dd></div>
         <div><dt>Monthly subtotal</dt><dd>${money(result.monthly)}</dd></div>
-        {!first && <div><dt>Monthly difference vs baseline</dt><dd>{delta ? <>{signedCost(delta.amount)} ({delta.percent === null ? "percentage N/A" : signedPercent(delta.percent)})</> : "Unavailable"}</dd></div>}
+        {delta && baseline && <div className="workload-delta"><dt>Monthly change vs {baseline.record.name}</dt><dd>{monthlyChange(delta)}</dd></div>}
+        <div><dt>Per request</dt><dd>${money(result.perRequest)}</dd></div>
       </dl>
       <p>{result.tier} · {result.mode} · USD · tariff estimate as of {result.asOf} (UTC)</p>
       <details><summary>Rates and calculation</summary>
@@ -65,12 +70,28 @@ export function WorkloadCostEstimator({ records, initialBaseline, initialModels 
     const candidates = selection.candidates.map(candidate => id && candidate === id ? selection.baseline : candidate);
     update({ baseline: id, candidates });
   }
-  const [input, setInput] = useState<WorkloadInput>(emptyCounts);
-  const [mode, setMode] = useState<WorkloadMode | "">("");
-  const [period, setPeriod] = useState<DeepSeekPeriod>("");
+  const [advanced, setAdvanced] = useState(false);
+  const [quickCounts, setQuickCounts] = useState<WorkloadInput>(emptyCounts);
+  const [advancedCounts, setAdvancedCounts] = useState<WorkloadInput>();
+  const [confirmed, setConfirmed] = useState(false);
+  const [processingMode, setProcessingMode] = useState<WorkloadMode | "">("");
+  const [quickPeriod, setQuickPeriod] = useState<DeepSeekPeriod>("");
+  const [advancedPeriod, setAdvancedPeriod] = useState<DeepSeekPeriod>("");
+  function changeView(next: boolean) {
+    if (advanced === next) return;
+    // Seed only the three actual counts once. Cache assumptions never cross views.
+    if (next && !advancedCounts) setAdvancedCounts(quickCounts);
+    setConfirmed(false);
+    setAdvanced(next);
+  }
+  const input = advanced ? advancedCounts ?? emptyCounts : quickCounts;
+  const period = advanced ? advancedPeriod : quickPeriod;
+  const mode = advanced ? processingMode : confirmed ? "Standard" : "";
   const chosen = [selection.baseline, ...selection.candidates].filter(Boolean);
-  const parsed = parseWorkload(input);
-  let error = "error" in parsed ? parsed.error : !mode ? "Choose the processing mode." : "";
+  const parsed = parseWorkload(!advanced && confirmed
+    ? { ...input, cacheRead: "0", cacheWrite30m: "0", cacheWrite12h: "0" } : input);
+  let error = !advanced && !confirmed ? "Confirm Standard text processing with no cache reads or writes to calculate."
+    : "error" in parsed ? parsed.error : !mode ? "Choose the processing mode." : "";
   if (!chosen.length) error = "Choose at least one model to estimate.";
   const includeDeepSeek = chosen.includes("deepseek-v4-1-flash");
   const asOf = new Date().toISOString().slice(0, 10);
@@ -82,7 +103,8 @@ export function WorkloadCostEstimator({ records, initialBaseline, initialModels 
     const reason = availability.get(id);
     return reason ? [{ record, result: { available: false, reason } as WorkloadEstimate }] : [];
   });
-  const baseline = results.find(item => item.record.id === selection.baseline)?.result;
+  const baseline = results.find(item => item.record.id === selection.baseline);
+  const available = results.filter(item => item.result.available);
   const count = records.filter(record => !availability.get(record.id)).length;
   const modelOptions = (current: string, allowSwap = false) => <>
     <option value="">Choose a model</option>
@@ -100,22 +122,46 @@ export function WorkloadCostEstimator({ records, initialBaseline, initialModels 
       </div>)}
       {selection.candidates.length < 4 && <button type="button" onClick={() => update({ ...selection, candidates: [...selection.candidates, ""] })}>+ Add candidate</button>}
     </div>
-    <div aria-live="polite" className="workload-results">
-      {results.filter(item => !item.result.available).map(({ record, result }) =>
-        <EstimateRow key={record.id} record={record} result={result} first={record.id === selection.baseline}/>)}
+    <p className="note">The first model in a comparison is the suggested planning baseline unless it is invitation-only. Choose a candidate as baseline to swap them, or leave it empty for standalone subtotals.</p>
+    <div className="workload-view" role="group" aria-label="Estimate settings">
+      <button type="button" aria-pressed={!advanced} onClick={() => changeView(false)}>Quick estimate</button>
+      <button type="button" aria-pressed={advanced} onClick={() => changeView(true)}>Advanced</button>
     </div>
-    <p className="note">The first model in a comparison is the suggested planning baseline unless it is invitation-only. Select another model or leave the baseline empty for stand-alone subtotals.</p>
-    <div className="task-controls workload-controls">
-      {workloadFields.map(field => <label key={field}>{labels[field]}<input inputMode="numeric" value={input[field]} onChange={event => setInput({ ...input, [field]: event.target.value })} placeholder="Enter a count"/></label>)}
-      <label>Processing mode<select value={mode} onChange={event => setMode(event.target.value as WorkloadMode | "")}><option value="">Choose mode</option>{workloadModes.map(item => <option key={item}>{item}</option>)}</select></label>
-      {includeDeepSeek && <label>DeepSeek billing period<select value={period} onChange={event => setPeriod(event.target.value as DeepSeekPeriod)}><option value="">Choose all peak or all off-peak</option><option value="Peak">All requests at Peak rate</option><option value="Off-peak">All requests at Off-peak rate</option></select></label>}
+    <p>{advanced ? "Use separate counts for uncached input, cache reads and each write period. Enter 0 only for unused categories."
+      : "Quick estimates cover Standard text requests with no cache usage. Choose Advanced for caching or other processing modes."}</p>
+    {advancedCounts && <p className="note">Advanced starts with the three quick counts on first use. Edits then stay separate in each view.</p>}
+    <div className="task-controls workload-controls workload-inputs">
+      {(advanced ? workloadFields : quickFields).map(field => <label key={field}>{!advanced && field === "uncachedInput" ? "Input tokens / request" : labels[field]}
+        <input name={field} inputMode="numeric" autoComplete="off" value={input[field]} onChange={event => {
+          const values = { ...input, [field]: event.target.value };
+          if (advanced) setAdvancedCounts(values);
+          else setQuickCounts(values);
+        }} placeholder="Enter a count"/>
+      </label>)}
+      {advanced && <label>Processing mode<select name="mode" value={processingMode} onChange={event => setProcessingMode(event.target.value as WorkloadMode | "")}><option value="">Choose mode</option>{workloadModes.map(item => <option key={item}>{item}</option>)}</select></label>}
+      {includeDeepSeek && <label>DeepSeek billing period<select name="period" value={period} onChange={event => {
+        const value = event.target.value as DeepSeekPeriod;
+        if (advanced) setAdvancedPeriod(value);
+        else setQuickPeriod(value);
+      }}><option value="">Choose all peak or all off-peak</option><option value="Peak">All requests at Peak rate</option><option value="Off-peak">All requests at Off-peak rate</option></select></label>}
+      {!advanced && <label className="workload-confirm"><input type="checkbox" name="confirmStandard" checked={confirmed} onChange={event => setConfirmed(event.target.checked)}/>I confirm Standard text processing with no cache reads or writes.</label>}
     </div>
-    <p>Count each input token once across uncached input, cache reads and the two write-retention categories. Their sum determines the request tier. Use 0 only for categories with no billed usage. Workloads with other billed cache-write retention, such as Fable's 5-minute or 1-hour writes, cannot be estimated here. For mixed request sizes, modes, retention periods or DeepSeek billing times, estimate each workload separately and sum the subtotals.</p>
-    <p className="note">Each monthly figure applies the current rate snapshot to the entered volume. It excludes standalone DeepSeek Search requests, other tool calls, separate media charges, storage, subscriptions, regional premiums, taxes, and other processing modes (including Ultrafast and Priority). Actual tokens, tokenization, retries, acceptance and provider access may differ. This is a local subtotal estimate, and no work or payment is submitted.</p>
     {error && <p role="status">{error}</p>}
-    {results.some(item => item.result.available) && <div aria-live="polite" className="workload-results">
-      {!error && <p>Difference = candidate subtotal minus a comparable baseline at identical usage and mode. Percentage is available only for a positive baseline. A negative value represents lower listed token charges for this workload; actual cost per successful task requires measured outcomes.</p>}
-      {results.filter(item => item.result.available).map(({ record, result }) => <EstimateRow key={record.id} record={record} result={result} baseline={baseline} first={record.id === selection.baseline}/>)}
-    </div>}
+    <div aria-live="polite" className="workload-results">
+      {available.length > 0 && <div className="workload-scope">
+        <strong>{baseline?.result.available ? `Cost baseline · ${baseline.record.name}`
+          : baseline ? `No difference available · ${baseline.record.name} cannot be estimated` : "No baseline selected · Standalone subtotals only"}</strong>
+        {available.length < results.length && <p>Estimates available only for {available.map(item => item.record.name).join(", ")}.</p>}
+        {baseline?.result.available && baseline.result.monthly === 0 && <p>The baseline is zero. A percentage change is undefined.</p>}
+      </div>}
+      {results.map(({ record, result }) => <EstimateRow key={record.id} record={record} result={result} baseline={baseline} first={record.id === selection.baseline}/>)}
+    </div>
+    <details className="workload-assumptions">
+      <summary>How estimates work and what they exclude</summary>
+      <p>Monthly difference = candidate subtotal minus baseline subtotal at identical usage and mode. A negative difference means lower listed token charges. Percentage change uses a positive baseline. Cost per successful task requires measured outcomes.</p>
+      <p>Count each input token once across uncached input, cache reads and the two write-retention categories. Their sum determines the request tier. Workloads with other billed cache-write retention, such as Fable's 5-minute or 1-hour writes, cannot be estimated here. For mixed request sizes, modes, retention periods or DeepSeek billing times, estimate each workload separately and sum the subtotals.</p>
+      <p>Each monthly figure applies the current rate snapshot to the entered volume. It excludes standalone DeepSeek Search requests, other tool calls, separate media charges, storage, subscriptions, regional premiums, taxes, and other processing modes (including Ultrafast and Priority). Actual tokens, tokenization, retries, acceptance and provider access may differ.</p>
+    </details>
+    <p className="note">Local text API estimates only. Tools, media, taxes and human review are excluded. No work or payment is submitted.</p>
   </section>;
 }

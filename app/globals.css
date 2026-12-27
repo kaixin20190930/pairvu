@@ -4017,3 +4017,37 @@ button:not(:disabled):active {
   .compare-tray button, .compare-tray .compare-action { padding:.65rem .5rem; }
   .compare-tray .selection-items .picked-model { max-width:none; }
 }
+
+/* Comparison evidence, public sharing and local estimates. */
+.model-differences {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));
+  gap:.75rem; margin:.9rem 0;
+}
+.model-differences article, .task-priority {
+  min-width:0; border:1px solid var(--line); border-radius:10px;
+  padding:1rem; background:var(--panel); font-size:.94rem;
+}
+.model-differences article p:last-of-type { margin-bottom:.55rem; }
+.model-differences h4, .task-priority h3 { margin:0; font-size:1.04rem; }
+.model-differences a, .task-priority a { color:var(--accent-strong); text-underline-offset:.18em; }
+.task-priority { margin:.8rem 0; }
+.comparison-share, .workload-view { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin:1rem 0; }
+.comparison-share button, .workload-view button {
+  min-height:44px; padding:.6rem .9rem; font:inherit; font-weight:650; color:var(--accent-strong);
+  background:var(--panel); border:1px solid var(--line-strong); border-radius:.55rem; cursor:pointer;
+}
+.comparison-share button:hover, .workload-view button:hover { border-color:var(--accent); }
+.comparison-share textarea { width:100%; min-width:0; padding:.7rem; font:inherit; overflow-wrap:anywhere; resize:vertical; }
+.comparison-share .note { flex-basis:100%; margin:0; font-size:.92rem; }
+.workload-view button[aria-pressed=true] { border-color:var(--accent); background:var(--accent); color:#fff; }
+.workload-inputs { align-items:end; }
+.workload-inputs .workload-confirm { display:flex; grid-column:1/-1; align-items:center; line-height:1.5; cursor:pointer; }
+.workload-confirm input { flex:none; }
+.workload-scope { border-left:4px solid var(--accent); padding:.85rem 1rem; background:#f7fbff; }
+.workload-scope p { margin:.4rem 0 0; }
+.workload-totals { align-items:center; font-variant-numeric:tabular-nums; }
+.workload-totals > div:first-child dd { font-size:1.6rem; }
+.workload-delta { background:#edf4ff; border-radius:.6rem; padding:.85rem; }
+.workload-delta dd { color:#1344a5; }
+.workload-assumptions { margin-top:1rem; line-height:1.55; }
+.workload-assumptions summary { cursor:pointer; font-weight:650; padding:.6rem 0; }

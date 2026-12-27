@@ -83,6 +83,10 @@ export function TaskChoices({ records, selected, supported, initialCurrent = "" 
   const suggestions = alternatives.slice(0, 3);
   const explicit = picked ?? (selected.length ? selected : undefined);
   const chosen = explicit ? explicit.filter(id => alternatives.includes(id)) : suggestions;
+  // Preserve the published task order without recommending an unselected replacement.
+  const screened = alternatives.filter(id => chosen.includes(id));
+  const priority = results.find(r => r.model.id === screened[0]);
+  const review = priority && (local ? priority.model.reviews.weights : priority.model.reviews.service);
   const remove = (id: string) => setPicked(chosen.filter(x => x !== id));
   const visible = new Set([current, ...(explicit ?? []), ...selected, ...suggestions]);
   const shortlist = [...visible].flatMap(id => results.filter(r => r.model.id === id));
@@ -97,7 +101,7 @@ export function TaskChoices({ records, selected, supported, initialCurrent = "" 
     : reference ? `/compare?replacement=${reference.id}` : null;
   const interact = (activeTask = task) => { setInteracted(true); markDecisionSignal(`task_${activeTask}_interaction`); };
   const renderResult = ({model, outcome, reason}: typeof results[number]) => <li key={model.id}>
-    <div><strong>{outcome}</strong>{model.id === current && " · Current model"}{selected.includes(model.id) && " · In comparison"}
+    <div><strong>{priority?.model.id === model.id ? "Evaluate first" : outcome === "Evaluate first" ? "Alternative" : outcome}</strong>{model.id === current && " · Current model"}{selected.includes(model.id) && " · In comparison"}
       <h3><Link href={`/models/${model.id}`}>{model.name}</Link></h3><p>{reason}</p>
       {alternatives.includes(model.id) && <label className="task-pick">
         <input type="checkbox" checked={chosen.includes(model.id)} disabled={comparison.length >= 5 && !chosen.includes(model.id)}
@@ -145,7 +149,19 @@ export function TaskChoices({ records, selected, supported, initialCurrent = "" 
         {current === manualBaseline && <p>Freeze the current rules or manual acceptance cases, including exceptions and review time, before trying a model. There is no model price baseline.</p>}
         <p role="status">{alternatives.length === 0 ? baseline && outage ? "No verified backup under these constraints. Pause the affected step, reconcile incomplete or duplicate work and confirm a tested fallback before resuming." : retired ? "No independent alternative qualified. Follow the documented migration guidance and verify the target; do not silently relax the limits." : baselineResult?.outcome === "Keep as baseline" ? "No alternative qualified. Keep the healthy baseline if it still meets the acceptance criteria." : "No alternative qualified. Review the blockers below and verify missing evidence before changing your setup."
           : `${alternatives.length} separate catalog candidate${alternatives.length === 1 ? "" : "s"} for evaluation. ${outage && baseline ? "Pause the affected step and reconcile pending work until a fallback is tested." : "Public evidence supports evaluation; compatibility and results remain unverified."}`}</p>
-        <p><strong>Next check</strong> · {tasks[task].check}</p>
+        <div className="task-priority">
+          <h3>{tasks[task].title} · {goals[goal]}</h3>
+          {priority ? <>
+            <p><strong>Evaluate first{explicit && " among your picks"}</strong> · <Link href={`/models/${priority.model.id}`}>{priority.model.name}</Link></p>
+            <p>{priority.reason}</p>
+            <p className="note">{local ? "Confirm the license, runtime and hardware cost." : "Check account and regional access. Quality and latency need a workload test."}
+              {!local && goal === "cost" && !supported.includes(priority.model.id) && " Only the first-tier rate was screened. A full workload estimate is unavailable."}
+              {review && <> <a href={review.source.url}>{local ? "Weight release" : "Channel evidence"}</a> · checked {review.source.accessed}</>}
+            </p>
+            {screened.length > 1 && <p>Also eligible · {screened.slice(1, 3).map(nameOf).join(", ")}</p>}
+          </> : <p>{explicit && alternatives.length ? "No eligible alternative selected. Check the assessments below before choosing another model." : "No alternative meets the current requirements."} {tasks[task].gap}</p>}
+          <p><strong>Next check</strong> · {tasks[task].check}</p>
+        </div>
         {goal === "cost" && !local && <p>First-tier rates are ordered by input then output within the same currency. Actual workload cost also depends on token counts, applicable tiers and accepted outputs.</p>}
         {selected.length > 0 && <p><strong>Your comparison</strong> · {selected.map(nameOf).join(", ")}. See each task assessment below.</p>}
         {explicit?.filter(id => id !== current && !eligible.includes(id)).map(id => <p key={id}>{nameOf(id)} is outside the task shortlist. {results.find(r => r.model.id === id)?.reason}</p>)}

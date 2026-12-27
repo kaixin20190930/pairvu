@@ -6,6 +6,7 @@ import { PathnameContext } from "next/dist/shared/lib/hooks-client-context.share
 import { SiteHeader } from "../components/SiteHeader";
 import HomePage from "../app/page";
 import DirectoryPage from "../app/models/page";
+import PricingPage from "../app/llm-pricing/page";
 import ModelProfile from "../app/models/[slug]/page";
 import { SwitchDecision } from "../components/SwitchCheck";
 import ComparePage, { generateMetadata } from "../app/compare/page";
@@ -14,7 +15,7 @@ import FixedComparison from "../app/compare/chatgpt-vs-claude-vs-gemini/page";
 import sitemap from "../app/sitemap";
 import { selectionFor, type PairQuery } from "../components/PairSelector";
 import { comparisons, modelMap } from "../lib/models/catalog";
-import { workloadRecord, workloadUnavailableReason } from "../lib/models/workload-billing";
+import { estimateWorkload, monthlyDifference, workloadRecord, workloadUnavailableReason } from "../lib/models/workload-billing";
 import { fictionalSwitchTemplate, parseSwitchRun } from "../lib/models/switch-check-input";
 import { buildSwitchReport, emptySwitchGates, fictionalSwitchNotice, sanitizedSwitchReport } from "../lib/models/switch-check";
 
@@ -103,6 +104,29 @@ async function main() {
     assert.ok(dynamic.includes("Run a sample comparison"));
     assert.ok(!dynamic.includes("Fictional example · No models were called"));
   }
+  const astra = "gpt-6-3-astra", sol = "gpt-6-2-sol";
+  const pair = await dynamicHtml({ models: `${astra},${sol}` });
+  const overview = pair.split('class="difference-summary"')[1].split('class="comparison-results"')[0];
+  for (const fact of ["1,050,000 context tokens", "GPT-6.2 Sol lists USD 6 less", "USD 30 less", "Test GPT-6.3 Astra first",
+    "Copy public link", "Copy anonymous summary"]) assert.ok(overview.includes(fact), fact);
+  assert.ok(pair.includes('class="task-priority"') && pair.includes("Evaluate first among your picks"));
+  const mixed = await dynamicHtml({ models: `gemini-decision-2,${sol}` });
+  assert.ok(mixed.includes("Structured decisions and generated text serve different tasks"));
+  assert.ok(!mixed.includes("Where to start with these models"));
+  for (const page of [pair, render(PricingPage())]) {
+    const estimate = page.split('id="workload-cost"')[1].split("</section>")[0];
+    assert.ok(estimate.includes("Quick estimate") && estimate.includes("Advanced"));
+    for (const field of ["requests", "uncachedInput", "output", "confirmStandard"]) assert.ok(estimate.includes(`name="${field}"`));
+    assert.ok(!estimate.includes('name="cacheRead"') && !estimate.includes('class="workload-totals"'));
+  }
+  const workload = { requests: 1000, uncachedInput: 1000, output: 200, cacheRead: 0, cacheWrite30m: 0, cacheWrite12h: 0 };
+  const estimate = (id: string, requests = workload.requests) => estimateWorkload(workloadRecord(modelMap.get(id)!), { ...workload, requests }, "Standard");
+  const a = estimate(astra), b = estimate(sol);
+  assert.ok(a.available && b.available && a.monthly === 16 && b.monthly === 4);
+  assert.deepEqual(monthlyDifference(a, b), { amount: -12, percent: -75 });
+  assert.deepEqual(monthlyDifference(b, a), { amount: 12, percent: 300 });
+  assert.equal(monthlyDifference(estimate(astra, 0), estimate(sol, 0))?.percent, null);
+  assert.equal(monthlyDifference(estimate("deepseek-v3-2"), b), null);
   const legacy = await dynamicHtml({ a: "gpt-6-luna", b: "gpt-6-2-sol" });
   assert.ok(legacy.includes('data-comparison-result="gpt-6-luna,gpt-6-2-sol"'));
   assert.ok(selectionFor({ replacement: "gpt-ada" }).error);
@@ -125,7 +149,8 @@ async function main() {
   assert.ok(decision.includes("Decision-only API. Its billed input and structured decisions do not use this text generation tariff."));
   for (const query of [{ models: "unknown,gpt-6-2-sol" }, { models: "gpt-6-2-sol,gpt-6-2-sol" }, { models: "gemini-4-argon,gemini-4-carbon" }]) {
     assert.ok(selectionFor(query).error);
-    assert.ok(!(await dynamicHtml(query)).includes("data-comparison-result="));
+    const invalid = await dynamicHtml(query);
+    assert.ok(!invalid.includes("data-comparison-result=") && !invalid.includes("Copy public link"));
   }
   assert.equal(selectionFor({ models: "gpt-6-3-astra,gpt-6-2-sol,gpt-6-2-astra,gpt-6-luna,gpt-6-1-terra" }).ids.length, 5);
   assert.deepEqual((await generateMetadata({ searchParams: Promise.resolve({}) })).robots, { index: true, follow: true });
@@ -169,6 +194,6 @@ async function main() {
   assert.equal(templateOutput.templateSourceUnverified, true);
   assert.ok(!("fictionalExample" in sanitizedSwitchReport(report)));
   for (const term of ["fictional-model-", "fictional-case-", "fictional-input-", "fictional-config-", "fictional-scenario", "fictional-attempt-"]) assert.ok(!JSON.stringify(output).includes(term));
-  console.log("PASS: directory sources and profile actions, 30 comparison CTAs (8 full, 5 partial, 13 unavailable, 4 replacement), selection guards, 83 canonical routes, and fictional report/export.");
+  console.log("PASS: public comparison summary, quick defaults, workload differences, directory sources and profile actions, 30 comparison CTAs (8 full, 5 partial, 13 unavailable, 4 replacement), selection guards, 83 canonical routes, and fictional report/export.");
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });
