@@ -1,0 +1,111 @@
+{
+  "unitId": "PV-UX-B",
+  "qaCandidateSha": "41e55175c8f579b33c26c91be14b8ccf59a0e4a8",
+  "releaseSha": "41e55175c8f579b33c26c91be14b8ccf59a0e4a8",
+  "platformVersion": "de38f3a1-4f3d-491b-b6f0-69747c7db85b",
+  "reviewerThreadId": "/root/uxa_qa",
+  "scope": "http",
+  "result": "PASS",
+  "reviewedAt": "2026-12-27T05:51:35.558Z",
+  "checks": [
+    {
+      "name": "production identity and HTTP status",
+      "status": "PASS",
+      "details": "Independent curl GET requests with DNT/GPC, seven unique endpoints returned 200. Health identified pairvu public-beta, ok true and the exact expected build SHA and Worker version. Raw health and status observations in production-smoke-original.json."
+    },
+    {
+      "name": "home, directory and Astra profile",
+      "status": "PASS",
+      "details": "Home task link first of the four primary paths before published comparisons. Directory has 41 cards, public search, Developer and Advanced filters, both Luna and Astra selection, source details and Compare selected. Astra 6.3 profile exposes Add to comparison and its own replacement link."
+    },
+    {
+      "name": "comparison controls and indexing",
+      "status": "PASS",
+      "details": "Home, directory, Astra profile and /compare are index, follow with their own canonical. Both comparison routes expose all six anchors in four groups. Parameterized result maintains Luna then Astra, exposes Estimate cost differences and is noindex, follow with canonical https://pairvu.com/compare."
+    },
+    {
+      "name": "sitemap",
+      "status": "PASS",
+      "details": "83 distinct https://pairvu.com/ locations. No query or fragment."
+    },
+    {
+      "name": "mobile search and profile selection",
+      "status": "PASS",
+      "details": {
+        "method": "Reviewer-authored browser-qa.cjs live executed by controller. Independently reviewed live-browser.log from isolated Chrome 390x844, same-origin GET only with DNT/GPC and analytics blocked. OpenAI and case-varied gPt 6.3 search, selected Luna in directory, added Astra in profile, browser Back then compare.",
+        "first": {
+          "x": 20,
+          "y": 490.21875,
+          "width": 350,
+          "height": 295.921875
+        },
+        "search": [
+          [
+            "gpt-6-3-astra"
+          ],
+          "GPT-6.3 Astra"
+        ],
+        "profile": [
+          "/models/gpt-6-3-astra",
+          {
+            "count": "2 of 5 selected",
+            "picks": [
+              "Remove GPT-6 Luna",
+              "Remove GPT-6.3 Astra"
+            ],
+            "href": "/compare?models=gpt-6-luna,gpt-6-3-astra"
+          },
+          true,
+          0
+        ],
+        "back": [
+          "OpenAI",
+          "GPT-6.3 Astra",
+          {
+            "count": "2 of 5 selected",
+            "picks": [
+              "Remove GPT-6 Luna",
+              "Remove GPT-6.3 Astra"
+            ],
+            "href": "/compare?models=gpt-6-luna,gpt-6-3-astra"
+          },
+          true
+        ],
+        "compare": {
+          "url": "/compare?models=gpt-6-luna,gpt-6-3-astra",
+          "models": "gpt-6-luna,gpt-6-3-astra",
+          "robots": "noindex, follow",
+          "canonical": "https://pairvu.com/compare",
+          "tools": [
+            [
+              "#pair-heading",
+              true
+            ],
+            [
+              "#tasks",
+              true
+            ],
+            [
+              "#workload-cost",
+              true
+            ],
+            [
+              "#switch-check",
+              true
+            ],
+            [
+              "#migration-report",
+              true
+            ],
+            [
+              "#comparisons",
+              true
+            ]
+          ],
+          "overflow": 0
+        },
+        "logSha256": "9759a906da256d98f6332298a6883a6587a45dce5d7236fa2db43cd5312cc072"
+      }
+    }
+  ]
+}

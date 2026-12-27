@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 2,
+  "unitId": "PV-UX-B",
+  "releaseSha": "41e55175c8f579b33c26c91be14b8ccf59a0e4a8",
+  "environment": "production",
+  "origin": "https://pairvu.com",
+  "qaCandidateSha": "41e55175c8f579b33c26c91be14b8ccf59a0e4a8",
+  "platformVersion": "de38f3a1-4f3d-491b-b6f0-69747c7db85b",
+  "recordedAt": "2026-12-27T05:51:50.799Z",
+  "releaseQa": null,
+  "authorization": {
+    "path": "authorization.json",
+    "sha256": "f11ef3942083f2c26696c54b9b80764ea4c080912d4e5792f32c8d41101d1b43"
+  },
+  "build": {
+    "path": "build.json",
+    "sha256": "18a703165ed5acbb57f423a6897dd2024af5b156339f0f427d50791b60d4982a"
+  },
+  "deployment": {
+    "path": "deployment.json",
+    "sha256": "ab8eae3087ae429663813f62184c360ef29b272dbf6ef434facde3abf2efbfba"
+  },
+  "migration": {
+    "path": "migration.json",
+    "sha256": "907b4f5447d0fffa7c63b8e48839a88b224065ad14ab525204602bdab772ba04"
+  },
+  "smoke": {
+    "path": "smoke.json",
+    "sha256": "c63f3ff92f716900cb058a61b445cf4c5c3781443fd7bb4c72c739b6ec6de345"
+  },
+  "productionQa": {
+    "path": "productionQa.json",
+    "sha256": "61ea02b7a7c3d29f11cb68efc951cbe8cc047dd91500b657203e08f10e08d663"
+  }
+}

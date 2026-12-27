@@ -1,0 +1,120 @@
+{
+  "unitId": "PV-UX-B",
+  "candidateSha": "41e55175c8f579b33c26c91be14b8ccf59a0e4a8",
+  "reviewerThreadId": "/root/uxa_qa",
+  "result": "PASS",
+  "checks": [
+    {
+      "name": "directory layout and mobile cards",
+      "status": "PASS",
+      "details": {
+        "observed": "Reviewed directory-desktop.png and directory-mobile.png. 41 cards, first card at y481–647 on 1400×900 and y490–786 on 390×844. Identity, provider, current status, context, price conditions, selection and details visible. No horizontal overflow even after expanding. Status and price links both checked 2026-12-03.",
+        "scope": "Source preserved dated sources, identity, region, operational status, unknown price and retired labels, duration and decision billing exceptions. Directory reads unchanged catalog priceText."
+      }
+    },
+    {
+      "name": "search and filter recovery",
+      "status": "PASS",
+      "details": {
+        "observed": "Advanced filters initially closed on both viewports. Sorting changed to price-asc. Case-insensitive gPt 6.3 matched only GPT-6.3 Astra and selecting the suggestion filled its name. qWeN 3.8 matched two distinct releases. gpt 63 and qwen 38 produced no false matches. Synthetic nonmatch displayed both recovery actions. Show all returned 41 cards with blank search and provider, default name sort and Luna still selected.",
+        "source": "Search checks public name, slug, model IDs, snapshot, family, provider, channels and aliases. Preserves decimal and digit group boundaries. No arbitrary nonmatch restored after navigation."
+      }
+    },
+    {
+      "name": "persistent selection and detail handoff",
+      "status": "PASS",
+      "details": {
+        "observed": "Selected Luna in directory. Added Astra from profile. Duplicate addition disabled, browser back restored OpenAI, Astra search, checked Astra and both picks. Five picks disabled sixth. Last card checkbox, link and summary all hit below sticky tray. Removing Sol enabled sixth, reselecting Sol put it last. Compare and browser back kept order and provider. Clear returned 0 of 5. Synthetic unmatched input absent from restored query, history, local and session storage.",
+        "lastCard": {
+          "tray": [
+            8,
+            133.53125,
+            "sticky"
+          ],
+          "last": "qwen3-8-27b",
+          "hits": [
+            [
+              "input",
+              570.9375,
+              589.328125,
+              true
+            ],
+            [
+              "h2 a",
+              560.140625,
+              600.140625,
+              true
+            ],
+            [
+              "summary",
+              770.609375,
+              812.265625,
+              true
+            ]
+          ]
+        },
+        "orderedUrl": "/compare?models=gpt-6-luna,gpt-6-3-astra,gpt-6-1-terra,gemini-4-carbon,gpt-6-2-sol",
+        "scope": "Tab selection stores revalidated unique catalog slugs only. Profile guards prevent adding restricted or historical/deprecated models. Shared-route pairs disable comparison and existing PairSelector validation still rejects duplicates and route conflicts."
+      }
+    },
+    {
+      "name": "home and comparison entry points",
+      "status": "PASS",
+      "details": {
+        "observed": "Reviewed home-mobile.png. Choose by task fully visible at y372–479 ahead of published links. Directory, direct compare and results verification sit alongside it. Compare groups selection, costs, validation and research. Existing six anchors all resolve. Five-model parameter page noindex, follow, canonical /compare. No horizontal overflow.",
+        "rendered": {
+          "url": "/compare?models=gpt-6-luna,gpt-6-3-astra,gpt-6-1-terra,gemini-4-carbon,gpt-6-2-sol",
+          "models": "gpt-6-luna,gpt-6-3-astra,gpt-6-1-terra,gemini-4-carbon,gpt-6-2-sol",
+          "robots": "noindex, follow",
+          "canonical": "https://pairvu.com/compare",
+          "tools": [
+            [
+              "#pair-heading",
+              true
+            ],
+            [
+              "#tasks",
+              true
+            ],
+            [
+              "#workload-cost",
+              true
+            ],
+            [
+              "#switch-check",
+              true
+            ],
+            [
+              "#migration-report",
+              true
+            ],
+            [
+              "#comparisons",
+              true
+            ]
+          ],
+          "overflow": 0
+        }
+      }
+    },
+    {
+      "name": "scope and release boundaries",
+      "status": "PASS",
+      "details": {
+        "method": "Source diff fec35e23d14b236de827abbfc9f4e4b4fe9810a1 to candidate independently reviewed. Reviewer wrote browser-qa.cjs, controller ran it with isolated Chrome and provided logs plus screenshots. Reviewer assessed originals. DNT/GPC, same-origin GET only, API/analytics blocked. Controller confirmed browser/server cleanup. Verified clean exact candidate. No production acceptance implied.",
+        "developerChecks": "Reused candidate developer PASS for typecheck, diff check and verify-comparison-flow.tsx (directory sources, six profiles, 30 published combinations, 83 sitemap URLs). Inspected updated assertions.",
+        "reuse": [
+          "operations/evidence/PV-UX-A/local-review-1.json d653ca619b8e641482e5d7390e594f1b49bdde2a PASS for unchanged tariffs, matrix, baseline logic and metadata only. Compare presentation separately checked.",
+          "operations/evidence/PV-T05/local-review-original.json 1486d7bb552a79e3d5f463e1a884153384166e89 PASS for unchanged SwitchCheck and switch-check modules."
+        ],
+        "scope": "No new routes, model or tariff changes, dependencies, migrations, telemetry features, scheduling or GSC changes.",
+        "evidenceSha256": {
+          "controller-browser.log": "07f4c70f2e2f39d6eee746a9fba57e13548bc8b303482c5aece61924e7e600a0",
+          "directory-desktop.png": "0b1d586b039412ab7dc7b9f906ee4fd4a4a49ab6a32842625602d9a309c2a6dc",
+          "directory-mobile.png": "6d66fe0082cbcf771d870e3175149a61005e122912587da09c2ae17d7f04eb07",
+          "home-mobile.png": "f2ccc351beb05acc29b838a2a41f9a9f4c0c8396527fe24995e796fe6d95d859"
+        }
+      }
+    }
+  ]
+}

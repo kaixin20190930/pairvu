@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 2,
+  "unitId": "PV-UX-B",
+  "releaseSha": "41e55175c8f579b33c26c91be14b8ccf59a0e4a8",
+  "platformVersion": "de38f3a1-4f3d-491b-b6f0-69747c7db85b",
+  "scope": "http",
+  "result": "PASS",
+  "checkedAt": "2026-12-27T05:49:51.534Z",
+  "checks": [
+    {
+      "kind": "health",
+      "url": "https://pairvu.com/api/health",
+      "status": 200,
+      "body": {
+        "ok": true,
+        "service": "pairvu",
+        "release": "public-beta",
+        "buildSha": "41e55175c8f579b33c26c91be14b8ccf59a0e4a8",
+        "platformVersion": "de38f3a1-4f3d-491b-b6f0-69747c7db85b"
+      }
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/models",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/models/gpt-6-3-astra",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/compare",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/compare?models=gpt-6-luna,gpt-6-3-astra",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/sitemap.xml",
+      "status": 200
+    }
+  ]
+}
