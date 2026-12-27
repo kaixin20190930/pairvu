@@ -6,7 +6,7 @@ import { buildRegistry, readTasks } from "./model-operations/registry";
 import { publicTransport, factTransport } from "./model-operations/discovery-read";
 import { checkFacts, factReport, factSources } from "./model-operations/fact-state";
 import { currentEnvironment } from "./model-operations/pilot-plan";
-import { activityAt, initializePilot, pilotTick, requirePilotState, stopPilot } from "./model-operations/pilot";
+import { activityAt, beforePilotTick, initializePilot, pilotReadiness, pilotTick, requirePilotState, stopPilot } from "./model-operations/pilot";
 import { pilotReport, recordPilot, type PilotRecordInput } from "./model-operations/pilot-metrics";
 import { DiscoveryFailure } from "./model-operations/discovery-read";
 import { runtimeBaseline } from "./model-operations/draft-impact";
@@ -193,8 +193,21 @@ async function main() {
     if (!pilotWrite) {
       const state = loadState(dir);
       requirePilotState(state);
-      console.log(JSON.stringify(pilotReport(registry, state, new Date().toISOString()), null, 2));
+      const at = new Date().toISOString();
+      console.log(JSON.stringify({ ...pilotReport(registry, state, at), readiness: pilotReadiness(state, at) }, null, 2));
       return;
+    }
+    let wait: Awaited<ReturnType<typeof beforePilotTick>>;
+    if (command === "pilot-tick") {
+      // No lock or state writes during the bounded wait. Re-read everything under the original lock.
+      const snapshot = loadState(dir);
+      const pilot = requirePilotState(snapshot);
+      if (pilot.manifest.mode === "live" && activityAt(pilot, new Date().toISOString()) === "active") {
+        let environment;
+        try { environment = currentEnvironment(registry, pilot.manifest.environment.candidateSha); }
+        catch { /* The locked tick will enforce the original pause on an unverifiable environment. */ }
+        if (environment) wait = await beforePilotTick(registry, snapshot, environment);
+      }
     }
     const result = await withDiscoveryState(dir, async state => {
       const at = new Date().toISOString();
@@ -215,9 +228,10 @@ async function main() {
       })();
       if (pilot.manifest.mode === "simulation" && activityAt(pilot, at) === "active") throw new Error("Active simulation tick requires injected test transports");
       const noSimulationNetwork = async () => { throw new DiscoveryFailure("simulation_cli_has_no_live_transport", true); };
-      return pilotTick(registry, state, environment, pilot.manifest.mode === "simulation"
+      const tick = await pilotTick(registry, state, environment, pilot.manifest.mode === "simulation"
         ? { discovery: noSimulationNetwork, facts: noSimulationNetwork }
-        : { discovery: publicTransport(registry), facts: factTransport(registry) });
+        : { discovery: publicTransport(registry), facts: factTransport(registry) }, { wait });
+      return { ...tick, preWaitMs: wait?.preWaitMs ?? 0, readiness: pilotReadiness(state, new Date().toISOString()) };
     });
     console.log(JSON.stringify(result, null, 2));
     return;
@@ -301,7 +315,7 @@ main().catch(error => {
     "Invalid model operations command", "Expected option value", "Invalid model operations option", "Source is not approved for fact review",
     "Export requires an exact draft ID", "Draft review requires an isolated JSON input", "Cannot identify the model runtime baseline", "Model runtime reference is not an allowed regular file",
     ...reviewErrors,
-    "Pilot initialization requires an explicit candidate SHA", "Pilot record requires an isolated JSON input",
+    "Pilot initialization requires an explicit candidate SHA", "Pilot record requires an isolated JSON input", "Pilot changed during pre-wait",
     "Pilot requires a new empty isolated state directory", "Initialize an isolated pilot before this command",
     "Pilot candidate, runtime or registry could not be verified", "Pilot source inventory changed; re-scope before activation",
     "Use an explicit local candidate SHA", "Pilot implementation reference is not an allowed regular file",

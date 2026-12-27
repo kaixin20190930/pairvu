@@ -214,8 +214,34 @@ function nextLink(header: string | null): string | undefined {
   return next;
 }
 
+const decisionDocument = "https://docs.cloud.google.com/gemini/platform/models/gemini/decision";
+const qwenCurrent = "https://help.aliyun.com/en/model-studio/qwen4-max";
+export const movedDocument = "moved_document_separate_source:";
+
+// Neither exception admits a redirect target. Only a fixed code or a registry ID can leave here.
+function classifyDocumentRedirect(registry: Registry, source: RegisteredSource, response: PageResponse) {
+  if (source.url !== decisionDocument && source.url !== qwenCurrent + "-preview") return;
+  let target: URL;
+  try { target = new URL(response.location!, source.url); }
+  catch { throw new DiscoveryFailure("invalid_redirect", true); }
+  if (source.url === decisionDocument && response.status === 302 && target.search &&
+      target.href === decisionDocument + target.search) {
+    const wait = retryDelay(response.retryAfter);
+    if (wait > maxRetryDelayMs) throw new DiscoveryFailure("retry_after_exceeds_budget", true, false, wait);
+    throw new DiscoveryFailure("decision_query_redirect", true, true, wait);
+  }
+  if (source.url === qwenCurrent + "-preview" && response.status === 301 && target.href === qwenCurrent) {
+    const destination = registry.sources.find(entry => entry.url === qwenCurrent);
+    if (!destination) throw new DiscoveryFailure("address_outside_pilot_scope", true);
+    requireFactSource(registry, destination);
+    allowedAddress(registry, destination, qwenCurrent);
+    throw new DiscoveryFailure(movedDocument + destination.id, true, false, retryDelay(response.retryAfter));
+  }
+}
+
 async function requestPage(registry: Registry, source: RegisteredSource, initial: string,
   transport: Transport, delay: (ms: number) => Promise<void>): Promise<{ response: PageResponse; address: string }> {
+  let retryingDecision = false;
   for (let attempt = 1; attempt <= source.limits.maxAttempts; attempt++) {
     try {
       let address = initial;
@@ -223,6 +249,7 @@ async function requestPage(registry: Registry, source: RegisteredSource, initial
         const response = await transport(allowedAddress(registry, source, address), source);
         if (redirects.includes(response.status)) {
           if (!response.location || hop === 3) throw new DiscoveryFailure("invalid_redirect", true);
+          if (address === source.url) classifyDocumentRedirect(registry, source, response);
           const target = allowedAddress(registry, source, response.location, address);
           // A redirect must retain page identity (e.g. a slash normalization).
           if (requireReadAddress(registry, source.id, source.accessScope, target) !==
@@ -244,7 +271,8 @@ async function requestPage(registry: Registry, source: RegisteredSource, initial
       }
     } catch (error) {
       const failure = networkError(error);
-      if (!failure.retryable || attempt === source.limits.maxAttempts) throw failure;
+      if (!failure.retryable || attempt === source.limits.maxAttempts || retryingDecision) throw failure;
+      retryingDecision = failure.code === "decision_query_redirect";
       await delay(Math.max(failure.retryAfterMs, 250 * 2 ** (attempt - 1)));
     }
   }

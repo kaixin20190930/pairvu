@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "units": [
+    {
+      "id": "OPS-O6-FIX",
+      "title": "Keep pilot timings honest and constrain two supplier redirects",
+      "priority": 0,
+      "dependsOn": [],
+      "mode": "local_only",
+      "autoEligible": true,
+      "requiredEvidence": [
+        "tick gap diagnosis and original counts",
+        "legal cadence retry and bounds",
+        "two source-specific redirect outcomes",
+        "frozen pilot isolation and cleanup"
+      ]
+    }
+  ]
+}

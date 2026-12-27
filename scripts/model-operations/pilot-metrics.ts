@@ -251,7 +251,29 @@ function outcome(slot: SlotState): SlotOutcome {
   if (slot.missedAt) return "missed";
   return slot.deferrals.length ? "deferred" : "pending";
 }
-function countSlots(pilot: PilotState, occurrences: Occurrence[]) {
+// Tick coverage is independent of request results. A late read never fills an earlier wake gap.
+function windowCoverage(pilot: PilotState, occurrences: Occurrence[], at: string) {
+  const until = Math.min(timestamp(at), timestamp(pilot.stoppedAt ?? at), timestamp(pilot.pausedAt ?? at));
+  const elapsed = occurrences.filter(occurrence => timestamp(occurrence.deadlineAt) <= until);
+  const wakes = pilot.ticks.filter(tick => tick.activity === "active").map(tick => timestamp(tick.startedAt));
+  const gaps: string[] = [];
+  let blocked = 0, intervalDeferred = 0, recoveredLate = 0, recoveredWithoutWake = 0;
+  for (const occurrence of elapsed) {
+    const slot = pilot.slots[occurrence.id];
+    const inWindow = (time: number) => time >= timestamp(occurrence.dueAt) && time < timestamp(occurrence.deadlineAt);
+    const noWake = !wakes.some(inWindow);
+    if (noWake) gaps.push(occurrence.id);
+    if (slot.attempts.some(attempt => attempt.status === "blocked" && inWindow(timestamp(attempt.startedAt)))) blocked++;
+    if (slot.deferrals.some(item => item.reason === "minimum interval since successful read" && inWindow(timestamp(item.at)))) intervalDeferred++;
+    if (slot.completion && !slot.completion.onTime && timestamp(slot.completion.at) <= timestamp(at)) {
+      recoveredLate++;
+      if (noWake) recoveredWithoutWake++;
+    }
+  }
+  return { elapsed: elapsed.length, withoutActiveTick: gaps.length, gapSlotIds: gaps, blocked, intervalDeferred,
+    recoveredLate, recoveredWithoutWake };
+}
+function countSlots(pilot: PilotState, occurrences: Occurrence[], at: string) {
   const slots = occurrences.map(occurrence => pilot.slots[occurrence.id]);
   const counts: Record<SlotOutcome, number> = { on_time: 0, late: 0, failed: 0, blocked: 0, partial: 0, missed: 0, deferred: 0, pending: 0 };
   for (const slot of slots) counts[outcome(slot)]++;
@@ -265,7 +287,7 @@ function countSlots(pilot: PilotState, occurrences: Occurrence[]) {
     partialAttempts: attempts.filter(attempt => attempt.status === "partial").length,
     transportCalls: attempts.reduce((sum, attempt) => sum + attempt.transportCalls, 0),
     reusedResponses: attempts.filter(attempt => attempt.reusedResponse).length,
-    deferrals: slots.reduce((sum, slot) => sum + slot.deferrals.length, 0) };
+    deferrals: slots.reduce((sum, slot) => sum + slot.deferrals.length, 0), windows: windowCoverage(pilot, occurrences, at) };
 }
 
 function coverage(pilot: PilotState, scope: "discovery" | "field" | "security") {
@@ -297,7 +319,7 @@ export function metricsFor(registry: Registry, state: DiscoveryState, at: string
     (!pilot.stoppedAt || timestamp(pilot.stoppedAt) >= timestamp(manifest.endAt)) &&
     (!pilot.pausedAt || timestamp(pilot.pausedAt) >= timestamp(manifest.endAt));
   const maturedWindow = timestamp(at) >= timestamp(manifest.maturityEndAt);
-  const runtime = countSlots(pilot, manifest.occurrences);
+  const runtime = countSlots(pilot, manifest.occurrences, at);
   const runtimeMetric = ratioMetric(runtime.on_time, runtime.planned, manifest.thresholds.onTime.denominator, manifest.thresholds.onTime.target, ended);
   const discoveryCoverage = coverage(pilot, "discovery");
   const fieldCoverage = coverage(pilot, "field");
@@ -446,7 +468,7 @@ export function generateReports(registry: Registry, state: DiscoveryState, at: s
     const field = fieldEvents(state).filter(event => timestamp(event.observedAt) >= timestamp(start) && timestamp(event.observedAt) < timestamp(end));
     const tally = (values: string[]) => Object.fromEntries([...new Set(values)].map(value => [value, values.filter(item => item === value).length]));
     pilot.reports.push({ date, dueAt, generatedAt: at, delayMs: timestamp(at) - timestamp(dueAt),
-      occurrences: countSlots(pilot, manifest.occurrences.filter(slot => slot.date === date)),
+      occurrences: countSlots(pilot, manifest.occurrences.filter(slot => slot.date === date), at),
       actualObservation: { modelKinds: tally(model.map(event => event.kind)), fieldKinds: tally(field.map(event => event.kind)),
         sourceIds: [...new Set([...model.map(event => event.sourceId), ...field.flatMap(event => event.sourceIds)])],
         attempts: manifest.occurrences.flatMap(slot => pilot.slots[slot.id].attempts.filter(attempt =>

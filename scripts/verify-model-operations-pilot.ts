@@ -5,10 +5,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { buildRegistry } from "./model-operations/registry";
 import { emptyState, loadState, withDiscoveryState } from "./model-operations/discovery-state";
-import { DiscoveryFailure, type PageResponse, type Transport } from "./model-operations/discovery-read";
+import { collectFactPage, DiscoveryFailure, movedDocument, type PageResponse, type Transport } from "./model-operations/discovery-read";
 import { flashVersion } from "./model-operations/fact-baseline";
 import { currentEnvironment, dateShift, hour, shanghaiAt, timestamp } from "./model-operations/pilot-plan";
-import { initializePilot, pilotTick, stopPilot } from "./model-operations/pilot";
+import { beforePilotTick, initializePilot, pilotReadiness, pilotTick, stopPilot } from "./model-operations/pilot";
 import { metricsFor, recordPilot, type PilotRecordInput } from "./model-operations/pilot-metrics";
 
 const registry = buildRegistry();
@@ -78,7 +78,151 @@ async function tick(at: string) {
   return pilotTick(registry, state, environment, transports, options);
 }
 
+async function checkTimedRetry() {
+  const timed = emptyState();
+  const timedPilot = initializePilot(registry, timed, environment, initAt, "simulation");
+  const times: number[] = [];
+  let rateLimited = true;
+  const timedTransport: Transport = async (url, source) => {
+    if (source.id === commercial.id) {
+      times.push(clock);
+      if (rateLimited) return { ...page("", "application/json"), status: 429, retryAfter: "7200" };
+      clock += 1000;
+    }
+    return transport(url, source);
+  };
+  const timedTick = async (at: string) => {
+    clock = timestamp(at);
+    const wait = await beforePilotTick(registry, timed, environment, options);
+    return pilotTick(registry, timed, environment, { discovery: timedTransport, facts: timedTransport }, { ...options, wait });
+  };
+  await timedTick(manifest.startAt);
+  const rateLimitedSlot = timedPilot.slots[slot(commercial.id, 0).id];
+  assert.equal(rateLimitedSlot.completion, null);
+  const requestsBeforeRetry = times.length;
+  rateLimited = false;
+  await timedTick(new Date(timestamp(manifest.startAt) + hour).toISOString());
+  assert.equal(times.length, requestsBeforeRetry);
+  await timedTick(new Date(timestamp(manifest.startAt) + 2 * hour).toISOString());
+  const afterRetry = timedPilot.slots[slot(commercial.id, 0).id];
+  assert.ok(afterRetry.completion?.onTime);
+  const completedAt = afterRetry.completion.at;
+  // Process the other immediately eligible sources first. The next invocation can pre-wait without a lock.
+  await timedTick(new Date(timestamp(completedAt) + 24 * hour - 60_000).toISOString());
+  await timedTick(new Date(timestamp(completedAt) + 24 * hour - 1000).toISOString());
+  assert.ok(times.at(-1)! >= timestamp(completedAt) + 24 * hour, "short-delay cadence does not read too early");
+  assert.ok(timedPilot.slots[slot(commercial.id, 1).id].completion?.onTime);
+}
+
+async function reliabilityOnly() {
+  const minute = 60000;
+  const firstSix = timestamp(shanghaiAt(manifest.startDay, 6));
+  const at = () => new Date(clock).toISOString();
+  failCursor = false;
+  // A missed midnight tick, then a late recovery and two 24h limits staggered from the next wake.
+  await tick(new Date(firstSix + 29 * minute).toISOString());
+  const coverage = metricsFor(registry, state, at()).runtime;
+  assert.equal(coverage.denominator, 182);
+  assert.equal(coverage.counts.windows.withoutActiveTick, 3);
+  assert.equal(coverage.counts.windows.recoveredWithoutWake, 3);
+  assert.equal(coverage.counts.late, 3);
+  for (const h of [12, 18]) await tick(shanghaiAt(manifest.startDay, h));
+  const secondSix = firstSix + 24 * hour;
+  clock = secondSix - 6 * hour;
+  assert.equal(pilotReadiness(state, at()).preWaitMs, 0);
+  await tick(at());
+  clock = secondSix;
+  const ready = pilotReadiness(state, at());
+  assert.equal(ready.preWaitMs, 29 * minute);
+  assert.equal(ready.pending.filter(item => item.onTimePossible).length, 2);
+  assert.equal(metricsFor(registry, state, at()).runtime.counts.windows.intervalDeferred, 3);
+  const check = structuredClone(state);
+  const previous = manifest.occurrences.filter(item => item.dueAt === shanghaiAt(manifest.startDay, 6));
+  const shift = (ms: number) => previous.forEach(item => {
+    check.pilot!.slots[item.id].completion!.at = new Date(firstSix + ms).toISOString();
+  });
+  shift(31 * minute);
+  assert.equal(pilotReadiness(check, at()).preWaitMs, 0);
+  shift(30 * minute);
+  assert.equal(pilotReadiness(check, at()).preWaitMs, 30 * minute);
+  check.pilot!.slots[previous[0].id].completion!.at = previous[0].dueAt;
+  assert.equal(pilotReadiness(check, at()).preWaitMs, 0, "immediate work wins");
+  shift(3 * hour);
+  clock = secondSix + 3 * hour - minute;
+  assert.equal(pilotReadiness(check, at()).preWaitMs, 0, "no wait across a report");
+  shift(6 * hour);
+  clock = secondSix + 6 * hour - minute;
+  assert.equal(pilotReadiness(check, at()).preWaitMs, 0, "no wait past a deadline");
+  clock = secondSix;
+  const drift = { ...environment, runtimeFingerprint: "drift" };
+  assert.equal(await beforePilotTick(registry, state, drift, options), undefined);
+  const wait = await beforePilotTick(registry, state, environment, options);
+  assert.equal(wait?.preWaitMs, 29 * minute);
+  assert.equal(clock, secondSix + 29 * minute);
+  const stopped = structuredClone(state);
+  stopPilot(stopped, at());
+  assert.equal((await pilotTick(registry, stopped, environment, transports, { ...options, wait })).transportCalls, 0);
+  assert.equal((await pilotTick(registry, structuredClone(state), drift, transports, { ...options, wait })).activity, "paused");
+  const count = pilot.ticks.length;
+  const recovered = await pilotTick(registry, state, environment, transports, { ...options, wait });
+  assert.equal(recovered.attempted.length, 5);
+  assert.ok(ready.pending.filter(item => item.onTimePossible).every(item => pilot.slots[item.slotId].completion?.onTime));
+  const duplicate = await pilotTick(registry, state, environment, transports, { ...options, wait });
+  assert.equal(duplicate.transportCalls, 0);
+  assert.ok(duplicate.skippedReason);
+  assert.equal(pilot.ticks.length, count + 1);
+
+  const google = registry.sources.find(source => source.url === "https://docs.cloud.google.com/gemini/platform/models/gemini/decision")!;
+  const redirected = { ...page(""), status: 302, location: google.url + "?opaque=sentinel" };
+  const requests: string[] = [];
+  const retry: Transport = async url => {
+    requests.push(url);
+    return requests.length === 1 ? redirected : page(generic);
+  };
+  assert.equal((await collectFactPage(registry, google, retry, options.delay)).status, 200);
+  assert.deepEqual(requests, [google.url, google.url]);
+  for (const [response, expected] of [[redirected, 2], [{ ...redirected, retryAfter: "7200" }, 1],
+    [{ ...redirected, location: "https://example.test/other" }, 1], [{ ...redirected, location: google.url + "/other?q=1" }, 1]] as const) {
+    requests.length = 0;
+    await assert.rejects(collectFactPage(registry, google, async url => { requests.push(url); return response; }, options.delay),
+      (error: DiscoveryFailure) => error.blocked && !error.message.includes("sentinel"));
+    assert.deepEqual(requests, Array(expected).fill(google.url));
+  }
+  const current = manifest.sources.find(item => item.url === "https://help.aliyun.com/en/model-studio/qwen4-max")!;
+  const preview = manifest.sources.find(item => item.url === current.url + "-preview")!;
+  const old = manifest.occurrences.find(item => item.sourceId === preview.id)!;
+  const moved = emptyState();
+  const movePilot = initializePilot(registry, moved, environment, initAt, "simulation");
+  const calls: string[] = [];
+  const moveTransport: Transport = async (url, source) => {
+    if (source.id === preview.id || source.id === current.id) calls.push(url);
+    return source.id === preview.id ? { ...page(""), status: 301, location: current.url } : transport(url, source);
+  };
+  clock = timestamp(old.dueAt);
+  const moveTick = () => pilotTick(registry, moved, environment, { discovery: moveTransport, facts: moveTransport }, options);
+  await moveTick();
+  clock += hour;
+  await moveTick();
+  const original = movePilot.slots[old.id];
+  assert.equal(original.completion, null);
+  assert.equal(original.attempts.length, 1);
+  assert.equal(original.attempts[0].status, "blocked");
+  assert.deepEqual(original.attempts[0].errors, [movedDocument + current.id]);
+  assert.equal(pilotReadiness(moved, at()).pending.find(item => item.slotId === old.id)?.legalAt, null);
+  const windows = metricsFor(registry, moved, old.deadlineAt).runtime.counts.windows;
+  assert.equal(windows.blocked, 1);
+  assert.ok(!windows.gapSlotIds.includes(old.id));
+  assert.equal(calls.filter(url => url === preview.url).length, 1);
+  const destinationDue = manifest.occurrences.some(item => item.sourceId === current.id && timestamp(item.dueAt) <= clock);
+  assert.equal(calls.filter(url => url === current.url).length, Number(destinationDue));
+  await checkTimedRetry();
+  console.log(JSON.stringify({ result: "PASS", planned: coverage.denominator, windows: coverage.counts.windows,
+    waitedMs: wait?.preWaitMs, duplicateRequests: duplicate.transportCalls, oldDocument: original.attempts[0].status,
+    blockedInWindow: windows.blocked }));
+}
+
 async function main() {
+  if (process.argv.includes("--reliability-only")) return reliabilityOnly();
   assert.equal((await tick(initAt)).transportCalls, 0);
   const first = await tick(manifest.startAt);
   assert.equal(first.sharedResponses, 1);
@@ -210,36 +354,7 @@ async function main() {
   assert.equal(reads.length, before);
   assert.equal(pilot.maturityReport?.metrics.firstReview.status, "PASS");
   assert.throws(() => recordPilot(registry, state, { ...base, id: "late-record", kind: "minutes", date: manifest.startDay, role: "qa", minutes: 1 }, manifest.maturityEndAt), /closed/);
-  const timed = emptyState();
-  const timedPilot = initializePilot(registry, timed, environment, initAt, "simulation");
-  const times: number[] = [];
-  let rateLimited = true;
-  const timedTransport: Transport = async (url, source) => {
-    if (source.id === commercial.id) {
-      times.push(clock);
-      if (rateLimited) return { ...page("", "application/json"), status: 429, retryAfter: "7200" };
-      clock += 1000;
-    }
-    return transport(url, source);
-  };
-  const timedTick = async (at: string) => {
-    clock = timestamp(at);
-    return pilotTick(registry, timed, environment, { discovery: timedTransport, facts: timedTransport }, options);
-  };
-  await timedTick(manifest.startAt);
-  const rateLimitedSlot = timedPilot.slots[slot(commercial.id, 0).id];
-  assert.equal(rateLimitedSlot.completion, null);
-  const requestsBeforeRetry = times.length;
-  rateLimited = false;
-  await timedTick(new Date(timestamp(manifest.startAt) + hour).toISOString());
-  assert.equal(times.length, requestsBeforeRetry);
-  await timedTick(new Date(timestamp(manifest.startAt) + 2 * hour).toISOString());
-  const afterRetry = timedPilot.slots[slot(commercial.id, 0).id];
-  assert.ok(afterRetry.completion?.onTime);
-  const completedAt = afterRetry.completion.at;
-  await timedTick(new Date(timestamp(completedAt) + 24 * hour - 1000).toISOString());
-  assert.ok(times.at(-1)! >= timestamp(completedAt) + 24 * hour, "short-delay cadence does not read too early");
-  assert.ok(timedPilot.slots[slot(commercial.id, 1).id].completion?.onTime);
+  await checkTimedRetry();
   const separate = emptyState();
   initializePilot(registry, separate, environment, initAt, "simulation");
   const stopped = await pilotTick(registry, separate, { ...environment, runtimeFingerprint: "drift" }, transports, options);

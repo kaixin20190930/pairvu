@@ -1,9 +1,8 @@
 import { randomUUID } from "node:crypto";
-import { hashText } from "./discovery-adapters";
-import { collectFactPage, DiscoveryFailure, type PageResponse, type Transport } from "./discovery-read";
+import { collectFactPage, DiscoveryFailure, movedDocument, type PageResponse, type Transport } from "./discovery-read";
 import { discover, type DiscoveryState } from "./discovery-state";
 import { checkFacts, emptyFactState, evaluatePoliciesAndConflicts } from "./fact-state";
-import { initializeManifest, manifestMatches, timestamp, instant, hour, type Environment, type PilotManifest,
+import { initializeManifest, manifestMatches, timestamp, instant, hour, dateShift, shanghaiAt, type Environment, type PilotManifest,
   type Occurrence, type PlannedSource } from "./pilot-plan";
 import { generateReports, type PilotDailyReport, type PilotSummary, type PilotRecord } from "./pilot-metrics";
 import type { Registry } from "./registry";
@@ -11,7 +10,7 @@ import type { Registry } from "./registry";
 const pause = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms));
 const maxAttempts = 3;
 const retrySpacing = hour;
-const maxShortDelay = 60000;
+const maxPreWait = 30 * 60000;
 
 export type SlotAttempt = {
   id: string; startedAt: string; finishedAt: string;
@@ -30,6 +29,7 @@ export type PilotTick = {
   id: string; startedAt: string; finishedAt: string; activity: "prestart" | "active" | "ended" | "stopped" | "paused";
   attempted: string[]; deferred: string[]; alreadyComplete: number; newlyMissed: number;
   transportCalls: number; sharedResponses: number;
+  skippedReason?: string;
 };
 export type PilotState = {
   schemaVersion: 1; manifest: PilotManifest; slots: Record<string, SlotState>;
@@ -73,6 +73,11 @@ function markMissed(pilot: PilotState, at: string) {
 }
 
 function sourceAvailability(state: DiscoveryState, pilot: PilotState, occurrence: Occurrence) {
+  const attempts = pilot.slots[occurrence.id].attempts.filter(attempt => attempt.transportCalls > 0);
+  const moved = attempts.filter(attempt => attempt.status === "blocked").flatMap(attempt => attempt.errors)
+    .find(error => error.startsWith(movedDocument));
+  if (moved) return { notBefore: null, reason: moved };
+  if (attempts.length >= maxAttempts) return { notBefore: null, reason: "occurrence retry budget exhausted" };
   const discovery = state.sources[occurrence.scopeKey];
   const facts = state.facts?.sources[occurrence.scopeKey];
   // Raw successful pages are diagnostic only. A partial pagination read can retry within the
@@ -81,12 +86,70 @@ function sourceAvailability(state: DiscoveryState, pilot: PilotState, occurrence
     .flatMap(slot => pilot.slots[slot.id].completion ? [timestamp(pilot.slots[slot.id].completion!.at)] : []);
   const cadence = successfulTimes.length ? Math.max(...successfulTimes) + occurrence.minimumIntervalHours * hour : 0;
   const retry = Math.max(...[discovery?.retryNotBefore, facts?.retryNotBefore].filter((value): value is string => !!value).map(timestamp), 0);
-  const lastAttempt = pilot.slots[occurrence.id].attempts.filter(attempt => attempt.transportCalls > 0).at(-1);
+  const lastAttempt = attempts.at(-1);
   const spacing = lastAttempt ? timestamp(lastAttempt.finishedAt) + retrySpacing : 0;
   const next = Math.max(cadence, retry, spacing);
   const reason = next === retry && retry ? "Retry-After" : next === cadence && cadence ? "minimum interval since successful read" : "bounded retry spacing";
   return { notBefore: next, reason };
 }
+function latestDue(pilot: PilotState, at: number) {
+  const latest = new Map<string, Occurrence>();
+  for (const occurrence of pilot.manifest.occurrences) {
+    if (timestamp(occurrence.dueAt) <= at) latest.set(occurrence.sourceId, occurrence);
+  }
+  return latest.values();
+}
+
+function frozenStateMatches(pilot: PilotState, registry: Registry, environment: Environment) {
+  return manifestMatches(pilot.manifest, registry, environment) &&
+    Object.keys(pilot.slots).length === pilot.manifest.occurrences.length &&
+    pilot.manifest.occurrences.every(slot => pilot.slots[slot.id]);
+}
+
+// Advisory only. A later legal retry can recover a missed slot but never make it on time.
+export function pilotReadiness(state: DiscoveryState, at: string) {
+  const pilot = requirePilotState(state);
+  const activity = activityAt(pilot, at);
+  const now = timestamp(at);
+  const pending: { slotId: string; sourceId: string; deadlineAt: string; legalAt: string | null; onTimePossible: boolean; reason: string }[] = [];
+  let preWaitMs = 0;
+  if (activity !== "active") return { pending, preWaitMs, reason: activity, workDueNow: false };
+  const nextReport = timestamp(shanghaiAt(dateShift(pilot.manifest.startDay, pilot.reports.length + 1), 9));
+  for (const occurrence of latestDue(pilot, now)) {
+    if (pilot.slots[occurrence.id].completion) continue;
+    const available = sourceAvailability(state, pilot, occurrence);
+    const nextDue = pilot.manifest.occurrences.find(item => item.sourceId === occurrence.sourceId && timestamp(item.dueAt) > now);
+    const end = timestamp(nextDue?.dueAt ?? pilot.manifest.endAt);
+    const deadline = timestamp(occurrence.deadlineAt);
+    const legal = available.notBefore !== null && available.notBefore < end ? Math.max(now, available.notBefore) : null;
+    pending.push({ slotId: occurrence.id, sourceId: occurrence.sourceId, deadlineAt: occurrence.deadlineAt,
+      legalAt: legal === null ? null : instant(legal), onTimePossible: legal !== null && legal < deadline,
+      reason: legal === now ? "eligible now" : legal === null && available.notBefore !== null
+        ? available.reason + " extends beyond this occurrence" : available.reason });
+    if (legal !== null && legal > now && legal - now <= maxPreWait && legal < deadline && legal < nextReport) {
+      // One wake covers several slightly staggered limits in the same six-hour window.
+      preWaitMs = Math.max(preWaitMs, legal - now);
+    }
+  }
+  if (nextReport <= now) return { pending, preWaitMs: 0, reason: "daily report due", workDueNow: true };
+  if (pending.some(item => item.legalAt === instant(now))) return { pending, preWaitMs: 0, reason: "work eligible now", workDueNow: true };
+  return { pending, preWaitMs, workDueNow: false, reason: preWaitMs ? "wait outside lock for open occurrences" :
+    "no open occurrence within the 30-minute wait budget before the next report" };
+}
+
+// Call only on a read-only snapshot, before taking the writer lock.
+export async function beforePilotTick(registry: Registry, state: DiscoveryState, environment: Environment,
+  options: { now?: () => Date; delay?: (ms: number) => Promise<void> } = {}) {
+  const pilot = requirePilotState(state);
+  if (!frozenStateMatches(pilot, registry, environment)) return;
+  const at = (options.now?.() ?? new Date()).toISOString();
+  const { preWaitMs } = pilotReadiness(state, at);
+  if (!preWaitMs) return;
+  const wait = { pilotId: pilot.manifest.id, tickCount: pilot.ticks.length, preWaitMs };
+  await (options.delay ?? pause)(preWaitMs);
+  return wait;
+}
+
 function defer(slot: SlotState, at: string, reason: string, notBefore: string | null) {
   if (!slot.deferrals.some(item => item.reason === reason && item.notBefore === notBefore)) slot.deferrals.push({ at, reason, notBefore });
 }
@@ -164,20 +227,24 @@ async function attemptSource(registry: Registry, state: DiscoveryState, pilot: P
 }
 
 export async function pilotTick(registry: Registry, state: DiscoveryState, environment: Environment, transports: PilotTransports,
-  options: { now?: () => Date; delay?: (ms: number) => Promise<void> } = {}) {
+  options: { now?: () => Date; delay?: (ms: number) => Promise<void>; wait?: Awaited<ReturnType<typeof beforePilotTick>> } = {}) {
   const now = options.now ?? (() => new Date());
   const delay = options.delay ?? pause;
   const pilot = requirePilotState(state);
   const startedAt = now().toISOString();
   const tick: PilotTick = { id: randomUUID(), startedAt, finishedAt: startedAt, activity: activityAt(pilot, startedAt),
     attempted: [], deferred: [], alreadyComplete: 0, newlyMissed: 0, transportCalls: 0, sharedResponses: 0 };
-  if (!manifestMatches(pilot.manifest, registry, environment) ||
-      Object.keys(pilot.slots).length !== pilot.manifest.occurrences.length ||
-      pilot.manifest.occurrences.some(slot => !pilot.slots[slot.id])) {
+  if (!frozenStateMatches(pilot, registry, environment)) {
     pilot.pausedAt ??= startedAt;
     pilot.pausedReason ??= "Frozen candidate/runtime/source manifest or occurrence state changed. No source requests.";
     tick.activity = "paused";
     pilot.ticks.push(tick);
+    return tick;
+  }
+  if (options.wait && options.wait.pilotId !== pilot.manifest.id) throw new Error("Pilot changed during pre-wait");
+  if (options.wait && pilot.ticks.length !== options.wait.tickCount && tick.activity === "active" &&
+      !pilotReadiness(state, startedAt).workDueNow) {
+    tick.skippedReason = "another tick processed the available work during pre-wait";
     return tick;
   }
   // Policy checks are local only and never establish effective changes without source evidence.
@@ -187,27 +254,18 @@ export async function pilotTick(registry: Registry, state: DiscoveryState, envir
   evaluatePoliciesAndConflicts(registry, state.facts, policyAt(startedAt));
   if (tick.activity !== "prestart" && tick.activity !== "stopped" && tick.activity !== "paused") tick.newlyMissed += markMissed(pilot, startedAt);
   if (tick.activity === "active") {
-    const latestDue = new Map<string, Occurrence>();
-    for (const occurrence of pilot.manifest.occurrences) {
-      if (timestamp(occurrence.dueAt) <= timestamp(startedAt)) latestDue.set(occurrence.sourceId, occurrence);
-    }
-    for (const occurrence of latestDue.values()) {
+    for (const occurrence of latestDue(pilot, timestamp(startedAt))) {
       if (activityAt(pilot, now().toISOString()) !== "active") break;
       const slot = pilot.slots[occurrence.id];
       if (slot.completion) {
         tick.alreadyComplete++;
         continue;
       }
-      if (slot.attempts.filter(attempt => attempt.transportCalls > 0).length >= maxAttempts) {
-        defer(slot, now().toISOString(), "occurrence retry budget exhausted", null);
+      const available = sourceAvailability(state, pilot, occurrence);
+      if (available.notBefore === null) {
+        defer(slot, now().toISOString(), available.reason, null);
         tick.deferred.push(occurrence.id);
         continue;
-      }
-      let available = sourceAvailability(state, pilot, occurrence);
-      const shortDelay = available.notBefore - now().getTime();
-      if (shortDelay > 0 && shortDelay <= maxShortDelay && available.notBefore < timestamp(pilot.manifest.endAt)) {
-        await delay(shortDelay);
-        available = sourceAvailability(state, pilot, occurrence);
       }
       if (available.notBefore > now().getTime()) {
         defer(slot, now().toISOString(), available.reason, instant(available.notBefore));
