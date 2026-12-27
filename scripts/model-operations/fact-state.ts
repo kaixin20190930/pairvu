@@ -241,7 +241,7 @@ export async function checkFacts(registry: Registry, discovery: DiscoveryState, 
         typedFacts: document.facts.length, manualSignals: document.manual.length, hash: result.latest.hash, version: result.latest.version });
     } catch (error) {
       const failure = error instanceof DiscoveryFailure ? error : new DiscoveryFailure("invalid_or_unreadable_fact_document");
-      const retryNotBefore = failure.retryAfterMs ? new Date(Math.min(Date.parse(at) + failure.retryAfterMs, 8.64e15 - 1)).toISOString() : undefined;
+      const retryNotBefore = failure.retryAfterMs ? new Date(Math.min(now().getTime() + failure.retryAfterMs, 8.64e15 - 1)).toISOString() : undefined;
       state.sources[scopeKey] = { ...(previous ?? { sourceId: source.id, scopeKey, lastKnown: [] }), lastAttempt: at,
         lastError: failure.code, retryNotBefore };
       run.items.push({ sourceId: source.id, adapter: adapterFor(source), status: failure.blocked ? "blocked" : "failed",
