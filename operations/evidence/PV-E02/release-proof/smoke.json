@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 2,
+  "unitId": "PV-E02",
+  "releaseSha": "417fae2915e86aba62d8881b9ba691e0e352585a",
+  "platformVersion": "47539c31-923c-438e-8d4f-19c1519cff65",
+  "result": "PASS",
+  "scope": "http",
+  "checkedAt": "2026-12-27T11:13:53.586Z",
+  "checks": [
+    {
+      "kind": "health",
+      "url": "https://pairvu.com/api/health",
+      "status": 200,
+      "body": {
+        "ok": true,
+        "service": "pairvu",
+        "release": "public-beta",
+        "buildSha": "417fae2915e86aba62d8881b9ba691e0e352585a",
+        "platformVersion": "47539c31-923c-438e-8d4f-19c1519cff65"
+      }
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/compare",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/sitemap.xml",
+      "status": 200
+    }
+  ]
+}

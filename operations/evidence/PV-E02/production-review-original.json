@@ -1,0 +1,163 @@
+{
+  "unitId": "PV-E02",
+  "qaCandidateSha": "417fae2915e86aba62d8881b9ba691e0e352585a",
+  "releaseSha": "417fae2915e86aba62d8881b9ba691e0e352585a",
+  "platformVersion": "47539c31-923c-438e-8d4f-19c1519cff65",
+  "reviewerThreadId": "/root/uxa_qa",
+  "scope": "http",
+  "result": "PASS",
+  "reviewedAt": "2026-12-27T11:14:34.619Z",
+  "checks": [
+    {
+      "name": "production identity and HTTP status",
+      "status": "PASS"
+    },
+    {
+      "name": "30 hosted targets with dated sources",
+      "status": "PASS"
+    },
+    {
+      "name": "8 pending and 2 historical limits preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "older weights retained on public comparison",
+      "status": "PASS"
+    },
+    {
+      "name": "83 distinct canonical sitemap URLs",
+      "status": "PASS"
+    }
+  ],
+  "details": {
+    "method": "Exactly three independent public curl GETs with DNT/GPC. No redirects, interaction, accounts or writes. Parsed the single /compare payload as JSON and followed internal record references in memory. All 41 public task records distinct. Compared target IDs, service states, review dates and source URLs to exact-candidate local acceptance.",
+    "compareSha256": "743e3f3f8a56fed37d79d7749f591ebaf083ed4027cc6767420838c8ab4e4f9e",
+    "identity": {
+      "ok": true,
+      "service": "pairvu",
+      "release": "public-beta",
+      "buildSha": "417fae2915e86aba62d8881b9ba691e0e352585a",
+      "platformVersion": "47539c31-923c-438e-8d4f-19c1519cff65"
+    },
+    "hostedChecked": "2026-12-27",
+    "checked": {
+      "verified": {
+        "count": 20,
+        "due": "2027-01-03",
+        "entries": [
+          "nemotron-3-5-decision",
+          "gpt-6-luna",
+          "gpt-6-1-terra",
+          "gpt-6-3-astra",
+          "amazon-ergo",
+          "deepseek-v4-1-flash",
+          "gemini-4-carbon",
+          "gpt-6-2-astra",
+          "gpt-6-2-sol",
+          "gpt-6-astra",
+          "gemini-4-neon",
+          "gpt-5-2",
+          "glm-5",
+          "fable-5-2",
+          "claude-opus-5-5",
+          "qwen3-8-27b",
+          "qwen3-8-2-4t-a95b",
+          "qwen3-5-397b-a17b",
+          "claude-sonnet-5-5",
+          "claude-haiku-5-5"
+        ]
+      },
+      "pending": {
+        "count": 8,
+        "due": "2026-12-28",
+        "entries": [
+          "gemini-decision-2",
+          "mai-code-2-flash",
+          "gemini-3-1-pro-preview",
+          "qwen3-8b",
+          "deepseek-v3-2",
+          "kimi-k2-5",
+          "minimax-m2-1",
+          "muse-wonder"
+        ]
+      },
+      "historical": {
+        "count": 2,
+        "due": "2026-12-31",
+        "entries": [
+          "gemini-4-argon",
+          "qwen-4-max-preview"
+        ]
+      }
+    },
+    "examples": {
+      "gpt-6-3-astra": {
+        "state": "verified",
+        "checked": "2026-12-27",
+        "due": "2027-01-03",
+        "scope": "OpenAI API model listing, window and Standard rates. Confirm account eligibility.",
+        "source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+      },
+      "deepseek-v3-2": {
+        "state": "pending",
+        "checked": "2026-12-27",
+        "due": "2026-12-28",
+        "scope": "DeepSeek lists newer API versions. Verify a V3.2 endpoint and exact rate.",
+        "source": "https://api-docs.deepseek.com/quick_start/pricing"
+      },
+      "kimi-k2-5": {
+        "state": "pending",
+        "checked": "2026-12-27",
+        "due": "2026-12-28",
+        "scope": "Kimi K2 is restricted to existing users with retirement planned by end of December 2026. Exact rate unconfirmed.",
+        "source": "https://platform.kimi.ai/docs/pricing/chat"
+      },
+      "gemini-4-argon": {
+        "state": "historical",
+        "checked": "2026-12-27",
+        "due": "2026-12-31",
+        "scope": "Gemini Developer API forwards existing projects to Carbon and blocks new projects.",
+        "source": "https://aistudio.google.com/docs/deprecations#gemini-4-models"
+      },
+      "qwen-4-max-preview": {
+        "state": "historical",
+        "checked": "2026-12-27",
+        "due": "2026-12-31",
+        "scope": "Alibaba Model Studio retired the Preview ID and forwards it to Qwen4-Max.",
+        "source": "https://help.aliyun.com/en/model-studio/qwen4-max"
+      }
+    },
+    "otherHosted": [
+      "claude-opus-4-5",
+      "claude-opus-5-6",
+      "claude-sonnet-5-6",
+      "gpt-ada",
+      "gpt-live-1-2",
+      "hy4-1-flash",
+      "intellect-4",
+      "kimi-k3-2-flash",
+      "mistral-5-flash",
+      "mistral-5-nano",
+      "muse-glimmer-1-5"
+    ],
+    "weightsPresent": 16,
+    "olderWeights": {
+      "accessed": "2026-12-18",
+      "due": "2026-12-21",
+      "ids": [
+        "amazon-ergo",
+        "deepseek-v3-2",
+        "deepseek-v4-1-flash",
+        "glm-5",
+        "kimi-k2-5",
+        "minimax-m2-1",
+        "nemotron-3-5-decision",
+        "qwen3-5-397b-a17b",
+        "qwen3-8-2-4t-a95b",
+        "qwen3-8-27b",
+        "qwen3-8b"
+      ]
+    },
+    "sitemap": "83 of 83 distinct https://pairvu.com/ URLs without query strings or fragments."
+  }
+}

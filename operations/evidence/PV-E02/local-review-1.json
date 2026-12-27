@@ -1,0 +1,157 @@
+{
+  "unitId": "PV-E02",
+  "candidateSha": "417fae2915e86aba62d8881b9ba691e0e352585a",
+  "reviewerThreadId": "/root/uxa_qa",
+  "result": "PASS",
+  "checks": [
+    {
+      "name": "30 hosted targets with dated sources",
+      "status": "PASS"
+    },
+    {
+      "name": "8 pending and 2 historical limits preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "untouched weights and all other channels",
+      "status": "PASS"
+    },
+    {
+      "name": "bounded data-only change and clean handoff",
+      "status": "PASS"
+    }
+  ],
+  "details": {
+    "baseline": "0b96719a9d487480e2b7e85d788e72f9ae6e3ac8",
+    "comparison": "Loaded both committed supplierReviews functions into memory and compared all 41 effective reviews to the actual catalog. The exact unique 30-key Roadmap E02 set equaled baseline hosted reviews due 2026-12-21. Each moved its service source accessed date from 2026-12-18 to 2026-12-27 and changed only the service due target otherwise. All retained the source URL and label, previous state, scope and expiration. No source fetch or vendor recheck performed. Reused the frozen 2026-12-27 review evidence.",
+    "groups": {
+      "verified": [
+        "nemotron-3-5-decision",
+        "gpt-6-luna",
+        "gpt-6-1-terra",
+        "gpt-6-3-astra",
+        "amazon-ergo",
+        "deepseek-v4-1-flash",
+        "gemini-4-carbon",
+        "gpt-6-2-astra",
+        "gpt-6-2-sol",
+        "gpt-6-astra",
+        "gemini-4-neon",
+        "gpt-5-2",
+        "glm-5",
+        "fable-5-2",
+        "claude-opus-5-5",
+        "qwen3-8-27b",
+        "qwen3-8-2-4t-a95b",
+        "qwen3-5-397b-a17b",
+        "claude-sonnet-5-5",
+        "claude-haiku-5-5"
+      ],
+      "pending": [
+        "gemini-decision-2",
+        "mai-code-2-flash",
+        "gemini-3-1-pro-preview",
+        "qwen3-8b",
+        "deepseek-v3-2",
+        "kimi-k2-5",
+        "minimax-m2-1",
+        "muse-wonder"
+      ],
+      "historical": [
+        "gemini-4-argon",
+        "qwen-4-max-preview"
+      ]
+    },
+    "nextReview": {
+      "verified": "2027-01-03",
+      "pending": "2026-12-28",
+      "historical": "2026-12-31"
+    },
+    "retainedServiceSources": {
+      "gemini-decision-2": "https://docs.cloud.google.com/gemini/platform/models/gemini/decision",
+      "nemotron-3-5-decision": "https://deepinfra.com/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+      "gpt-6-luna": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "gpt-6-1-terra": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+      "gpt-6-3-astra": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "amazon-ergo": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+      "deepseek-v4-1-flash": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "gemini-4-argon": "https://aistudio.google.com/docs/deprecations#gemini-4-models",
+      "gemini-4-carbon": "https://aistudio.google.com/docs/pricing#gemini-4-carbon",
+      "gpt-6-2-astra": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+      "gpt-6-2-sol": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+      "gpt-6-astra": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+      "gemini-4-neon": "https://aistudio.google.com/docs/pricing",
+      "mai-code-2-flash": "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing",
+      "gpt-5-2": "https://developers.openai.com/api/docs/models/gpt-5.2",
+      "gemini-3-1-pro-preview": "https://aistudio.google.com/docs/models/gemini-3.1-pro-preview",
+      "qwen3-8b": "https://help.aliyun.com/en/model-studio/model-deployment-token",
+      "glm-5": "https://docs.z.ai/guides/llm/glm-5",
+      "fable-5-2": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "claude-opus-5-5": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "qwen3-8-27b": "https://help.aliyun.com/en/model-studio/model-pricing",
+      "deepseek-v3-2": "https://api-docs.deepseek.com/quick_start/pricing",
+      "kimi-k2-5": "https://platform.kimi.ai/docs/pricing/chat",
+      "minimax-m2-1": "https://platform.minimax.io/docs/pricing/overview",
+      "qwen3-8-2-4t-a95b": "https://help.aliyun.com/en/model-studio/model-pricing",
+      "qwen3-5-397b-a17b": "https://help.aliyun.com/en/model-studio/model-pricing",
+      "qwen-4-max-preview": "https://help.aliyun.com/en/model-studio/qwen4-max",
+      "claude-sonnet-5-5": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "muse-wonder": "https://dev.meta.ai/docs/pricing-rate-limits",
+      "claude-haiku-5-5": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    },
+    "unchangedServices": [
+      "gpt-live-1-2",
+      "muse-glimmer-1-5",
+      "mistral-5-nano",
+      "mistral-5-flash",
+      "intellect-4",
+      "kimi-k3-2-flash",
+      "hy4-1-flash",
+      "claude-opus-5-6",
+      "claude-sonnet-5-6",
+      "gpt-ada",
+      "claude-opus-4-5"
+    ],
+    "unchangedDownloads": [
+      "nemotron-3-5-decision",
+      "amazon-ergo",
+      "deepseek-v4-1-flash",
+      "muse-glimmer-1-5",
+      "mistral-5-nano",
+      "mistral-5-flash",
+      "intellect-4",
+      "hy4-1-flash",
+      "qwen3-8b",
+      "glm-5",
+      "qwen3-8-27b",
+      "deepseek-v3-2",
+      "kimi-k2-5",
+      "minimax-m2-1",
+      "qwen3-8-2-4t-a95b",
+      "qwen3-5-397b-a17b"
+    ],
+    "unchangedOlderWeights": [
+      "nemotron-3-5-decision",
+      "amazon-ergo",
+      "deepseek-v4-1-flash",
+      "qwen3-8b",
+      "glm-5",
+      "qwen3-8-27b",
+      "deepseek-v3-2",
+      "kimi-k2-5",
+      "minimax-m2-1",
+      "qwen3-8-2-4t-a95b",
+      "qwen3-5-397b-a17b"
+    ],
+    "geminiCacheNotice": {
+      "unchanged": [
+        "gemini-4-carbon",
+        "gemini-4-neon"
+      ],
+      "checked": "2026-12-18",
+      "effective": "2027-01-12"
+    },
+    "boundaries": "Shared review20261218 and download definitions deep equal. All 16 effective weights unchanged, 11 still due 2026-12-21. MAI endsBefore 2027-05-17 retained. Policy, pricing, catalog, task logic, UI, schedule, GSC and migration files untouched. Only supplier-reviews.ts changed at runtime. Verified clean exact HEAD and git diff --check. pnpm exec tsc --noEmit --incremental false passed. Reused developer review-model-sources listing for the check date, no duplicate broad listing, browser, application, fixture or account use. No temporary assets. Local only.",
+    "reuse": "operations/evidence/PV-UX-D/local-review-1.json 7ea3f7efc56ccae0b399ab8793a0cf47ae1fa709 PASS for unchanged flows only. Runtime diff confirmed."
+  }
+}

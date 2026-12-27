@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 2,
+  "unitId": "PV-E02",
+  "releaseSha": "417fae2915e86aba62d8881b9ba691e0e352585a",
+  "platformVersion": "47539c31-923c-438e-8d4f-19c1519cff65",
+  "result": "PASS",
+  "scope": "http",
+  "qaCandidateSha": "417fae2915e86aba62d8881b9ba691e0e352585a",
+  "reviewerThreadId": "/root/uxa_qa",
+  "reviewedAt": "2026-12-27T11:14:34.619Z",
+  "checks": [
+    {
+      "name": "production identity and HTTP status",
+      "status": "PASS"
+    },
+    {
+      "name": "30 hosted targets with dated sources",
+      "status": "PASS"
+    },
+    {
+      "name": "8 pending and 2 historical limits preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "older weights retained on public comparison",
+      "status": "PASS"
+    },
+    {
+      "name": "83 distinct canonical sitemap URLs",
+      "status": "PASS"
+    }
+  ]
+}
