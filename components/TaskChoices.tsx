@@ -47,7 +47,7 @@ export function OpusMigrationTargets({ results }: { results: ReturnType<typeof a
   </>;
 }
 
-export function TaskChoices({ records, selected, initialCurrent = "" }: { records: TaskRecord[]; selected: string[]; initialCurrent?: string }) {
+export function TaskChoices({ records, selected, supported, initialCurrent = "" }: { records: TaskRecord[]; selected: string[]; supported: string[]; initialCurrent?: string }) {
   const defaultTask = (id: string): Task => records.find(m => m.id === id)?.kind === "Decision" ? "decisions" : "coding";
   const [task, setTask] = useState<Task>(() => defaultTask(initialCurrent));
   const [current, setCurrent] = useState(initialCurrent);
@@ -65,7 +65,7 @@ export function TaskChoices({ records, selected, initialCurrent = "" }: { record
   const [windowText, setWindowText] = useState("");
   const [cap, setCap] = useState("");
   const [weights, setWeights] = useState(false);
-  const [picked, setPicked] = useState<{ key: string; ids: string[] }>();
+  const [picked, setPicked] = useState<string[]>();
   const local = task === "private" || goal === "private";
   const baseline = records.find(m => m.id === current);
   const minimum = Number(windowText);
@@ -78,24 +78,31 @@ export function TaskChoices({ records, selected, initialCurrent = "" }: { record
   const alternatives = eligible.filter(id => id !== current);
   const baselineResult = results.find(r => r.model.id === current);
   const retired = baseline?.historical || baseline?.status === "Deprecated" || baseline?.status === "Retired";
-  const key = [task, current, goal, scope, ...selected].join(",");
-  const visibleEligible = [...(eligible.includes(current) ? [current] : []), ...alternatives.slice(0, 3)];
-  const defaults = [...new Set([...selected.filter(id => eligible.includes(id)), ...visibleEligible])].slice(0, 5);
-  const chosen = picked?.key === key ? picked.ids.filter(id => eligible.includes(id)) : defaults;
-  const remove = (id: string) => setPicked({key, ids: chosen.filter(x => x !== id)});
-  const shortlist = [current, ...alternatives.slice(0, 3)].map(id => results.find(r => r.model.id === id)).filter((r): r is typeof results[number] => Boolean(r));
-  const visible = new Set(shortlist.map(r => r.model.id));
+  // The reference is independent of task eligibility and isn't a removable candidate.
+  const reference = baseline && !retired && !baseline.restrictedAccess ? baseline : undefined;
+  const suggestions = alternatives.slice(0, 3);
+  const explicit = picked ?? (selected.length ? selected : undefined);
+  const chosen = explicit ? explicit.filter(id => alternatives.includes(id)) : suggestions;
+  const remove = (id: string) => setPicked(chosen.filter(x => x !== id));
+  const visible = new Set([current, ...(explicit ?? []), ...selected, ...suggestions]);
+  const shortlist = [...visible].flatMap(id => results.filter(r => r.model.id === id));
   const rest = results.filter(r => !visible.has(r.model.id));
-  const costSelection = chosen.includes(current) ? [current, ...chosen.filter(id => id !== current)] : chosen;
-  const costHref = costSelection.length >= 2 ? `/compare?models=${costSelection.join(",")}#workload-cost` : baseline ? `/compare?replacement=${baseline.id}#workload-cost` : "#workload-cost";
+  const nameOf = (id: string) => records.find(m => m.id === id)!.name;
+
+  // Both actions use the same order. Keep unavailable tariffs visible without substituting a baseline.
+  const comparison = reference ? [reference.id, ...chosen] : chosen;
+  const priced = comparison.filter(id => supported.includes(id));
+  const unavailable = comparison.filter(id => !supported.includes(id));
+  const target = comparison.length >= 2 ? `/compare?models=${comparison.join(",")}`
+    : reference ? `/compare?replacement=${reference.id}` : null;
   const interact = (activeTask = task) => { setInteracted(true); markDecisionSignal(`task_${activeTask}_interaction`); };
   const renderResult = ({model, outcome, reason}: typeof results[number]) => <li key={model.id}>
     <div><strong>{outcome}</strong>{model.id === current && " · Current model"}{selected.includes(model.id) && " · In comparison"}
       <h3><Link href={`/models/${model.id}`}>{model.name}</Link></h3><p>{reason}</p>
-      {eligible.length >= 2 && eligible.includes(model.id) && <label className="task-pick">
-        <input type="checkbox" checked={chosen.includes(model.id)} disabled={chosen.length === 5 && !chosen.includes(model.id)}
+      {alternatives.includes(model.id) && <label className="task-pick">
+        <input type="checkbox" checked={chosen.includes(model.id)} disabled={comparison.length >= 5 && !chosen.includes(model.id)}
           aria-label={`Compare ${model.name}`}
-          onChange={event => { interact(); if (event.target.checked) { setPicked({key, ids: [...chosen, model.id]}); markDecisionSignal("candidate_selected"); } else remove(model.id); }}/>
+          onChange={event => { interact(); if (event.target.checked) { setPicked([...chosen, model.id]); markDecisionSignal("candidate_selected"); } else remove(model.id); }}/>
         Compare
       </label>}
     </div>
@@ -140,18 +147,25 @@ export function TaskChoices({ records, selected, initialCurrent = "" }: { record
           : `${alternatives.length} separate catalog candidate${alternatives.length === 1 ? "" : "s"} for evaluation. ${outage && baseline ? "Pause the affected step and reconcile pending work until a fallback is tested." : "Public evidence supports evaluation; compatibility and results remain unverified."}`}</p>
         <p><strong>Next check</strong> · {tasks[task].check}</p>
         {goal === "cost" && !local && <p>First-tier rates are ordered by input then output within the same currency. Actual workload cost also depends on token counts, applicable tiers and accepted outputs.</p>}
-        {eligible.length >= 2 && <>
-          <p>Choose 2–5 to compare. Use the complete list below to change the selection. {chosen.length === 5 && "Remove one to add another."}</p>
+        {selected.length > 0 && <p><strong>Your comparison</strong> · {selected.map(nameOf).join(", ")}. See each task assessment below.</p>}
+        {explicit?.filter(id => id !== current && !eligible.includes(id)).map(id => <p key={id}>{nameOf(id)} is outside the task shortlist. {results.find(r => r.model.id === id)?.reason}</p>)}
+        {reference && <p>{reference.name} stays first as the comparison and cost baseline. {!eligible.includes(current) && baselineResult?.reason}</p>}
+        {alternatives.length > 0 && <>
+          <p><strong>{explicit ? "Your eligible picks" : "Suggested picks"}</strong> · Choose {reference ? "1–4 candidates alongside your baseline" : "2–5 models"} to compare. {explicit && "Other recommendations are separate until you select them."} {comparison.length === 5 && "Remove one to add another."}</p>
           <div className="task-picks">
-            {chosen.map(id => {
-              const name = records.find(m => m.id === id)!.name;
-              return <button type="button" key={id} aria-label={`Remove ${name}`} onClick={() => remove(id)}>{name} ×</button>;
-            })}
-            {chosen.length > 0 && <button type="button" onClick={() => setPicked({key, ids: []})}>Clear picks</button>}
+            {chosen.map(id => <button type="button" key={id} aria-label={`Remove ${nameOf(id)}`} onClick={() => remove(id)}>{nameOf(id)} ×</button>)}
+            {chosen.length > 0 && <button type="button" onClick={() => setPicked([])}>Clear picks</button>}
           </div>
-          {chosen.length >= 2 && <Link className="primary-link-button" href={`/compare?models=${chosen.join(",")}#pair-heading`} onClick={() => {interact(); markDecisionSignal("candidate_selected");}}>Compare {chosen.length} candidates</Link>}
+          {target && comparison.length >= 2 && comparison.length <= 5 && <a className="primary-link-button" href={`${target}#pair-heading`} onClick={() => {interact(); markDecisionSignal("candidate_selected");}}>Compare {reference ? "baseline and " : ""}{chosen.length} candidate{chosen.length === 1 ? "" : "s"}</a>}
         </>}
-        {!baseline?.restrictedAccess && <p><Link href={costHref}>Estimate monthly cost for {costSelection.length >= 2 ? "these picks" : baseline ? baseline.name : "a model"}</Link>{baseline && costSelection.length >= 2 && !costSelection.includes(baseline.id) && <> · <Link href={`/compare?replacement=${baseline.id}#workload-cost`}>Use current model as cost baseline</Link></>} · <a href="#migration-report">Read a migration report</a> · <a href="#switch-check">Compare your local results</a></p>}
+        {comparison.length > 5 ? <p role="alert">Remove one candidate to include {reference?.name} as the baseline. You can compare up to five models.</p>
+          : retired ? <p>Choose an active model before estimating a replacement cost.</p>
+          : local ? <p>Hosted API tariffs cannot estimate a private deployment.</p>
+          : comparison.length > 0 && <>
+            {unavailable.length > 0 && <p>No text estimate for {unavailable.map(nameOf).join(", ")}. {reference && unavailable.includes(current) && "The current model stays as your reference. No difference can be calculated."} <Link href="/llm-pricing">Check pricing conditions</Link></p>}
+            {target && priced.length > 0 && <p><a href={`${target}#workload-cost`}>Estimate monthly cost for {unavailable.length ? priced.map(nameOf).join(", ") + " only" : comparison.length === 1 ? nameOf(comparison[0]) : "these picks"}</a></p>}
+          </>}
+        <p><a href="#migration-report">Read a migration report</a> · <a href="#switch-check">Compare your local results</a></p>
         {task === "decisions" && <Link href="/compare/gemini-decision-2-vs-nemotron-3-5-decision">Check hosted and local decision evidence</Link>}
       </div>
       <ul className="task-results">{shortlist.map(renderResult)}</ul>

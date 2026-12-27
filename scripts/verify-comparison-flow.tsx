@@ -11,6 +11,8 @@ import StaticComparison, { generateMetadata as staticMetadata } from "../app/com
 import FixedComparison from "../app/compare/chatgpt-vs-claude-vs-gemini/page";
 import sitemap from "../app/sitemap";
 import { selectionFor, type PairQuery } from "../components/PairSelector";
+import { comparisons, modelMap } from "../lib/models/catalog";
+import { workloadRecord, workloadUnavailableReason } from "../lib/models/workload-billing";
 import { fictionalSwitchTemplate, parseSwitchRun } from "../lib/models/switch-check-input";
 import { buildSwitchReport, emptySwitchGates, fictionalSwitchNotice, sanitizedSwitchReport } from "../lib/models/switch-check";
 
@@ -28,14 +30,45 @@ async function main() {
       assert.ok(header.includes(`href="${href}"`), href);
     }
   }
+  const coverage = { full: 0, partial: 0, unavailable: 0, replacement: 0 };
+  for (const { slug, a, b } of comparisons) {
+    const html = await staticHtml(slug);
+    const entries = [modelMap.get(a)!, modelMap.get(b)!];
+    const retiring = entries.find(m => m.historical || m.lifecycle === "Deprecated");
+    if (retiring) {
+      coverage.replacement++;
+      assert.ok(html.includes(`href="/compare?replacement=${retiring.slug}#tasks"`), slug);
+      assert.ok(!html.includes("#workload-cost"), slug);
+      continue;
+    }
+    const supported = entries.filter(m => !workloadUnavailableReason(workloadRecord(m)));
+    const target = `/compare?models=${a},${b}`;
+    assert.ok(html.includes(`href="${target}#switch-check"`), slug);
+    assert.equal(html.includes(`href="${target}#workload-cost"`), supported.length > 0, slug);
+    if (supported.length === 2) {
+      coverage.full++;
+      assert.ok(html.includes("Estimate cost differences"), slug);
+    } else if (supported.length === 1) {
+      coverage.partial++;
+      assert.ok(html.includes(`Estimate cost for ${supported[0].name} only`), slug);
+    } else {
+      coverage.unavailable++;
+      assert.ok(html.includes("Review API pricing"), slug);
+    }
+  }
+  const fixed = render(FixedComparison());
+  assert.ok(fixed.includes("/compare?replacement=claude-opus-4-5#tasks") && !fixed.includes("#workload-cost"));
+  coverage.replacement++;
+  assert.deepEqual(coverage, { full: 8, partial: 5, unavailable: 13, replacement: 4 });
+
   const active = [
     ["qwen3-5-397b-a17b-vs-qwen3-8-27b", "qwen3-5-397b-a17b,qwen3-8-27b"],
     ["gpt-6-3-astra-vs-gpt-6-2-sol", "gpt-6-3-astra,gpt-6-2-sol"],
     ["gemini-decision-2-vs-nemotron-3-5-decision", "gemini-decision-2,nemotron-3-5-decision"],
+    ["claude-vs-gpt", "claude-opus-5-5,gpt-6-2-astra"],
+    ["gpt-6-luna-vs-gpt-6-2-sol", "gpt-6-luna,gpt-6-2-sol"],
   ];
   for (const [slug, ids] of active) {
-    const html = await staticHtml(slug);
-    for (const anchor of ["workload-cost", "switch-check"]) assert.ok(html.includes(`href="/compare?models=${ids}#${anchor}"`), `${slug}: ${anchor}`);
     assert.equal((await staticMetadata({ params: Promise.resolve({ slug }) })).alternates?.canonical, `/compare/${slug}`);
     const dynamic = await dynamicHtml({ models: ids });
     assert.ok(dynamic.includes(`data-comparison-result="${ids}"`));
@@ -43,10 +76,25 @@ async function main() {
     for (const anchor of ["pair-heading", "tasks", "workload-cost", "switch-check", "migration-report"]) {
       assert.ok(dynamic.includes(`href="#${anchor}"`) && dynamic.includes(`id="${anchor}"`));
     }
+    const actions = dynamic.split('aria-label="Next steps for this selection">')[1].split("</nav>")[0];
+    const supported = ids.split(",").map(id => modelMap.get(id)!).filter(m => !workloadUnavailableReason(workloadRecord(m)));
+    assert.equal(actions.includes('href="#workload-cost"'), supported.length > 0, slug);
+    if (supported.length === 1) assert.ok(actions.includes(`Estimate cost for ${supported[0].name} only`));
+    if (ids.startsWith("gpt-6-luna,")) {
+      const tasks = dynamic.split('class="task-next">')[1].split('class="task-results"')[0];
+      assert.ok(tasks.includes("GPT-6 Luna is outside the task shortlist") && tasks.includes("GPT-6.2 Sol is outside the task shortlist"));
+      assert.ok(!tasks.includes("#pair-heading") && !tasks.includes("#workload-cost"));
+    }
     assert.ok(dynamic.includes("Selected catalog models for planning"));
     assert.ok(dynamic.includes("Run a sample comparison"));
     assert.ok(!dynamic.includes("Fictional example · No models were called"));
   }
+  const legacy = await dynamicHtml({ a: "gpt-6-luna", b: "gpt-6-2-sol" });
+  assert.ok(legacy.includes('data-comparison-result="gpt-6-luna,gpt-6-2-sol"'));
+  assert.ok(selectionFor({ replacement: "gpt-ada" }).error);
+  const restricted = await dynamicHtml({ models: "gpt-ada,gpt-6-luna" });
+  const baselineOptions = restricted.split("Baseline model (optional)<select>")[1].split("</select>")[0];
+  assert.ok(baselineOptions.includes('<option value="" selected="">Choose a model</option>'));
   const historical = [
     ["qwen-4-max-preview-vs-gpt-5-2", "qwen-4-max-preview"],
     ["gemini-4-argon-vs-gemini-4-carbon", "gemini-4-argon"],
@@ -57,7 +105,6 @@ async function main() {
     assert.ok(!html.includes(`href="/compare?models=${retired},`));
     assert.ok((await dynamicHtml({ replacement: retired })).includes(`data-replacement-entry="${retired}"`));
   }
-  assert.ok(render(FixedComparison()).includes("/compare?replacement=claude-opus-4-5#tasks"));
   const missing = await dynamicHtml({ models: "deepseek-v3-2,gpt-live-1-2" });
   assert.ok(missing.includes("Hosted price unknown") && missing.includes("A text-token workload cannot estimate this tariff"));
   const decision = await dynamicHtml({ models: active[2][1] });
@@ -108,6 +155,6 @@ async function main() {
   assert.equal(templateOutput.templateSourceUnverified, true);
   assert.ok(!("fictionalExample" in sanitizedSwitchReport(report)));
   for (const term of ["fictional-model-", "fictional-case-", "fictional-input-", "fictional-config-", "fictional-scenario", "fictional-attempt-"]) assert.ok(!JSON.stringify(output).includes(term));
-  console.log("PASS: comparison carryover, retirement and missing tariffs, selection guards, 83 canonical routes, and fictional report/export.");
+  console.log("PASS: 30 comparison CTAs (8 full, 5 partial, 13 unavailable, 4 replacement), selection guards, 83 canonical routes, and fictional report/export.");
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

@@ -3,9 +3,9 @@ import Link from "next/link";
 import { SwitchCheck } from "@/components/SwitchCheck";
 import { MigrationReportExample } from "@/components/MigrationReportExample";
 import { WorkloadCostEstimator } from "@/components/WorkloadCostEstimator";
-import { workloadRecord } from "@/lib/models/workload-billing";
+import { workloadRecord, workloadUnavailableReason } from "@/lib/models/workload-billing";
 import { taskRecord } from "@/lib/models/task-choices";
-import { PairSelector, selectionFor, type PairQuery } from "@/components/PairSelector";
+import { PairSelector, comparisonCost, selectionFor, type PairQuery } from "@/components/PairSelector";
 import { TaskChoices } from "@/components/TaskChoices";
 import { comparisons, modelMap, models } from "@/lib/models/catalog";
 
@@ -24,22 +24,28 @@ export default async function Page({ searchParams }: { searchParams: Promise<Pai
   const selection = selectionFor(query);
   const selected = selection.error ? [] : selection.ids.filter(Boolean);
   const initialCurrent = !selection.error && typeof query.replacement === "string" ? query.replacement : "";
-  const planningModels = selected.map(id => modelMap.get(id)!.name);
+  const entries = selected.map(id => modelMap.get(id)!);
+  const planningModels = entries.map(m => m.name);
+  const selectionKey = [initialCurrent, ...selected].join(",");
+  const workload = models.map(workloadRecord);
+  const supported = workload.filter(m => !workloadUnavailableReason(m)).map(m => m.id);
+  const costLabel = entries.length ? comparisonCost(entries).label
+    : initialCurrent && !supported.includes(initialCurrent) ? null : "Estimate cost";
   return <main className="model-shell compare-page">
     <h1>Compare AI models</h1>
     <p className="lede">{planningModels.length ? planningModels.join(" · ") : "Choose models by their published facts or start with your own results."}</p>
     <nav className="compare-paths" aria-label="Comparison tools">
       <a href="#pair-heading">Pick models</a>
       <a href="#tasks">Choose by task</a>
-      <a href="#workload-cost">Estimate cost</a>
+      {costLabel ? <a href="#workload-cost">{costLabel}</a> : <Link href="/llm-pricing">Pricing evidence</Link>}
       <a href="#switch-check">Verify with Switch Check</a>
       <a href="#migration-report">Example report</a>
       <a href="#comparisons">Published comparisons</a>
     </nav>
     <PairSelector query={query}/>
-    <TaskChoices records={models.map(taskRecord)} selected={selected} initialCurrent={initialCurrent}/>
+    <TaskChoices key={`tasks-${selectionKey}`} records={models.map(taskRecord)} supported={supported} selected={selected} initialCurrent={initialCurrent}/>
     {selected.some(id => modelMap.get(id)?.restrictedAccess) && <p className="note">Invitation-only previews are excluded from cost estimates. Their public rates are unconfirmed.</p>}
-    <WorkloadCostEstimator records={models.map(workloadRecord)} initialBaseline={initialCurrent}
+    <WorkloadCostEstimator key={`cost-${selectionKey}`} records={workload} initialBaseline={initialCurrent || (entries[0]?.restrictedAccess ? "" : selected[0])}
       initialModels={selected.filter(id => !modelMap.get(id)?.restrictedAccess)} reportHref="#migration-report"/>
     <SwitchCheck planningModels={planningModels}/>
     <MigrationReportExample/>

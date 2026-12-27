@@ -54,9 +54,9 @@ function EstimateRow({ record, result, baseline, first }: { record: WorkloadReco
 }
 
 type Selection = { baseline: string; candidates: string[] };
-export function WorkloadCostEstimator({ records, initialBaseline = "", initialModels = [], reportHref = "/compare#migration-report" }: { records: WorkloadRecord[]; initialBaseline?: string; initialModels?: string[]; reportHref?: string }) {
+export function WorkloadCostEstimator({ records, initialBaseline, initialModels = [], reportHref = "/compare#migration-report" }: { records: WorkloadRecord[]; initialBaseline?: string; initialModels?: string[]; reportHref?: string }) {
   const key = [initialBaseline, ...initialModels].join(",");
-  const firstModel = initialBaseline || initialModels[0] || "";
+  const firstModel = initialBaseline ?? initialModels[0] ?? "";
   const initialCandidates = initialModels.filter(id => id !== firstModel);
   const [picked, setPicked] = useState<{ key: string; selection: Selection }>();
   const selection = picked?.key === key ? picked.selection : { baseline: firstModel, candidates: initialCandidates.length ? initialCandidates : [""] };
@@ -91,7 +91,7 @@ export function WorkloadCostEstimator({ records, initialBaseline = "", initialMo
 
   return <section id="workload-cost" tabIndex={-1} className="workload-cost" aria-labelledby="workload-heading">
     <h2 id="workload-heading">Estimate monthly text API cost</h2>
-    <p>Estimate one repeated text workload for {count} of {records.length} models. Unsupported tariffs have no estimate. <Link href={reportHref.startsWith("#") ? "#switch-check" : "/compare#switch-check"}>Check your own results</Link> · <Link href={reportHref}>View an example report</Link></p>
+    <p>Estimate one repeated text workload for {count} of {records.length} models. Unsupported tariffs have no estimate. <a href={reportHref.startsWith("#") ? "#switch-check" : "/compare#switch-check"}>Check your own results</a> · <a href={reportHref}>View an example report</a></p>
     <div className="task-controls workload-controls">
       <label>Baseline model (optional)<select value={selection.baseline} onChange={event => changeBaseline(event.target.value)}>{modelOptions(selection.baseline, true)}</select></label>
       {selection.candidates.map((id, index) => <div key={index} className="workload-model-slot">
@@ -104,7 +104,7 @@ export function WorkloadCostEstimator({ records, initialBaseline = "", initialMo
       {results.filter(item => !item.result.available).map(({ record, result }) =>
         <EstimateRow key={record.id} record={record} result={result} first={record.id === selection.baseline}/>)}
     </div>
-    <p className="note">When models are carried over from a comparison, the first is suggested as the planning baseline. Select another model or leave the baseline empty for stand-alone subtotals.</p>
+    <p className="note">The first model in a comparison is the suggested planning baseline unless it is invitation-only. Select another model or leave the baseline empty for stand-alone subtotals.</p>
     <div className="task-controls workload-controls">
       {workloadFields.map(field => <label key={field}>{labels[field]}<input inputMode="numeric" value={input[field]} onChange={event => setInput({ ...input, [field]: event.target.value })} placeholder="Enter a count"/></label>)}
       <label>Processing mode<select value={mode} onChange={event => setMode(event.target.value as WorkloadMode | "")}><option value="">Choose mode</option>{workloadModes.map(item => <option key={item}>{item}</option>)}</select></label>

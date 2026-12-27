@@ -2,15 +2,20 @@
 import {astraVersions} from "@/lib/models/astra-versions";
 import Link from "next/link";
 import { markDecisionSignal } from "./DecisionAnalytics";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 export type DirectoryRow = {
   restrictedAccess?: true; slug: string; name: string; family: string; channels: string; snapshot: string | null; modelId?: string; nativeApiId?: string; aliases?: string[]; provider: string; open: boolean | null; context: number | null; contextLabel: string; weightLabel?: string;
   price: number | null; priceLabel: string; priceNote: string; priceDate: string; priceSource: string; priceDetailsHref?: string;
   lifecycle: string; status: string; statusSource: string; statusDate: string;
 };
+function matchesPublicField(row: DirectoryRow, search: string) {
+  return [row.name, row.slug, row.modelId, row.nativeApiId, row.snapshot, row.family, row.provider, row.channels, ...(row.aliases ?? [])]
+    .some(value => value?.toLowerCase().includes(search));
+}
+
 export function filterDirectory(rows: DirectoryRow[], filters: {query?: string; family?: string; provider: string; weights: string; context: string; price: string; latest?:boolean; hideRestricted?:boolean}, sort: string) {
   const search = filters.query?.trim().toLowerCase();
-  const filtered = rows.filter(row => (!search || [row.name, row.slug, row.modelId, row.nativeApiId, row.snapshot, row.family, row.provider, row.channels, ...(row.aliases ?? [])].some(value => value?.toLowerCase().includes(search)))
+  const filtered = rows.filter(row => (!search || matchesPublicField(row, search))
     && (!filters.hideRestricted || !row.restrictedAccess)
     && (!filters.family || filters.family === row.family)
     && (!filters.latest || (row.lifecycle !== "Deprecated" && row.lifecycle !== "Retired" && (!astraVersions[row.slug] || astraVersions[row.slug].label === "Latest"))) && (!filters.provider || row.provider === filters.provider)
@@ -27,10 +32,29 @@ export function filterDirectory(rows: DirectoryRow[], filters: {query?: string; 
     return (a.context - b.context) * (sort === "context-desc" ? -1 : 1) || a.name.localeCompare(b.name);
   });
 }
+const emptyFilters = {family: "", query: "", provider: "", weights: "", context: "", price: "", latest: false, hideRestricted: false};
+type DirectoryState = { filters: typeof emptyFilters; sort: string; picked: string[] };
+
 export function ModelDirectory({rows}: {rows: DirectoryRow[]}) {
-  const [filters, setFilters] = useState({family: "", query: "", provider: "", weights: "", context: "", price: "", latest: false, hideRestricted: false});
+  const [filters, setFilters] = useState(emptyFilters);
   const [sort, setSort] = useState("name");
   const [picked, setPicked] = useState<string[]>([]);
+  useEffect(() => {
+    const saved: DirectoryState | undefined = window.history.state?.pairvuDirectory;
+    if (!saved) return;
+    setFilters(saved.filters);
+    setSort(saved.sort);
+    setPicked(saved.picked.filter(id => rows.some(row => row.slug === id)));
+  }, [rows]);
+
+  // Scope the return state to this directory visit. Never save arbitrary search text.
+  function rememberDirectory() {
+    const query = filters.query.trim();
+    const publicQuery = rows.some(row => matchesPublicField(row, query.toLowerCase())) ? query : "";
+    const pairvuDirectory: DirectoryState = { filters: { ...filters, query: publicQuery }, sort, picked };
+    window.history.replaceState({ ...window.history.state, pairvuDirectory }, "");
+  }
+
   function toggle(slug: string) {
     if (!picked.includes(slug) && picked.length < 5) markDecisionSignal("candidate_selected");
     setPicked(list => list.includes(slug) ? list.filter(id => id !== slug) : list.length < 5 ? [...list, slug] : list);
@@ -43,14 +67,16 @@ export function ModelDirectory({rows}: {rows: DirectoryRow[]}) {
     {key: "price", label: "Listed input USD / 1M", options: [["low", "Below $1"], ["mid", "$1 to $4"], ["high", "Above $4"]]},
   ];
   const visible = filterDirectory(rows, filters, sort);
-  return <section>
+  return <section onClickCapture={event => {
+    if (event.target instanceof Element && event.target.closest("a[href]")) rememberDirectory();
+  }}>
     <div className="directory-controls">
       <label>Name, ID or alias<input type="search" maxLength={100} value={filters.query} onChange={event => setFilters({...filters, query: event.target.value})}/></label>
       {controls.map(control => <label key={control.key}>{control.label}<select value={String(filters[control.key as keyof typeof filters])} onChange={event => setFilters({...filters, [control.key]: event.target.value})}><option value="">All</option>{control.options.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>)}
       <label>Order<select value={sort} onChange={event => setSort(event.target.value)}>{[["name", "Name"], ["price-asc", "Input price: low to high"], ["price-desc", "Input price: high to low"], ["context-asc", "Context: low to high"], ["context-desc", "Context: high to low"]].map(([value,label]) => <option key={value} value={value}>{label}</option>)}</select></label>
       <label><input type="checkbox" checked={filters.hideRestricted} onChange={event => setFilters({...filters,hideRestricted:event.target.checked})}/>Hide invitation-only previews</label>
       <label><input type="checkbox" checked={filters.latest} onChange={event=>setFilters({...filters,latest:event.target.checked})}/>Latest version only</label>
-      <button type="button" onClick={() => {setFilters({family:"",query:"",provider:"",weights:"",context:"",price:"",latest:false,hideRestricted:false});setSort("name");}}>Reset filters</button>
+      <button type="button" onClick={() => {setFilters(emptyFilters);setSort("name");}}>Reset filters</button>
     </div>
     <div className="compare-tray">
       <strong aria-live="polite">{picked.length} of 5 selected</strong>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { argonStatus, comparisons, fxSnapshot, modelMap, models, priceText } from "@/lib/models/catalog";
 import { type CatalogEntry, channelText, versionText } from "@/lib/models/identity";
+import { workloadRecord, workloadUnavailableReason } from "@/lib/models/workload-billing";
 import { CompareEditor } from "./CompareEditor";
 
 export type PairQuery = Record<string, string | string[] | undefined>;
@@ -78,18 +79,42 @@ function Differences({ entries }: { entries: CatalogEntry[] }) {
   </section>;
 }
 
+export function comparisonCost(entries: CatalogEntry[]) {
+  const retiring = entries.filter(m => m.historical || m.lifecycle === "Deprecated");
+  const supported = entries.filter(m => !m.restrictedAccess && !workloadUnavailableReason(workloadRecord(m)));
+  if (retiring.length) return { retiring, label: null, note: "Review replacement options for historical, retiring or forwarded models." };
+  if (!supported.length) return {
+    retiring, label: null,
+    note: entries.every(m => m.task === "Decision")
+      ? "Structured decisions use different billing units. Review decision pricing and deployment costs instead of a text-token estimate."
+      : "No text estimate is available for this selection. Check the listed billing conditions and sources. Missing prices do not mean zero cost.",
+  };
+  if (supported.length < entries.length) {
+    const unavailable = entries.filter(m => !supported.includes(m)).map(m => m.name).join(", ");
+    const limit = supported.length === 1 ? "Only a standalone subtotal is available."
+      : supported.includes(entries[0]) ? "Differences cover supported models only." : "Select a supported baseline to calculate differences.";
+    return { retiring, label: `Estimate cost for ${supported.map(m => m.name).join(", ")} only`, note: `No text estimate for ${unavailable}. ${limit}` };
+  }
+  return { retiring, label: "Estimate cost differences", note: `${entries[0].name} is the suggested cost baseline. You can change it in the estimator.` };
+}
+
 function Comparison({ entries }: { entries: CatalogEntry[] }) {
+  const cost = comparisonCost(entries);
   const researched = entries.length === 2 && comparisons.find(c => entries.some(m => m.slug === c.a) && entries.some(m => m.slug === c.b));
   return <>
     <nav className="report-links" aria-label="Next steps for this selection">
-      <a href="#tasks">Check task fit</a><a href="#workload-cost">Estimate text costs</a><a href="#switch-check">Verify local results</a>
+      <a href="#tasks">Check task fit</a>
+      {cost.retiring.map(m => <a key={m.id} href={`/compare?replacement=${m.slug}#tasks`}>Find a replacement for {m.name}</a>)}
+      {cost.label && <a href="#workload-cost">{cost.label}</a>}
+      <a href="#switch-check">Verify local results</a>
     </nav>
+    <p>{cost.note}</p>
     <Differences entries={entries}/>
     <div className="comparison-results">
       <label className="differences-toggle"><input type="checkbox"/> Only show differences</label>
       <p className="note">Share the URL in your address bar. It always opens the latest public records. Response versions have not been independently observed.</p>
       <div className="table-wrap model-browser" tabIndex={0} role="region" aria-label="Model comparison">
-        <table className="model-table comparison-table">
+        <table className="model-table comparison-table" style={{ minWidth: `calc(var(--fact-width) + ${entries.length} * var(--model-width))` }}>
           <thead><tr><th scope="col">Fact</th>{entries.map(m => <th scope="col" key={m.id}><Link href={`/models/${m.slug}`}>{m.name}</Link></th>)}</tr></thead>
           <tbody>
             {facts.map(([label, render]) => {
