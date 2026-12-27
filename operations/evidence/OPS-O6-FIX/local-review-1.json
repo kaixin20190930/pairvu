@@ -1,0 +1,57 @@
+{
+  "unitId": "OPS-O6-FIX",
+  "candidateSha": "5068c066d20ab7db5723334828a4cc42c2510d5e",
+  "reviewerThreadId": "/root/uxa_qa",
+  "result": "FAIL",
+  "checks": [
+    {
+      "name": "tick gap diagnosis and original counts",
+      "status": "PASS",
+      "details": "In-memory simulation at the exact first deadline placed that active tick and blocked attempt in the next time window. Five elapsed source slots gave three gaps, one in-window block, one minimum-interval deferral and one late recovery from a gap. The outside block did not count in-window. Denominator remained 182. Controller historical totals and roadmap agree."
+    },
+    {
+      "name": "legal cadence retry and bounds",
+      "status": "FAIL",
+      "details": "Google Decision 302 with a 5-second transport and Retry-After 7200 seconds led to an actual second simulated request 5 seconds too early. The new bounded pre-wait and locked retry check both used the same early timestamp. Other independent checks passed for 24h plus 13 minutes, 168h plus 30 minutes, refusal at 30 minutes plus 1 ms, 1h retry spacing, three attempts exhausted, exact deadline and pilot end. After a competing tick processed the due source, the waking tick did not read or append another tick."
+    },
+    {
+      "name": "two source-specific redirect outcomes",
+      "status": "PASS",
+      "details": "Google Decision 302 with a relative query and a 9s retry recovered with 200 after one 9000 ms injected delay and two identical original URLs. No query sentinel in persisted simulation state. Qwen Preview exact 301 made one preview call and zero target calls, recorded the separate registered source ID, retained null completion and null next retry for that occurrence. Seven near misses blocked on the first request including wrong statuses, a fragment, a userinfo URL, target query or trailing slash, and another source's query. Cross-tick Retry-After timing is covered by the failed timing check."
+    },
+    {
+      "name": "frozen pilot isolation and cleanup",
+      "status": "PASS",
+      "details": "Read-only diff confirmed the operational script baseline matches e070080. No scheduler, production, pilot plan, state lock or acceptance threshold change. Pre-wait precedes the existing writer lock and environment recheck. After synthetic sleep, code fingerprint drift paused and a different valid manifest was rejected, both with zero transport calls. All synthetic states and transports were in memory only. No live pilot, jobs, network, CLI state or production access. No temporary fixtures or processes remain. Tracked tree clean."
+    }
+  ],
+  "baseline": "e8cb82200fe01fdd06c6cd5e57a8a7da8096d923",
+  "blockingObservation": {
+    "source": "Google Decision",
+    "fixture": "Simulation with other due slots marked complete and prior daily reports present. First response HTTP 302 same-path query with Retry-After 7200, returned after 5000 ms. Second invocation starts 100 minutes after first start.",
+    "firstStartedAt": "2026-03-05T04:00:00.000Z",
+    "firstResponseAt": "2026-03-05T04:00:05.000Z",
+    "firstResult": "blocked retry_after_exceeds_budget",
+    "secondWakeAt": "2026-03-05T05:40:00.000Z",
+    "preWaitMs": 1200000,
+    "reportedLegalAt": "2026-03-05T06:00:00.000Z",
+    "actualSecondRequestAt": "2026-03-05T06:00:00.000Z",
+    "earliestPermittedAt": "2026-03-05T06:00:05.000Z",
+    "earlyByMs": 5000,
+    "cause": "scripts/model-operations/discovery-read.ts:230 newly supplies this delay to the existing fact failure path. scripts/model-operations/fact-state.ts:230,244 adds the delay to request start. scripts/model-operations/pilot.ts:88,270 trusts this value in readiness and execution."
+  },
+  "reusedEvidence": {
+    "controllerTotals": {
+      "elapsed": 87,
+      "withoutActiveTick": 38,
+      "recoveredLate": 36,
+      "recoveredWithoutWake": 31,
+      "intervalDeferred": 7,
+      "intervalDeferredOnTime": 2,
+      "blockedAfterWindow": 2,
+      "planned": 182
+    },
+    "origin": "Controller read-only totals and candidate roadmap. No historical state read by QA.",
+    "unmodified": "Original O6 daily metrics, lock and stop evidence after scoped diff. Developer reliability-only and controller incremental typecheck results reused without rerun."
+  }
+}

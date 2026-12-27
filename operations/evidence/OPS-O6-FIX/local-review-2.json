@@ -1,0 +1,60 @@
+{
+  "unitId": "OPS-O6-FIX",
+  "candidateSha": "bf1e8bc56b9b281a99ab5b69eff770660291fd49",
+  "reviewerThreadId": "/root/uxa_qa",
+  "result": "PASS",
+  "checks": [
+    {
+      "name": "tick gap diagnosis and original counts",
+      "status": "PASS",
+      "details": "Reused review 1 PASS for independent tick gaps, late recovery, original controller counts and 182 denominator. No related difference."
+    },
+    {
+      "name": "legal cadence retry and bounds",
+      "status": "PASS",
+      "details": "Replayed only the delayed Google Decision 302 case in memory. A 5 s transport plus 7200 s Retry-After now gives a 7205 s interval between requests at the original address. The stored retry limit, advisory time and observed second request agree. Observation time unchanged. Reused review 1 passing 24h and 168h cadence, 30 min cap, retry spacing, attempt budget, deadline, end, stop and overlap checks."
+    },
+    {
+      "name": "two source-specific redirect outcomes",
+      "status": "PASS",
+      "details": "Reused review 1 PASS for the two exact redirect policies, original-only requests, no query retention, separate moved document and seven rejection cases. Redirect logic unchanged."
+    },
+    {
+      "name": "frozen pilot isolation and cleanup",
+      "status": "PASS",
+      "details": "Reused review 1 PASS for frozen state, isolation, locking and stop. The incremental diff only adjusts the time base in the existing fact failure handler and appends the review scope to the contract. No temporary fixtures, services, network, CLI state or live pilot access. In-memory simulation ended and the tracked tree remained clean."
+    }
+  ],
+  "baseline": "e8cb82200fe01fdd06c6cd5e57a8a7da8096d923",
+  "retest": {
+    "firstStartedAt": "2026-03-05T04:00:00.000Z",
+    "lastAttemptAfterFirstResponse": "2026-03-05T04:00:00.000Z",
+    "firstResponseAt": "2026-03-05T04:00:05.000Z",
+    "firstResult": "blocked retry_after_exceeds_budget",
+    "retryAfterSeconds": 7200,
+    "secondWakeAt": "2026-03-05T05:40:00.000Z",
+    "preWaitMs": 1205000,
+    "retryNotBefore": "2026-03-05T06:00:05.000Z",
+    "reportedLegalAt": "2026-03-05T06:00:05.000Z",
+    "earliestPermittedAt": "2026-03-05T06:00:05.000Z",
+    "actualSecondRequestAt": "2026-03-05T06:00:05.000Z",
+    "earlyByMs": 0,
+    "originalRequests": 2
+  },
+  "reusedEvidence": {
+    "priorCandidateSha": "5068c066d20ab7db5723334828a4cc42c2510d5e",
+    "priorRecord": "local-review-1.json",
+    "priorSha256": "1ef7b32b828f352db702e5568b4531163b842fb9a0aadc09626e7816a5bffb2c",
+    "controllerTotals": {
+      "elapsed": 87,
+      "withoutActiveTick": 38,
+      "recoveredLate": 36,
+      "recoveredWithoutWake": 31,
+      "intervalDeferred": 7,
+      "intervalDeferredOnTime": 2,
+      "blockedAfterWindow": 2,
+      "planned": 182
+    },
+    "additional": "Controller incremental type and diff checks reused."
+  }
+}

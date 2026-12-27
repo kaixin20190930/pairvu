@@ -1,0 +1,46 @@
+{
+  "unitId": "OPS-O6-FIX",
+  "baseline": "e8cb82200fe01fdd06c6cd5e57a8a7da8096d923",
+  "candidateSha": "bf1e8bc56b9b281a99ab5b69eff770660291fd49",
+  "state": "CLOSED",
+  "independentEvidence": "operations/evidence/OPS-O6-FIX/local-review-2.json",
+  "sha256": "473cc04c7ce33cbda7cb0e5f45dc00f083b72246804f45eef767fc581ea49a8b",
+  "newRunnerActive": false,
+  "productionDeployment": false,
+  "targetedValidation": [
+    "Incremental offline reliability checks in the existing pilot fixture",
+    "TypeScript noEmit on the collector CLI and affected pilot fixture",
+    "Aggregate read-only reconciliation of original 87 elapsed windows with no update of the stored reports"
+  ],
+  "pilotReconciliation": {
+    "asOf": "2026-12-27T20:01:00+08:00",
+    "planned": 182,
+    "due": 91,
+    "onTime": 48,
+    "late": 36,
+    "missed": 5,
+    "blocked": 2,
+    "withinExistingWindowManualTrigger": 4,
+    "subsequentTransportCalls": 0,
+    "closedWindows": 87,
+    "noActiveTick": 38,
+    "recoveredLateWithoutActiveTick": 31,
+    "deferredByInterval": 7,
+    "onTimeAfterIntervalDeferral": 2,
+    "unchangedByDigest": [
+      "original manifest",
+      "first 28 ticks",
+      "first 94 records",
+      "first 6 daily reports",
+      "178 other slots"
+    ]
+  },
+  "excluded": [
+    "live runner change",
+    "scheduler or GSC changes",
+    "new live source retries of blocked occurrences",
+    "production deployment",
+    "full application suite"
+  ],
+  "next": "Continue the original pilot through its frozen end. A new approved run requires checking legal read times against available wake windows before enabling this candidate."
+}
