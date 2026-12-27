@@ -4051,3 +4051,18 @@ button:not(:disabled):active {
 .workload-delta dd { color:#1344a5; }
 .workload-assumptions { margin-top:1rem; line-height:1.55; }
 .workload-assumptions summary { cursor:pointer; font-weight:650; padding:.6rem 0; }
+
+/* Local Switch Check decision and retest guidance. */
+.switch-preparation summary,.switch-story summary { color:var(--accent-strong); font-weight:650; padding:.45rem 0; }
+.switch-preparation ol { padding-left:1.35rem; }
+.switch-preparation li + li { margin-top:.5rem; }
+.switch-story { border:1px solid var(--line); border-radius:10px; padding:1rem; margin-top:1rem; background:var(--panel); }
+.switch-story h4,.switch-guidance h4 { margin:0 0 .6rem; }
+.switch-story p,.switch-guidance p { margin:.6rem 0; }
+.switch-guidance { margin:1.2rem 0; font-size:.96rem; }
+.switch-guidance a { color:var(--accent-strong); font-weight:650; text-underline-offset:.18em; }
+.switch-copy { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin-bottom:1.5rem; }
+.switch-copy button { min-height:44px; font-weight:650; color:var(--accent-strong); }
+.switch-copy .note { flex-basis:100%; margin:0; font-size:.9rem; }
+.switch-copy textarea { min-width:0; width:100%; padding:.75rem; font:inherit; overflow-wrap:anywhere; resize:vertical; }
+.switch-copy textarea:focus-visible { outline:3px solid var(--accent-strong); outline-offset:3px; }

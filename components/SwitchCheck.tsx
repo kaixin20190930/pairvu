@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { fictionalSwitchTemplate, parseSwitchRun, SWITCH_FILE_BYTES, SWITCH_CASE_LIMIT, SWITCH_ATTEMPT_LIMIT, type SwitchCase, type SwitchRun } from "@/lib/models/switch-check-input";
 import { applicationValid, buildSwitchReport, emptySwitchGates, endToEnd, fictionalSwitchNotice, sanitizedSwitchReport, switchEconomics, switchRecovery, switchScenarios, type EconomicsInput, type SwitchGates, type SwitchReport, type SwitchRow, type SwitchStats } from "@/lib/models/switch-check";
 import { measurementAllowed } from "./DecisionAnalytics";
+import { anonymousDecision, DecisionCopy, decisionText, FictionalSupportCases, nextCheck, ReviewGuidance, reviewTypes } from "./SwitchReview";
 
 type Side = "baseline" | "candidate";
 type Slot = { status: "empty" | "reading" } | { status: "error"; error: string } | { status: "ready"; run: SwitchRun };
@@ -17,7 +18,6 @@ const feedbackLabels = {
   own_export: "Voluntary own summary export intent",
 } as const;
 type FeedbackStep = keyof typeof feedbackLabels;
-const decisionText = { insufficient: "Evidence insufficient", retain: "Retain the verified current setup and retest", defer: "Defer change and retest", shadow: "Conditional limited shadow pilot", "partial-shadow": "Conditional shadow pilot for the declared scenario only" };
 const alignmentText: Record<SwitchRow["alignment"], string> = {
   matched: "Exact declared alignment", provisional: "Provisional legacy metadata match", single: "Single side", "missing-baseline": "Missing baseline case", "missing-candidate": "Missing candidate case",
   "format-mismatch": "Different import formats", "version-missing": "Task or rubric version unknown", "task-changed": "Task version differs", "rubric-changed": "Rubric version differs", "split-changed": "Sample split differs",
@@ -102,7 +102,7 @@ function isVisible(row: SwitchRow, filter: string) {
   if (filter === "new") return row.newIssue;
   if (filter === "changed") return row.changed;
   if (filter === "candidate-not-passed") return !row.candidate || endToEnd(row.candidate) !== "pass" || row.candidate.critical === "fail";
-  return true;
+  return reviewTypes.find(type => type.key === filter)?.matches(row) ?? true;
 }
 const emptyEconomics = { monthlyQualified: "", sharePercent: "", fixedMonthly: "", oneTime: "" };
 type EconomicsValues = typeof emptyEconomics;
@@ -124,16 +124,28 @@ function Economics({ report, currency, values, setValues }: { report: SwitchRepo
   </section>;
 }
 
-const nextStep: Record<SwitchReport["decision"], string> = {
-  insufficient: "Resolve the missing evidence before deciding. Check the original files and confirm the applicable gates.",
-  retain: "Keep the verified baseline. Review the failures and retest the candidate against the same criteria.",
-  defer: "Pause the change. Review the failures, correct the candidate and retest on untouched cases.",
-  shadow: "Consider a limited shadow test only with separate authorization, monitoring and a tested recovery plan.",
-  "partial-shadow": "Limit any separately authorized shadow test to this scenario. Verify other scenarios independently.",
-};
+function correctiveStep(message: string) {
+  if (message.includes("duplicate")) return "Check the original IDs. Keep retries under the same case with unique attempt IDs.";
+  if (message.includes("5 MB") || message.includes("Too many attempts")) return "Prepare a smaller matched set on both sides. Keep all retries for each included task.";
+  if (message.includes("delivery") || message.includes("delivered") || message.includes("parse.")) return "Reconcile the final status, parse and delivery flags. Use unknown judgments for undelivered content.";
+  return "Check the source export against the format guide below, then select the corrected file again.";
+}
+
+function PreparationGuide() {
+  return <details className="switch-preparation">
+    <summary>Prepare your results</summary>
+    <ol>
+      <li>Decide what qualifies and which errors must stop a switch. Freeze the rubric, quality target, P95 limit and budget before testing. Reserve untouched cases.</li>
+      <li>Export an already judged run for each side. Use the current model, rules or manual process as baseline. Use the proposed setup as candidate. For one file, choose single candidate review.</li>
+      <li>Remove private text and identifiers. Match each case by a stable anonymous ID, input and alignment fingerprints, task and rubric versions, split and scenario. Keep the two run IDs and actual configurations distinct.</li>
+      <li>Keep every attempt in order, including failures and retries. Record final parsing and delivery, consistent cost and timing boundaries, and unknowns where unmeasured. Use the templates for structure only.</li>
+    </ol>
+    <p>After import, check both identities and the paired case counts. Correct mismatches in the source files and reselect them. Legacy matches remain provisional.</p>
+  </details>;
+}
 
 export function SwitchDecision({ report, sample, importedTemplate, onFilter }: {
-  report: SwitchReport; sample: boolean; importedTemplate: boolean; onFilter: (filter: "all" | "new") => void;
+  report: SwitchReport; sample: boolean; importedTemplate: boolean; onFilter: (filter: string) => void;
 }) {
   const issues = report.rows.filter(row => row.newIssue);
   const improvements = report.rows.filter(row => row.outcome === "improved");
@@ -148,9 +160,7 @@ export function SwitchDecision({ report, sample, importedTemplate, onFilter }: {
       <h4>Known blockers</h4>
       <ul>{report.knownFailures.map(reason => <li key={reason}>{reason}</li>)}</ul>
     </div>}
-    <p><strong>Next step</strong> · {report.decision === "insufficient" && report.knownFailures.length
-      ? "Address the recorded failures and resolve the missing evidence before retesting."
-      : nextStep[report.decision]}</p>
+    <p><strong>Next step</strong> · {nextCheck(report)}</p>
     <div className="switch-actions">
       {issues.length > 0 && <a href="#switch-cases" onClick={() => onFilter("new")}>Review new issues</a>}
       {counts && <a href="#switch-gates">Check decision gates</a>}
@@ -158,10 +168,13 @@ export function SwitchDecision({ report, sample, importedTemplate, onFilter }: {
     </div>
     {counts && <div className="switch-summary">
       <p><strong>{example ? "Example qualification" : "Qualified tasks"}</strong> · Baseline {counts.qualified}/{counts.attempted} · Candidate {report.candidate.qualified}/{report.candidate.attempted}</p>
-      <p>New failures: {report.rows.filter(row => row.outcome === "new-failure").map(row => `Case ${row.index}`).join(", ") || "None"} · Improvements: {improvements.map(row => `Case ${row.index}`).join(", ") || "None"}.</p>
+      <p>New content failures: {report.rows.filter(row => row.outcome === "new-failure").map(row => `Case ${row.index}`).join(", ") || "None"} · Improvements: {improvements.map(row => `Case ${row.index}`).join(", ") || "None"}.</p>
       {example && costA != null && costB != null && <p><strong>{sample ? "Invented recorded totals" : "Unverified template totals"}</strong> · {amount(costA, report.basis.baseline?.currency)} → {amount(costB, report.basis.candidate.currency)}
         {sample && costA > 0 && <> ({((costA - costB) / costA * 100).toFixed(1)}% lower in this example)</>}. {report.costComparable ? "Compare only within the declared conditions." : "These totals cannot establish comparable savings."}</p>}
     </div>}
+    {!counts && <p><strong>Single candidate only</strong> · {report.candidate.qualified} qualified out of {report.candidate.attempted} attempted tasks. No comparative savings or migration approval.</p>}
+    {sample && counts && <FictionalSupportCases/>}
+    <ReviewGuidance report={report} onFilter={onFilter}/>
     {importedTemplate && <p className="note">This template import is excluded from own-results completion feedback.</p>}
     {!!report.reasons.length && <details>
       <summary>Missing evidence and unconfirmed conditions ({report.reasons.length})</summary>
@@ -182,6 +195,7 @@ export function SwitchCheck({ planningModels = [] }: { planningModels?: string[]
   const [economics, setEconomics] = useState<EconomicsValues>(emptyEconomics);
   const [filter, setFilter] = useState("all");
   const [revision, setRevision] = useState(0);
+  const [copyRevision, setCopyRevision] = useState(0);
   const [feedback, setFeedback] = useState({ sample_ready: false, own_start: false, own_complete: false, own_export: false });
   const [feedbackConsent, setFeedbackConsent] = useState(false);
   const sequence = useRef({ baseline: 0, candidate: 0 });
@@ -246,7 +260,7 @@ export function SwitchCheck({ planningModels = [] }: { planningModels?: string[]
   function slot(side: Side) {
     const value = slots[side];
     return <div className="switch-card"><label><strong>{side === "baseline" ? "Baseline results JSON" : "Candidate results JSON"}</strong><input type="file" accept=".json,application/json" onChange={event => { const file = event.currentTarget.files?.[0] ?? null; event.currentTarget.value = ""; void load(side, file); }}/></label>
-      <p role={value.status === "error" ? "alert" : "status"}>{value.status === "ready" ? `${value.run.format === "native" ? "Native v1" : "Legacy provisional"} · ${value.run.cases.length} cases loaded locally.` : value.status === "error" ? value.error : value.status === "reading" ? "Reading locally…" : "No file selected."}</p>
+      <p role={value.status === "error" ? "alert" : "status"}>{value.status === "ready" ? `${value.run.format === "native" ? "Native v1" : "Legacy provisional"} · ${value.run.cases.length} cases loaded locally.` : value.status === "error" ? `${value.error} ${correctiveStep(value.error)}` : value.status === "reading" ? "Reading locally…" : "No file selected."}</p>
       <button type="button" onClick={() => void load(side, null)}>Clear {side}</button></div>;
   }
   return <section id="switch-check" tabIndex={-1} className="switch-check" aria-labelledby="switch-check-heading">
@@ -258,7 +272,7 @@ export function SwitchCheck({ planningModels = [] }: { planningModels?: string[]
     {sampleError && <p role="alert">The fictional example could not be loaded.</p>}
     {sample ? <p role="status">Choose “Use my own results” to clear the sample and start a local import.</p> : <>
     <div className="switch-import">
-      <p>Use a model, rules or manual baseline and a candidate, or review one candidate on its own.</p>
+      <PreparationGuide/>
       <label>Evaluation mode<select value={mode} onChange={event => reset(event.target.value as typeof mode)}><option value="paired">Compare baseline and candidate</option><option value="single">Single candidate only</option></select></label>
       <div className="switch-grid">{mode === "paired" && slot("baseline")}{slot("candidate")}</div>
       <div className="switch-actions"><button type="button" onClick={() => reset()}>Clear all and reset</button><button type="button" onClick={() => downloadJson(fictionalSwitchTemplate("baseline"), "switch-check-fictional-baseline.json")}>Download fictional baseline template</button><button type="button" onClick={() => downloadJson(fictionalSwitchTemplate("candidate"), "switch-check-fictional-candidate.json")}>Download fictional candidate template</button></div>
@@ -270,8 +284,9 @@ export function SwitchCheck({ planningModels = [] }: { planningModels?: string[]
       </details>
     </div>
     </>}
-    {!report || !candidate ? <p role="status">Load valid results for the selected evaluation mode to see a decision. A new or invalid file clears the previous report.</p> : <div key={revision} className="switch-report" tabIndex={-1} ref={resultStart}>
-      <SwitchDecision report={report} sample={sample} importedTemplate={importedTemplate} onFilter={setFilter}/>
+    {!report || !candidate ? <p role="status">Load valid results for the selected evaluation mode to see a decision. A new or invalid file clears the previous report.</p> : <div key={revision} className="switch-report" tabIndex={-1} ref={resultStart} onChangeCapture={() => setCopyRevision(value => value + 1)}>
+      <SwitchDecision report={report} sample={sample} importedTemplate={importedTemplate} onFilter={value => { setFilter(value); setCopyRevision(previous => previous + 1); }}/>
+      <DecisionCopy key={copyRevision} text={anonymousDecision(report, sample, importedTemplate)}/>
       {baseline && <section id="switch-gates" tabIndex={-1}><h3>Declare the decision gates</h3><div className="task-controls">
         <label>Evaluation scope<select value={scenario ?? ""} onChange={event => {setScenario(event.target.value || null); setGate(emptySwitchGates); setEconomics(emptyEconomics); setFilter("all"); setFeedbackConsent(false); setRevision(value => value + 1);}}><option value="">All declared cases</option>{switchScenarios(baseline, candidate).map(value => <option key={value} value={value}>{value}</option>)}</select></label>
         <label>Minimum end-to-end qualification (%)<input inputMode="decimal" value={thresholds.minQualifiedPercent} onChange={event => {setThresholds({...thresholds,minQualifiedPercent:event.target.value});setGate({...gate,thresholdsFrozen:false});}}/></label>
@@ -283,7 +298,9 @@ export function SwitchCheck({ planningModels = [] }: { planningModels?: string[]
       <h3>Delivery, qualification and cost</h3>{exampleLabel && <p className="example-label">{exampleLabel}</p>}<StatsTable baseline={baseline} candidate={candidate} report={report}/>
       {baseline && <><h3>Paired content outcomes</h3><p>Exact declared matches: {report.alignment.exact} · Provisional metadata matches: {report.alignment.provisional} · Content-judged pairs: {report.alignment.contentPairs}.</p><p>Both passed: {report.grid.bothPass} · Improved: {report.grid.improved} · New failures: {report.grid.newFailure} · Both failed: {report.grid.bothFail}. Operational or delivery differences: {report.grid.operational} · Unresolved or unexecuted: {report.grid.unresolved} · Unaligned: {report.grid.unaligned}. Four-grid outcomes include only known content judgments after matched delivery. Legacy matches are provisional.</p>
         {exampleLabel && <p className="example-label">{exampleLabel} · projection only</p>}<Economics report={report} currency={candidate.currency} values={economics} setValues={setEconomics}/></>}
-      <h3 id="switch-cases" tabIndex={-1}>Case details</h3>{exampleLabel && <p className="example-label">{exampleLabel}</p>}<label>Filter cases<select value={filter} onChange={event => setFilter(event.target.value)}><option value="all">All cases</option><option value="new">New issues</option><option value="changed">Changed cases</option><option value="candidate-not-passed">Candidate not passed</option></select></label>
+      <h3 id="switch-cases" tabIndex={-1}>Case details</h3>{exampleLabel && <p className="example-label">{exampleLabel}</p>}<label>Filter cases<select value={filter} onChange={event => setFilter(event.target.value)}><option value="all">All cases</option><option value="new">New issues</option><option value="changed">Changed cases</option><option value="candidate-not-passed">Candidate not passed</option>
+        {reviewTypes.filter(type => report.rows.some(type.matches)).map(type => <option key={type.key} value={type.key}>{type.label}</option>)}
+      </select></label>
       {report.rows.filter(row => isVisible(row, filter)).length === 0 && <p>No cases match this filter.</p>}
       <div className="switch-cases">{report.rows.filter(row => isVisible(row, filter)).map(row => <details key={row.index}><summary>Case {row.index} · {outcomeText[row.outcome]} · {alignmentText[row.alignment]}{row.newIssue ? " · New issue" : ""}</summary><div className="switch-grid">{baseline && <CaseDetails item={row.baseline} run={baseline} title="Baseline" example={!!exampleLabel}/>}<CaseDetails item={row.candidate} run={candidate} title="Candidate" example={!!exampleLabel}/></div></details>)}</div>
       <h3>Retest and recovery</h3><ol>{switchRecovery.map(step => <li key={step}>{step}</li>)}</ol>

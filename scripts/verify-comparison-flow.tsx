@@ -8,6 +8,7 @@ import HomePage from "../app/page";
 import DirectoryPage from "../app/models/page";
 import PricingPage from "../app/llm-pricing/page";
 import ModelProfile from "../app/models/[slug]/page";
+import { anonymousDecision } from "../components/SwitchReview";
 import { SwitchDecision } from "../components/SwitchCheck";
 import ComparePage, { generateMetadata } from "../app/compare/page";
 import StaticComparison, { generateMetadata as staticMetadata } from "../app/compare/[slug]/page";
@@ -185,6 +186,29 @@ async function main() {
   assert.ok(reportHtml.indexOf("Known blockers") < reportHtml.indexOf("Missing evidence"));
   const imported = render(<SwitchDecision report={report} sample={false} importedTemplate onFilter={() => {}}/>);
   assert.ok(imported.includes("Unverified template totals") && !imported.includes("62.5% lower"));
+  assert.ok(reportHtml.includes('class="switch-story"') && reportHtml.includes("order number") && reportHtml.includes("No second run has occurred"));
+  assert.ok(!imported.includes("switch-story"));
+  const demo = anonymousDecision(report, true, false);
+  assert.ok(demo.includes("Built-in fictional example") && demo.includes("New content failures 1") && demo.includes("Improved 1"));
+  assert.ok(anonymousDecision(report, false, true).includes("Unverified template import"));
+
+  const altered = structuredClone(candidate.run);
+  altered.cases[0].inputHash = "SENTINEL-input";
+  Object.assign(altered.cases[1].attempts[0], { status: "network", parsed: false, delivered: false });
+  Object.assign(altered.cases[1], { qualified: "unknown", critical: "unknown", reason: "SENTINEL-reason" });
+  altered.cases[2].evidence = "SENTINEL-evidence";
+  const local = buildSwitchReport(baseline.run, altered, { ...emptySwitchGates, maxCost: 777.1234 }, altered.cases[1].scenario);
+  const localHtml = render(<SwitchDecision report={local} sample={false} importedTemplate={false} onFilter={() => {}}/>);
+  assert.ok(localHtml.includes("Run or delivery issue") && localHtml.includes("Unaligned cases") && !localHtml.includes("switch-story"));
+  const summary = anonymousDecision(local, false, false);
+  for (const phrase of ["Local results", "one declared scenario", "New content failures 0", "Run or delivery issues 1", "Unaligned 1"]) assert.ok(summary.includes(phrase), phrase);
+  const singleReport = buildSwitchReport(undefined, altered);
+  const single = anonymousDecision(singleReport, false, false);
+  assert.ok(single.includes("Single candidate only") && single.includes("No comparative savings") && !single.includes("Baseline 2/3"));
+  assert.ok(!render(<SwitchDecision report={singleReport} sample={false} importedTemplate={false} onFilter={() => {}}/>).includes("switch-story"));
+  for (const text of [demo, summary, single]) {
+    for (const term of ["SENTINEL", "fictional-", ".024", ".009", "777.1234"]) assert.ok(!text.includes(term), term);
+  }
   const output = sanitizedSwitchReport(report, null, "fictional-example");
   assert.ok("fictionalExample" in output);
   assert.equal(output.fictionalExample, true);
@@ -194,6 +218,6 @@ async function main() {
   assert.equal(templateOutput.templateSourceUnverified, true);
   assert.ok(!("fictionalExample" in sanitizedSwitchReport(report)));
   for (const term of ["fictional-model-", "fictional-case-", "fictional-input-", "fictional-config-", "fictional-scenario", "fictional-attempt-"]) assert.ok(!JSON.stringify(output).includes(term));
-  console.log("PASS: public comparison summary, quick defaults, workload differences, directory sources and profile actions, 30 comparison CTAs (8 full, 5 partial, 13 unavailable, 4 replacement), selection guards, 83 canonical routes, and fictional report/export.");
+  console.log("PASS: public comparison summary, quick defaults, workload differences, directory sources and profile actions, 30 comparison CTAs (8 full, 5 partial, 13 unavailable, 4 replacement), selection guards, 83 canonical routes, Switch Check guidance, anonymous decisions and fictional report/export.");
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });
