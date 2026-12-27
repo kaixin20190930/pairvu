@@ -16,6 +16,7 @@ export default function HomePage() {
         <h1>Choose a model. Test the switch.</h1>
         <p className="lede">Check published prices and limits, then compare your own results before changing a workflow.</p>
         <nav className="home-paths" aria-label="Model decision tools">
+          <Link href="/compare#tasks"><strong>Choose by task</strong><span>Find a model for your workload or replace a current one.</span></Link>
           <Link href="/models"><strong>Explore models</strong><span>Find a model by provider, context or price.</span></Link>
           <Link href="/compare"><strong>Compare models</strong><span>Choose two to five models and estimate text costs.</span></Link>
           <Link href="/compare#switch-check"><strong>Verify your results</strong><span>Try a fictional sample or review two local JSON files in Switch Check.</span></Link>
@@ -27,7 +28,6 @@ export default function HomePage() {
           const a = modelMap.get(c.a)!, b = modelMap.get(c.b)!;
           return <Link key={c.slug} href={`/compare/${c.slug}`}>{a.name}<span>vs</span>{b.name}</Link>;
         })}
-        <Link href="/compare#tasks" className="task-link">Choose by task</Link>
       </div>
     </section>
     <section className="model-shell home-section">

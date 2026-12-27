@@ -5,6 +5,8 @@ import { AppRouterContext, type AppRouterInstance } from "next/dist/shared/lib/a
 import { PathnameContext } from "next/dist/shared/lib/hooks-client-context.shared-runtime";
 import { SiteHeader } from "../components/SiteHeader";
 import HomePage from "../app/page";
+import DirectoryPage from "../app/models/page";
+import ModelProfile from "../app/models/[slug]/page";
 import { SwitchDecision } from "../components/SwitchCheck";
 import ComparePage, { generateMetadata } from "../app/compare/page";
 import StaticComparison, { generateMetadata as staticMetadata } from "../app/compare/[slug]/page";
@@ -24,6 +26,18 @@ const dynamicHtml = async (query: PairQuery) => render(await ComparePage({ searc
 async function main() {
   const home = render(HomePage());
   for (const href of ["/models", "/compare", "/compare#switch-check", "/compare#tasks"]) assert.ok(home.includes(`href="${href}"`));
+  assert.ok(home.indexOf('href="/compare#tasks"') < home.indexOf("Published comparisons"));
+  const directory = render(DirectoryPage());
+  for (const model of modelMap.values()) {
+    assert.ok(directory.includes(`data-model="${model.slug}"`) && directory.includes(`href="/models/${model.slug}"`));
+    assert.ok(directory.includes(`href="${model.pricing[0].source.url.replaceAll("&", "&amp;")}"`));
+  }
+  for (const slug of ["gpt-6-3-astra", "gemini-decision-2", "deepseek-v3-2", "gpt-ada", "gemini-4-argon", "qwen-4-max-preview"]) {
+    const profile = render(await ModelProfile({ params: Promise.resolve({ slug }) }));
+    const model = modelMap.get(slug)!;
+    assert.equal(profile.includes(">Add to comparison</button>"), !(model.restrictedAccess || model.historical || model.lifecycle === "Deprecated"), slug);
+    assert.equal(profile.includes(`href="/compare?replacement=${slug}#tasks"`), !model.restrictedAccess, slug);
+  }
   for (const path of ["/", "/compare"]) {
     const header = render(<PathnameContext.Provider value={path}><SiteHeader/></PathnameContext.Provider>);
     for (const href of ["/compare", "/models", "/benchmarks", "/leaderboard", "/llm-pricing", path === "/compare" ? "#switch-check" : "/compare#switch-check"]) {
@@ -155,6 +169,6 @@ async function main() {
   assert.equal(templateOutput.templateSourceUnverified, true);
   assert.ok(!("fictionalExample" in sanitizedSwitchReport(report)));
   for (const term of ["fictional-model-", "fictional-case-", "fictional-input-", "fictional-config-", "fictional-scenario", "fictional-attempt-"]) assert.ok(!JSON.stringify(output).includes(term));
-  console.log("PASS: 30 comparison CTAs (8 full, 5 partial, 13 unavailable, 4 replacement), selection guards, 83 canonical routes, and fictional report/export.");
+  console.log("PASS: directory sources and profile actions, 30 comparison CTAs (8 full, 5 partial, 13 unavailable, 4 replacement), selection guards, 83 canonical routes, and fictional report/export.");
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

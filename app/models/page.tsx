@@ -15,10 +15,12 @@ export default function Page() {
     const quote = model.pricing[0];
     const input = model.inputQuote;
     return {
-      slug: model.id, restrictedAccess: model.restrictedAccess, name: model.name, modelId: model.modelId, nativeApiId: model.nativeApiId, aliases: model.aliases,
+      slug: model.id, routeKey: model.route ? model.routeChannel + "/" + model.route : undefined, restrictedAccess: model.restrictedAccess, name: model.name, modelId: model.modelId, nativeApiId: model.nativeApiId, aliases: model.aliases,
       provider: model.developer.name, family: model.family.name, snapshot: model.version.snapshot,
       channels: channelText(model), open: model.openWeights, context: model.contextTokens,
-      contextLabel: model.nominalContext ?? formatTokens(model.contextTokens), weightLabel: model.nativeWeightId || model.nativeApiId ? model.licenseAndWeights : undefined, price: input === undefined ? null
+      contextLabel: model.nominalContext ?? (model.contextTokens === null ? "Not disclosed" : `${formatTokens(model.contextTokens)} ${model.task === "Decision" ? "input tokens" : "tokens"}`),
+      duration: Boolean(quote.durationRates), hasTokenQuote: quote.inputPerMillion !== undefined,
+      weightLabel: model.nativeWeightId || model.nativeApiId ? model.licenseAndWeights : undefined, price: input === undefined ? null
         : quote.currency === "CNY" ? input / fxSnapshot.cnyPerUsd : input,
       priceLabel: priceText(quote), priceNote: quote.inputPerMillion !== undefined || quote.durationRates ? quote.note ?? "" : "",
       priceDate: quote.accessedAt, priceSource: quote.source.url, priceDetailsHref: quote.detailsHref,
@@ -26,10 +28,9 @@ export default function Page() {
       statusSource: model.statusSource.url, statusDate: model.statusSource.accessed,
     };
   });
-  return <main className="model-shell">
-    <p className="eyebrow">Source-linked directory</p>
+  return <main className="model-shell directory-page">
     <h1>AI model directory</h1>
-    <p className="lede">Choose two to five models across families. Your selection stays in place as you filter. Unconfirmed hosted prices remain unknown. <Link href="/compare#tasks">Choose by task</Link></p>
+    <p className="lede">Select two to five models to compare, or <Link href="/compare#tasks">choose by task</Link>.</p>
     <ModelDirectory rows={rows}/>
     <div className="pill-links">
       <Link href="/compare">Compare models</Link><Link href="/benchmarks">Browse benchmarks</Link><Link href="/llm-pricing">Review pricing</Link>

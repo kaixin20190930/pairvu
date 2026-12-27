@@ -2,19 +2,25 @@
 import {astraVersions} from "@/lib/models/astra-versions";
 import Link from "next/link";
 import { markDecisionSignal } from "./DecisionAnalytics";
+import { CompareTray, useModelSelection } from "./ModelSelection";
 import { useEffect, useState } from "react";
 export type DirectoryRow = {
-  restrictedAccess?: true; slug: string; name: string; family: string; channels: string; snapshot: string | null; modelId?: string; nativeApiId?: string; aliases?: string[]; provider: string; open: boolean | null; context: number | null; contextLabel: string; weightLabel?: string;
+  routeKey?: string; duration?: boolean; hasTokenQuote?: boolean; restrictedAccess?: true; slug: string; name: string; family: string; channels: string; snapshot: string | null; modelId?: string; nativeApiId?: string; aliases?: string[]; provider: string; open: boolean | null; context: number | null; contextLabel: string; weightLabel?: string;
   price: number | null; priceLabel: string; priceNote: string; priceDate: string; priceSource: string; priceDetailsHref?: string;
   lifecycle: string; status: string; statusSource: string; statusDate: string;
 };
+// Separate digit groups stay distinct. A dotted release, a hyphenated ID and "63" are not interchangeable.
+function searchKey(value: string) {
+  return value.trim().toLowerCase().replace(/(\d)[\s-]+(?=\d)/g, "$1_").replace(/[\s-]+/g, "");
+}
+
 function matchesPublicField(row: DirectoryRow, search: string) {
   return [row.name, row.slug, row.modelId, row.nativeApiId, row.snapshot, row.family, row.provider, row.channels, ...(row.aliases ?? [])]
-    .some(value => value?.toLowerCase().includes(search));
+    .some(value => value && searchKey(value).includes(search));
 }
 
 export function filterDirectory(rows: DirectoryRow[], filters: {query?: string; family?: string; provider: string; weights: string; context: string; price: string; latest?:boolean; hideRestricted?:boolean}, sort: string) {
-  const search = filters.query?.trim().toLowerCase();
+  const search = searchKey(filters.query ?? "");
   const filtered = rows.filter(row => (!search || matchesPublicField(row, search))
     && (!filters.hideRestricted || !row.restrictedAccess)
     && (!filters.family || filters.family === row.family)
@@ -33,73 +39,131 @@ export function filterDirectory(rows: DirectoryRow[], filters: {query?: string; 
   });
 }
 const emptyFilters = {family: "", query: "", provider: "", weights: "", context: "", price: "", latest: false, hideRestricted: false};
-type DirectoryState = { filters: typeof emptyFilters; sort: string; picked: string[] };
+type DirectoryState = { filters: typeof emptyFilters; sort: string; expanded: boolean };
+let profileReturn: DirectoryState | undefined;
+
+function DirectoryResult({ row, selected, disabled, toggle }: {
+  row: DirectoryRow; selected: boolean; disabled: boolean; toggle: () => void;
+}) {
+  const unknown = !row.hasTokenQuote && !row.duration;
+  const weights = row.open === null ? "Weights unconfirmed" : row.open ? "Downloadable weights" : "Closed weights";
+  return <article className="directory-result" data-model={row.slug} data-selected={selected}>
+    <div className="directory-identity">
+      <label className="directory-pick">
+        <input type="checkbox" aria-label={`Select ${row.name}`} checked={selected} disabled={disabled} onChange={toggle}/>
+        {selected ? "Selected" : "Select"}
+      </label>
+      <h2><Link href={`/models/${row.slug}`}>{row.name}</Link></h2>
+      <p>{row.provider} · {row.lifecycle}{row.restrictedAccess && " · Invitation-only"}</p>
+      {astraVersions[row.slug] && <small>{astraVersions[row.slug].label}</small>}
+    </div>
+    <div>
+      <strong>Context</strong>
+      <p>{row.contextLabel}</p>
+      <p>{weights}</p>
+    </div>
+    <div>
+      <strong>{row.duration ? "Live sessions" : unknown ? "Hosted price" : "Price per 1M tokens"}</strong>
+      <p>{unknown ? row.lifecycle === "Retired" ? "Historical only. No current quote." : "Unconfirmed. No rate assumed." : row.priceLabel}</p>
+      {row.priceDetailsHref && <Link href={row.priceDetailsHref}>Full tariff</Link>}
+    </div>
+    <details>
+      <summary>Details &amp; sources</summary>
+      <div className="directory-evidence">
+        <div>
+          <strong>Identity and access</strong>
+          <p>Family · {row.family}</p>
+          {row.modelId && <p>Model ID · {row.modelId}</p>}
+          {row.nativeApiId && <p>Direct API pending · {row.nativeApiId}</p>}
+          {row.snapshot && row.snapshot !== row.modelId && <p>Snapshot · {row.snapshot}</p>}
+          {!!row.aliases?.length && <p>Related IDs · {row.aliases.join(", ")}</p>}
+          <p>Channels · {row.channels}</p>
+          {row.weightLabel && <p>{row.weightLabel}</p>}
+          <p>{row.status}</p>
+          <a href={row.statusSource}>Status source</a> · checked {row.statusDate}
+        </div>
+        <div>
+          <strong>Billing conditions</strong>
+          <p>{row.priceLabel}</p>
+          {row.priceNote && <p>{row.priceNote}</p>}
+          <a href={row.priceSource}>Price source</a> · checked {row.priceDate}
+        </div>
+      </div>
+    </details>
+  </article>;
+}
 
 export function ModelDirectory({rows}: {rows: DirectoryRow[]}) {
   const [filters, setFilters] = useState(emptyFilters);
   const [sort, setSort] = useState("name");
-  const [picked, setPicked] = useState<string[]>([]);
+  const [expanded, setExpanded] = useState(false);
+  const selection = useModelSelection(rows);
+
   useEffect(() => {
-    const saved: DirectoryState | undefined = window.history.state?.pairvuDirectory;
+    const saved: DirectoryState | undefined = window.history.state?.pairvuDirectory ?? profileReturn;
+    profileReturn = undefined;
     if (!saved) return;
     setFilters(saved.filters);
     setSort(saved.sort);
-    setPicked(saved.picked.filter(id => rows.some(row => row.slug === id)));
+    setExpanded(saved.expanded);
   }, [rows]);
 
-  // Scope the return state to this directory visit. Never save arbitrary search text.
-  function rememberDirectory() {
-    const query = filters.query.trim();
-    const publicQuery = rows.some(row => matchesPublicField(row, query.toLowerCase())) ? query : "";
-    const pairvuDirectory: DirectoryState = { filters: { ...filters, query: publicQuery }, sort, picked };
+  function rememberDirectory(link: HTMLAnchorElement) {
+    // Restore only a search that resolves to public catalog text. Picks live independently of filter history.
+    const query = filters.query.trim().replace(/\s+/g, " ");
+    const search = searchKey(query);
+    const publicQuery = search && rows.some(row => matchesPublicField(row, search)) ? query : "";
+    const pairvuDirectory: DirectoryState = { filters: { ...filters, query: publicQuery }, sort, expanded };
+    if (link.pathname.startsWith("/models/")) profileReturn = pairvuDirectory;
     window.history.replaceState({ ...window.history.state, pairvuDirectory }, "");
   }
 
-  function toggle(slug: string) {
-    if (!picked.includes(slug) && picked.length < 5) markDecisionSignal("candidate_selected");
-    setPicked(list => list.includes(slug) ? list.filter(id => id !== slug) : list.length < 5 ? [...list, slug] : list);
-  }
   const controls = [
     {key: "family", label: "Family", options: [...new Set(rows.map(row => row.family))].sort().map(value => [value, value])},
-    {key: "provider", label: "Developer", options: [...new Set(rows.map(row => row.provider))].sort().map(value => [value, value])},
     {key: "weights", label: "Weights", options: [["open", "Downloadable weights"], ["closed", "Closed weights"]]},
     {key: "context", label: "Context", options: [["large", "At least 1M tokens"], ["small", "Below 1M tokens"]]},
     {key: "price", label: "Listed input USD / 1M", options: [["low", "Below $1"], ["mid", "$1 to $4"], ["high", "Above $4"]]},
   ];
   const visible = filterDirectory(rows, filters, sort);
-  return <section onClickCapture={event => {
-    if (event.target instanceof Element && event.target.closest("a[href]")) rememberDirectory();
+  const search = searchKey(filters.query);
+  const suggestions = search.length < 2 ? [] : visible.filter(row => searchKey(row.name) !== search).slice(0, 3);
+  const reset = () => { setFilters(emptyFilters); setSort("name"); setExpanded(false); };
+  return <section aria-label="Model directory" onClickCapture={event => {
+    const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>("a[href]");
+    if (link) rememberDirectory(link);
   }}>
-    <div className="directory-controls">
-      <label>Name, ID or alias<input type="search" maxLength={100} value={filters.query} onChange={event => setFilters({...filters, query: event.target.value})}/></label>
-      {controls.map(control => <label key={control.key}>{control.label}<select value={String(filters[control.key as keyof typeof filters])} onChange={event => setFilters({...filters, [control.key]: event.target.value})}><option value="">All</option>{control.options.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>)}
-      <label>Order<select value={sort} onChange={event => setSort(event.target.value)}>{[["name", "Name"], ["price-asc", "Input price: low to high"], ["price-desc", "Input price: high to low"], ["context-asc", "Context: low to high"], ["context-desc", "Context: high to low"]].map(([value,label]) => <option key={value} value={value}>{label}</option>)}</select></label>
-      <label><input type="checkbox" checked={filters.hideRestricted} onChange={event => setFilters({...filters,hideRestricted:event.target.checked})}/>Hide invitation-only previews</label>
-      <label><input type="checkbox" checked={filters.latest} onChange={event=>setFilters({...filters,latest:event.target.checked})}/>Latest version only</label>
-      <button type="button" onClick={() => {setFilters(emptyFilters);setSort("name");}}>Reset filters</button>
+    <div className="directory-controls directory-search">
+      <label>Name, ID or alias<input type="search" autoComplete="off" maxLength={100} placeholder="Try GPT 6.3" value={filters.query} onChange={event => setFilters({...filters, query: event.target.value})}/></label>
+      <label>Developer<select value={filters.provider} onChange={event => setFilters({...filters, provider: event.target.value})}>
+        <option value="">All</option>{[...new Set(rows.map(row => row.provider))].sort().map(name => <option key={name}>{name}</option>)}
+      </select></label>
+      <button type="button" onClick={reset}>Reset filters</button>
+      {suggestions.length > 0 && <div className="directory-suggestions" role="group" aria-label="Search suggestions">
+        {suggestions.map(row => <button key={row.slug} type="button" onClick={() => setFilters({...filters, query:row.name})}>{row.name}</button>)}
+      </div>}
+      <details open={expanded} onToggle={event => setExpanded(event.currentTarget.open)}>
+        <summary>Advanced filters{(filters.family || filters.weights || filters.context || filters.price || filters.latest || filters.hideRestricted || sort !== "name") && " · applied"}</summary>
+        <div className="directory-advanced">
+          {controls.map(control => <label key={control.key}>{control.label}<select value={String(filters[control.key as keyof typeof filters])} onChange={event => setFilters({...filters, [control.key]: event.target.value})}><option value="">All</option>{control.options.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>)}
+          <label>Order<select value={sort} onChange={event => setSort(event.target.value)}>{[["name", "Name"], ["price-asc", "Input price: low to high"], ["price-desc", "Input price: high to low"], ["context-asc", "Context: low to high"], ["context-desc", "Context: high to low"]].map(([value,label]) => <option key={value} value={value}>{label}</option>)}</select></label>
+          <label><input type="checkbox" checked={filters.hideRestricted} onChange={event => setFilters({...filters,hideRestricted:event.target.checked})}/>Hide invitation-only previews</label>
+          <label><input type="checkbox" checked={filters.latest} onChange={event=>setFilters({...filters,latest:event.target.checked})}/>Latest version only</label>
+        </div>
+        <p className="note">Price bands and ordering use the first listed USD input quote, excluding historical, duration-priced and unpriced quotes. Context bands include nominal windows and exclude unknown limits. Verify license terms for downloadable weights.</p>
+      </details>
     </div>
-    <div className="compare-tray">
-      <strong aria-live="polite">{picked.length} of 5 selected</strong>
-      {picked.map(slug => {
-        const name = rows.find(row => row.slug === slug)!.name;
-        return <button type="button" className="picked-model" key={slug} onClick={() => toggle(slug)} aria-label={`Remove ${name}`}>{name} ×</button>;
-      })}
-      <button type="button" disabled={!picked.length} onClick={() => setPicked([])}>Clear selection</button>
-      {picked.length >= 2 ? <Link className="compare-action" href={`/compare?models=${picked.join(",")}`}>Compare selected</Link>
-        : <button type="button" className="compare-action" disabled>Compare selected</button>}
-      {picked.length === 5 && <small>Remove a model to add another.</small>}
-    </div>
-    <p aria-live="polite">{visible.length} of {rows.length} models</p>
-    {!visible.length && <div>
-      <p>No models match. Reset filters or widen the selected bands.</p>
-      {filters.query.trim() && <p>Copy this gap note for your own records. Nothing was submitted. <code>Model lookup: {filters.query.trim()} · No match under current filters · Verify provider, API ID and channel.</code></p>}
+    <CompareTray selection={selection}/>
+    <p className="directory-count" aria-live="polite">{visible.length} of {rows.length} models</p>
+    {!visible.length && <div className="directory-empty">
+      <h2>No models match</h2>
+      <p>Try a shorter name or reset your filters. Your selections will stay in place.</p>
+      {filters.query && <button type="button" onClick={() => setFilters({...filters, query:""})}>Clear search</button>}
+      <button type="button" onClick={reset}>Show all models</button>
     </div>}
-    <div className="table-wrap model-browser" tabIndex={0} role="region" aria-label="Model directory"><table className="model-table"><thead><tr><th>Pick</th><th>Model</th><th>Developer and family</th><th>Context</th><th>Weights</th><th>Lifecycle and access</th><th>Listed price · per 1M tokens unless shown USD/min</th></tr></thead><tbody>{visible.map(row => <tr key={row.slug} aria-selected={picked.includes(row.slug)}>
-      <td><input type="checkbox" aria-label={`Select ${row.name}`} checked={picked.includes(row.slug)} onChange={() => toggle(row.slug)} disabled={picked.length === 5 && !picked.includes(row.slug)}/></td>
-      <th><Link href={`/models/${row.slug}`}>{row.name}</Link>{row.modelId && <p>{row.modelId}</p>}{row.nativeApiId && <p>Direct API pending · {row.nativeApiId}</p>}{row.snapshot && row.snapshot !== row.modelId && <p>Snapshot: {row.snapshot}</p>}{row.aliases?.length && <p>Related IDs: {row.aliases.join(", ")}</p>}{astraVersions[row.slug]&&<> · {astraVersions[row.slug].label}</>}</th><td>{row.provider} · {row.family}<p>Channels · {row.channels}</p></td><td>{row.contextLabel}</td><td>{row.weightLabel ?? (row.open === null ? "Unconfirmed" : row.open ? "Downloadable" : "Closed")}</td>
-      <td>{row.lifecycle} · {row.status}<p><a href={row.statusSource}>Status source</a> · checked {row.statusDate}</p></td>
-      <td>{row.priceLabel}{row.priceDetailsHref&&<> · <Link href={row.priceDetailsHref}>Full tariff</Link></>}<p>{row.priceNote}</p><a href={row.priceSource}>Price source</a> · checked {row.priceDate}</td>
-    </tr>)}</tbody></table></div>
-    <p>Numeric bands and ordering use the first listed input quote in USD, retaining its billing conditions. Historical, duration-priced and unpriced quotes are excluded from numeric token-price bands. Context bands use listed windows, including explicitly nominal values; exact shared capacity may need verification. Unknown context is excluded from numeric context bands. Downloadable weights have model-specific license terms.</p>
+    {visible.map(row => <DirectoryResult key={row.slug} row={row} selected={selection.picked.includes(row.slug)}
+      disabled={selection.picked.length === 5 && !selection.picked.includes(row.slug)} toggle={() => {
+        if (!selection.picked.includes(row.slug)) markDecisionSignal("candidate_selected");
+        selection.toggle(row.slug);
+      }}/>)}
   </section>;
 }

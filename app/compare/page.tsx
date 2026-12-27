@@ -35,12 +35,24 @@ export default async function Page({ searchParams }: { searchParams: Promise<Pai
     <h1>Compare AI models</h1>
     <p className="lede">{planningModels.length ? planningModels.join(" · ") : "Choose models by their published facts or start with your own results."}</p>
     <nav className="compare-paths" aria-label="Comparison tools">
-      <a href="#pair-heading">Pick models</a>
-      <a href="#tasks">Choose by task</a>
-      {costLabel ? <a href="#workload-cost">{costLabel}</a> : <Link href="/llm-pricing">Pricing evidence</Link>}
-      <a href="#switch-check">Verify with Switch Check</a>
-      <a href="#migration-report">Example report</a>
-      <a href="#comparisons">Published comparisons</a>
+      <div>
+        <strong>Model selection</strong>
+        <a href="#pair-heading">Pick models</a>
+        <a href="#tasks">Choose by task</a>
+      </div>
+      <div>
+        <strong>Workload costs</strong>
+        {costLabel ? <a href="#workload-cost">{costLabel}</a> : <Link href="/llm-pricing">Pricing evidence</Link>}
+      </div>
+      <div>
+        <strong>Validation</strong>
+        <a href="#switch-check">Verify with Switch Check</a>
+        <a href="#migration-report">Example report</a>
+      </div>
+      <div>
+        <strong>Research</strong>
+        <a href="#comparisons">Published comparisons</a>
+      </div>
     </nav>
     <PairSelector query={query}/>
     <TaskChoices key={`tasks-${selectionKey}`} records={models.map(taskRecord)} supported={supported} selected={selected} initialCurrent={initialCurrent}/>
