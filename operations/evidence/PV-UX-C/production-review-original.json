@@ -1,0 +1,70 @@
+{
+  "unitId": "PV-UX-C",
+  "qaCandidateSha": "1fd830da6b292e5934f36a49d89d38b5debf4241",
+  "releaseSha": "1fd830da6b292e5934f36a49d89d38b5debf4241",
+  "platformVersion": "45246a0b-f5d2-42f5-a4fb-4fc72cf6a346",
+  "reviewerThreadId": "/root/uxa_qa",
+  "scope": "http",
+  "result": "PASS",
+  "reviewedAt": "2026-12-27T06:15:36.414Z",
+  "checks": [
+    {
+      "name": "production identity and HTTP status",
+      "status": "PASS",
+      "details": "Independent curl GET requests with DNT/GPC, five unique endpoints returned 200. Health identified pairvu public-beta, ok true and the exact expected build SHA and Worker version. Raw health and status observations in production-smoke-original.json."
+    },
+    {
+      "name": "estimator and indexing",
+      "status": "PASS",
+      "details": "Compare and pricing pages each index, follow with their own canonical. Both expose Quick estimate, Advanced, three counts and unchecked Standard confirmation with no initial totals. Both comparison routes expose all six anchors and task priority. Parameterized comparison keeps Astra then Sol, noindex, follow, canonical /compare. Only the valid pair presents both comparison sharing buttons."
+    },
+    {
+      "name": "sitemap",
+      "status": "PASS",
+      "details": "83 distinct https://pairvu.com/ locations. No query or fragment."
+    },
+    {
+      "name": "mobile differences and estimate",
+      "status": "PASS",
+      "details": {
+        "method": "Reviewer-authored browser-qa.cjs live executed by controller. Independently reviewed live-browser.log from isolated Chrome 390x844, same-origin GET only with DNT/GPC and analytics blocked. Mock clipboard. Controller confirmed browser closed.",
+        "observed": "Conditional base-rate differences of $6 and $30 per 1M input and output tokens appear before native matrix with dates and task caveats. Both models have 1,050,000 context. No page overflow. Before confirmation no results. Standard with no cache and 1000 requests × (1000 input + 200 billed output) independently yields $16 and $4, $12 lower at 75%.",
+        "beforeMatrix": true,
+        "unconfirmedTotals": [],
+        "confirmed": {
+          "fields": {
+            "requests": "1000",
+            "uncachedInput": "1000",
+            "output": "200",
+            "confirmStandard": true
+          },
+          "models": [
+            "gpt-6-3-astra",
+            "gpt-6-2-sol"
+          ],
+          "active": [
+            "Quick estimate"
+          ],
+          "totals": [
+            "Monthly subtotal\n$16\nPer request\n$0.016",
+            "Monthly subtotal\n$4\nMonthly change vs GPT-6.3 Astra\nSave $12 per month (75%)\nPer request\n$0.004"
+          ],
+          "deltas": [
+            "Monthly change vs GPT-6.3 Astra\nSave $12 per month (75%)"
+          ],
+          "warnings": [],
+          "overflow": 0
+        },
+        "logSha256": "aea4c8de87ad3e1f17854d10c85a4e2a011e16d3db36cbed33ba5222c563d079"
+      }
+    },
+    {
+      "name": "mobile public sharing",
+      "status": "PASS",
+      "details": {
+        "observed": "Two explicit clicks copied the ordered validated URL and anonymous public facts to a mock. Facts and tier caveats only. No synthetic hash, workload counts, computed totals, delta, or local settings included.",
+        "link": "https://pairvu.com/compare?models=gpt-6-3-astra,gpt-6-2-sol"
+      }
+    }
+  ]
+}

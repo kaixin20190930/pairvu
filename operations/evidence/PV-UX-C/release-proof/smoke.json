@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "unitId": "PV-UX-C",
+  "releaseSha": "1fd830da6b292e5934f36a49d89d38b5debf4241",
+  "platformVersion": "45246a0b-f5d2-42f5-a4fb-4fc72cf6a346",
+  "result": "PASS",
+  "scope": "http",
+  "checkedAt": "2026-12-27T06:15:12.882Z",
+  "checks": [
+    {
+      "kind": "health",
+      "url": "https://pairvu.com/api/health",
+      "status": 200,
+      "body": {
+        "ok": true,
+        "service": "pairvu",
+        "release": "public-beta",
+        "buildSha": "1fd830da6b292e5934f36a49d89d38b5debf4241",
+        "platformVersion": "45246a0b-f5d2-42f5-a4fb-4fc72cf6a346"
+      }
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/compare",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/compare?models=gpt-6-3-astra,gpt-6-2-sol",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/llm-pricing",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/sitemap.xml",
+      "status": 200
+    }
+  ]
+}

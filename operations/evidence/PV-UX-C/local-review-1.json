@@ -1,0 +1,125 @@
+{
+  "unitId": "PV-UX-C",
+  "candidateSha": "1fd830da6b292e5934f36a49d89d38b5debf4241",
+  "reviewerThreadId": "/root/uxa_qa",
+  "result": "PASS",
+  "checks": [
+    {
+      "name": "differences and task evidence",
+      "status": "PASS",
+      "details": {
+        "observed": "Desktop 1400×900. Reviewed desktop-summary.png. Before the matrix, both models show status, source date, modalities, same 1,050,000 context and the limits of that comparison. Comparable Standard base rates differ by USD 6 input and USD 30 output per million. No ranking claim. DeepSeek V3.2 missing hosted rate has no price contrast. Source gates mixed-task, session, currency and unverified tariff cases.",
+        "task": [
+          "Data extraction · Find a model for the task\n\nEvaluate first among your picks · GPT-6.2 Sol\n\nFor recurring text and image fields, compare errors before and after the long-input threshold.\n\nCheck account and regional access. Quality and latency need a workload test. Channel evidence · checked 2026-12-18\n\nAlso eligible · GPT-6.3 Astra\n\nNext check · Compare extracted values with labeled records, including missing fields and ambiguous units. Inspect the quoted evidence."
+        ],
+        "counterexample": "A synthetic minimum window beyond both models removes priority, explains each exclusion and retains the original public pair with an actionable next check."
+      }
+    },
+    {
+      "name": "quick and advanced assumptions",
+      "status": "PASS",
+      "details": {
+        "observed": "Quick default unconfirmed. No totals with complete counts until confirmed, blank output or after revocation. First Advanced visit carries the three actual counts only. No totals until cache categories and processing mode specified. Advanced 2000-request draft kept separately. Returning to Quick retains 1000, clears confirmation. DeepSeek unset period gave no DeepSeek estimate. Explicit Quick Peak enabled it, Advanced still had no period or DeepSeek estimate.",
+        "entry": {
+          "requests": "1000",
+          "uncachedInput": "1000",
+          "cacheRead": "",
+          "cacheWrite30m": "",
+          "cacheWrite12h": "",
+          "output": "200",
+          "mode": ""
+        },
+        "returnQuick": {
+          "requests": "1000",
+          "uncachedInput": "1000",
+          "output": "200",
+          "confirmStandard": false
+        },
+        "returnAdvanced": {
+          "requests": "2000",
+          "uncachedInput": "1000",
+          "cacheRead": "0",
+          "cacheWrite30m": "0",
+          "cacheWrite12h": "0",
+          "output": "200",
+          "mode": "Standard",
+          "period": ""
+        }
+      }
+    },
+    {
+      "name": "monthly comparison and unavailable estimates",
+      "status": "PASS",
+      "details": {
+        "calculation": "Independent Standard, no cache. Per request Astra (1000×8+200×40)/1e6 = $0.016 and Sol (1000×2+200×10)/1e6 = $0.004. At 1000 requests, monthly $16 and $4. Candidate minus baseline gives -$12/-75%, reverse +$12/+300%. Advanced 2000 requests gives $32 and $8. All rendered values match.",
+        "observed": "Reviewed mobile-monthly.png at 390×844, no page overflow. Tier, rates and calculation, UTC date, source dates, usage and exclusions available. Zero baseline gives no percentage. Absent or unverified baseline yields only Sol subtotal, no saving.",
+        "forward": [
+          "Monthly subtotal\n$16\nPer request\n$0.016",
+          "Monthly subtotal\n$4\nMonthly change vs GPT-6.3 Astra\nSave $12 per month (75%)\nPer request\n$0.004"
+        ],
+        "reverse": [
+          "Monthly change vs GPT-6.2 Sol\nPay $12 more per month (300%)"
+        ],
+        "zero": [
+          "Monthly change vs GPT-6.3 Astra\nSame monthly cost · $0 change"
+        ],
+        "unsupported": [
+          "Monthly subtotal\n$4\nPer request\n$0.004"
+        ]
+      }
+    },
+    {
+      "name": "public sharing and navigation",
+      "status": "PASS",
+      "details": {
+        "observed": "Mock clipboard received validated pair link and public-only summary. No URL fragment, task restriction, counts, totals, local results or file data. Blocked copy produced an identical read-only textarea with all text selected on focus and no overflow. Six existing anchors resolve and parameterized comparison is noindex, follow, canonical /compare. Legacy query validation unchanged.",
+        "link": "https://pairvu.com/compare?models=gpt-6-3-astra,gpt-6-2-sol",
+        "anchors": [
+          [
+            "#pair-heading",
+            true
+          ],
+          [
+            "#tasks",
+            true
+          ],
+          [
+            "#workload-cost",
+            true
+          ],
+          [
+            "#switch-check",
+            true
+          ],
+          [
+            "#migration-report",
+            true
+          ],
+          [
+            "#comparisons",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "name": "scope and release boundaries",
+      "status": "PASS",
+      "details": {
+        "method": "Independently reviewed candidate against 44216dc6457754fe3f63f86225587b6f61316119. Reviewer authored browser-qa.cjs, controller ran isolated Chrome, reviewer independently assessed log and screenshots. DNT/GPC, same-origin GET only, API/analytics blocked and clipboard mocked. Controller confirmed browser/server cleanup. Verified clean exact candidate. Local only.",
+        "developerChecks": "Reused candidate developer PASS for typecheck, diff check and verify-comparison-flow.tsx after reviewing added checks for mixed task, invalid sharing, legacy selection, pricing and comparison defaults and arithmetic.",
+        "reuse": [
+          "operations/evidence/PV-UX-B/local-review-1.json 41e55175c8f579b33c26c91be14b8ccf59a0e4a8 PASS for unchanged directory/profile selection.",
+          "operations/evidence/PV-UX-A/local-review-1.json d653ca619b8e641482e5d7390e594f1b49bdde2a PASS for unchanged native matrix geometry and tariff gates only. Reviewed adjacent summary, CSS and estimator independently.",
+          "operations/evidence/PV-T05/local-review-original.json 1486d7bb552a79e3d5f463e1a884153384166e89 PASS for unchanged SwitchCheck internals."
+        ],
+        "scope": "No new routes, model or rate changes, task rules, dependencies, migrations, telemetry, persisted settings, scheduling or GSC changes.",
+        "evidenceSha256": {
+          "controller-browser.log": "2276f85a09774886c1b6925b808029fc5c558784062dbdfcb997808b28edeb40",
+          "desktop-summary.png": "2af71a93a1796fc98733db0c504c399b1218094acfe9fa64d521dd25eba8119c",
+          "mobile-monthly.png": "a0749baa8a7827ca560f634817c737e019ce170326d1417c3a1ea42e9bcd6475"
+        }
+      }
+    }
+  ]
+}
