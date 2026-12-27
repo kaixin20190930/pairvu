@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 2,
+  "unitId": "PV-UX-A",
+  "releaseSha": "d653ca619b8e641482e5d7390e594f1b49bdde2a",
+  "platformVersion": "0f481f9c-03a8-439c-a878-f14f8d84097e",
+  "result": "PASS",
+  "scope": "http",
+  "checkedAt": "2026-12-27T04:55:14.309Z",
+  "checks": [
+    {
+      "kind": "health",
+      "url": "https://pairvu.com/api/health",
+      "status": 200,
+      "body": {
+        "ok": true,
+        "service": "pairvu",
+        "release": "public-beta",
+        "buildSha": "d653ca619b8e641482e5d7390e594f1b49bdde2a",
+        "platformVersion": "0f481f9c-03a8-439c-a878-f14f8d84097e"
+      }
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/models",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/compare?models=gpt-6-luna,gpt-6-2-sol,gpt-6-3-astra",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/compare/claude-vs-gpt",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/compare/gemini-decision-2-vs-nemotron-3-5-decision",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/compare",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/sitemap.xml",
+      "status": 200
+    }
+  ]
+}

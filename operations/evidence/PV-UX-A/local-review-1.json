@@ -1,0 +1,238 @@
+{
+  "unitId": "PV-UX-A",
+  "candidateSha": "d653ca619b8e641482e5d7390e594f1b49bdde2a",
+  "reviewerThreadId": "/root/uxa_qa",
+  "result": "PASS",
+  "checks": [
+    {
+      "name": "matrix alignment and reachable cells",
+      "status": "PASS",
+      "details": {
+        "measurement": "At 1400x900 and 390x844, native table and expected header order in all 12 states. Compared both horizontal edges of every visible body cell to its header at origin and maximum scroll. All deltas 0 CSS px, no document overflow, no sticky header or row-label drift. Hit tests reached final header, last value and its row label in all states.",
+        "modelsInOrder": [
+          "gpt-6-luna",
+          "gpt-6-2-sol",
+          "gpt-6-3-astra",
+          "gpt-6-1-terra",
+          "gemini-4-carbon"
+        ],
+        "cases": [
+          {
+            "width": 1400,
+            "count": 2,
+            "differences": false,
+            "rows": 17,
+            "common": 11,
+            "scroll": [
+              0,
+              550
+            ],
+            "lastText": "pricing and usage estimates · 2026-11-18"
+          },
+          {
+            "width": 1400,
+            "count": 2,
+            "differences": true,
+            "rows": 6,
+            "common": 0,
+            "scroll": [
+              0,
+              0
+            ],
+            "lastText": "pricing and usage estimates · 2026-11-18"
+          },
+          {
+            "width": 1400,
+            "count": 3,
+            "differences": false,
+            "rows": 17,
+            "common": 10,
+            "scroll": [
+              0,
+              758
+            ],
+            "lastText": "atest-model migration guide · 2026-12-12"
+          },
+          {
+            "width": 1400,
+            "count": 3,
+            "differences": true,
+            "rows": 7,
+            "common": 0,
+            "scroll": [
+              0,
+              214
+            ],
+            "lastText": "atest-model migration guide · 2026-12-12"
+          },
+          {
+            "width": 1400,
+            "count": 5,
+            "differences": false,
+            "rows": 17,
+            "common": 6,
+            "scroll": [
+              262,
+              1198
+            ],
+            "lastText": "emini Developer API pricing · 2026-11-24"
+          },
+          {
+            "width": 1400,
+            "count": 5,
+            "differences": true,
+            "rows": 11,
+            "common": 0,
+            "scroll": [
+              262,
+              886
+            ],
+            "lastText": "emini Developer API pricing · 2026-11-24"
+          },
+          {
+            "width": 390,
+            "count": 2,
+            "differences": false,
+            "rows": 17,
+            "common": 11,
+            "scroll": [
+              172,
+              1000
+            ],
+            "lastText": "pricing and usage estimates · 2026-11-18"
+          },
+          {
+            "width": 390,
+            "count": 2,
+            "differences": true,
+            "rows": 6,
+            "common": 0,
+            "scroll": [
+              172,
+              412
+            ],
+            "lastText": "pricing and usage estimates · 2026-11-18"
+          },
+          {
+            "width": 390,
+            "count": 3,
+            "differences": false,
+            "rows": 17,
+            "common": 10,
+            "scroll": [
+              380,
+              1071
+            ],
+            "lastText": "atest-model migration guide · 2026-12-12"
+          },
+          {
+            "width": 390,
+            "count": 3,
+            "differences": true,
+            "rows": 7,
+            "common": 0,
+            "scroll": [
+              380,
+              550
+            ],
+            "lastText": "atest-model migration guide · 2026-12-12"
+          },
+          {
+            "width": 390,
+            "count": 5,
+            "differences": false,
+            "rows": 17,
+            "common": 6,
+            "scroll": [
+              796,
+              1393
+            ],
+            "lastText": "emini Developer API pricing · 2026-11-24"
+          },
+          {
+            "width": 390,
+            "count": 5,
+            "differences": true,
+            "rows": 11,
+            "common": 0,
+            "scroll": [
+              796,
+              1077
+            ],
+            "lastText": "emini Developer API pricing · 2026-11-24"
+          }
+        ]
+      }
+    },
+    {
+      "name": "explicit selection and cost baseline",
+      "status": "PASS",
+      "details": {
+        "pair": "Coding names both exclusions with repository/tool reasons and picks none. Data extraction restores Luna and Sol alone, original order retained by both task actions.",
+        "reference": "Data extraction, GPT-6.3 Astra, Reduce cost and USD 1 input cap. Both direct estimate and Compare then Estimate preserve the same four controls. Haiku explicitly unavailable, CTA prices only Astra, Luna and Terra.",
+        "destinations": [
+          {
+            "url": "/compare?models=gpt-6-3-astra,claude-haiku-5-5,gpt-6-luna,gpt-6-1-terra#workload-cost",
+            "models": [
+              "gpt-6-3-astra",
+              "claude-haiku-5-5",
+              "gpt-6-luna",
+              "gpt-6-1-terra"
+            ],
+            "top": 16
+          },
+          {
+            "url": "/compare?models=gpt-6-3-astra,claude-haiku-5-5,gpt-6-luna,gpt-6-1-terra#pair-heading",
+            "models": [
+              "gpt-6-3-astra",
+              "claude-haiku-5-5",
+              "gpt-6-luna",
+              "gpt-6-1-terra"
+            ],
+            "top": 16
+          },
+          {
+            "url": "/compare?models=gpt-6-3-astra,claude-haiku-5-5,gpt-6-luna,gpt-6-1-terra#workload-cost",
+            "models": [
+              "gpt-6-3-astra",
+              "claude-haiku-5-5",
+              "gpt-6-luna",
+              "gpt-6-1-terra"
+            ],
+            "top": 16
+          }
+        ],
+        "counterexamples": "Five eligible selections + Gemini 4 Neon preserve all five with removal warning and no over-limit actions. Existing render assertions rejected duplicates, unknown IDs, conflicting routes and restricted baseline. No price inferred for unavailable entries."
+      }
+    },
+    {
+      "name": "cost action eligibility",
+      "status": "PASS",
+      "details": {
+        "coverage": "Existing verify-comparison-flow.tsx PASS using catalog and workload billing gate for 30 published combinations, 8 full / 5 partial / 13 unavailable / 4 replacement.",
+        "rendered": "Luna/Sol offers differences. Claude vs GPT limits subtotal to GPT-6.2 Astra. Click retains unavailable Claude Opus baseline and named candidate. Structured decisions send to /llm-pricing and Switch Check with no text estimate. Argon goes only to /compare?replacement=gemini-4-argon#tasks."
+      }
+    },
+    {
+      "name": "navigation and directory return",
+      "status": "PASS",
+      "details": {
+        "directory": "OpenAI + Luna/Sol → Compare selected → browser Back restored both picks, OpenAI and /models. Synthetic unmatched lookup absent from history and UI. Saved directory object limited to public filter fields, sort and picked model IDs.",
+        "routes": "Direct /compare#tasks → estimate and compare → estimate land at a single target, 16px from top. Share query contains only public IDs. Six dynamic anchors resolve. Dynamic noindex, follow, canonical https://pairvu.com/compare. Four rendered published examples self-canonical. 83 unique clean sitemap entries in existing verification."
+      }
+    },
+    {
+      "name": "scope and release boundaries",
+      "status": "PASS",
+      "details": {
+        "review": "Local only. Reviewer authored browser-qa.cjs, controller executed it against the isolated candidate after browser launch approval stalled. Reviewer independently assessed controller-browser.log. Fresh browser context with DNT, same-origin GET only and telemetry blocked. No external test data, accounts, model requests or transactions.",
+        "source": "Read baseline b2f8f5e29..candidate changes. No new routes, migration, catalog, tariff, dependencies, telemetry or Switch Check source changes. Developer typecheck PASS reused. Independent git diff --check and pnpm exec tsx scripts/verify-comparison-flow.tsx PASS. Verified clean candidate after local server cleanup.",
+        "reuse": [
+          "operations/evidence/PV-T05/local-review-original.json (1486d7b), SwitchCheck and switch-check modules unchanged",
+          "operations/evidence/OPS-INTAKE-20261226-B/local-review-final.json (14c205d), source inventory unchanged"
+        ],
+        "browserLogSha256": "40d9e6453fb956e768fd52152901b2fc7a0cc820f4af10724388639926b64ece"
+      }
+    }
+  ]
+}

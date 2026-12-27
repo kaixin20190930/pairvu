@@ -1,0 +1,67 @@
+{
+  "unitId": "PV-UX-A",
+  "qaCandidateSha": "d653ca619b8e641482e5d7390e594f1b49bdde2a",
+  "releaseSha": "d653ca619b8e641482e5d7390e594f1b49bdde2a",
+  "platformVersion": "0f481f9c-03a8-439c-a878-f14f8d84097e",
+  "reviewerThreadId": "/root/uxa_qa",
+  "scope": "http",
+  "result": "PASS",
+  "reviewedAt": "2026-12-27T04:55:35.029Z",
+  "checks": [
+    {
+      "name": "production identity and HTTP status",
+      "status": "PASS",
+      "details": "Independent curl GET requests with DNT/GPC. All seven unique endpoints returned 200. Health identified pairvu public-beta, ok true and the exact expected build SHA and Worker version. Used curl after Node transport reset. Raw health and status observations in production-smoke-original.json."
+    },
+    {
+      "name": "directory and comparison indexing",
+      "status": "PASS",
+      "details": "Models directory contains Luna. /models, /compare and both static comparisons are index, follow with their own canonical. /compare contains tasks, pair-heading and workload-cost anchors. Three-model result preserves Luna, Sol and Astra in order, exposes Estimate cost differences, is noindex, follow, canonical https://pairvu.com/compare."
+    },
+    {
+      "name": "static tariff boundaries",
+      "status": "PASS",
+      "details": "Claude vs GPT limits the subtotal to GPT-6.2 Astra, explicitly marks Opus 5.5 unavailable and retains both IDs on its cost link. Gemini Decision 2 vs Nemotron 3.5 Decision explains the billing difference and points to /llm-pricing and the pair-specific Switch Check without a text-cost action."
+    },
+    {
+      "name": "public sitemap",
+      "status": "PASS",
+      "details": "83 distinct https://pairvu.com/ locations. No query or fragment."
+    },
+    {
+      "name": "rendered desktop comparison",
+      "status": "PASS",
+      "details": {
+        "method": "Reviewer-authored live-qa.cjs executed by controller. Independently assessed live-browser.log from isolated Chrome 1400x900, same-origin GET only with DNT/GPC and analytics blocked. Both header and final Astra value reachable. Both horizontal cell edges compared against header before and after scroll.",
+        "matrix": {
+          "ids": "gpt-6-luna,gpt-6-2-sol,gpt-6-3-astra",
+          "rows": 17,
+          "before": 0,
+          "after": 0,
+          "headerHit": true,
+          "lastHit": true,
+          "last": "2026-12-12\n\nOpenAI latest-model migration guide · 2026-12-12"
+        },
+        "logSha256": "715c37635cbec9ac5052e6b82057e72b88e776adc846faa22f91b5b917d2e1af"
+      }
+    },
+    {
+      "name": "rendered task to cost",
+      "status": "PASS",
+      "details": {
+        "path": "From /compare#tasks via Data extraction, GPT-6.3 Astra, Reduce cost and 1 USD input cap. Clicked the three supported models CTA. The single resulting fragment lands on the estimator with Astra as baseline and all three candidates retained.",
+        "cost": {
+          "label": "Estimate monthly cost for GPT-6.3 Astra, GPT-6 Luna, GPT-6.1 Terra only",
+          "target": "/compare?models=gpt-6-3-astra,claude-haiku-5-5,gpt-6-luna,gpt-6-1-terra#workload-cost",
+          "top": 16,
+          "models": [
+            "gpt-6-3-astra",
+            "claude-haiku-5-5",
+            "gpt-6-luna",
+            "gpt-6-1-terra"
+          ]
+        }
+      }
+    }
+  ]
+}
