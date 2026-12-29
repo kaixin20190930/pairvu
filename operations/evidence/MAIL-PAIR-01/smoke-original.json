@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "unitId": "MAIL-PAIR-01",
+  "releaseSha": "4494cb44fb99ab7016f366b6c62c90587ddc4d1b",
+  "platformVersion": "4ff4a622-d14e-4229-975d-ca8a4844bed4",
+  "scope": "http",
+  "result": "PASS",
+  "checkedAt": "2026-12-29T13:37:32.402Z",
+  "checks": [
+    {
+      "kind": "health",
+      "url": "https://pairvu.com/api/health",
+      "status": 200,
+      "body": {
+        "ok": true,
+        "service": "pairvu",
+        "release": "public-beta",
+        "buildSha": "4494cb44fb99ab7016f366b6c62c90587ddc4d1b",
+        "platformVersion": "4ff4a622-d14e-4229-975d-ca8a4844bed4"
+      }
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/compare/claude-vs-gpt",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/compare",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/sitemap.xml",
+      "status": 200
+    }
+  ]
+}

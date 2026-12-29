@@ -1,0 +1,62 @@
+{
+  "unitId": "MAIL-PAIR-01",
+  "candidateSha": "4494cb44fb99ab7016f366b6c62c90587ddc4d1b",
+  "reviewerThreadId": "/root/mail_pair_qa",
+  "result": "PASS",
+  "reviewedAt": "2026-12-29T13:24:54.825Z",
+  "checks": [
+    {
+      "name": "three surfaces and three categories",
+      "status": "PASS",
+      "details": "Actual Chrome browser inspected footer, published comparison, threeway comparison, retired comparison, dynamic compare and the built-in fictional Switch Check report. At 1400x900 and 390x900: 10 page visits, 20 contact panels. Each offers Data correction, Selection advice and Account help and a full visible business address. Actual sample report branch, no imported or private files. No duplicate IDs."
+    },
+    {
+      "name": "public path only and explicit email action",
+      "status": "PASS",
+      "details": "Independently reviewed committed supportDraft and callers. All 60 inspected category hrefs have fixed recipient moxion.ai@gmail.com and Pairvu-labelled subject. Body exactly fixed category plus allowlisted static path, /compare for dynamic/report, or / footer fallback. Synthetic PRIVATE_SENTINEL query and PRIVATE_FRAGMENT hash never enter href. Runtime integration accepts no report, filename, account, prompt or credential input. No contact-time requests observed, no storage or telemetry additions in diff. No mailto link was activated; native mail app and sending excluded. Existing local-only feedback untouched."
+    },
+    {
+      "name": "desktop mobile keyboard and fallback",
+      "status": "PASS",
+      "details": "Reviewed desktop and mobile screenshots and raw browser assertions. Keyboard Enter opens each details, Tab reaches labelled native select and draft link; native Home/ArrowDown navigation exercised. All three options verified. Full address is visible, CSS user-select all, and actual DOM selection returns the complete address without clipboard/client. No optional copy button. Contact content fits 390px without document horizontal overflow. English scope, browser emulation rather than physical device. No response-time guarantee or claim of email delivery."
+    },
+    {
+      "name": "bounded change and preserved inventory",
+      "status": "PASS",
+      "details": "Independent committed diff review baseline 898c620c1faef8eab36954289034d5948ba51444 to candidate: only contact component/CSS and planned footer, comparison actions, compare page and report insertion in runtime. No new routes, dependencies, APIs, DB, model/source/catalog, pricing, sitemap, analytics, schedules or GSC changes. Live local sitemap: 83 unique canonical URLs, 41 model profiles, none with query/hash. Reused developer reported focused typecheck PASS. Reused PV-UX-D unchanged scoring/estimator/legacy evidence after direct diff; no broad regression or model call."
+    }
+  ],
+  "method": "Reviewer authored temporary browser script, independently reviewed exact candidate diff, raw JSON and both screenshots. Controller executed unchanged script with escalation because native Chrome launch was blocked by sandbox. Reviewer made the independent judgment and wrote this original report. Local server controller-owned; contexts/browser closed in finally. No persistent assets or customer data created.",
+  "harnessHistory": [
+    {
+      "status": "BLOCKED",
+      "detail": "Sandbox Chrome SIGABRT/EPERM; escalation waiting/abort excluded from product diagnosis."
+    },
+    {
+      "status": "HARNESS_EXPECTATION_CORRECTED",
+      "detail": "First actual browser run expected /compare for published static threeway; actual /compare/chatgpt-vs-claude-vs-gemini is explicitly allowlisted and contract-valid. Only temporary assertion corrected to canonical static path; no product change. Subsequent full run PASS."
+    }
+  ],
+  "reuse": [
+    {
+      "path": "operations/evidence/PV-UX-D/local-review-1.json",
+      "candidateSha": "7ea3f7efc56ccae0b399ab8793a0cf47ae1fa709",
+      "scope": "Only unchanged Switch Check scoring, estimator and legacy behavior; not production or new contact acceptance."
+    },
+    {
+      "path": "operations/evidence/PV-UX-D/production-review-original.json",
+      "scope": "Historical unchanged behavior only, never local/production contact verification."
+    }
+  ],
+  "evidenceSha256": {
+    "mail-pair-qa.cjs": "a0b2e2094b3bbed4496ca56c67680b06c5d98a04f4397d4811dde5649111628a",
+    "mail-pair-browser.json": "443b1c80683bc2c20ae5151a39dadf31ca377a4ed9e36b1214c71fc71651fca0",
+    "mail-pair-1400.png": "07f753ce0bd91b0c8f4f28029a5798296ff9c9c1a62135e5d1500fc861c8dfb7",
+    "mail-pair-390.png": "b4d26bc72d62bd152c8e93e3b2657d7dacdd68caaceb007bb7c8fff204322ba6"
+  },
+  "limitations": [
+    "No native email application launch, delivery or mailbox receipt tested.",
+    "No physical mobile device, real account, user files, model calls or payment.",
+    "Production not verified by this local report. Controller removes own server and temporary artifacts after release acceptance."
+  ]
+}

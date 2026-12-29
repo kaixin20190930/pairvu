@@ -1,0 +1,23 @@
+{
+  "unit": "MAIL-PAIR-01",
+  "baseline": "898c620c1faef8eab36954289034d5948ba51444",
+  "releaseSha": "4494cb44fb99ab7016f366b6c62c90587ddc4d1b",
+  "formalStatus": "CLOSED",
+  "productionVersion": "4ff4a622-d14e-4229-975d-ca8a4844bed4",
+  "productionOrigin": "https://pairvu.com",
+  "deploymentObservedAt": "2026-12-29T13:27:25.042Z",
+  "verifiedAt": "2026-12-29T13:37:57.495Z",
+  "localReview": "local-review-1.json",
+  "productionReview": "production-review-original.json",
+  "productionSmoke": "smoke-original.json",
+  "manifest": "release-proof/manifest.json",
+  "mode": "Manual business support mailto in existing footer, comparison and local result. No new URL, ticket store, automatic email or telemetry.",
+  "limitations": [
+    "Business inbox shared with existing support; not a dedicated Pairvu-domain mailbox.",
+    "No email was activated or sent; delivery and actual replies not tested.",
+    "Browser emulation rather than physical-device mail-client testing.",
+    "Initial static propagation delay and blanket network assertion false positive preserved in independent evidence."
+  ],
+  "cleanup": "Local server stopped, own next-env generated change restored, controller process check found no mail-pair browser/script remaining. Original29 unrelated file fingerprints unchanged.",
+  "next": "Existing schedules, O6 and GSC continue. Manual support review uses current business inbox; no new task or feature starts."
+}
