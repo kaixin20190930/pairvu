@@ -1610,5 +1610,6 @@
         "indexedHtmlPerformanceAndCurrentSitemapStatus": "Not checked"
       }
     }
-  }
+  },
+  "mailPair01": {"contract": "operations/contracts/MAIL-PAIR-01.md", "plan": "operations/mail-pair-01-plan.json", "baseline": "898c620c1faef8eab36954289034d5948ba51444", "authorization": "User 2026-12-29 approved minimal implementation, independent acceptance, commit push and production release. Existing schedules and GSC unchanged.", "status": "DEV_ACTIVE", "controller": {"model": "gpt-6.1-sol", "thinking": "inherited", "reason": "Scope and exact-candidate release gates", "upgradeCondition": "Unresolved privacy or candidate divergence"}, "development": {"model": "gpt-6.1-sol", "thinking": "medium requested via child tool", "role": "/root/mail_pair_dev", "reason": "Bounded component reuse and allowlisted public paths", "upgradeCondition": "Unresolved privacy boundary after focused correction"}, "qa": {"model": "gpt-6.1-sol", "thinking": "medium requested via child tool", "role": "/root/mail_pair_qa", "reason": "Independent browser and data leakage counterexamples", "upgradeCondition": "Material unresolved evidence mismatch"}, "formalTracking": ".pairvu-control/mail-pair-01", "scope": "Existing footer comparison and local Switch Check result. Business support mailto only, no send, storage or telemetry."}
 }

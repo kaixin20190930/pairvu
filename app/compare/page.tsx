@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SwitchCheck } from "@/components/SwitchCheck";
+import { SupportContact } from "@/components/SupportContact";
 import { MigrationReportExample } from "@/components/MigrationReportExample";
 import { WorkloadCostEstimator } from "@/components/WorkloadCostEstimator";
 import { workloadRecord, workloadUnavailableReason } from "@/lib/models/workload-billing";
@@ -54,6 +55,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Pai
         <a href="#comparisons">Published comparisons</a>
       </div>
     </nav>
+    <SupportContact/>
     <PairSelector query={query}/>
     <TaskChoices key={`tasks-${selectionKey}`} records={models.map(taskRecord)} supported={supported} selected={selected} initialCurrent={initialCurrent}/>
     {selected.some(id => modelMap.get(id)?.restrictedAccess) && <p className="note">Invitation-only previews are excluded from cost estimates. Their public rates are unconfirmed.</p>}

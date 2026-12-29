@@ -1,0 +1,8 @@
+.contact { margin-block: 1rem; max-width: 42rem; font-size: .9rem; }
+.contact summary { cursor: pointer; font-weight: 700; }
+.content { display: grid; gap: .75rem; margin-top: .75rem; }
+.content label { display: grid; gap: .4rem; }
+.content select { width: 100%; max-width: 24rem; padding: .65rem; font: inherit; }
+.content p { margin: 0; line-height: 1.55; }
+.address { user-select: all; overflow-wrap: anywhere; }
+.contact :is(summary, select, a):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }

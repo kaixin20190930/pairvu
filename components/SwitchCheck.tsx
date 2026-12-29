@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { SupportContact } from "./SupportContact";
 import type { ReactNode } from "react";
 import { fictionalSwitchTemplate, parseSwitchRun, SWITCH_FILE_BYTES, SWITCH_CASE_LIMIT, SWITCH_ATTEMPT_LIMIT, type SwitchCase, type SwitchRun } from "@/lib/models/switch-check-input";
 import { applicationValid, buildSwitchReport, emptySwitchGates, endToEnd, fictionalSwitchNotice, sanitizedSwitchReport, switchEconomics, switchRecovery, switchScenarios, type EconomicsInput, type SwitchGates, type SwitchReport, type SwitchRow, type SwitchStats } from "@/lib/models/switch-check";
@@ -285,6 +286,7 @@ export function SwitchCheck({ planningModels = [] }: { planningModels?: string[]
     </div>
     </>}
     {!report || !candidate ? <p role="status">Load valid results for the selected evaluation mode to see a decision. A new or invalid file clears the previous report.</p> : <div key={revision} className="switch-report" tabIndex={-1} ref={resultStart} onChangeCapture={() => setCopyRevision(value => value + 1)}>
+      <SupportContact/>
       <SwitchDecision report={report} sample={sample} importedTemplate={importedTemplate} onFilter={value => { setFilter(value); setCopyRevision(previous => previous + 1); }}/>
       <DecisionCopy key={copyRevision} text={anonymousDecision(report, sample, importedTemplate)}/>
       {baseline && <section id="switch-gates" tabIndex={-1}><h3>Declare the decision gates</h3><div className="task-controls">
