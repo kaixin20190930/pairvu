@@ -3,7 +3,7 @@
     "contract": "operations/contracts/PV-FACTS-COMPARE-20261230.md",
     "plan": "operations/facts-compare-20261230-plan.json",
     "baseline": "7079f28b371a30ee5f5288a50064fbf8052ca9f9",
-    "status": "SCOPED",
+    "status": "QA_FAIL",
     "authorization": "Owner delegated exactly four fact updates and three comparisons with necessary independent acceptance. No new push, production, GSC or schedule authorization.",
     "formalTracking": ".pairvu-control/facts-compare-20261230",
     "controller": {
@@ -27,11 +27,16 @@
       "upgradeCondition": "Substantive unresolved provenance or decision mismatch"
     },
     "releaseBoundary": "RELEASE_READY only; no production enablement",
-    "nextAction": "Developer verifies official evidence and implements frozen seven-item scope, then fixed-SHA independent QA.",
-    "implementation": "COMPLETE_DEVELOPER_DIRECTED_CHECKS_PASS",
-    "independentAcceptance": "PENDING_EXACT_CANDIDATE",
+    "nextAction": "No automatic retries. Existing browser tooling must recover; original independent reviewer then checks missing surfaces only. User continuation required; production/push remain separately unauthorized.",
+    "implementation": "COMPLETE_LOCAL_WITH_ONE_LABEL_REPAIR",
+    "independentAcceptance": "PARTIAL_BLOCKED; original directory defect repaired in79d24b0, actual browser/SSR acceptance still missing",
     "developerEvidence": "operations/evidence/PV-FACTS-COMPARE-20261230/developer-original.json",
-    "sourceEvidence": "operations/evidence/PV-FACTS-COMPARE-20261230/source-original.json"
+    "sourceEvidence": "operations/evidence/PV-FACTS-COMPARE-20261230/source-original.json",
+    "candidate": "79d24b0e66db7ddb0edbb3b8358aafb9a3887836",
+    "review": "operations/evidence/PV-FACTS-COMPARE-20261230/local-review-2.json",
+    "environmentEvidence": "operations/evidence/PV-FACTS-COMPARE-20261230/controller-browser-blocked.json",
+    "deployment": "NOT_PERFORMED",
+    "featureEnablement": "LOCAL_ONLY_NOT_PRODUCTION"
   },
   "schemaVersion": 1,
   "pvE02": {"contract": "operations/contracts/PV-E02.md", "baseline": "0b96719a9d487480e2b7e85d788e72f9ae6e3ac8", "plan": "operations/e02-plan.json", "authorization": "Owner approved exact 30 hosted channel review backfills, independent acceptance then push, publish and verify. Keep weights, T1, O6, GSC and schedules unchanged.", "controller": {"model": "session inherited", "thinking": "inherited", "reason": "Bind prior verification, release authorization and evidence", "upgradeCondition": "Pause if scope or release identity diverges"}, "development": {"model": "session inherited", "thinking": "inherited (reused high)", "reason": "Bounded data update using existing role for consistent lifecycle and date scoping", "upgradeCondition": "Reassess only if a real data or eligibility conflict survives correction"}, "qa": {"model": "session inherited", "thinking": "inherited (reused high)", "reason": "Independent effective channel, source and unchanged weight checks using original reviewer", "upgradeCondition": "Reassess on a material unexplained channel mismatch"}, "requiredEvidence": ["30 hosted targets with dated sources", "8 pending and 2 historical limits preserved", "untouched weights and all other channels", "bounded data-only change and clean handoff"], "status": "CLOSED", "candidate": "417fae2915e86aba62d8881b9ba691e0e352585a", "productionVersion": "47539c31-923c-438e-8d4f-19c1519cff65", "evidence": "operations/evidence/PV-E02/release-record.json"},

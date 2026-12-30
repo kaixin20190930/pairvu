@@ -2,9 +2,29 @@
 
 **4 项事实修正＋3 张比较文章已获授权实施，生产未授权。** [PRD v1.16](product/PAIRVU_PRD_2026-12-18.md) · [冻结契约与独立验收](../operations/contracts/PV-FACTS-COMPARE-20261230.md)。基线 `7079f28`、41 型号/83 规范网址；P1-01 复用 Neon 缓存政策及既有 1/12 复核，P1-02 为已收录 Hy 追加 TokenHub 广州渠道与人民币缓存显示，P1-03 续接 Kimi U4 v1、复核后更新原厂访问与现价，P1-04 将仍可调用的 Opus5.5 标明 Active Legacy 并从 Latest 排除。原审核历史不改写，不重复候选、草稿或定时任务。
 
-**开发侧已完成，独立验收待执行。** 官方核实和开发定向证据见 [source-original](../operations/evidence/PV-FACTS-COMPARE-20261230/source-original.json) 与 [developer-original](../operations/evidence/PV-FACTS-COMPARE-20261230/developer-original.json)。U4 本次核心事实未变，旧 pending 原件及摘要指纹保留，本批执行授权另记，外部队列未更新。
+**实现已完成，独立验收 PARTIAL/BLOCKED，未达到 RELEASE_READY。** 官方核实和开发定向证据见 [source-original](../operations/evidence/PV-FACTS-COMPARE-20261230/source-original.json) 与 [developer-original](../operations/evidence/PV-FACTS-COMPARE-20261230/developer-original.json)。U4 本次核心事实未变，旧 pending 原件及摘要指纹保留，本批执行授权另记，外部队列未更新。
 
 随后只新增 Opus5.6 vs5.5、vs Sonnet5.6、vs GPT-6.3 Astra 三篇独立决策文章，复用现有比较器、事实与计费，净增3 URL（预期86，模型仍41），不造基准胜负或扩展计费产品。沿用一开发一独立验收，绑定候选提交；通过后止于 RELEASE_READY，未推送、未发布、未启用。原 O6、D05、PV-07、定时任务与 GSC 复查不变，不重复提交 GSC。现有其他未提交文档继续隔离保留。
+
+### 本批实施与验收收尾
+
+本地实现候选 `cdb0699`；独立验收发现目录仍将已文档化的直连 API 误标 pending，原失败[记录保留](../operations/evidence/PV-FACTS-COMPARE-20261230/local-review-1.json)。随后仅修正一处 JSX 标签为 Direct API ID，候选为 `79d24b0e66db7ddb0edbb3b8358aafb9a3887836`。[最小修复](../operations/evidence/PV-FACTS-COMPARE-20261230/developer-rework-1.json)没有改数据、类型或业务逻辑；复用原类型与定向算术检查，未重复全套测试。
+
+| 交接项 | 实现状态 | 验收边界 |
+|---|---|---|
+| P1-01 Neon 公告与估算保护 | 已实现，现价未提前改变，复用原政策 | 日期/算术通过，三处实际页面展示待补 |
+| P1-02 Hy TokenHub 广州渠道 | 已实现，保留原托管报价与权重身份 | 官方事实与币种逻辑有证据，页面实显待补 |
+| P1-03 Kimi U4 v1 | 已续接并复核当前原厂三项价；写入费未知 | 官方/U4连续性独立通过；原待审历史、外部队列不变 |
+| P1-04 Opus5.5 Active Legacy | 已实现，仍可用且无转发 | 筛选逻辑/历史保留有证据，实际Latest交互待补 |
+| C01 Opus5.6 vs5.5 | 已实现独立同价迁移文章 | 源码和算术通过，HTTP/metadata/手机端待补 |
+| C02 Opus5.6 vs Sonnet5.6 | 已实现独立任务成本文章 | 同上 |
+| C03 Opus5.6 vs Astra6.3 | 已实现独立跨平台/长上下文文章 | 同上；272000/272001和整请求算式通过 |
+
+[第二轮独立记录](../operations/evidence/PV-FACTS-COMPARE-20261230/local-review-2.json)绑定修复候选，六组中2组复用PASS、4组BLOCKED，整体FAIL。首轮Chrome命令审批等待被中止；第二轮评审角色现有CUA浏览器1新建标签未返回；主会话Chrome3连接及命名成功，新建本地标签也未返回、超时设置未生效，最终报会话失效。[主控环境原件](../operations/evidence/PV-FACTS-COMPARE-20261230/controller-browser-blocked.json)记录实际限制。没有取得HTTP/DOM/截图，不把源码或服务启动当浏览器验收。现无新增已证实运行缺陷，但不能宣告页面通过。
+
+原开发、独立评审及主控自建服务均停止，3120无监听；各自产生的next-env引用已恢复，原用户文档保留。未获返回的浏览器标签是否创建仍未知，没有盲关用户Chrome。停止继续诊断及重试。当前正式单元QA_FAIL，非RELEASE_READY；41型号/86URL仅为本地实现及定向库存结果，生产仍未部署本批。未推送、未收费调用、未更新外部队列、定时任务或GSC。
+
+下一步依赖现有浏览器通道恢复及用户发起继续补验，由原评审仅完成缺失的真实页面、目录/Latest、三处公告、动态noindex、链接与390px可用性，复用未受影响PASS。不能以本次环境阻塞授权新框架或整站测试；补验通过后仍需本批推送/生产授权，原GSC/运营任务照旧。
 
 ## 当前计划 · 2026-12-29
 

@@ -1,0 +1,23 @@
+{
+  "unitId": "PV-FACTS-COMPARE-20261230",
+  "candidateSha": "79d24b0e66db7ddb0edbb3b8358aafb9a3887836",
+  "actor": "controller environment preparation, not independent acceptance",
+  "result": "BLOCKED_NO_BROWSER_OR_HTTP_EVIDENCE",
+  "observedAtUtc": "2026-12-30T06:06:22Z",
+  "attempt": {
+    "server": "Existing Next dev on localhost3120, owned session14840; ready reported514ms",
+    "browser": "Existing Chrome3, getBrowser and nameSession returned; createBrowserTab localhost3120/models did not return a tab",
+    "requestedTimeoutMs": 60000,
+    "toolReportedWallSeconds": 3293.1091,
+    "returnedError": "unknown or expired node_repl continuation",
+    "domScreenshotOrHttpEvidenceObtained": false,
+    "extraFrameworkOrBrowserProcess": false
+  },
+  "cleanup": {
+    "server": "Owned14840 stopped withCtrl-C; port3120 has no listener",
+    "generatedFile": "Restored own generated next-env.d.ts reference only; runtime worktree clean",
+    "browser": "No tab handle returned, creation outcome unknown; did not close user Chrome or attempt blind cleanup",
+    "userChanges": "Original docs/README diff and unrelated untracked documents preserved"
+  },
+  "next": "Stop retries. Restore existing browser channel, then original reviewer completes missing UI/SSR groups against exact candidate. No production/push/GSC or schedule action."
+}
