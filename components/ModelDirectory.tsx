@@ -5,7 +5,7 @@ import { markDecisionSignal } from "./DecisionAnalytics";
 import { CompareTray, useModelSelection } from "./ModelSelection";
 import { useEffect, useState } from "react";
 export type DirectoryRow = {
-  routeKey?: string; duration?: boolean; hasTokenQuote?: boolean; restrictedAccess?: true; slug: string; name: string; family: string; channels: string; snapshot: string | null; modelId?: string; nativeApiId?: string; aliases?: string[]; provider: string; open: boolean | null; context: number | null; contextLabel: string; weightLabel?: string;
+  legacy?: true; routeKey?: string; duration?: boolean; hasTokenQuote?: boolean; restrictedAccess?: true; slug: string; name: string; family: string; channels: string; snapshot: string | null; modelId?: string; nativeApiId?: string; aliases?: string[]; provider: string; open: boolean | null; context: number | null; contextLabel: string; weightLabel?: string;
   price: number | null; priceLabel: string; priceNote: string; priceDate: string; priceSource: string; priceDetailsHref?: string;
   lifecycle: string; status: string; statusSource: string; statusDate: string;
 };
@@ -24,7 +24,7 @@ export function filterDirectory(rows: DirectoryRow[], filters: {query?: string; 
   const filtered = rows.filter(row => (!search || matchesPublicField(row, search))
     && (!filters.hideRestricted || !row.restrictedAccess)
     && (!filters.family || filters.family === row.family)
-    && (!filters.latest || (row.lifecycle !== "Deprecated" && row.lifecycle !== "Retired" && (!astraVersions[row.slug] || astraVersions[row.slug].label === "Latest"))) && (!filters.provider || row.provider === filters.provider)
+    && (!filters.latest || (!row.legacy && row.lifecycle !== "Deprecated" && row.lifecycle !== "Retired" && (!astraVersions[row.slug] || astraVersions[row.slug].label === "Latest"))) && (!filters.provider || row.provider === filters.provider)
     && (!filters.weights || row.open === (filters.weights === "open"))
     && (!filters.context || (row.context !== null && (filters.context === "large" ? row.context >= 1000000 : row.context < 1000000)))
     && (!filters.price || (row.price !== null && (filters.price === "low" ? row.price < 1 : filters.price === "mid" ? row.price >= 1 && row.price <= 4 : row.price > 4))));
@@ -54,7 +54,7 @@ function DirectoryResult({ row, selected, disabled, toggle }: {
         {selected ? "Selected" : "Select"}
       </label>
       <h2><Link href={`/models/${row.slug}`}>{row.name}</Link></h2>
-      <p>{row.provider} · {row.lifecycle}{row.restrictedAccess && " · Invitation-only"}</p>
+      <p>{row.provider} · {row.legacy ? "Active Legacy" : row.lifecycle}{row.restrictedAccess && " · Invitation-only"}</p>
       {astraVersions[row.slug] && <small>{astraVersions[row.slug].label}</small>}
     </div>
     <div>

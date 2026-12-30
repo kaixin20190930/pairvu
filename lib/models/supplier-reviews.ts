@@ -17,8 +17,8 @@ const claude = {
 const glm = { label: "GLM-5 API and context", url: "https://docs.z.ai/guides/llm/glm-5" };
 export const geminiCacheChange = {
   effective: "2027-01-12",
-  scope: "Gemini 4 Standard on the Gemini API, including Carbon and Neon. Cache writes will cost 1.25× the applicable base input rate. Reads stay at 0.05×. Writes can be disabled. Batch is unchanged.",
-  source: { label: "Google cache pricing notice", url: "https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes", accessed: review20261218.checked },
+  scope: "Gemini 4 on the Gemini API, including Carbon and Neon: Standard, Flex and Priority; Batch excepted for now. Cache writes will cost 1.25× the applicable base input rate. Reads stay at 0.05×. Writes can be disabled. Batch is unchanged.",
+  source: { label: "Google cache pricing notice", url: "https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes", accessed: "2026-12-30" },
 };
 
 type ReviewPlan = {
@@ -42,8 +42,8 @@ const hosted: Record<string, ReviewPlan> = {
   "claude-opus-5-6": { checked: "2026-12-26", due: "2027-01-02", scope: "Claude API Standard. Verify 30-day retention or approved enterprise ZDR before use." },
   "claude-sonnet-5-6": { checked: "2026-12-26", due: "2027-01-02", scope: "Claude API Standard. Check account access and data handling." },
   "gpt-ada": { checked: "2026-12-26", due: "2027-01-02", source: "policy", state: "pending", scope: "Invitation-only Voyager preview. Vetted partner, region and use-case approval required." },
-  "kimi-k3-2-flash": { checked: "2026-12-26", due: "2027-01-02", scope: "OpenRouter listed rates only. Direct Kimi API launch and weights pending. Verify account access." },
-  "hy4-1-flash": { checked: "2026-12-26", due: "2027-01-02", scope: "OpenRouter list price and provider discounts observed December 26. Expiry, direct API access and rates unconfirmed." },
+  "kimi-k3-2-flash": { checked: "2026-12-30", due: "2027-01-02", scope: "OpenRouter listed rates only. Direct Kimi API documented available with CNY rates and unknown cache-write fees; weights pending. Verify account access." },
+  "hy4-1-flash": { checked: "2026-12-30", due: "2027-01-02", scope: "OpenRouter list price and provider discounts observed December 26. Expiry undisclosed. TokenHub Guangzhou hy4-flash CNY rates documented; account access untested." },
   "mistral-5-nano": { state: "pending", source: "model", checked: "2026-12-21", due: "2026-12-28", scope: "Mistral API public preview and published Standard base quote. Verify account, region and request limits." },
   "mistral-5-flash": { state: "pending", source: "model", checked: "2026-12-21", due: "2026-12-28", scope: "Mistral API public preview and published Standard base quote. Verify account, region and request limits." },
   "intellect-4": { checked: "2026-12-21", due: "2026-12-28", scope: "OpenRouter exact paid INTELLECT-4 route and published tariff. Direct Prime Inference price, free-route conditions and actual access unverified." },
@@ -54,7 +54,7 @@ const hosted: Record<string, ReviewPlan> = {
   "gpt-6-luna": { ...verified20261227, ...openai },
   "gpt-6-1-terra": { ...verified20261227, ...openai },
   "gpt-5-2": { ...verified20261227, ...openai },
-  "claude-opus-5-5": { ...verified20261227, ...anthropic },
+  "claude-opus-5-5": { checked: "2026-12-30", due: "2027-01-03", scope: "Active Legacy on the Claude API; still selectable. Verify account access and billing tier.", source: { label: "Claude Opus 5.5 lifecycle", url: "https://platform.claude.com/docs/en/models/opus-5-5/overview" } },
   "claude-sonnet-5-5": { ...verified20261227, ...anthropic },
   "claude-haiku-5-5": { ...verified20261227, ...anthropic },
   "fable-5-2": { ...verified20261227, ...anthropic },

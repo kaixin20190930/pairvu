@@ -1,4 +1,38 @@
 {
+  "factsCompare20261230": {
+    "contract": "operations/contracts/PV-FACTS-COMPARE-20261230.md",
+    "plan": "operations/facts-compare-20261230-plan.json",
+    "baseline": "7079f28b371a30ee5f5288a50064fbf8052ca9f9",
+    "status": "SCOPED",
+    "authorization": "Owner delegated exactly four fact updates and three comparisons with necessary independent acceptance. No new push, production, GSC or schedule authorization.",
+    "formalTracking": ".pairvu-control/facts-compare-20261230",
+    "controller": {
+      "model": "session inherited",
+      "thinking": "inherited",
+      "reason": "Freeze scope and governance, preserve original slots",
+      "upgradeCondition": "Unresolved actual source or acceptance conflict"
+    },
+    "development": {
+      "model": "existing role inherited; not overridden",
+      "thinking": "existing role inherited; medium policy target",
+      "role": "/root/mail_pair_dev",
+      "reason": "Bounded typed data, existing billing guards and static editorial reuse",
+      "upgradeCondition": "Substantive unresolved cross-consumer pricing or identity failure"
+    },
+    "qa": {
+      "model": "existing role inherited; not overridden",
+      "thinking": "existing role inherited; medium policy target",
+      "role": "/root/mail_pair_qa",
+      "reason": "Independent evidence, date/currency/legacy counterexamples and exact-candidate SSR/mobile",
+      "upgradeCondition": "Substantive unresolved provenance or decision mismatch"
+    },
+    "releaseBoundary": "RELEASE_READY only; no production enablement",
+    "nextAction": "Developer verifies official evidence and implements frozen seven-item scope, then fixed-SHA independent QA.",
+    "implementation": "COMPLETE_DEVELOPER_DIRECTED_CHECKS_PASS",
+    "independentAcceptance": "PENDING_EXACT_CANDIDATE",
+    "developerEvidence": "operations/evidence/PV-FACTS-COMPARE-20261230/developer-original.json",
+    "sourceEvidence": "operations/evidence/PV-FACTS-COMPARE-20261230/source-original.json"
+  },
   "schemaVersion": 1,
   "pvE02": {"contract": "operations/contracts/PV-E02.md", "baseline": "0b96719a9d487480e2b7e85d788e72f9ae6e3ac8", "plan": "operations/e02-plan.json", "authorization": "Owner approved exact 30 hosted channel review backfills, independent acceptance then push, publish and verify. Keep weights, T1, O6, GSC and schedules unchanged.", "controller": {"model": "session inherited", "thinking": "inherited", "reason": "Bind prior verification, release authorization and evidence", "upgradeCondition": "Pause if scope or release identity diverges"}, "development": {"model": "session inherited", "thinking": "inherited (reused high)", "reason": "Bounded data update using existing role for consistent lifecycle and date scoping", "upgradeCondition": "Reassess only if a real data or eligibility conflict survives correction"}, "qa": {"model": "session inherited", "thinking": "inherited (reused high)", "reason": "Independent effective channel, source and unchanged weight checks using original reviewer", "upgradeCondition": "Reassess on a material unexplained channel mismatch"}, "requiredEvidence": ["30 hosted targets with dated sources", "8 pending and 2 historical limits preserved", "untouched weights and all other channels", "bounded data-only change and clean handoff"], "status": "CLOSED", "candidate": "417fae2915e86aba62d8881b9ba691e0e352585a", "productionVersion": "47539c31-923c-438e-8d4f-19c1519cff65", "evidence": "operations/evidence/PV-E02/release-record.json"},
   "pvUxD": {"contract": "operations/contracts/PV-UX-D.md", "baseline": "765470334c7ed31f9a1443bafca105bc1b7f83c4", "plan": "operations/ux-d-plan.json", "authorization": "Owner authorized UX D Switch Check, independent acceptance then push, deploy and verify. No scheduled task or GSC changes, T1 merge, participants or outreach.", "controller": {"model": "session inherited", "thinking": "inherited", "reason": "Isolate overlapping T1 work, enforce D scope and exact SHA release", "upgradeCondition": "Reassess if repeated material attribution, reset or disclosure failures remain unresolved"}, "development": {"model": "session inherited", "thinking": "high", "reason": "Reason across local result states, attribution, redaction and reset behavior using the existing follow-up role", "upgradeCondition": "Reassess if repeated material attribution, reset or disclosure failures remain unresolved"}, "qa": {"model": "session inherited", "thinking": "high", "reason": "Independent decision, privacy and cross-state counterexamples with the existing follow-up role", "upgradeCondition": "Reassess if repeated material attribution, reset or disclosure failures remain unresolved"}, "requiredEvidence": ["fictional business counterexample", "preparation and local import", "blockers and recovery", "anonymous decision summary", "scope and release boundaries"], "status": "CLOSED", "candidate": "7ea3f7efc56ccae0b399ab8793a0cf47ae1fa709", "productionVersion": "a3736eb0-8b5b-4530-9b0b-289b6c5f129b", "evidence": "operations/evidence/PV-UX-D/release-record.json", "independentAcceptance": "PASS local and production"},

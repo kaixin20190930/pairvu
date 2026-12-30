@@ -1,0 +1,94 @@
+{
+  "unitId": "PV-FACTS-COMPARE-20261230",
+  "recordedAtUtc": "2026-12-30T03:28:05Z",
+  "accessedDate": "2026-12-30",
+  "method": "Read-only web open/find on current first-party documentation and channel-owner listings; no authenticated requests or model calls. Sanitized findings only, no full fetched body.",
+  "sources": [
+    {
+      "url": "https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes",
+      "supported": "January 12, 2027: Gemini 4 implicit writes 1.25x tier base input, reads .05x, minimum five-minute TTL, opt-out; Batch excepted for now. Written tokens use the write category rather than ordinary input plus write.",
+      "limitations": "No precise switch timezone confirmed; no implicit-write usage field implemented."
+    },
+    {
+      "url": "https://aistudio.google.com/docs/pricing",
+      "supported": "Neon Standard USD3 input / .15 cached read / 15 output per million; explicit caching unsupported.",
+      "limitations": "Other processing tiers not newly implemented."
+    },
+    {
+      "url": "https://cloud.tencent.com/document/product/1823/130055",
+      "supported": "Guangzhou Hy4.1 flash call ID hy4-flash; CNY .5 input / .02 cache read / 2 output per million. Cache-write columns are dashes.",
+      "limitations": "No native output limit, zero-write price or Singapore rate inferred. Hy4 year-end promotion not transferred."
+    },
+    {
+      "url": "https://platform.kimi.com/docs/models",
+      "supported": "kimi-k3.2-flash appears as a currently documented direct model.",
+      "limitations": "Documentation availability does not establish account access."
+    },
+    {
+      "url": "https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart",
+      "supported": "Direct API CNY2 / .04 / 8 uniform across context. Account balance and tier limits. max_completion_tokens default131072, configurable1048576 within shared context. Reasoning low/medium/high/xhigh/max defaultmax; complete assistant history, fixed sampling, object-array base64 or ms:// visual input; public image URLs unsupported.",
+      "limitations": "No calls, exact activation timestamp or guaranteed independent output capacity established."
+    },
+    {
+      "url": "https://platform.kimi.com/docs/pricing/chat",
+      "supported": "Input/output billed by usage; K3 cache writes charged separately by TTL.",
+      "limitations": "Flash-specific write fee table not exposed in retrieved page; no current 5m2/1h4 price assumed."
+    },
+    {
+      "url": "https://platform.kimi.com/docs/guide/context-caching",
+      "supported": "Default5m and optional1h cache TTL; separate writes described using K3.1 Pro examples.",
+      "limitations": "K3.1 Pro prices do not establish Flash write prices."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
+      "supported": "Opus5.5 active Legacy, ID claude-opus-5-5, input4/output20 USD per million; nominal1M context/128K output. Retirement not sooner than September22,2027.",
+      "limitations": "No forwarding or definite retirement date. Historical benchmark identity retained."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+      "supported": "Opus5.6 active Latest, ID claude-opus-5-6, input4/output20; cache .20 read,5 five-minute write,8 one-hour write USD per million. Nominal1M context/128K output; 30-day retention unless eligible ZDR.",
+      "limitations": "Account eligibility and actual request acceptance untested."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+      "supported": "Sonnet5.6 active Latest, ID claude-sonnet-5-6, input2/output10; cache .10 read,2.5 five-minute write,4 one-hour write USD per million. Nominal1M/128K; text/image input and text output.",
+      "limitations": "Do not transfer Opus-specific retention requirement to Sonnet."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "supported": "Claude Opus5.5/5.6 base4/20 and Sonnet5.6 base2/10 with separate read/write prices; Batch base input/output half Standard; other modes separate.",
+      "limitations": "No equal-task-cost inference from equal or doubled token prices."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+      "supported": "Retention30 days or eligible ZDR; some Legacy ZDR organizations require approval/terms. Thinking cannot be disabled; history/prefix integrity, tool and sampling changes require checks.",
+      "limitations": "No migration performed or request compatibility guaranteed."
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "supported": "Astra1,050,000 context/922,000 input/128,000 output; Standard short8/.4/40, long16/.8/60 USD per million for entire request above272000 input. Writes30m10/20 and12h20/40 short/long. Text/image/audio input; video understanding via tool.",
+      "limitations": "Existing billing code reused; no shared-harness quality or speed result."
+    },
+    {
+      "url": "https://openrouter.ai/tencent/hy4.1-flash",
+      "supported": "Preserved list .07/.003/.281 USD; TencentCloud50% .035/.0015/.1405 and DeepInfra20% .056/.0024/.2248 observed again.",
+      "limitations": "Route expiry unconfirmed; no account, latency or uptime tests. Existing December26 snapshots retained."
+    },
+    {
+      "url": "https://openrouter.ai/moonshotai/kimi-k3.2-flash",
+      "supported": "Preserved hosted USD .30/.006/1.20 input/read/output observed again.",
+      "limitations": "Account access untested; no full-write total."
+    },
+    {
+      "url": "https://huggingface.co/tencent/Hy4.1-flash",
+      "supported": "Official Tencent weight repository reopened; distinct tencent/Hy4.1-flash identity retained.",
+      "limitations": "No new license-clearance claim or deployment test."
+    }
+  ],
+  "u4Continuity": {
+    "draftId": "focus-20261228-kimi-k3-2-flash-api-v1",
+    "evidenceId": "KIMI-DIRECT-20261228-193742-v1",
+    "currentReconfirmation": "Core current-three-price/API-availability correction remains supported; current write fees remain unconfirmed. No material contradiction found.",
+    "historicalReview": "Original pending status/evidence not rewritten; current execution authorization is separately controller-owned. External queue unchanged."
+  }
+}

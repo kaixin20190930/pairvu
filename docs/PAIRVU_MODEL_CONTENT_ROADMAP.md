@@ -1,3 +1,11 @@
+## 当前执行补充 · 2026-12-30
+
+**4 项事实修正＋3 张比较文章已获授权实施，生产未授权。** [PRD v1.16](product/PAIRVU_PRD_2026-12-18.md) · [冻结契约与独立验收](../operations/contracts/PV-FACTS-COMPARE-20261230.md)。基线 `7079f28`、41 型号/83 规范网址；P1-01 复用 Neon 缓存政策及既有 1/12 复核，P1-02 为已收录 Hy 追加 TokenHub 广州渠道与人民币缓存显示，P1-03 续接 Kimi U4 v1、复核后更新原厂访问与现价，P1-04 将仍可调用的 Opus5.5 标明 Active Legacy 并从 Latest 排除。原审核历史不改写，不重复候选、草稿或定时任务。
+
+**开发侧已完成，独立验收待执行。** 官方核实和开发定向证据见 [source-original](../operations/evidence/PV-FACTS-COMPARE-20261230/source-original.json) 与 [developer-original](../operations/evidence/PV-FACTS-COMPARE-20261230/developer-original.json)。U4 本次核心事实未变，旧 pending 原件及摘要指纹保留，本批执行授权另记，外部队列未更新。
+
+随后只新增 Opus5.6 vs5.5、vs Sonnet5.6、vs GPT-6.3 Astra 三篇独立决策文章，复用现有比较器、事实与计费，净增3 URL（预期86，模型仍41），不造基准胜负或扩展计费产品。沿用一开发一独立验收，绑定候选提交；通过后止于 RELEASE_READY，未推送、未发布、未启用。原 O6、D05、PV-07、定时任务与 GSC 复查不变，不重复提交 GSC。现有其他未提交文档继续隔离保留。
+
 ## 当前计划 · 2026-12-29
 
 **Pairvu 的规划目标为 AI 模型选型与迁移决策平台。** 维持英文、免费、可追溯的公开模型证据库，新增独立迁移验证试点，以具体业务的失败证据、合格成本、延迟和回退条件支持上线决策。[完整 PRD v1.15](product/PAIRVU_PRD_2026-12-18.md)记录客户、竞品、数据要求、交互、商业假设及 PV-01 至 PV-10 的验收约定。本段为当前计划入口，下文历次计划及边界按原日期保留。

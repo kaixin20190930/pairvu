@@ -1,0 +1,81 @@
+{
+  "unitId": "PV-FACTS-COMPARE-20261230",
+  "role": "developer",
+  "baselineSha": "7079f28b371a30ee5f5288a50064fbf8052ca9f9",
+  "candidateSha": null,
+  "result": "IMPLEMENTED_LOCAL_CHECKS_PASS_BROWSER_ACCEPTANCE_PENDING",
+  "model": "Existing role configuration inherited; followup tooling did not change model or effort. Policy target medium; no model-switch claim.",
+  "files": [
+    "app/compare/[slug]/page.tsx",
+    "app/llm-pricing/page.tsx",
+    "app/models/[slug]/page.tsx",
+    "app/models/page.tsx",
+    "app/sitemap.ts",
+    "components/DecemberComparisonDetails.tsx",
+    "components/DecemberFlashDetails.tsx",
+    "components/ModelDirectory.tsx",
+    "components/ModelTable.tsx",
+    "components/NovemberLaunchDetails.tsx",
+    "lib/models/catalog.ts",
+    "lib/models/december-comparisons.ts",
+    "lib/models/december-flash-intake.ts",
+    "lib/models/november-launches.ts",
+    "lib/models/supplier-reviews.ts",
+    "lib/models/workload-billing.ts",
+    "scripts/verify-model-pivot.ts"
+  ],
+  "sourceEvidence": "source-original.json",
+  "commands": [
+    {
+      "command": "pnpm run test:model-pivot -- --facts-compare-20261230",
+      "result": "PASS",
+      "scope": "41 models,86 unique canonicals; dates2026-12-30/2027-01-11/12 Neon and Carbon, Batch exception, CNY read units, unknown writes refuse total, Legacy generic/Latest selection, exact pair arithmetic, Astra272000/272001 and caps."
+    },
+    {
+      "command": "pnpm typecheck",
+      "result": "PASS",
+      "scope": "After implementation and focused-script changes."
+    },
+    {
+      "command": "pnpm exec eslint components/DecemberComparisonDetails.tsx lib/models/december-comparisons.ts components/DecemberFlashDetails.tsx",
+      "result": "PASS"
+    },
+    {
+      "command": "pnpm exec eslint components/DecemberComparisonDetails.tsx lib/models/december-comparisons.ts components/DecemberFlashDetails.tsx lib/models/december-flash-intake.ts lib/models/supplier-reviews.ts lib/models/workload-billing.ts components/ModelDirectory.tsx app/models/page.tsx components/ModelTable.tsx",
+      "result": "FAIL_PREEXISTING",
+      "details": "Only ModelDirectory effect setFilters(saved.filters), react-hooks/set-state-in-effect. Verified identical in baseline HEAD lines102-109. Not modified or suppressed."
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS"
+    }
+  ],
+  "diagnostics": [
+    {
+      "finding": "First arithmetic assertion used strict equality for an existing floating-point sum1.2000000000000002; changed only assertion tolerance1e-10, rerun passed. No arithmetic/runtime fix required."
+    },
+    {
+      "finding": "Default verify-model-pivot remains historical20-model51-URL PIVOT-05 branch unchanged. Explicit scoped flag added instead of rewriting historical assertions. Default full suite not run and not claimed passing."
+    }
+  ],
+  "notPerformed": [
+    "Browser/SSR HTTP and390px acceptance pending independent exact-candidate QA.",
+    "Production, push, deployment, GSC, schedules, accounts, payments, external queue and model calls.",
+    "No full build or full historical test suite."
+  ],
+  "assets": {
+    "devServer": "None started by developer.",
+    "temporaryBrowserAssets": "None.",
+    "privateSamples": "None used or copied.",
+    "cleanup": "No developer server or browser assets need cleanup."
+  },
+  "qaSteps": [
+    "Bind controller candidate SHA; inspect actual runtime diff and source-original.json, plus controller authorization-and-u4.json.",
+    "Run pnpm run test:model-pivot -- --facts-compare-20261230 and pnpm typecheck at exact candidate.",
+    "Use one existing Next dev server/browser setup: verify3 new static URLs200, title/H1/description/self-canonical/indexability, reverse404, model and compare links, sitemap86 and net3 canonical additions.",
+    "Inspect Neon model/pricing/old Neon comparison policy; Hy/Kimi direct and hosted original-currency rows and actual native IDs; Opus5.5 normal selection andLatest exclusion; original benchmark identity.",
+    "At desktop and390px check article/table usability and distinct FAQs/conditions/arithmetic. Dynamic query remainsnoindex; diff-review unaffected support/privacy and no upload/model call.",
+    "Use only synthetic inputs; stop owned server and remove own temporary browser artifacts."
+  ],
+  "nextAction": "Controller commits scoped candidate and hands to independent QA automatically; stops at RELEASE_READY without release authorization."
+}

@@ -15,7 +15,7 @@ export default function Page() {
     const quote = model.pricing[0];
     const input = model.inputQuote;
     return {
-      slug: model.id, routeKey: model.route ? model.routeChannel + "/" + model.route : undefined, restrictedAccess: model.restrictedAccess, name: model.name, modelId: model.modelId, nativeApiId: model.nativeApiId, aliases: model.aliases,
+      legacy: model.legacy, slug: model.id, routeKey: model.route ? model.routeChannel + "/" + model.route : undefined, restrictedAccess: model.restrictedAccess, name: model.name, modelId: model.modelId, nativeApiId: model.nativeApiId, aliases: model.aliases,
       provider: model.developer.name, family: model.family.name, snapshot: model.version.snapshot,
       channels: channelText(model), open: model.openWeights, context: model.contextTokens,
       contextLabel: model.nominalContext ?? (model.contextTokens === null ? "Not disclosed" : `${formatTokens(model.contextTokens)} ${model.task === "Decision" ? "input tokens" : "tokens"}`),

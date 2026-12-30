@@ -67,7 +67,7 @@ export function workloadRecord(model: CatalogEntry): WorkloadRecord {
   const unsupportedReason = model.restrictedAccess ? "Invitation-only preview. Public rates and limits are unknown; no cost estimate is available."
     : model.id === "claude-opus-5-6" || model.id === "claude-sonnet-5-6" ? "Claude API Standard rates are listed. The estimator does not cover 5-minute or 1-hour cache writes or unverified shared request limits. Check access and retention requirements."
     : quote.durationRates ? "This model is priced by Live Sessions duration (USD/min, billed per second). A text-token workload cannot estimate this tariff."
-    : model.id === "kimi-k3-2-flash" ? "OpenRouter token rates are listed, but request limits and cache-write conditions are unverified. The future Kimi API tariff is ineligible for estimates."
+    : model.id === "kimi-k3-2-flash" ? "OpenRouter token rates are listed, but request limits and cache-write conditions are unverified. Current direct Kimi API CNY rates are documented, but cache-write fees are unknown; no complete total or cross-channel price winner is inferred."
     : model.id === "hy4-1-flash" ? "OpenRouter provider discounts have undisclosed expiry. Request and cache-write conditions are unverified; no channel estimate is available."
     : model.id === "mistral-5-nano" || model.id === "mistral-5-flash" ? "Standard public-preview rates are listed, but exact combined context, request caps and cache conditions are unverified. No text-token estimate is available."
     : model.id === "intellect-4" ? "OpenRouter paid rates and channel limits are listed. Exact request acceptance and cache-write conditions for that route are unverified; Prime Inference and free-route prices are outside the estimator."
@@ -108,6 +108,7 @@ export type WorkloadEstimate = AvailableEstimate | { available: false; reason: s
 const unavailable = (reason: string): WorkloadEstimate => ({ available: false, reason });
 
 export function workloadUnavailableReason(record: WorkloadRecord, on = new Date().toISOString().slice(0, 10)): string | null {
+  if (record.tariff?.kind === "gemini" && record.notice && on >= record.notice.effective) return `Unavailable from ${record.notice.effective}: implicit cache-write quantities and rates are not fully modeled. A zero explicit-write field does not mean zero implicit writes. Policy: ${record.notice.source.url}. This is a date-level safety gate; the precise switch timezone is unconfirmed.`;
   if (record.duration || record.nominalContext || record.currency === null) return record.unsupportedReason;
   if (record.historical || record.status === "Retired" || record.status === "Deprecated") return "Historical, retired or forwarded ID. The old route is not a current standalone rate.";
   if (record.decision) return "Decision-only API. Its billed input and structured decisions do not use this text generation tariff.";
@@ -131,6 +132,7 @@ export function estimateWorkload(record: WorkloadRecord, usage: Workload, mode: 
   if (error) return unavailable(error);
   if (!workloadModes.includes(mode)) return unavailable("Choose the actual processing mode.");
   if (!["", "Peak", "Off-peak"].includes(period)) return unavailable("Choose a valid DeepSeek billing period.");
+  if (record.tariff?.kind === "gemini" && mode !== "Standard") return unavailable("Only Standard Gemini estimates are supported here. Batch is outside the January 12 cache-write change, but Batch, Flex and Priority estimates are not implemented.");
   const reason = workloadUnavailableReason(record, on);
   if (reason) return unavailable(reason);
   const tariff = record.tariff!;
@@ -169,7 +171,6 @@ export function estimateWorkload(record: WorkloadRecord, usage: Workload, mode: 
       rates = tariff.rates;
       tier = "Paid Standard · synchronous";
       conditions = "Gemini Developer API. Input, thinking and output share the 1,048,576-token context. Includes published cached reads only; enter zero separately billed cache writes. Other modes and extended decode are excluded.";
-      if (record.notice && on >= record.notice.effective) conditions += " The January 12 cache policy prices writes separately; this estimate requires zero billed writes.";
     }
   }
 
