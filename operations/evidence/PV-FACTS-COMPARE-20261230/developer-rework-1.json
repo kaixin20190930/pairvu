@@ -1,0 +1,22 @@
+{
+  "unitId": "PV-FACTS-COMPARE-20261230",
+  "role": "developer",
+  "rework": 1,
+  "reviewedCandidateSha": "cdb06994256413a9d60c87f916289d0409bcd7df",
+  "originalReview": "local-review-1.json",
+  "scope": "Only the independently reported directory wording contradiction.",
+  "changedRuntimeFile": "components/ModelDirectory.tsx",
+  "before": "Direct API pending · {row.nativeApiId}",
+  "after": "Direct API ID · {row.nativeApiId}",
+  "effect": "Displays a neutral identifier label for documented native API IDs. Existing channel, availability, status/source and account-access limitations remain unchanged; no account access is promised.",
+  "validation": [
+    {
+      "command": "git diff --check",
+      "result": "PASS"
+    }
+  ],
+  "reusedEvidence": "Exact original candidate independent typecheck and scoped model-pivot PASS in local-review-1.json. The only runtime change is a JSX text literal: no type, data, conditional, calculation, state or route changed. These checks were not rerun. Actual directory rendering, SSR and390px checks remain for independent QA.",
+  "assets": "No server/browser/model calls or temporary assets created. No running developer writes.",
+  "preservation": "Original QA evidence and unrelated user changes untouched. No other runtime edits, commits, push, deployment, CLI, documentation or external queue changes.",
+  "nextAction": "Controller commits the minimal rework candidate; independent QA verifies changed directory wording and completes remaining browser checks."
+}

@@ -1,0 +1,102 @@
+{
+  "unitId": "PV-FACTS-COMPARE-20261230",
+  "candidateSha": "cdb06994256413a9d60c87f916289d0409bcd7df",
+  "reviewerThreadId": "/root/mail_pair_qa",
+  "result": "FAIL",
+  "reviewedAt": "2026-12-30T04:01:59.947Z",
+  "checks": [
+    {
+      "name": "official facts and U4 continuity",
+      "status": "PASS",
+      "details": {
+        "method": "Independent current first-party web open/find on2026-12-30 and committed-source inspection; documentation only, no account/model requests.",
+        "sourceSamples": [
+          {
+            "url": "https://cloud.tencent.com/document/product/1823/130055",
+            "finding": "Guangzhou row identifies Hy4.1 flash as hy4-flash, CNY0.5 input/0.02 cached read/2 output per million, write columns dash. Hy4 promotion is separate."
+          },
+          {
+            "url": "https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart",
+            "finding": "Direct kimi-k3.2-flash documented, CNY2/.04/8 across context. Defaults131072, configurable1048576 within shared context; full assistant history, fixed sampling, base64/ms file IDs; public image URLs unsupported."
+          },
+          {
+            "url": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
+            "finding": "Active Legacy, same exact API ID, USD4/20, cache read.20/write5/8, nominal1M/128K. Retirement not sooner than2027-09-22, not definite shutdown."
+          },
+          {
+            "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+            "finding": "1.05M context,922K input,128K output. Above272K entire request long rates16/.8/60, short8/.4/40; cache write retention categories distinct."
+          }
+        ],
+        "continuity": "Read authorization-and-u4.json: same focus-20261228-kimi-k3-2-flash-api-v1 and KIMI-DIRECT-20261228-193742-v1, historical pending distinct from current implementation authorization, production not authorized. Committed comments retain these identifiers; no duplicate external draft/queue mutation in diff. Scoped test confirms41 model identities. Account access, license clearance and actual calls untested."
+      }
+    },
+    {
+      "name": "Neon dates and estimate safety",
+      "status": "BLOCKED",
+      "details": {
+        "performed": "Independent scoped test PASS verifies deterministic2026-12-30,2027-01-11/12 Neon/Carbon date protection and unsupported totals, Batch boundary. Source inspection of workloadUnavailableReason and mode guard confirms date-level gate. Current Google cache docs independently confirm Jan12 writes1.25x and reads.05x, implicit-only Gemini4, Batch excepted for now; no switch timezone inferred. NeonCacheNotice source reviewed for3.75 illustration and non-additive billing.",
+        "source": "https://aistudio.google.com/docs/caching#gemini-4-caching-pricing-changes",
+        "missing": "Actual model/pricing/old comparison SSR and browser surfaces not executed: Chrome shell escalation call stalled at approval until interrupted. Not a full surface PASS."
+      }
+    },
+    {
+      "name": "channel currencies and incomplete costs",
+      "status": "FAIL",
+      "details": {
+        "blockingFinding": "components/ModelDirectory.tsx DirectoryResult still renders every nativeApiId as Direct API pending. Kimi and Hy now have documented current native IDs, so their expanded directory details contradict their updated availabilityStatus and this batch requirement. Source-confirmed deterministic rendering defect; no SSR/browser confirmation claimed.",
+        "sourceFragment": "{row.nativeApiId && <p>Direct API pending · {row.nativeApiId}</p>}",
+        "performed": "Scoped verification PASS for CNY cached read units, unchanged hosted rows/first-quote order and incomplete-write estimates. DecemberFlashDetails source correctly distinguishes native/hosted/weights IDs, unknown writes, account limits and Kimi parameter/visual input caveats. Independent Tencent/Kimi official source checks support current rates.",
+        "missing": "Public model/pricing/dynamic/table/directory browser visual checks remain unexecuted."
+      }
+    },
+    {
+      "name": "active legacy and preserved history",
+      "status": "BLOCKED",
+      "details": {
+        "performed": "Independent current Claude page confirms Active Legacy. Source optional flag/filter excludes only legacy item from Latest, general selection preserved; scoped test verifies selection/filter, no forwarding/retirement and original CursorBench57.8/$13.43. Reviewed ActiveLegacyOpus source with no definite shutdown date.",
+        "missing": "Actual directory checkbox/Latest interaction, model/table/dynamic labels not rendered in browser; cannot mark full integration PASS."
+      }
+    },
+    {
+      "name": "three decision articles and arithmetic",
+      "status": "PASS",
+      "details": {
+        "method": "Independently read complete DecemberComparisonDetails.tsx and december-comparisons.ts plus original handoff metadata/structure. Scoped deterministic test rerun at exact candidate.",
+        "findings": "Three distinct decisions: same-price Legacy migration/retention, Sonnet task-success premium, cross-provider input/tool/cache constraints. Exact IDs, distinct metadata, FAQ and dated sources in source. Pairvu suggestions and arithmetic separated from unperformed quality/latency/task-cost experiments.",
+        "arithmetic": "PASS0.60/0.60,0.60/0.30,0.60/1.20;300k+100k3.20/10.80;Astra272000 short and272001 whole-request long; shared-context and input/output rejection counterexamples. Floating-point tolerance assertion appropriate.",
+        "sourceSample": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide independently confirms30-day retention or eligible ZDR, some Legacy ZDR need approval/terms and thinking/history changes.",
+        "limits": "Source/deterministic arithmetic acceptance only; actual SSR/metadata/link/mobile integration remains blocked in route inventory group."
+      }
+    },
+    {
+      "name": "route inventory and usable integration",
+      "status": "BLOCKED",
+      "details": {
+        "performed": "pnpm run test:model-pivot -- --facts-compare-20261230 exited0:41models/86unique canonicals. pnpm typecheck exited0. HEAD exact candidate. Runtime diff within contract; no dependency/API/DB changes. Support/privacy unchanged reused only by diff review. Historical default20model51URL suite not run. Existing ModelDirectory effect lint finding remains outside changed lines and was not suppressed.",
+        "missing": "3article HTTP200/selfcanonical/indexability/uniqueSSR,reverse404,net3URL HTTP sitemap,actual dynamicnoindex,link targets and1400/390px table usability NOT_RUN. Prepared temporary script produced no HTTP JSON or screenshot.",
+        "environment": "Owned sandbox Next3120 first failed Wrangler registry/logEPERM and watcherEMFILE. Stopped that process; one required escalation recovery successfully started Next3120 session22921. Shell Chrome execution approval then waited approximately24min and was interrupted; command returned no session/result. No installed browser launch or acceptance result available. Controller stopped diagnosis.",
+        "nextLegalPath": "Controller supplied existing connected Chrome via mcp__cua_repl browser3 for next round. No further shell Chrome launch, installation or new framework."
+      }
+    }
+  ],
+  "commandEvidence": [
+    {
+      "command": "pnpm run test:model-pivot -- --facts-compare-20261230",
+      "exitCode": 0,
+      "stdout": "PASS PV-FACTS-COMPARE-20261230: 41 models, 86 unique canonical URLs; Gemini date safety, channel currencies, incomplete-cost rejection, active Legacy filtering, exact arithmetic and Astra thresholds."
+    },
+    {
+      "command": "pnpm typecheck",
+      "exitCode": 0,
+      "stdout": "tsc --noEmit"
+    }
+  ],
+  "cleanup": {
+    "ownedServer": "Sandbox session43955 stopped; escalated session22921 Ctrl-C returned exit0. No user service stopped.",
+    "generatedTrackedFiles": "next-env.d.ts restored byte-for-byte from own pre-start copy /private/tmp/facts-qa-next-env-original.d.ts; original user docs preserved.",
+    "browser": "No returned browser session or result, no browser evidence file/screenshot created. No CUA activity opened. ps cleanup inventory denied in sandbox; no known owned browser process to close. Approval interruption means process launch was not independently established.",
+    "temporaryAssets": "Only temporary script and own next-env backup remain in system temp; no user inputs, accounts or customer assets created."
+  },
+  "modelConfiguration": "Existing reviewer role actual configuration inherited; medium is policy target only, no switch claimed."
+}

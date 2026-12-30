@@ -74,7 +74,7 @@ function DirectoryResult({ row, selected, disabled, toggle }: {
           <strong>Identity and access</strong>
           <p>Family · {row.family}</p>
           {row.modelId && <p>Model ID · {row.modelId}</p>}
-          {row.nativeApiId && <p>Direct API pending · {row.nativeApiId}</p>}
+          {row.nativeApiId && <p>Direct API ID · {row.nativeApiId}</p>}
           {row.snapshot && row.snapshot !== row.modelId && <p>Snapshot · {row.snapshot}</p>}
           {!!row.aliases?.length && <p>Related IDs · {row.aliases.join(", ")}</p>}
           <p>Channels · {row.channels}</p>
