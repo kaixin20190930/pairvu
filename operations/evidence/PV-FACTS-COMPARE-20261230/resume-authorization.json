@@ -1,0 +1,22 @@
+{
+  "unitId": "PV-FACTS-COMPARE-20261230",
+  "recordedAt": "2026-12-30T06:34:45.818923+00:00",
+  "basis": "Owner explicitly requests browser recovery, only four missing groups, independent acceptance then commit/push/production with exact remote verification.",
+  "authorized": {
+    "remainingAcceptance": true,
+    "commitPushAfterPass": true,
+    "productionAfterPass": true
+  },
+  "excluded": [
+    "new development",
+    "expanded testing",
+    "schedule or GSC changes",
+    "paid calls"
+  ],
+  "runtimeBaseline": "79d24b0e66db7ddb0edbb3b8358aafb9a3887836",
+  "reuse": [
+    "official facts and U4 continuity",
+    "three decision articles and arithmetic"
+  ],
+  "preserve": "All original blocked and failed evidence and unrelated user changes."
+}

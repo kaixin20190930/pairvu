@@ -1,3 +1,9 @@
+## 本批补验与发布续接 · 2026-12-30
+
+用户已授权恢复现有浏览器，只补 `PV-FACTS-COMPARE-20261230` 原4组未完成项；独立验收通过后提交、推送及发布生产。[续接授权](../operations/evidence/PV-FACTS-COMPARE-20261230/resume-authorization.json) · [原契约与本次边界](../operations/contracts/PV-FACTS-COMPARE-20261230.md)。本次无新开发，运行代码维持修复候选 `79d24b0`，复用原2组PASS、类型及定向算术证据，不重跑历史全套。原所有FAIL/BLOCKED作为历史保留，下文“无发布授权”“待用户继续”为此前阶段状态，由本段更新。
+
+当前补验进行中，尚未宣告通过或生产上线。继续核对Neon三处展示、Hy/Kimi实际目录及币种、Legacy与Latest交互、3页路由/metadata/canonical/内链/sitemap及390px。通过后按仓库规则核对远端精确提交并从干净隔离工作区发布，同一评审做定向生产复核。41型号、本批净增3规范URL（本地86）边界不变；原定时任务、O6、D05、PV-07和GSC复查不变，不重复提交GSC。用户其他未提交文档完整保留。
+
 ## 当前执行补充 · 2026-12-30
 
 **4 项事实修正＋3 张比较文章已获授权实施，生产未授权。** [PRD v1.16](product/PAIRVU_PRD_2026-12-18.md) · [冻结契约与独立验收](../operations/contracts/PV-FACTS-COMPARE-20261230.md)。基线 `7079f28`、41 型号/83 规范网址；P1-01 复用 Neon 缓存政策及既有 1/12 复核，P1-02 为已收录 Hy 追加 TokenHub 广州渠道与人民币缓存显示，P1-03 续接 Kimi U4 v1、复核后更新原厂访问与现价，P1-04 将仍可调用的 Opus5.5 标明 Active Legacy 并从 Latest 排除。原审核历史不改写，不重复候选、草稿或定时任务。
