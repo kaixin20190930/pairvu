@@ -1,0 +1,98 @@
+{
+  "unitId": "PV-FACTS-COMPARE-20261230",
+  "candidateSha": "7bbc7ad750e3fd05263f083b54ac3fda72f94f40",
+  "reviewerThreadId": "/root/mail_pair_qa",
+  "result": "PASS",
+  "reviewedAt": "2026-12-30T07:01:03.573Z",
+  "checks": [
+    {
+      "name": "official facts and U4 continuity",
+      "status": "PASS",
+      "details": {
+        "reuse": "local-review-1.json original independent current-source/U4 PASS, reconfirmed applicable by committed runtime diff.79d24b0→7bbc7ad has docs/evidence/authorization changes only. Source, identities, account/license limits and historical U4 pending record unchanged. No source or model calls repeated.",
+        "supplement": "HTTP source dates remain scoped: preserved historical model-source dates are distinct from December30 article/lifecycle/price checks; no claim all old sources were rechecked."
+      }
+    },
+    {
+      "name": "Neon dates and estimate safety",
+      "status": "PASS",
+      "details": {
+        "evidence": [
+          "http-supplement-original.json modelNeon/pricing/oldNeon-comparison visibleText",
+          "ui-supplement-original.json neon-announcement-rendered-on-three-surfaces and mobile geometry"
+        ],
+        "judgment": "All three actual rendered surfaces preserve current StandardUSD3/.15/15 and independently label announced2027-01-12 implicit writes1.25x, reads.05x/minimum5m, opt-out, Standard/Flex/Priority with Batch exception. Inferred Standard3.75 is explicitly replacement billing, not3+3.75. Explicit caching remains unsupported. Estimator has no implicit-write quantity field and date-level gate does not assert timezone.",
+        "reuse": "Original independent scoped deterministic PASS for Dec30/Jan11/Jan12, Carbon policy continuity, Standard-only modes and unsupported-total rejection; unchanged billing source since original candidate. No browser clock override claimed."
+      }
+    },
+    {
+      "name": "channel currencies and incomplete costs",
+      "status": "PASS",
+      "details": {
+        "evidence": [
+          "ui-supplement-original.json hy-directory-expanded/kimi-directory-expanded/pricing-channel-sections/dynamic-hy-kimi-mobile",
+          "http-supplement-original.json Hy/Kimi profiles/pricing actual visibleText"
+        ],
+        "judgment": "Expanded actual directory now labels Direct API ID hy4-flash and kimi-k3.2-flash, removing prior pending defect. Root-selected dynamic pair shows correct separate channels/native IDs and both estimates unavailable with documented reasons. Hy TokenHub Guangzhou CNY.5/.02/2 and Kimi directCNY2/.04/8 appear with cached CNY labels; original OpenRouterUSD rows and first quote preserved. Dated static FX explanation visible; no current exchange quote, cross-currency sort or cheapest-channel claim. Dash/unknown writes never presented as zero; Kimi historical2/4 write announcement explicitly excluded.",
+        "profileLimits": "Actual SSR Kimi shows131072 default/configurable1048576 within shared context, no guaranteed independent output, object-array base64/ms file input and public image URL rejection. Hy separates TokenHub/native ID, OpenRouter route/output cap and weights/license limits. Actual account and model calls remain untested.",
+        "reuse": "Original deterministic currency/incomplete-cost and first-quote evidence; unchanged consumers except fixed directory label."
+      }
+    },
+    {
+      "name": "active legacy and preserved history",
+      "status": "PASS",
+      "details": {
+        "evidence": [
+          "ui-supplement-original.json legacy-selectable/legacy-latest-excluded/legacy-model-mobile/dynamic-legacy-mobile",
+          "http-supplement-original.json Opus5.5 profile,C01,pricing,dynamic comparison"
+        ],
+        "judgment": "Actual ordinary directory shows Active Legacy, checkbox selects5.5 and tray records1/5. Latest checked removes it from visible results while selection is retained. Dynamic pair still resolves both5.5/5.6 and labels5.5 Active(legacy), not retired; model profile says callable, no forwarding and retirement not sooner thanSeptember22,2027. ExistingUSD4/20 retained. Pricing table includes Active Legacy label.",
+        "reuse": "Original source/deterministic checks retain historical5.5 exact benchmark identity/57.8/$13.43, no reassignment to5.6. Legacy-only optional flag and typed Latest exclusion inspected in committed diff."
+      }
+    },
+    {
+      "name": "three decision articles and arithmetic",
+      "status": "PASS",
+      "details": {
+        "reuse": "Original local-review-1 independent article-source/arithmetic PASS; dedicated article and calculator sources unchanged. No repeat inference or tests.",
+        "renderedSupplement": "Controller original HTTP full visibleText independently inspected for all three distinct decisions/FAQ/source-date sections and worked examples:.60/.60,.60/.30,.60/1.20,3.20/10.80;272000/272001 whole-request explanation. Exact IDs and qualified migration/retention/API/input claims present. No irrelevant old-model quality limitation or fabricated quality outcomes. New article checksDecember30 remain separate from old model-source dates."
+      }
+    },
+    {
+      "name": "route inventory and usable integration",
+      "status": "PASS",
+      "details": {
+        "evidence": [
+          "http-supplement-original.json fourteen actual localGET records",
+          "ui-supplement-original.json desktop/mobile article and pricing/table/dynamic records"
+        ],
+        "httpJudgment": "Three new pages200, one uniqueH1 each, exact distinct titles/descriptions and self-canonical; index/follow. All three reverse routes404. Correct two-model links and comparison crosslinks; profile5.5→C01 and dynamic published-comparison links visible. Dynamic URL200 canonical/compare with noindex/follow. Sitemap actual86 unique canonicals,41 model profiles,no query/hash. Registration/sitemap diff adds only three specified comparisons to83baseline; no new model or reverse alias.",
+        "uiJudgment": "Actual Chrome1920 and390x844: body width equals viewport. Three article tables desktop1098px contained and mobile720px in348px auto-scroll wrappers. Actual horizontal user scroll moved0→372 and exposed right model header. Pricing and Neon/profile/old-comparison tables similarly contained; dynamic tables520px in348px wrapper. Mobile evidence is viewport emulation, not physical phone.",
+        "supportReuse": "MAIL-PAIR-01 support/privacy behavior unchanged by runtime diff; actual static draft hrefs still fixed public email/category/canonical-only path. No mail activation, sending or user-file imports performed.",
+        "testReuse": "Original exact scoped --facts-compare-20261230 and tscPASS reused after runtime diff review; historical default51URL suite not run. Existing untouched ModelDirectoryeffect lint issue preserved without suppression."
+      }
+    }
+  ],
+  "collectionAttribution": {
+    "collector": "/root",
+    "reviewer": "/root/mail_pair_qa",
+    "method": "Controller directly operated actual existing Chrome through documented cua_repl and collected local HTTP originals. This reviewer independently read those exact immutable originals, full targeted visibleText/metadata/links/URL lists and committed diff, compared them with frozen acceptance and decided PASS. Reviewer did not execute the successful browser collection; prior own browser attempts remained blocked/blank and are not counted as evidence.",
+    "sourceFiles": {
+      "local-review-1.json": "905710a57d653bd821ab19dc66599d63d1603f604ae33dcf67ddb227684fd1e8",
+      "local-review-2.json": "30f5e1ee1c04bc6534b64ce0fdfeb6de6205572d1d59ff64cfa0ea5b18730a6f",
+      "ui-supplement-original.json": "3aa6b5a425f0065b3892e66adda317f5a8819696d12b71b83221456dc5ccc081",
+      "http-supplement-original.json": "457fda0dff837e3e438d296aa1083ef5f60fcdc416d1b2d348acca8b2296614f"
+    }
+  },
+  "cleanup": {
+    "controllerReported": "UIoriginal records selection cleared,filters reset,viewport reset,controller temporarytab closed. Root owns localhost3120 service57216,next-env restoration and final release checkout cleanup; reviewer did not stop others service.",
+    "reviewerAssets": "Prior own services stopped,own next-env restored and old temporary scripts/backups removed as recorded inreview2. Known reviewer recoverytab269790354 was inspected asabout:blank; no customer data or pending page workflow. No browser instance launch,private imports,email or model calls.",
+    "browserLimit": "Own interruptedgoto effect was later resolved asblank via actualURL+emptyDOM; not treated as product observation. No additional browser recovery after controller handoff."
+  },
+  "limitations": [
+    "This is exact-candidate local acceptance, not production verification.",
+    "No physical mobile device,account eligibility,model quality/latency,billing or mailbox delivery verified.",
+    "OriginalFAIL/BLOCKED records remain immutable; eventual production requires pushed exactSHA, fresh remote check, clean release checkout and independent deployed-version smoke."
+  ],
+  "nextAction": "Controller may automatically advance formalCLI through RELEASE_READY and perform already-authorized GitHub-first release; reviewer awaits actual deployedSHA/platformVersion for bounded production acceptance."
+}

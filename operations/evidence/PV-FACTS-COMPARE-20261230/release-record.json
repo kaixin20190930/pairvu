@@ -1,0 +1,57 @@
+{
+  "unitId": "PV-FACTS-COMPARE-20261230",
+  "status": "CLOSED",
+  "implementation": "Previously completed seven-item scope, no new runtime changes in acceptance continuation",
+  "localQaCandidate": "7bbc7ad750e3fd05263f083b54ac3fda72f94f40",
+  "localQa": "local-review-3.json",
+  "releaseSha": "7bbc7ad750e3fd05263f083b54ac3fda72f94f40",
+  "remote": "origin",
+  "branch": "main",
+  "preBuildFreshFetchAt": "2026-12-30T07:19:07.184Z",
+  "postBuildFreshFetchAt": "2026-12-30T07:20:03.523Z",
+  "remoteSha": "7bbc7ad750e3fd05263f083b54ac3fda72f94f40",
+  "artifactSha256": "f9b992c051546ba184a8f9a5203cd5b428693b7139da1310f626a390114e475d",
+  "deploymentCompletedObservedAt": "2026-12-30T07:21:07.601Z",
+  "platformVersion": "f21aee70-bce1-4607-bf35-3004ab2503e8",
+  "origin": "https://pairvu.com",
+  "independentProductionQaAt": "2026-12-30T07:23:18.044Z",
+  "productionScope": "http",
+  "productionTargets": 11,
+  "inventory": {
+    "models": 41,
+    "canonicalUrls": 86,
+    "netNewUrls": 3
+  },
+  "proof": "release-proof/manifest.json",
+  "newComparisons": [
+    "/compare/claude-opus-5-6-vs-claude-opus-5-5",
+    "/compare/claude-opus-5-6-vs-claude-sonnet-5-6",
+    "/compare/claude-opus-5-6-vs-gpt-6-3-astra"
+  ],
+  "cleanup": {
+    "ownedLocalServerStopped": true,
+    "temporaryControllerTabClosed": true,
+    "viewportFiltersAndSelectionReset": true,
+    "ownNextEnvChangeRestored": true,
+    "isolatedReleaseWorktreeRemoved": true,
+    "unrelatedUserChangesPreserved": true
+  },
+  "unchanged": [
+    "Original GSC review and schedules",
+    "O6/D05/PV-07",
+    "External U4 queue and old review evidence"
+  ],
+  "limitations": [
+    "Viewport-emulated mobile, not physical device",
+    "Kimi cache-write fee unknown; no complete cost winner",
+    "Actual account eligibility and model performance untested",
+    "No GSC writes or indexing assurance"
+  ],
+  "nextAction": {
+    "action": "Existing GSC/source tasks continue on original schedule",
+    "dependency": "Google recrawl and available signed-in session; unknown remains unknown",
+    "automatic": true,
+    "newDevelopmentAuthorized": false
+  },
+  "recordedAt": "2026-12-30T07:26:00.156Z"
+}

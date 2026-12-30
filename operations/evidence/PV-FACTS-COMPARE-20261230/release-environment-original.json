@@ -1,0 +1,19 @@
+{
+  "unitId": "PV-FACTS-COMPARE-20261230",
+  "releaseSha": "7bbc7ad750e3fd05263f083b54ac3fda72f94f40",
+  "recordedAt": "2026-12-30T07:19:32.723Z",
+  "firstAttempt": {
+    "stage": "isolated production build",
+    "result": "FAIL_BEFORE_DEPLOYMENT",
+    "error": "Turbopack could not resolve next/package.json because reused dependency symlinks escaped isolated workspace root",
+    "productChange": "none",
+    "deploymentCommandReached": false
+  },
+  "remedy": {
+    "action": "Clone the existing dependency directory into ignored isolated node_modules, preserving its internal links",
+    "installation": false,
+    "productOrBuildConfigChange": false,
+    "existingReleaseGateBypassed": false
+  },
+  "retry": "Same already-pushed and independently accepted SHA; complete guarded build/deploy, fresh remote checks and production verification still required"
+}

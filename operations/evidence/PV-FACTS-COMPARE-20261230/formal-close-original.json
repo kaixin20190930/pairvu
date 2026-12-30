@@ -1,0 +1,27 @@
+{
+  "unitId": "PV-FACTS-COMPARE-20261230",
+  "status": "CLOSED",
+  "candidate": "7bbc7ad750e3fd05263f083b54ac3fda72f94f40",
+  "qaEvidence": "local-review-3.json",
+  "productionProof": "release-proof/manifest.json",
+  "lastEvents": [
+    {
+      "seq": 17,
+      "at": "2026-12-30T07:24:44.608Z",
+      "action": "record-deployment",
+      "unitId": "PV-FACTS-COMPARE-20261230"
+    },
+    {
+      "seq": 18,
+      "at": "2026-12-30T07:24:45.076Z",
+      "action": "verify-production",
+      "unitId": "PV-FACTS-COMPARE-20261230"
+    },
+    {
+      "seq": 19,
+      "at": "2026-12-30T07:24:45.562Z",
+      "action": "close",
+      "unitId": "PV-FACTS-COMPARE-20261230"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 2,
+  "unitId": "PV-FACTS-COMPARE-20261230",
+  "releaseSha": "7bbc7ad750e3fd05263f083b54ac3fda72f94f40",
+  "platformVersion": "f21aee70-bce1-4607-bf35-3004ab2503e8",
+  "scope": "http",
+  "result": "PASS",
+  "checkedAt": "2026-12-30T07:23:18.043Z",
+  "checks": [
+    {
+      "kind": "health",
+      "url": "https://pairvu.com/api/health",
+      "status": 200,
+      "body": {
+        "ok": true,
+        "service": "pairvu",
+        "release": "public-beta",
+        "buildSha": "7bbc7ad750e3fd05263f083b54ac3fda72f94f40",
+        "platformVersion": "f21aee70-bce1-4607-bf35-3004ab2503e8"
+      }
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/compare/claude-opus-5-6-vs-claude-opus-5-5",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/compare/claude-opus-5-6-vs-claude-sonnet-5-6",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/compare/claude-opus-5-6-vs-gpt-6-3-astra",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/models/gemini-4-neon",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/models/hy4-1-flash",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/models/kimi-k3-2-flash",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/models/claude-opus-5-5",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/llm-pricing",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/models",
+      "status": 200
+    },
+    {
+      "kind": "http",
+      "url": "https://pairvu.com/sitemap.xml",
+      "status": 200
+    }
+  ]
+}
